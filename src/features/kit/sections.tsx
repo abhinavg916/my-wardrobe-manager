@@ -1,0 +1,319 @@
+import {
+  CloudRainIcon,
+  CloudSunIcon,
+  PlusIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  SnowflakeIcon,
+  SparklesIcon,
+  SquarePenIcon,
+  SunIcon,
+  UndoIcon,
+} from 'lucide-animated'
+import { Camera, Ellipsis, Heart, Pencil, Sparkles, Trash2 } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { useState } from 'react'
+import { Button, IconButton } from '@/components/ui/button'
+import {
+  Checkbox,
+  ChipGroup,
+  SegmentedControl,
+  Separator,
+  Tab,
+  Tabs,
+  TabsList,
+  TabsPanel,
+} from '@/components/ui/choice'
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { Badge, Card, Skeleton, Spinner } from '@/components/ui/display'
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { toast } from '@/components/ui/toast'
+import { Tooltip } from '@/components/ui/tooltip'
+import { FormDemo } from './form-demo'
+
+export function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <Card className="flex flex-col gap-4">
+      <h2 className="text-sm font-semibold text-fg-muted">{title}</h2>
+      {children}
+    </Card>
+  )
+}
+
+export function Row({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-2">{children}</div>
+}
+
+const tokenSwatches = [
+  'bg-canvas',
+  'bg-surface',
+  'bg-surface-2',
+  'bg-surface-3',
+  'bg-elevated',
+  'bg-fg',
+  'bg-fg-muted',
+  'bg-line-strong',
+  'bg-accent',
+  'bg-accent-soft',
+  'bg-success',
+  'bg-info',
+  'bg-warning',
+  'bg-danger',
+]
+
+export function ButtonsSection() {
+  return (
+    <Section title="Buttons (hover to animate)">
+      <Row>
+        <Button variant="primary" animatedIcon={PlusIcon}>
+          Add item
+        </Button>
+        <Button animatedIcon={SquarePenIcon}>Edit</Button>
+        <Button variant="soft" animatedIcon={SparklesIcon}>
+          Style me
+        </Button>
+        <Button variant="ghost" animatedIcon={SlidersHorizontalIcon}>
+          Filters
+        </Button>
+        <Button variant="danger" icon={Trash2}>
+          Delete
+        </Button>
+        <Button disabled>Disabled</Button>
+      </Row>
+      <Row>
+        <Button size="sm" variant="primary">
+          Small
+        </Button>
+        <Button size="md" variant="primary">
+          Medium
+        </Button>
+        <Button size="lg" variant="primary">
+          Large
+        </Button>
+      </Row>
+      <Row>
+        <Tooltip content="Search">
+          <IconButton animatedIcon={SearchIcon} label="Search" />
+        </Tooltip>
+        <Tooltip content="Upload a photo">
+          <IconButton icon={Camera} label="Upload a photo" variant="secondary" />
+        </Tooltip>
+        <Tooltip content="Save to wishlist">
+          <IconButton icon={Heart} label="Save to wishlist" variant="soft" />
+        </Tooltip>
+        <Tooltip content="Add">
+          <IconButton animatedIcon={PlusIcon} label="Add" variant="primary" />
+        </Tooltip>
+      </Row>
+    </Section>
+  )
+}
+
+export function BadgesSection() {
+  return (
+    <Section title="Badges, loading, tokens">
+      <Row>
+        <Badge>Stored</Badge>
+        <Badge tone="success">Active</Badge>
+        <Badge tone="info">Laundry</Badge>
+        <Badge tone="accent" icon={Heart}>
+          Wishlist
+        </Badge>
+        <Badge tone="warning">Not worn in 90 days</Badge>
+        <Badge tone="danger">Retired</Badge>
+      </Row>
+      <Row>
+        <Spinner />
+        <Skeleton className="h-10 w-32" />
+        <Skeleton className="size-10 rounded-full" />
+      </Row>
+      <div className="grid grid-cols-14 gap-2">
+        {tokenSwatches.map((swatch) => (
+          <div
+            key={swatch}
+            title={swatch}
+            className={`h-8 rounded-lg border border-line ${swatch}`}
+          />
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function OverlaysSection() {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  return (
+    <Section title="Overlays">
+      <Row>
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <DialogTrigger render={<Button icon={Pencil} />}>Dialog</DialogTrigger>
+          <DialogContent
+            title="Edit item"
+            description="Long forms scroll inside; the header and footer stay put."
+            footer={
+              <>
+                <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+                <Button variant="primary" onClick={() => setDialogOpen(false)}>
+                  Save
+                </Button>
+              </>
+            }
+          >
+            <div className="flex flex-col gap-3 text-sm text-fg-muted">
+              {Array.from({ length: 4 }, (_, index) => (
+                <p key={index}>Form fields go here.</p>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <Sheet>
+          <SheetTrigger render={<Button animatedIcon={SlidersHorizontalIcon} />}>
+            Side panel
+          </SheetTrigger>
+          <SheetContent
+            title="Filters"
+            description="Slides in from the right."
+            footer={
+              <>
+                <SheetClose render={<Button variant="ghost" className="flex-1" />}>
+                  Clear
+                </SheetClose>
+                <SheetClose render={<Button variant="primary" className="flex-1" />}>
+                  Show 24 items
+                </SheetClose>
+              </>
+            }
+          >
+            <div className="flex flex-col gap-3 text-sm text-fg-muted">
+              {Array.from({ length: 6 }, (_, index) => (
+                <p key={index}>Filter groups go here.</p>
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        <Menu>
+          <MenuTrigger
+            render={<IconButton icon={Ellipsis} label="More actions" variant="secondary" />}
+          />
+          <MenuContent>
+            <MenuItem icon={Pencil}>Edit</MenuItem>
+            <MenuItem icon={Sparkles}>Find pairings</MenuItem>
+            <MenuSeparator />
+            <MenuItem icon={Trash2} tone="danger">
+              Delete
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+
+        <Popover>
+          <PopoverTrigger render={<Button />}>Popover</PopoverTrigger>
+          <PopoverContent title="Cost per wear" width="sm">
+            <p className="text-sm text-fg-muted">
+              ₹1,490 ÷ 12 wears = <span className="font-semibold text-fg">₹124</span>
+            </p>
+          </PopoverContent>
+        </Popover>
+      </Row>
+    </Section>
+  )
+}
+
+export function ToastsSection() {
+  return (
+    <Section title="Toasts">
+      <Row>
+        <Button onClick={() => toast.success('Item saved')}>Success</Button>
+        <Button onClick={() => toast.info('Tip', { description: 'Press N to add an item.' })}>
+          Info
+        </Button>
+        <Button
+          onClick={() =>
+            toast.error('Could not save', { description: 'The server is not running.' })
+          }
+        >
+          Error
+        </Button>
+        <Button
+          variant="danger"
+          animatedIcon={UndoIcon}
+          onClick={() =>
+            toast.undoable({
+              title: 'Deleted “Black tee”',
+              onCommit: () =>
+                toast.info('Delete committed', { description: 'No Undo was pressed.' }),
+              onUndo: () => toast.success('Restored'),
+            })
+          }
+        >
+          Delete with undo
+        </Button>
+      </Row>
+    </Section>
+  )
+}
+
+const viewOptions = [
+  { value: 'grid', label: 'Grid' },
+  { value: 'list', label: 'List' },
+] as const
+
+const weatherOptions = [
+  { value: 'hot', label: 'Hot', icon: <SunIcon size={15} className="flex" /> },
+  { value: 'mild', label: 'Mild', icon: <CloudSunIcon size={15} className="flex" /> },
+  { value: 'cold', label: 'Cold', icon: <SnowflakeIcon size={15} className="flex" /> },
+  { value: 'rainy', label: 'Rainy', icon: <CloudRainIcon size={15} className="flex" /> },
+]
+
+export function ControlsSection() {
+  const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [showRetired, setShowRetired] = useState(false)
+  const [weather, setWeather] = useState<string[]>(['hot'])
+  return (
+    <Section title="Controls">
+      <Row>
+        <SegmentedControl
+          aria-label="View"
+          options={viewOptions}
+          value={view}
+          onValueChange={setView}
+        />
+        <Checkbox label="Show retired" checked={showRetired} onCheckedChange={setShowRetired} />
+      </Row>
+      <ChipGroup
+        aria-label="Weather"
+        options={weatherOptions}
+        value={weather}
+        onValueChange={setWeather}
+      />
+      <Separator />
+      <Tabs defaultValue="photos">
+        <TabsList>
+          <Tab value="photos">Photos</Tab>
+          <Tab value="details">Details</Tab>
+          <Tab value="history">Wear history</Tab>
+        </TabsList>
+        <TabsPanel value="photos" className="text-sm text-fg-muted">
+          Photo gallery
+        </TabsPanel>
+        <TabsPanel value="details" className="text-sm text-fg-muted">
+          Fields
+        </TabsPanel>
+        <TabsPanel value="history" className="text-sm text-fg-muted">
+          Wear history
+        </TabsPanel>
+      </Tabs>
+    </Section>
+  )
+}
+
+export function FormSection() {
+  return (
+    <Section title="Form (React Hook Form + Zod)">
+      <FormDemo />
+    </Section>
+  )
+}

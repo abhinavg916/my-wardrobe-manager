@@ -1,0 +1,73 @@
+import { linkOptions } from '@tanstack/react-router'
+import {
+  BookmarkIcon,
+  CalendarCheckIcon,
+  ChartColumnIncreasingIcon,
+  HeartIcon,
+  LayersIcon,
+  LayoutGridIcon,
+  SettingsIcon,
+} from 'lucide-animated'
+
+export type NavLocation = { pathname: string; search: { status?: string } }
+
+const underPath = (prefix: string) => (location: NavLocation) =>
+  location.pathname === prefix || location.pathname.startsWith(`${prefix}/`)
+
+export const destinations = linkOptions([
+  {
+    to: '/',
+    label: 'Closet',
+    icon: LayoutGridIcon,
+    isActive: (location: NavLocation) =>
+      (location.pathname === '/' && location.search.status !== 'wishlist') ||
+      underPath('/items')(location),
+    section: 'primary',
+  },
+  {
+    to: '/',
+    search: { status: 'wishlist' },
+    label: 'Wishlist',
+    icon: HeartIcon,
+    isActive: (location: NavLocation) =>
+      location.pathname === '/' && location.search.status === 'wishlist',
+    section: 'primary',
+  },
+  {
+    to: '/outfits',
+    label: 'Outfits',
+    icon: LayersIcon,
+    isActive: underPath('/outfits'),
+    section: 'primary',
+  },
+  {
+    to: '/log',
+    label: 'Log',
+    icon: CalendarCheckIcon,
+    isActive: underPath('/log'),
+    section: 'primary',
+  },
+  {
+    to: '/stats',
+    label: 'Stats',
+    icon: ChartColumnIncreasingIcon,
+    isActive: underPath('/stats'),
+    section: 'primary',
+  },
+  {
+    to: '/brands',
+    label: 'Brands',
+    icon: BookmarkIcon,
+    isActive: underPath('/brands'),
+    section: 'secondary',
+  },
+  {
+    to: '/settings',
+    label: 'Settings',
+    icon: SettingsIcon,
+    isActive: underPath('/settings'),
+    section: 'secondary',
+  },
+])
+
+export type Destination = (typeof destinations)[number]

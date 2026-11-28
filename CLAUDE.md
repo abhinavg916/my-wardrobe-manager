@@ -1,9 +1,9 @@
 # Closetmate
 
 My personal stylist and closet manager: catalog my clothes, build outfits, track what I wear and
-help me decide what to wear. Single user, runs locally on my laptop (and my phone over home
-Wi-Fi). No auth, no deployment, no multi-tenancy. Optimize for simplicity and a fast, polished UI
-over scalability.
+help me decide what to wear. Single user, runs locally on my laptop. **Desktop only: no phone
+or responsive layouts.** No auth, no deployment, no multi-tenancy. Optimize for simplicity and a
+fast, polished UI over scalability.
 
 ## Commands
 
@@ -31,6 +31,8 @@ Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy
   `vite.config.ts`, `tanstackRouter()` must stay before `react()` in the plugin list.
 - TanStack Query for all API calls.
 - React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/schema.ts`.
+- Icons: `lucide-react` (static) and `lucide-animated` (animated on hover; needs `motion`). The app
+  is wrapped in `MotionConfig reducedMotion="user"`.
 - Zod 4 (`import * as z from 'zod'`).
 - Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
 - ESLint (flat config) + Prettier (no semicolons, single quotes, 100 cols).
@@ -45,7 +47,9 @@ Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy
 shared/              Zod schemas + inferred types, pure functions (stats, dates). Client AND server.
 server/              Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts
 src/components/ui/   Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
-src/features/        items/, outfits/, wear-log/, stats/
+src/components/layout/  App shell (sidebar nav), Page, EmptyState
+src/features/        items/, outfits/, wear-log/, stats/ (+ kit/: the /kit UI showcase)
+src/lib/             cx(), form helpers
 src/routes/          TanStack Router file routes
 src/lib/api/         Typed fetch client + TanStack Query hooks
 data/                db.json + images/ (DATA_DIR; committed to git)
@@ -69,10 +73,36 @@ data/                db.json + images/ (DATA_DIR; committed to git)
 - Style Base UI states through data attributes with Tailwind variants (`data-[open]:`,
   `data-[checked]:`…). Design tokens are CSS variables in `@theme`. Light + dark mode follows the
   system setting; there is no toggle (it would need localStorage).
-- Mobile-first. Destructive actions show a Toast with Undo. The client hides the thing at once
-  and sends the DELETE only when the toast closes without Undo, because deleted image files
-  can't be restored.
-- Prices are in ₹ (INR).
+- **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
+  handling. The shell is a fixed sidebar + content (min width 960px).
+- Destructive actions use `toast.undoable({ title, onCommit, onUndo })`: hide the thing at once and
+  send the DELETE in `onCommit`, which runs only when the toast closes without Undo (pending
+  commits are flushed on `pagehide`). Deleted image files can't be restored, hence the delay.
+- Prices are in ₹ (INR): `NumberField` with `format={{ style: 'currency', currency: 'INR',
+maximumFractionDigits: 0 }} locale="en-IN"`.
+
+## UI kit (src/components/ui)
+
+- Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
+  `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
+  panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`,
+  `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips, optional `onCreate`),
+  `NumberField`, `Checkbox`, `Switch`, `SegmentedControl`, `ChipGroup` (multi), `ChoiceChips`
+  (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`, `Skeleton`, `Spinner`. See them
+  all at `/kit`, and keep that page up to date when adding wrappers.
+- Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
+  animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons
+  via `icon={…}`, and animated ones via `animatedIcon={…}`, which plays when the whole
+  button/link is hovered (`useIconHover`).
+- Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
+  turned off): `canvas`, `surface`, `surface-2/3`, `elevated` (popups), `fg`, `fg-muted`,
+  `fg-subtle`, `line`, `line-strong`, `accent` (+ `-hover`, `-fg`, `-soft`, `-ink`),
+  `danger`/`success`/`info`/`warning` (+ `-soft`), `backdrop`.
+- Forms: one `Controller` per field, rendering `<Field label {...fieldStateProps(fieldState)}>`
+  around the control. Wire `value`/`onValueChange`, `onBlur` and the ref (`ref`, or `inputRef`
+  for `Select`/`Switch`/`Checkbox`). `Select` takes its label through its own `label` prop.
+- Comboboxes keep their value on Escape (Base UI would clear it), and Escape still closes the
+  surrounding dialog.
 
 ## Data layer rules
 
@@ -136,10 +166,10 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 Build in phases and stop after each for review. Commit at the end of each phase.
 
 1. ✅ Scaffold, tooling, CLAUDE.md, shared schemas, server + db layer
-2. `components/ui` wrappers, app shell/nav, theming
+2. ✅ `components/ui` wrappers, app shell/nav, theming
 3. Items: grid, filters (URL params: category, brand, colour, occasion, weather, status, fit,
    pattern, material, tag, "no photo", text search), sort (recent, most/least worn, last worn),
-   add/edit Dialog (photo input `accept="image/*" capture="environment"`, brand Combobox), detail page
+   add/edit Dialog (photo upload from files, brand Combobox), detail page
 4. Outfits + wear log
 5. Stats + settings (categories, occasions) + `/brands`
 6. Stylist (scope to be agreed): e.g. what to wear today, items that pair well, wardrobe gaps

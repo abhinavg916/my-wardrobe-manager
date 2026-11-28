@@ -1,0 +1,125 @@
+import { Toast } from '@base-ui/react/toast'
+import { CircleAlert, CircleCheck, Sparkles, Trash2, X } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { cx } from '@/lib/cx'
+import { buttonClasses } from './button'
+import type { LucideIcon } from './icon'
+
+type ToastTone = 'success' | 'error' | 'info' | 'undo'
+
+export const toastManager = Toast.createToastManager()
+
+type ToastOptions = { description?: string; timeout?: number }
+
+type UndoableOptions = {
+  title: string
+  description?: string
+  timeout?: number
+  onCommit: () => void
+  onUndo?: () => void
+}
+
+const pendingCommits = new Map<string, () => void>()
+
+function undoable({ title, description, timeout = 6000, onCommit, onUndo }: UndoableOptions) {
+  let settled = false
+  const commit = () => {
+    if (settled) return
+    settled = true
+    pendingCommits.delete(id)
+    onCommit()
+  }
+  const id = toastManager.add({
+    title,
+    description,
+    type: 'undo' satisfies ToastTone,
+    timeout,
+    actionProps: {
+      children: 'Undo',
+      onClick: () => {
+        if (settled) return
+        settled = true
+        pendingCommits.delete(id)
+        toastManager.close(id)
+        onUndo?.()
+      },
+    },
+    onClose: commit,
+  })
+  pendingCommits.set(id, commit)
+  return id
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => {
+    for (const commit of [...pendingCommits.values()]) commit()
+  })
+}
+
+const show = (tone: ToastTone, defaultTimeout: number) => (title: string, options?: ToastOptions) =>
+  toastManager.add({ title, type: tone, timeout: defaultTimeout, ...options })
+
+export const toast = {
+  success: show('success', 4000),
+  info: show('info', 5000),
+  error: show('error', 8000),
+  undoable,
+  dismiss: (id?: string) => toastManager.close(id),
+}
+
+const toneIcons: Record<ToastTone, { icon: LucideIcon; className: string }> = {
+  success: { icon: CircleCheck, className: 'bg-success-soft text-success' },
+  error: { icon: CircleAlert, className: 'bg-danger-soft text-danger' },
+  info: { icon: Sparkles, className: 'bg-accent-soft text-accent-ink' },
+  undo: { icon: Trash2, className: 'bg-surface-2 text-fg-muted' },
+}
+
+const isTone = (value: string | undefined): value is ToastTone =>
+  value === 'success' || value === 'error' || value === 'info' || value === 'undo'
+
+function ToastList() {
+  const { toasts } = Toast.useToastManager()
+  return toasts.map((item) => {
+    const tone = toneIcons[isTone(item.type) ? item.type : 'info']
+    const ToneIcon = tone.icon
+    return (
+      <Toast.Root
+        key={item.id}
+        toast={item}
+        className="absolute right-0 bottom-0 left-auto z-[calc(1000-var(--toast-index))] mr-0 h-[var(--height)] w-full origin-bottom transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] rounded-2xl border border-line bg-elevated text-fg shadow-popup [transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.5s,height_0.15s] select-none [--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[''] data-ending-style:opacity-0 data-expanded:h-[var(--toast-height)] data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)))] data-limited:opacity-0 data-starting-style:transform-[translateY(150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateY(150%)] data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-expanded:data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-expanded:data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]"
+      >
+        <Toast.Content className="flex items-center gap-3 overflow-hidden p-3 transition-opacity duration-250 ease-out-soft data-behind:opacity-0 data-expanded:opacity-100">
+          <span
+            className={cx('grid size-8 shrink-0 place-items-center rounded-full', tone.className)}
+          >
+            <ToneIcon size={17} />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <Toast.Title className="text-sm font-semibold" />
+            <Toast.Description className="text-[13px] text-fg-muted" />
+          </div>
+          <Toast.Action className={buttonClasses('soft', 'sm')} />
+          <Toast.Close
+            aria-label="Dismiss"
+            className="grid size-7 shrink-0 place-items-center rounded-lg text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
+          >
+            <X size={16} />
+          </Toast.Close>
+        </Toast.Content>
+      </Toast.Root>
+    )
+  })
+}
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  return (
+    <Toast.Provider toastManager={toastManager} limit={3}>
+      {children}
+      <Toast.Portal>
+        <Toast.Viewport className="fixed right-8 bottom-8 z-50 w-96">
+          <ToastList />
+        </Toast.Viewport>
+      </Toast.Portal>
+    </Toast.Provider>
+  )
+}
