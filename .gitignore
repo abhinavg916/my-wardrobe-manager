@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules
+dist
+*.local
+
+# Local data (db.json + images). Location is set by DATA_DIR; default ./data
+data/
+
+# Env
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?

@@ -1,0 +1,22 @@
+/** Helpers for calendar dates stored as YYYY-MM-DD strings. */
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** The local calendar date of `date` (not UTC), e.g. "what day is it on my phone". */
+export function toLocalIsoDate(date: Date = new Date()): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/** Whole days from `from` to `to` (both YYYY-MM-DD). Negative if `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((parseIsoDate(to) - parseIsoDate(from)) / DAY_MS)
+}
+
+function parseIsoDate(date: string): number {
+  const [y, m, d] = date.split('-').map(Number)
+  if (y === undefined || m === undefined || d === undefined) throw new Error(`Bad date: ${date}`)
+  return Date.UTC(y, m - 1, d)
+}

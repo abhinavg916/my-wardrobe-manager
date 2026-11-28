@@ -1,0 +1,53 @@
+import { SCHEMA_VERSION } from '#shared/schema.ts'
+
+type RawDb = Record<string, unknown>
+
+/** Upgrades a file at version N to version N + 1. Must not set schemaVersion (migrate() does). */
+export type Migration = (db: RawDb) => RawDb
+
+/**
+ * MIGRATIONS[n] upgrades a version-n file to version n + 1. To change the schema:
+ * bump SCHEMA_VERSION in shared/schema.ts, add MIGRATIONS[old], and add a test for it.
+ */
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {}
+
+export class MigrationError extends Error {
+  override name = 'MigrationError'
+}
+
+export type MigrateResult = { data: RawDb; from: number; to: number }
+
+/**
+ * Brings raw db.json contents up to `target`. Runs before Zod validation, so it must cope with
+ * whatever the old shape was. Never mutates its input.
+ */
+export function migrate(
+  raw: unknown,
+  migrations: Readonly<Record<number, Migration>> = MIGRATIONS,
+  target: number = SCHEMA_VERSION,
+): MigrateResult {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new MigrationError('The file must contain a JSON object ({ "schemaVersion": … }).')
+  }
+  const from = (raw as RawDb).schemaVersion
+  if (typeof from !== 'number' || !Number.isInteger(from) || from < 1) {
+    throw new MigrationError(
+      `"schemaVersion" must be a whole number ≥ 1 (the current version is ${target}).`,
+    )
+  }
+  if (from > target) {
+    throw new MigrationError(
+      `The file has schemaVersion ${from}, but this app only understands up to ${target}. ` +
+        'It was probably written by a newer version of the app.',
+    )
+  }
+
+  let data = structuredClone(raw as RawDb)
+  for (let version = from; version < target; version++) {
+    const step = migrations[version]
+    if (!step)
+      throw new MigrationError(`No migration from schemaVersion ${version} to ${version + 1}.`)
+    data = { ...step(data), schemaVersion: version + 1 }
+  }
+  return { data, from, to: target }
+}
