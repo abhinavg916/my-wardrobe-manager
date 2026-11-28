@@ -1,5 +1,4 @@
 {
-  // Browser code: src/ plus the shared/ code it imports.
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
@@ -23,6 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "shared"],
-  "exclude": ["**/*.test.ts"]
+  "include": ["src", "shared"]
 }

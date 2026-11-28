@@ -7,7 +7,7 @@ export type Migration = (db: RawDb) => RawDb
 
 /**
  * MIGRATIONS[n] upgrades a version-n file to version n + 1. To change the schema:
- * bump SCHEMA_VERSION in shared/schema.ts, add MIGRATIONS[old], and add a test for it.
+ * bump SCHEMA_VERSION in shared/schema.ts and add MIGRATIONS[old].
  */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {}
 

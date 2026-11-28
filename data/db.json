@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "name": "T-shirts",
+      "group": "tops",
+      "sortOrder": 0
+    },
+    {
+      "id": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "name": "Polos",
+      "group": "tops",
+      "sortOrder": 1
+    },
+    {
+      "id": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "name": "Shirts",
+      "group": "tops",
+      "sortOrder": 2
+    },
+    {
+      "id": "15d7717d-7abe-457d-879a-b394eb356442",
+      "name": "Sweaters & knits",
+      "group": "tops",
+      "sortOrder": 3
+    },
+    {
+      "id": "1a314927-5626-4c29-8771-3c237bd78892",
+      "name": "Hoodies & sweatshirts",
+      "group": "tops",
+      "sortOrder": 4
+    },
+    {
+      "id": "f0e91e6a-a81f-4f92-a5e6-5cfa003eba85",
+      "name": "Kurtas",
+      "group": "tops",
+      "sortOrder": 5
+    },
+    {
+      "id": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "name": "Jeans",
+      "group": "bottoms",
+      "sortOrder": 0
+    },
+    {
+      "id": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "name": "Chinos & trousers",
+      "group": "bottoms",
+      "sortOrder": 1
+    },
+    {
+      "id": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "name": "Cargos",
+      "group": "bottoms",
+      "sortOrder": 2
+    },
+    {
+      "id": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "name": "Joggers & track pants",
+      "group": "bottoms",
+      "sortOrder": 3
+    },
+    {
+      "id": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "name": "Shorts",
+      "group": "bottoms",
+      "sortOrder": 4
+    },
+    {
+      "id": "ae9550fa-1726-460a-880e-a9f78ac38386",
+      "name": "Pyjamas",
+      "group": "bottoms",
+      "sortOrder": 5
+    },
+    {
+      "id": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "name": "Jackets",
+      "group": "outerwear",
+      "sortOrder": 0
+    },
+    {
+      "id": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "name": "Overshirts",
+      "group": "outerwear",
+      "sortOrder": 1
+    },
+    {
+      "id": "1feecded-2dbb-46f5-bba2-b0df0e917ff7",
+      "name": "Blazers",
+      "group": "outerwear",
+      "sortOrder": 2
+    },
+    {
+      "id": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "name": "Sneakers",
+      "group": "footwear",
+      "sortOrder": 0
+    },
+    {
+      "id": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "name": "Sports shoes",
+      "group": "footwear",
+      "sortOrder": 1
+    },
+    {
+      "id": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "name": "Formal shoes",
+      "group": "footwear",
+      "sortOrder": 2
+    },
+    {
+      "id": "7401c471-2c23-48eb-ba3a-08369a3c899a",
+      "name": "Loafers",
+      "group": "footwear",
+      "sortOrder": 3
+    },
+    {
+      "id": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "name": "Boots",
+      "group": "footwear",
+      "sortOrder": 4
+    },
+    {
+      "id": "96831908-9d13-4ba2-9b82-43f08bd41763",
+      "name": "Sandals & slides",
+      "group": "footwear",
+      "sortOrder": 5
+    },
+    {
+      "id": "0b79fe3e-7053-4895-b0b1-a8375c58204b",
+      "name": "Juttis",
+      "group": "footwear",
+      "sortOrder": 6
+    },
+    {
+      "id": "b506fa1f-bd34-44ba-a858-1607577a9dd3",
+      "name": "Underwear",
+      "group": "innerwear",
+      "sortOrder": 0
+    },
+    {
+      "id": "a2b7d985-b5d3-40cd-9e53-09366123785c",
+      "name": "Vests",
+      "group": "innerwear",
+      "sortOrder": 1
+    },
+    {
+      "id": "9a4c4765-0682-4c3e-a38b-243fa6096a48",
+      "name": "Socks",
+      "group": "innerwear",
+      "sortOrder": 2
+    },
+    {
+      "id": "fb8e9f79-ffe6-4ec5-8112-333cd0e0e5fc",
+      "name": "Caps & hats",
+      "group": "accessories",
+      "sortOrder": 0
+    },
+    {
+      "id": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+      "name": "Bags",
+      "group": "accessories",
+      "sortOrder": 1
+    },
+    {
+      "id": "9716740d-33f6-435e-8e69-65c0bc3af28e",
+      "name": "Belts",
+      "group": "accessories",
+      "sortOrder": 2
+    },
+    {
+      "id": "9695819d-d261-413f-8729-7e3dd0d45f68",
+      "name": "Watches",
+      "group": "accessories",
+      "sortOrder": 3
+    },
+    {
+      "id": "c48d5e38-9f59-4285-84af-19451a1e8fb3",
+      "name": "Sunglasses",
+      "group": "accessories",
+      "sortOrder": 4
+    }
+  ],
+  "occasions": [
+    {
+      "id": "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d",
+      "name": "Everyday",
+      "sortOrder": 0
+    },
+    {
+      "id": "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+      "name": "Casual",
+      "sortOrder": 1
+    },
+    {
+      "id": "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+      "name": "Office",
+      "sortOrder": 2
+    },
+    {
+      "id": "2c69cd91-097c-4f3b-8edc-69764d493ae0",
+      "name": "Formal",
+      "sortOrder": 3
+    },
+    {
+      "id": "208cabc5-ae2a-448d-b99e-37ea3f926695",
+      "name": "Smart casual",
+      "sortOrder": 4
+    },
+    {
+      "id": "7a4b1d97-e647-4e44-82c3-387497283ef9",
+      "name": "Date",
+      "sortOrder": 5
+    },
+    {
+      "id": "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+      "name": "Party",
+      "sortOrder": 6
+    },
+    {
+      "id": "35210a95-1878-490c-8e0f-6255b8ee4dc0",
+      "name": "Events",
+      "sortOrder": 7
+    },
+    {
+      "id": "f7f37d87-7c63-4a5f-9145-2fae6c062122",
+      "name": "Ethnic",
+      "sortOrder": 8
+    },
+    {
+      "id": "87b3c709-68bd-435e-9634-74c04dd24a89",
+      "name": "Travel",
+      "sortOrder": 9
+    },
+    {
+      "id": "eb870eec-656a-4840-82a2-fb044795c833",
+      "name": "Beach",
+      "sortOrder": 10
+    },
+    {
+      "id": "b401650f-5fa0-4237-8f28-f6b48b24e9f6",
+      "name": "Adventure",
+      "sortOrder": 11
+    },
+    {
+      "id": "408e91d1-0b65-4a98-9744-68cb575ba0ce",
+      "name": "Home",
+      "sortOrder": 12
+    },
+    {
+      "id": "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6",
+      "name": "Sleep",
+      "sortOrder": 13
+    },
+    {
+      "id": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "name": "Fitness",
+      "sortOrder": 14
+    },
+    {
+      "id": "6e535312-9eb8-4c06-b25a-8d4d416c91ab",
+      "name": "Gym",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 0
+    },
+    {
+      "id": "1e28dd1c-3e92-4084-a6e4-1fb29883a173",
+      "name": "Running",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 1
+    },
+    {
+      "id": "bb5eb63a-0a0e-4631-8e2b-da249e0f84a4",
+      "name": "Walking",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 2
+    },
+    {
+      "id": "7c8fd34c-91b2-45f9-b446-576613b9dd3a",
+      "name": "Football",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 3
+    },
+    {
+      "id": "d3da31ce-79e0-4338-847c-e1f004126498",
+      "name": "Powerlifting",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 4
+    },
+    {
+      "id": "8755b38e-0338-43e1-ae56-2d869c107e68",
+      "name": "Dance",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 5
+    }
+  ],
+  "brands": [],
+  "items": [],
+  "outfits": [],
+  "wearLogs": []
+}

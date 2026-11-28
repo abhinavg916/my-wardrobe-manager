@@ -1,5 +1,5 @@
 {
-  // Node code: the server (run directly by Node's type stripping), shared/, tests and tool configs.
+  // Node code: the server (run directly by Node's type stripping), shared/ and tool configs.
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "es2023",
@@ -20,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["server", "shared", "vite.config.ts", "vitest.config.ts"]
+  "include": ["server", "shared", "vite.config.ts"]
 }

@@ -3,8 +3,8 @@ node_modules
 dist
 *.local
 
-# Local data (db.json + images). Location is set by DATA_DIR; default ./data
-data/
+# data/ (db.json + images) is tracked. Only lowdb's in-progress temp file is ignored.
+data/.db.json.tmp
 
 # Env
 .env

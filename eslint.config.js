@@ -10,6 +10,27 @@ const noServerImports = {
   message: 'Browser code must not import server code. Put shared logic in shared/.',
 }
 
+// Frontend code has no comments at all (project rule). Inline eslint-disable directives are
+// switched off for those files too, so the rule can't be silenced.
+const local = {
+  rules: {
+    'no-comments': {
+      meta: {
+        type: 'suggestion',
+        schema: [],
+        messages: { comment: 'No comments in frontend code.' },
+      },
+      create: (context) => ({
+        Program() {
+          for (const comment of context.sourceCode.getAllComments()) {
+            context.report({ loc: comment.loc, messageId: 'comment' })
+          }
+        },
+      }),
+    },
+  },
+}
+
 export default defineConfig([
   globalIgnores(['dist', 'data', 'node_modules', 'src/routeTree.gen.ts']),
 
@@ -54,6 +75,12 @@ export default defineConfig([
     files: ['src/components/ui/**/*.{ts,tsx}'],
     rules: { 'no-restricted-imports': ['error', { patterns: [noServerImports] }] },
   },
+  {
+    files: ['src/**/*.{ts,tsx}', 'vite.config.ts'],
+    plugins: { local },
+    linterOptions: { noInlineConfig: true },
+    rules: { 'local/no-comments': 'error' },
+  },
 
   {
     files: ['server/**/*.ts', 'shared/**/*.ts', '*.config.{ts,js}'],
@@ -62,7 +89,6 @@ export default defineConfig([
   {
     // shared/ runs in the browser and in Node, so it must stay pure.
     files: ['shared/**/*.ts'],
-    ignores: ['shared/**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
