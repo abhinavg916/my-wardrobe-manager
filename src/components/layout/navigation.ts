@@ -7,6 +7,7 @@ import {
   LayersIcon,
   LayoutGridIcon,
   SettingsIcon,
+  SparklesIcon,
 } from 'lucide-animated'
 
 export type NavLocation = { pathname: string; search: { status?: string } }
@@ -31,6 +32,13 @@ export const destinations = linkOptions([
     icon: HeartIcon,
     isActive: (location: NavLocation) =>
       location.pathname === '/' && location.search.status === 'wishlist',
+    section: 'primary',
+  },
+  {
+    to: '/stylist',
+    label: 'Stylist',
+    icon: SparklesIcon,
+    isActive: underPath('/stylist'),
     section: 'primary',
   },
   {

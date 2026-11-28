@@ -2,10 +2,11 @@ import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-rout
 import { SquarePenIcon } from 'lucide-animated'
 import { ArrowLeft, ExternalLink, Plus, SearchX, Shirt, ShoppingBag } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Item } from '#shared/schema.ts'
 import { toLocalIsoDate } from '#shared/dates.ts'
 import { costPerWear, isOwned, wearStatsFor } from '#shared/stats.ts'
+import { pairsWellWith } from '#shared/stylist.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
 import { Badge, Card } from '@/components/ui/display'
@@ -13,6 +14,7 @@ import { cx } from '@/lib/cx'
 import { formatDate, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { OutfitCollage } from '../outfits/outfit-card'
 import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
+import { useStylistContext } from '../stylist/stylist-context'
 import { useWearToday } from '../wear-log/use-wear-today'
 import { colorLabel, Swatch } from './colors'
 import { ItemMenu, useItemActions } from './item-actions'
@@ -282,6 +284,42 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
   )
 }
 
+function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
+  const ctx = useStylistContext(data)
+  const pairs = useMemo(() => pairsWellWith(ctx, item.id), [ctx, item.id])
+  if (pairs.length === 0) return null
+  return (
+    <Section title="Goes well with" aside="Stylist picks">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
+        {pairs.map(({ item: other, reason }) => (
+          <Link
+            key={other.id}
+            to="/items/$itemId"
+            params={{ itemId: other.id }}
+            className="group flex flex-col gap-2"
+          >
+            <span className="relative block">
+              <ItemVisual
+                item={other}
+                className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+              />
+              {other.status === 'wishlist' && (
+                <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[9px] tracking-[0.12em] uppercase">
+                  Wishlist
+                </span>
+              )}
+            </span>
+            <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
+              {other.name}
+            </span>
+            <span className="line-clamp-2 text-[11px] leading-4 text-fg-muted">{reason}</span>
+          </Link>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
 function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
   const actions = useItemActions(data)
   const navigate = useNavigate()
@@ -420,6 +458,8 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
               </div>
             )}
           </Section>
+
+          {item.status !== 'retired' && <GoesWellWith item={item} data={data} />}
 
           <Section title="Wear history">
             <WearHistory item={item} data={data} />

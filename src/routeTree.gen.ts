@@ -15,6 +15,7 @@ import { Route as KitRouteImport } from './routes/kit'
 import { Route as LogRouteImport } from './routes/log'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StatsRouteImport } from './routes/stats'
+import { Route as StylistRouteImport } from './routes/stylist'
 import { Route as ItemsItemIdRouteImport } from './routes/items/$itemId'
 import { Route as OutfitsIndexRouteImport } from './routes/outfits/index'
 import { Route as OutfitsNewRouteImport } from './routes/outfits/new'
@@ -51,6 +52,11 @@ const StatsRoute = StatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StylistRoute = StylistRouteImport.update({
+  id: '/stylist',
+  path: '/stylist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ItemsItemIdRoute = ItemsItemIdRouteImport.update({
   id: '/items/$itemId',
   path: '/items/$itemId',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/log': typeof LogRoute
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
+  '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/outfits/': typeof OutfitsIndexRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/log': typeof LogRoute
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
+  '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/outfits': typeof OutfitsIndexRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/log': typeof LogRoute
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
+  '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/outfits/': typeof OutfitsIndexRoute
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/settings'
     | '/stats'
+    | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
     | '/outfits/'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/settings'
     | '/stats'
+    | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
     | '/outfits'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/settings'
     | '/stats'
+    | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
     | '/outfits/'
@@ -166,6 +178,7 @@ export interface RootRouteChildren {
   LogRoute: typeof LogRoute
   SettingsRoute: typeof SettingsRoute
   StatsRoute: typeof StatsRoute
+  StylistRoute: typeof StylistRoute
   ItemsItemIdRoute: typeof ItemsItemIdRoute
   OutfitsNewRoute: typeof OutfitsNewRoute
   OutfitsIndexRoute: typeof OutfitsIndexRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stylist': {
+      id: '/stylist'
+      path: '/stylist'
+      fullPath: '/stylist'
+      preLoaderRoute: typeof StylistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/items/$itemId': {
       id: '/items/$itemId'
       path: '/items/$itemId'
@@ -262,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogRoute: LogRoute,
   SettingsRoute: SettingsRoute,
   StatsRoute: StatsRoute,
+  StylistRoute: StylistRoute,
   ItemsItemIdRoute: ItemsItemIdRoute,
   OutfitsNewRoute: OutfitsNewRoute,
   OutfitsIndexRoute: OutfitsIndexRoute,

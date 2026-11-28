@@ -44,11 +44,11 @@ Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy
 ## Layout
 
 ```text
-shared/              Zod schemas + inferred types, pure functions (stats, dates). Client AND server.
+shared/              Zod schemas + inferred types, pure functions (stats, dates, stylist). Client AND server.
 server/              Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts
 src/components/ui/   Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
-src/features/        items/, outfits/, wear-log/, stats/ (+ kit/: the /kit UI showcase)
+src/features/        items/, outfits/, wear-log/, stats/, settings/, brands/, stylist/ (+ kit/)
 src/lib/             cx(), form helpers, formatting (₹, dates)
 src/routes/          TanStack Router file routes (thin: validateSearch + loader + a feature component)
 src/lib/api/         Typed fetch client (client.ts) + query options/mutations (queries.ts)
@@ -232,6 +232,26 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
   wishlist counts (linking to the closet filtered by brand) and spend; add/edit via `BrandDialog`
   (`useFieldArray` for `knownFor`). Brands used by any item can't be deleted.
 
+## Stylist (phase 6)
+
+- `shared/stylist.ts` is pure and deterministic (seeded PRNG), and every result explains itself:
+  - `suggestOutfits(ctx, { occasionId, weather, includeWishlist, seed, count })`: fills top,
+    bottom and shoes (plus outerwear when it's cold or rainy, optional when mild, never when
+    hot) from active pieces (laundry/stored are unavailable; wishlist only when asked). Scores:
+    occasion fit (the occasion, its parent or children), weather fit (only pieces made purely
+    for the opposite weather are excluded), freshness (recently worn pieces rest), saved-outfit
+    ratings, pairs already saved or worn together, colour harmony (neutrals: black, grey,
+    white, cream, beige, brown, navy, olive, and blue on bottoms; at most one accent) and at most
+    one loud pattern. Picks differ by at least two pieces where the closet allows. Returns
+    `reasons[]` per look and `missing` slots when no look is possible.
+  - `pairsWellWith(ctx, itemId)`: pieces from complementary slots, spread across slots.
+  - `findGaps(ctx)`: wishlist pieces that would complete saved outfits, slots you own nothing
+    for, weather (cold/rain) coverage, and occasions you dress for that are missing a slot.
+- `/stylist` (`?occasion=`, `?weather=`, `?wishlist=true`, `?seed=`): three looks with Wear today
+  and Save as outfit, then the wardrobe gaps. Without `seed`, the day's date seeds it, so the
+  page is stable for the day; Shuffle sets a random seed.
+- The item detail page shows "Goes well with" (`pairsWellWith`).
+
 ## How we work
 
 Build in phases and stop after each for review. Commit at the end of each phase.
@@ -243,4 +263,4 @@ Build in phases and stop after each for review. Commit at the end of each phase.
    add/edit Dialog (photo upload from files, brand Combobox), detail page
 4. ✅ Outfits + wear log
 5. ✅ Stats + settings (categories, occasions) + `/brands`
-6. Stylist (scope to be agreed): e.g. what to wear today, items that pair well, wardrobe gaps
+6. ✅ Stylist: what to wear today, items that pair well, wardrobe gaps

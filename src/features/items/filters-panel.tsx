@@ -1,13 +1,7 @@
-import {
-  CloudRainIcon,
-  CloudSunIcon,
-  SlidersHorizontalIcon,
-  SnowflakeIcon,
-  SunIcon,
-} from 'lucide-animated'
+import { SlidersHorizontalIcon } from 'lucide-animated'
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { ColorFamily, ItemStatus, Weather } from '#shared/schema.ts'
+import type { ColorFamily, ItemStatus } from '#shared/schema.ts'
 import { CATEGORY_GROUPS, COLOR_FAMILIES, FITS, PATTERNS, TIERS, WEATHERS } from '#shared/schema.ts'
 import { isOwned } from '#shared/stats.ts'
 import { Button } from '@/components/ui/button'
@@ -27,13 +21,7 @@ import { sortOccasions, usedValues } from './options'
 import type { ActiveFilter, ClosetSearch, ListFilterKey } from './search'
 import { activeFilters, countFilters, occasionLabel } from './search'
 import type { ClosetData } from './use-closet-data'
-
-const weatherIcons: Record<Weather, ReactNode> = {
-  hot: <SunIcon size={15} className="flex" />,
-  mild: <CloudSunIcon size={15} className="flex" />,
-  cold: <SnowflakeIcon size={15} className="flex" />,
-  rainy: <CloudRainIcon size={15} className="flex" />,
-}
+import { weatherIcons } from './weather-icons'
 
 type StatusChoice = 'owned' | Exclude<ItemStatus, 'wishlist'>
 
