@@ -100,6 +100,13 @@ function searchText(item: Item, lookups: ClosetLookups) {
     .toLowerCase()
 }
 
+export function matchesQuery(item: Item, q: string | undefined, lookups: ClosetLookups) {
+  const tokens = (q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  if (tokens.length === 0) return true
+  const text = searchText(item, lookups)
+  return tokens.every((token) => text.includes(token))
+}
+
 function expandOccasions(selected: readonly string[], lookups: ClosetLookups) {
   const ids = new Set(selected)
   for (const occasion of lookups.occasions.values()) {
@@ -115,7 +122,6 @@ const oneOf = <T>(selected: readonly T[] | undefined, value: T | undefined) =>
   !selected?.length || (value !== undefined && selected.includes(value))
 
 export function filterItems(items: readonly Item[], search: ClosetSearch, lookups: ClosetLookups) {
-  const tokens = (search.q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
   const occasions = search.occasion?.length ? expandOccasions(search.occasion, lookups) : null
 
   return items.filter((item) => {
@@ -139,11 +145,7 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
     if (!anyOf(search.material, item.materials)) return false
     if (!anyOf(search.tag, item.tags)) return false
     if (search.noPhoto && item.imageIds.length > 0) return false
-    if (tokens.length > 0) {
-      const text = searchText(item, lookups)
-      if (!tokens.every((token) => text.includes(token))) return false
-    }
-    return true
+    return matchesQuery(item, search.q, lookups)
   })
 }
 

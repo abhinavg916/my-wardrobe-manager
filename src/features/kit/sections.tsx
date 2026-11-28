@@ -28,6 +28,7 @@ import { Dialog, DialogClose, DialogContent, DialogTrigger } from '@/components/
 import { Badge, Card, Skeleton, Spinner } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { RatingInput, Stars } from '@/components/ui/rating'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { toast } from '@/components/ui/toast'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -247,6 +248,18 @@ export function ToastsSection() {
         >
           Delete with undo
         </Button>
+        <Button
+          onClick={() =>
+            toast.undoable({
+              tone: 'success',
+              title: 'Logged for today',
+              description: 'Evening out',
+              onUndo: () => toast.info('Log removed'),
+            })
+          }
+        >
+          Success with undo
+        </Button>
       </Row>
     </Section>
   )
@@ -268,6 +281,7 @@ export function ControlsSection() {
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [showRetired, setShowRetired] = useState(false)
   const [weather, setWeather] = useState<string[]>(['hot'])
+  const [rating, setRating] = useState<number | null>(4)
   return (
     <Section title="Controls">
       <Row>
@@ -285,6 +299,10 @@ export function ControlsSection() {
         value={weather}
         onValueChange={setWeather}
       />
+      <Row>
+        <RatingInput value={rating} onValueChange={setRating} aria-label="Rating" />
+        <Stars value={rating ?? undefined} />
+      </Row>
       <Separator />
       <Tabs defaultValue="photos">
         <TabsList>

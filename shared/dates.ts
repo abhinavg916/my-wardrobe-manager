@@ -20,3 +20,8 @@ function parseIsoDate(date: string): number {
   if (y === undefined || m === undefined || d === undefined) throw new Error(`Bad date: ${date}`)
   return Date.UTC(y, m - 1, d)
 }
+
+/** `date` moved by `days` calendar days (negative goes back). */
+export function addDays(date: string, days: number): string {
+  return new Date(parseIsoDate(date) + days * DAY_MS).toISOString().slice(0, 10)
+}

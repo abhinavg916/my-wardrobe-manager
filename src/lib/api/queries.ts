@@ -1,13 +1,18 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
+import type { QueryKey } from '@tanstack/react-query'
 import type {
   Brand,
   BrandInput,
   Category,
+  CategoryInput,
   Item,
   ItemInput,
   Occasion,
+  OccasionInput,
   Outfit,
+  OutfitInput,
   WearLog,
+  WearLogInput,
 } from '#shared/schema.ts'
 import { api } from './client'
 
@@ -97,3 +102,23 @@ export function useCreateBrand() {
     },
   })
 }
+
+function useSaveEntity<Input, Entity extends { id: string }>(path: string, key: QueryKey) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: Input }) =>
+      id ? api.put<Entity>(`${path}/${id}`, input) : api.post<Entity>(path, input),
+    onSuccess: (entity) => {
+      queryClient.setQueryData<Entity[]>(key, (list) => upsert(list, entity))
+    },
+  })
+}
+
+export const useSaveOutfit = () => useSaveEntity<OutfitInput, Outfit>('/outfits', queryKeys.outfits)
+export const useSaveWearLog = () =>
+  useSaveEntity<WearLogInput, WearLog>('/wear-logs', queryKeys.wearLogs)
+export const useSaveCategory = () =>
+  useSaveEntity<CategoryInput, Category>('/categories', queryKeys.categories)
+export const useSaveOccasion = () =>
+  useSaveEntity<OccasionInput, Occasion>('/occasions', queryKeys.occasions)
+export const useSaveBrand = () => useSaveEntity<BrandInput, Brand>('/brands', queryKeys.brands)

@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query'
 import {
   ArchiveRestore,
   Ellipsis,
@@ -15,9 +14,8 @@ import type { ButtonVariant } from '@/components/ui/button'
 import { IconButton } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { toast } from '@/components/ui/toast'
-import { api, errorMessage } from '@/lib/api/client'
 import { queryKeys, usePatchItem } from '@/lib/api/queries'
-import { pendingDeletes } from './pending-deletes'
+import { useUndoableDelete } from '@/lib/undoable-delete'
 import type { ClosetData } from './use-closet-data'
 
 const statusMessages: Record<ItemStatus, (name: string) => string> = {
@@ -29,8 +27,8 @@ const statusMessages: Record<ItemStatus, (name: string) => string> = {
 }
 
 export function useItemActions(data: Pick<ClosetData, 'outfits' | 'wearLogs'>) {
-  const queryClient = useQueryClient()
   const patchItem = usePatchItem()
+  const undoableDelete = useUndoableDelete()
 
   const isReferenced = (item: Item) =>
     data.outfits.some((outfit) => outfit.itemIds.includes(item.id)) ||
@@ -68,26 +66,14 @@ export function useItemActions(data: Pick<ClosetData, 'outfits' | 'wearLogs'>) {
     )
   }
 
-  const remove = (item: Item, onRemoved?: () => void) => {
-    pendingDeletes.add(item.id)
-    onRemoved?.()
-    toast.undoable({
+  const remove = (item: Item, onRemoved?: () => void) =>
+    undoableDelete({
+      id: item.id,
+      path: `/items/${item.id}`,
       title: `Deleted “${item.name}”`,
-      onCommit: () => {
-        api
-          .delete(`/items/${item.id}`)
-          .catch((error: unknown) =>
-            toast.error(`Could not delete “${item.name}”`, { description: errorMessage(error) }),
-          )
-          .finally(() => {
-            void queryClient
-              .invalidateQueries({ queryKey: queryKeys.items })
-              .then(() => pendingDeletes.remove(item.id))
-          })
-      },
-      onUndo: () => pendingDeletes.remove(item.id),
+      invalidate: [queryKeys.items],
+      onRemoved,
     })
-  }
 
   return { isReferenced, setStatus, remove }
 }

@@ -10,21 +10,29 @@ import {
   outfitsQuery,
   wearLogsQuery,
 } from '@/lib/api/queries'
-import { usePendingDeletes } from './pending-deletes'
+import { usePendingDeletes } from '@/lib/pending-deletes'
 import { buildLookups } from './search'
 
+function withoutPending<T extends { id: string }>(list: T[], pending: ReadonlySet<string>) {
+  return pending.size ? list.filter((entry) => !pending.has(entry.id)) : list
+}
+
 export function useClosetData() {
-  const { data: allItems } = useSuspenseQuery(itemsQuery)
   const pending = usePendingDeletes()
-  const items = useMemo(
-    () => (pending.size ? allItems.filter((item) => !pending.has(item.id)) : allItems),
-    [allItems, pending],
-  )
-  const { data: categories } = useSuspenseQuery(categoriesQuery)
-  const { data: brands } = useSuspenseQuery(brandsQuery)
-  const { data: occasions } = useSuspenseQuery(occasionsQuery)
-  const { data: outfits } = useSuspenseQuery(outfitsQuery)
-  const { data: wearLogs } = useSuspenseQuery(wearLogsQuery)
+
+  const { data: allItems } = useSuspenseQuery(itemsQuery)
+  const { data: allCategories } = useSuspenseQuery(categoriesQuery)
+  const { data: allBrands } = useSuspenseQuery(brandsQuery)
+  const { data: allOccasions } = useSuspenseQuery(occasionsQuery)
+  const { data: allOutfits } = useSuspenseQuery(outfitsQuery)
+  const { data: allWearLogs } = useSuspenseQuery(wearLogsQuery)
+
+  const items = useMemo(() => withoutPending(allItems, pending), [allItems, pending])
+  const categories = useMemo(() => withoutPending(allCategories, pending), [allCategories, pending])
+  const brands = useMemo(() => withoutPending(allBrands, pending), [allBrands, pending])
+  const occasions = useMemo(() => withoutPending(allOccasions, pending), [allOccasions, pending])
+  const outfits = useMemo(() => withoutPending(allOutfits, pending), [allOutfits, pending])
+  const wearLogs = useMemo(() => withoutPending(allWearLogs, pending), [allWearLogs, pending])
 
   const lookups = useMemo(
     () => buildLookups(categories, brands, occasions),

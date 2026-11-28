@@ -1,19 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EmptyState, Page } from '@/components/layout/page'
-import { CalendarCheck } from 'lucide-react'
+import { ClosetSkeleton } from '@/features/items/closet-skeleton'
+import { loadClosetData } from '@/features/items/use-closet-data'
+import { LogPage } from '@/features/wear-log/log-page'
 
 export const Route = createFileRoute('/log')({
+  loader: ({ context }) => loadClosetData(context.queryClient),
+  pendingComponent: ClosetSkeleton,
   component: LogPage,
 })
-
-function LogPage() {
-  return (
-    <Page title="Wear log">
-      <EmptyState
-        icon={CalendarCheck}
-        title="Nothing logged yet"
-        description="Logging what you wore today arrives in phase 4."
-      />
-    </Page>
-  )
-}

@@ -20,6 +20,13 @@ function parseLocalDate(isoDate: string) {
   return new Date(year, month - 1, day)
 }
 
+const monthYear = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' })
+const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'short' })
+
+export const formatMonth = (isoDate: string) => monthYear.format(parseLocalDate(isoDate))
+
+export const formatWeekday = (isoDate: string) => weekday.format(parseLocalDate(isoDate))
+
 export function formatDate(isoDate: string) {
   return longDate.format(parseLocalDate(isoDate))
 }

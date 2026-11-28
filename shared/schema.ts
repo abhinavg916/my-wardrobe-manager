@@ -159,6 +159,7 @@ export const BrandInputSchema = z.strictObject({
 })
 export const BrandSchema = BrandInputSchema.extend({ id: IdSchema })
 export type BrandInput = z.input<typeof BrandInputSchema>
+export type BrandInputData = z.output<typeof BrandInputSchema>
 export type Brand = z.output<typeof BrandSchema>
 
 // ---------------------------------------------------------------------------------------------
@@ -236,6 +237,7 @@ export const OutfitSchema = OutfitInputSchema.extend({
   createdAt: IsoDateTimeSchema,
 })
 export type OutfitInput = z.input<typeof OutfitInputSchema>
+export type OutfitInputData = z.output<typeof OutfitInputSchema>
 export type Outfit = z.output<typeof OutfitSchema>
 
 // ---------------------------------------------------------------------------------------------
@@ -248,6 +250,7 @@ export const WearLogInputSchema = z.strictObject({
 })
 export const WearLogSchema = WearLogInputSchema.extend({ id: IdSchema })
 export type WearLogInput = z.input<typeof WearLogInputSchema>
+export type WearLogInputData = z.output<typeof WearLogInputSchema>
 export type WearLog = z.output<typeof WearLogSchema>
 
 // ---------------------------------------------------------------------------------------------

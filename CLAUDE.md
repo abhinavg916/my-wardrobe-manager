@@ -86,6 +86,11 @@ data/                db.json + images/ (DATA_DIR; committed to git)
 - Destructive actions use `toast.undoable({ title, onCommit, onUndo })`: hide the thing at once and
   send the DELETE in `onCommit`, which runs only when the toast closes without Undo (pending
   commits are flushed on `pagehide`). Deleted image files can't be restored, hence the delay.
+  For outfits, wear logs, brands, categories and occasions use `useUndoableDelete()`
+  (`lib/undoable-delete.ts`): it adds the id to `pendingDeletes` (`lib/pending-deletes.ts`),
+  which `useClosetData()` filters out of every collection, and invalidates the given query keys
+  after the DELETE. Creating something reversible (logging a wear) uses
+  `toast.undoable({ tone: 'success', onUndo })` with no `onCommit`.
 - Data loading: route loaders call `loadClosetData(queryClient)`; components read it with
   `useClosetData()` (suspense queries + lookups + wear index). Mutations live in
   `lib/api/queries.ts` and update the cache with the server's response. A failed mutation shows an
@@ -103,7 +108,8 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
   panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`,
   `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips, optional `onCreate`),
   `NumberField`, `Checkbox`, `Switch`, `SegmentedControl`, `ChipGroup` (multi), `ChoiceChips`
-  (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`, `Skeleton`, `Spinner`. See them
+  (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`, `Skeleton`, `Spinner`,
+  `RatingInput`/`Stars` (1–5, clearable). See them
   all at `/kit`, and keep that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
   animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons
@@ -186,10 +192,31 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
   matches; across filters all must match.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
-- Items without photos show their colours as bands (`ItemVisual`).
+- Items without photos show their colours as bands (`ItemVisual`; pass
+  `showNoPhotoMark={false}` for small thumbnails and collages).
 - `data/db.json` was seeded from the "Capsule Wardrobe – Zara · Uniqlo · H&M (India)" sheet: 42
   wishlist items (nothing bought yet), 6 brands, 25 outfits, plus the occasions "Weekend" and
   "Evening out".
+
+## Outfits + wear log (phase 4)
+
+- `/outfits` lists outfits as collages (`OutfitCollage`, ordered outerwear → tops → bottoms →
+  footwear → accessories via `slotRank`). Search params (`outfitsSearchSchema` in
+  `features/outfits/outfit-utils.ts`): `q`, `occasion[]` (a parent includes its children),
+  `sort` (recent|rating|most-worn|least-worn).
+- `/outfits/new` (`?item=` preselects a piece) and `/outfits/$outfitId/edit` are full pages built
+  on `OutfitBuilder`: `ItemPicker` on the left (search, owned/wishlist scope, group tabs), a
+  sticky form on the right (React Hook Form + `OutfitInputSchema`). Outfits can mix owned and
+  wishlist pieces.
+- `/outfits/$outfitId` shows the pieces, rating, occasions, tags, notes and wear history, with
+  Wear today, Edit, Duplicate and Delete. Wear today is disabled while any piece is still on the
+  wishlist (wishlist items can't be in wear logs).
+- `/log`: pick a date (Today/Yesterday shortcuts, no future dates), then an outfit (only outfits
+  made entirely of owned pieces) or individual owned pieces; history on the right, grouped by
+  month, with edit (dialog) and delete (undo). `useLogWear()`/`useWearToday()` in
+  `features/wear-log/use-wear-today.ts` create logs with an Undo toast.
+- Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles.
+- Wear count for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).
 
 ## How we work
 
@@ -200,6 +227,6 @@ Build in phases and stop after each for review. Commit at the end of each phase.
 3. ✅ Items: grid, filters (URL params: category, brand, colour, occasion, weather, status, fit,
    pattern, material, tag, "no photo", text search), sort (recent, most/least worn, last worn),
    add/edit Dialog (photo upload from files, brand Combobox), detail page
-4. Outfits + wear log
+4. ✅ Outfits + wear log
 5. Stats + settings (categories, occasions) + `/brands`
 6. Stylist (scope to be agreed): e.g. what to wear today, items that pair well, wardrobe gaps

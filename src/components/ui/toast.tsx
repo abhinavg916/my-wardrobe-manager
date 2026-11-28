@@ -14,24 +14,32 @@ type UndoableOptions = {
   title: string
   description?: string
   timeout?: number
-  onCommit: () => void
+  tone?: Extract<ToastTone, 'undo' | 'success'>
+  onCommit?: () => void
   onUndo?: () => void
 }
 
 const pendingCommits = new Map<string, () => void>()
 
-function undoable({ title, description, timeout = 6000, onCommit, onUndo }: UndoableOptions) {
+function undoable({
+  title,
+  description,
+  timeout = 6000,
+  tone = 'undo',
+  onCommit,
+  onUndo,
+}: UndoableOptions) {
   let settled = false
   const commit = () => {
     if (settled) return
     settled = true
     pendingCommits.delete(id)
-    onCommit()
+    onCommit?.()
   }
   const id = toastManager.add({
     title,
     description,
-    type: 'undo' satisfies ToastTone,
+    type: tone,
     timeout,
     actionProps: {
       children: 'Undo',

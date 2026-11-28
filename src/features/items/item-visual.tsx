@@ -26,6 +26,7 @@ type ItemVisualProps = {
   size?: 'thumb' | 'full'
   imageId?: string
   swapOnHover?: boolean
+  showNoPhotoMark?: boolean
   className?: string
 }
 
@@ -34,6 +35,7 @@ export function ItemVisual({
   size = 'thumb',
   imageId,
   swapOnHover = false,
+  showNoPhotoMark = true,
   className,
 }: ItemVisualProps) {
   const cover = imageId ?? item.imageIds[0]
@@ -64,12 +66,14 @@ export function ItemVisual({
       ) : (
         <>
           <ColorBands colors={item.colors} />
-          <ImageOff
-            size={14}
-            strokeWidth={1.5}
-            aria-label="No photo"
-            className="absolute right-3 bottom-3 text-white mix-blend-difference"
-          />
+          {showNoPhotoMark && (
+            <ImageOff
+              size={14}
+              strokeWidth={1.5}
+              aria-label="No photo"
+              className="absolute right-3 bottom-3 text-white mix-blend-difference"
+            />
+          )}
         </>
       )}
     </div>

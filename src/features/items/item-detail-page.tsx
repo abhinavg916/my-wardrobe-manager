@@ -1,16 +1,19 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
 import { SquarePenIcon } from 'lucide-animated'
-import { ArrowLeft, ExternalLink, SearchX, ShoppingBag } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Plus, SearchX, Shirt, ShoppingBag } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import type { Item } from '#shared/schema.ts'
 import { toLocalIsoDate } from '#shared/dates.ts'
-import { costPerWear, wearStatsFor } from '#shared/stats.ts'
+import { costPerWear, isOwned, wearStatsFor } from '#shared/stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
 import { Badge, Card } from '@/components/ui/display'
 import { cx } from '@/lib/cx'
 import { formatDate, formatPrice, formatRelativeDay, plural } from '@/lib/format'
+import { OutfitCollage } from '../outfits/outfit-card'
+import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
+import { useWearToday } from '../wear-log/use-wear-today'
 import { colorLabel, Swatch } from './colors'
 import { ItemMenu, useItemActions } from './item-actions'
 import { ItemDialog } from './item-form/item-dialog'
@@ -259,8 +262,18 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
         return (
           <li key={log.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
             <span>{formatDate(log.date)}</span>
-            <span className="text-fg-muted">
-              {[outfit?.name, formatRelativeDay(log.date, today)].filter(Boolean).join(' · ')}
+            <span className="flex min-w-0 items-center gap-2 text-fg-muted">
+              {outfit && (
+                <Link
+                  to="/outfits/$outfitId"
+                  params={{ outfitId: outfit.id }}
+                  className="truncate text-fg hover:underline"
+                >
+                  {outfitTitle(outfit)}
+                </Link>
+              )}
+              {outfit && <span aria-hidden>·</span>}
+              <span className="shrink-0">{formatRelativeDay(log.date, today)}</span>
             </span>
           </li>
         )
@@ -278,6 +291,10 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
   const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
   const category = data.lookups.categories.get(item.categoryId)?.name
   const outfits = data.outfits.filter((outfit) => outfit.itemIds.includes(item.id))
+  const wearToday = useWearToday()
+  const wornToday = data.wearLogs.some(
+    (log) => log.date === toLocalIsoDate() && log.itemIds.includes(item.id),
+  )
 
   const goBack = () => {
     if (canGoBack) router.history.back()
@@ -299,6 +316,11 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
               onClick={() => actions.setStatus(item, 'active')}
             >
               Mark as bought
+            </Button>
+          )}
+          {isOwned(item) && (
+            <Button variant="primary" icon={Shirt} onClick={() => wearToday(item.name, [item.id])}>
+              {wornToday ? 'Wear again today' : 'Wear today'}
             </Button>
           )}
           <Button animatedIcon={SquarePenIcon} onClick={() => setEditing(true)}>
@@ -360,15 +382,40 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <Details item={item} data={data} />
           </Section>
 
-          <Section title="In outfits" aside={plural(outfits.length, 'outfit')}>
+          <Section
+            title={outfits.length > 0 ? `In ${plural(outfits.length, 'outfit')}` : 'Outfits'}
+            aside={
+              item.status !== 'retired' && (
+                <Link
+                  to="/outfits/new"
+                  search={{ item: item.id }}
+                  className="label-caps inline-flex items-center gap-1 text-fg hover:underline"
+                >
+                  <Plus size={13} />
+                  Create outfit
+                </Link>
+              )
+            }
+          >
             {outfits.length === 0 ? (
               <p className="text-sm text-fg-subtle">Not in any outfit yet.</p>
             ) : (
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
                 {outfits.map((outfit) => (
-                  <Badge key={outfit.id} tone="neutral" className="h-7 px-3 text-[13px]">
-                    {outfit.name ?? 'Untitled outfit'}
-                  </Badge>
+                  <Link
+                    key={outfit.id}
+                    to="/outfits/$outfitId"
+                    params={{ outfitId: outfit.id }}
+                    className="group flex flex-col gap-2"
+                  >
+                    <OutfitCollage
+                      items={outfitItems(outfit, data)}
+                      className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+                    />
+                    <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
+                      {outfitTitle(outfit)}
+                    </span>
+                  </Link>
                 ))}
               </div>
             )}
