@@ -27,6 +27,8 @@ export const formatMonth = (isoDate: string) => monthYear.format(parseLocalDate(
 
 export const formatWeekday = (isoDate: string) => weekday.format(parseLocalDate(isoDate))
 
+export const formatShortDate = (isoDate: string) => shortDate.format(parseLocalDate(isoDate))
+
 export function formatDate(isoDate: string) {
   return longDate.format(parseLocalDate(isoDate))
 }

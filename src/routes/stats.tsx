@@ -1,19 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EmptyState, Page } from '@/components/layout/page'
-import { ChartColumnIncreasing } from 'lucide-react'
+import { ClosetSkeleton } from '@/features/items/closet-skeleton'
+import { loadClosetData } from '@/features/items/use-closet-data'
+import { StatsPage } from '@/features/stats/stats-page'
 
 export const Route = createFileRoute('/stats')({
+  loader: ({ context }) => loadClosetData(context.queryClient),
+  pendingComponent: ClosetSkeleton,
   component: StatsPage,
 })
-
-function StatsPage() {
-  return (
-    <Page title="Stats">
-      <EmptyState
-        icon={ChartColumnIncreasing}
-        title="No stats yet"
-        description="Most and least worn, cost per wear and forgotten items arrive in phase 5."
-      />
-    </Page>
-  )
-}

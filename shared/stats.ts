@@ -4,8 +4,8 @@
  *
  * Wearing an item more than once on the same day counts as one wear.
  */
-import { daysBetween } from './dates.ts'
-import type { Category, CategoryGroup, Item, ItemStatus, WearLog } from './schema.ts'
+import { addDays, daysBetween, startOfWeek } from './dates.ts'
+import type { Category, CategoryGroup, ColorFamily, Item, ItemStatus, WearLog } from './schema.ts'
 import { CATEGORY_GROUPS } from './schema.ts'
 
 export type WearStats = {
@@ -157,4 +157,137 @@ export function sortCategories<T extends Category>(categories: readonly T[]): T[
       a.sortOrder - b.sortOrder ||
       a.name.localeCompare(b.name),
   )
+}
+
+// ---------------------------------------------------------------------------------------------
+// Wardrobe-level numbers for the stats page
+
+const totalPrice = (item: Pick<Item, 'price' | 'quantity'>) => (item.price ?? 0) * item.quantity
+
+export type WardrobeSummary = {
+  owned: number
+  wishlist: number
+  /** What the owned pieces cost (price × quantity; pieces without a price count as 0). */
+  spent: number
+  wishlistCost: number
+  daysLogged: number
+  daysLoggedThisMonth: number
+  /** Owned pieces in rotation that have never been worn. */
+  neverWorn: number
+  /** Total paid for worn, priced pieces divided by their wears. */
+  averageCostPerWear?: number
+}
+
+export function wardrobeSummary(
+  items: readonly Item[],
+  wearLogs: readonly WearLog[],
+  index: WearIndex,
+  today: string,
+): WardrobeSummary {
+  const owned = items.filter(isOwned)
+  const wishlist = items.filter((item) => item.status === 'wishlist')
+  const days = new Set(wearLogs.map((log) => log.date))
+  const month = today.slice(0, 7)
+  let paidForWorn = 0
+  let wears = 0
+  for (const item of owned) {
+    const { count } = wearStatsFor(index, item.id)
+    if (item.price === undefined || count === 0) continue
+    paidForWorn += totalPrice(item)
+    wears += count
+  }
+  return {
+    owned: owned.length,
+    wishlist: wishlist.length,
+    spent: owned.reduce((sum, item) => sum + totalPrice(item), 0),
+    wishlistCost: wishlist.reduce((sum, item) => sum + totalPrice(item), 0),
+    daysLogged: days.size,
+    daysLoggedThisMonth: [...days].filter((day) => day.startsWith(month)).length,
+    neverWorn: owned.filter((item) => isInRotation(item) && !index.has(item.id)).length,
+    averageCostPerWear: wears > 0 ? paidForWorn / wears : undefined,
+  }
+}
+
+export type WeekCount = { weekStart: string; days: number }
+
+/** Distinct logged days per Monday-to-Sunday week, oldest first, ending with this week. */
+export function daysLoggedByWeek(
+  wearLogs: readonly WearLog[],
+  today: string,
+  weeks = 12,
+): WeekCount[] {
+  const thisWeek = startOfWeek(today)
+  const result: WeekCount[] = Array.from({ length: weeks }, (_, i) => ({
+    weekStart: addDays(thisWeek, (i - weeks + 1) * 7),
+    days: 0,
+  }))
+  const slot = new Map(result.map((week) => [week.weekStart, week]))
+  for (const day of new Set(wearLogs.map((log) => log.date))) {
+    const week = slot.get(startOfWeek(day))
+    if (week) week.days += 1
+  }
+  return result
+}
+
+export type ColorCount = { family: ColorFamily; count: number }
+
+/** Owned pieces by main colour (the first colour), most common first. */
+export function countByMainColor(items: readonly Item[]): ColorCount[] {
+  const counts = new Map<ColorFamily, number>()
+  for (const item of items) {
+    const family = item.colors[0]?.family
+    if (isOwned(item) && family) counts.set(family, (counts.get(family) ?? 0) + 1)
+  }
+  return [...counts]
+    .map(([family, count]) => ({ family, count }))
+    .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family))
+}
+
+export type BrandTotal = {
+  brandId: string | undefined
+  owned: number
+  wishlist: number
+  spent: number
+}
+
+/** Per brand (undefined = no brand): owned and wishlist counts and what the owned pieces cost. */
+export function totalsByBrand(items: readonly Item[]): BrandTotal[] {
+  const totals = new Map<string | undefined, BrandTotal>()
+  for (const item of items) {
+    const owned = isOwned(item)
+    if (!owned && item.status !== 'wishlist') continue
+    const total = totals.get(item.brandId) ?? {
+      brandId: item.brandId,
+      owned: 0,
+      wishlist: 0,
+      spent: 0,
+    }
+    if (owned) {
+      total.owned += 1
+      total.spent += totalPrice(item)
+    } else total.wishlist += 1
+    totals.set(item.brandId, total)
+  }
+  return [...totals.values()].sort((a, b) => b.spent - a.spent || b.owned - a.owned)
+}
+
+export type CostPerWearEntry<T extends Item = Item> = {
+  item: T
+  wears: number
+  costPerWear: number
+}
+
+/** Owned, priced pieces that have been worn, cheapest per wear first. */
+export function costPerWearRanking<T extends Item>(
+  items: readonly T[],
+  index: WearIndex,
+): CostPerWearEntry<T>[] {
+  const entries: CostPerWearEntry<T>[] = []
+  for (const item of items) {
+    if (!isOwned(item)) continue
+    const wears = wearStatsFor(index, item.id).count
+    const value = costPerWear(item, wears)
+    if (value !== undefined) entries.push({ item, wears, costPerWear: value })
+  }
+  return entries.sort((a, b) => a.costPerWear - b.costPerWear)
 }

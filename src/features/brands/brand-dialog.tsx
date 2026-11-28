@@ -1,0 +1,202 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Plus, X } from 'lucide-react'
+import { Controller, useFieldArray, useForm } from 'react-hook-form'
+import * as z from 'zod'
+import type { Brand } from '#shared/schema.ts'
+import { BrandInputSchema, BrandStrengthSchema } from '#shared/schema.ts'
+import { Button, IconButton } from '@/components/ui/button'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Field, Input, Textarea } from '@/components/ui/field'
+import { toast } from '@/components/ui/toast'
+import { useSaveBrand } from '@/lib/api/queries'
+import { fieldStateProps } from '@/lib/form'
+
+const brandFormSchema = BrandInputSchema.extend({
+  knownFor: z.array(BrandStrengthSchema).max(30),
+})
+type BrandFormValues = z.input<typeof brandFormSchema>
+
+function defaultsOf(brand: Brand | undefined): BrandFormValues {
+  return {
+    name: brand?.name ?? '',
+    website: brand?.website ?? '',
+    notes: brand?.notes ?? '',
+    knownFor:
+      brand?.knownFor.map((strength) => ({
+        segment: strength.segment,
+        specialty: strength.specialty ?? '',
+      })) ?? [],
+  }
+}
+
+function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) => void }) {
+  const saveBrand = useSaveBrand()
+  const { control, handleSubmit } = useForm<
+    BrandFormValues,
+    unknown,
+    z.output<typeof brandFormSchema>
+  >({
+    resolver: zodResolver(brandFormSchema),
+    defaultValues: defaultsOf(brand),
+  })
+  const strengths = useFieldArray({ control, name: 'knownFor' })
+
+  const submit = handleSubmit((input) =>
+    saveBrand.mutate(
+      { id: brand?.id, input },
+      {
+        onSuccess: (saved) => {
+          toast.success(brand ? `Saved “${saved.name}”` : `Added “${saved.name}”`)
+          onDone(saved)
+        },
+      },
+    ),
+  )
+
+  return (
+    <form id="brand-form" noValidate onSubmit={(event) => void submit(event)}>
+      <div className="flex flex-col gap-5">
+        <div className="grid grid-cols-2 gap-x-5">
+          <Controller
+            name="name"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Name" {...fieldStateProps(fieldState)}>
+                <Input
+                  ref={field.ref}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="e.g. Uniqlo"
+                  autoFocus={!brand}
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="website"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Website" optional {...fieldStateProps(fieldState)}>
+                <Input
+                  ref={field.ref}
+                  type="url"
+                  value={field.value ?? ''}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="https://…"
+                />
+              </Field>
+            )}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <p className="label-caps">
+            Known for <span className="text-fg-subtle">optional</span>
+          </p>
+          <p className="text-xs text-fg-muted">
+            What you&apos;d go to this brand for: a segment, and what it&apos;s best at there.
+          </p>
+          {strengths.fields.map((row, index) => (
+            <div key={row.id} className="grid grid-cols-[1fr_1fr_auto] items-start gap-2">
+              <Controller
+                name={`knownFor.${index}.segment`}
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field {...fieldStateProps(fieldState)}>
+                    <Input
+                      ref={field.ref}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder="Segment, e.g. Basics"
+                      aria-label="Segment"
+                    />
+                  </Field>
+                )}
+              />
+              <Controller
+                name={`knownFor.${index}.specialty`}
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field {...fieldStateProps(fieldState)}>
+                    <Input
+                      ref={field.ref}
+                      value={field.value ?? ''}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder="Best at, e.g. Supima tees"
+                      aria-label="Specialty"
+                    />
+                  </Field>
+                )}
+              />
+              <IconButton icon={X} label="Remove" onClick={() => strengths.remove(index)} />
+            </div>
+          ))}
+          <div>
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={Plus}
+              onClick={() => strengths.append({ segment: '', specialty: '' })}
+            >
+              Add a strength
+            </Button>
+          </div>
+        </div>
+
+        <Controller
+          name="notes"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+              <Textarea
+                ref={field.ref}
+                value={field.value ?? ''}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="Sizing, stores, sale seasons…"
+                rows={3}
+              />
+            </Field>
+          )}
+        />
+      </div>
+    </form>
+  )
+}
+
+export function BrandDialog({
+  open,
+  brand,
+  onOpenChange,
+}: {
+  open: boolean
+  brand?: Brand
+  onOpenChange: (open: boolean) => void
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {open && (
+        <DialogContent
+          size="lg"
+          title={brand ? `Edit ${brand.name}` : 'New brand'}
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" form="brand-form" variant="primary">
+                {brand ? 'Save' : 'Add brand'}
+              </Button>
+            </>
+          }
+        >
+          <BrandForm key={brand?.id ?? 'new'} brand={brand} onDone={() => onOpenChange(false)} />
+        </DialogContent>
+      )}
+    </Dialog>
+  )
+}

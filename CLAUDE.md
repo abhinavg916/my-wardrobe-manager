@@ -218,6 +218,20 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 - Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles.
 - Wear count for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).
 
+## Stats, settings, brands (phase 5)
+
+- `/stats`: summary tiles, days logged per week (12 weeks), main colours, most/least worn, best
+  value and highest cost per wear, not worn in 90+ days, pieces by category, spend by brand. All
+  numbers come from pure functions in `shared/stats.ts` (`wardrobeSummary`, `daysLoggedByWeek`,
+  `countByMainColor`, `totalsByBrand`, `costPerWearRanking`, plus the existing ones). Charts are
+  plain HTML/CSS bars in `fg` on `surface-2` tracks; item colours appear only as swatches.
+- `/settings` (`?tab=occasions`): categories per group and occasions (parents with children),
+  each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n for the siblings) and
+  delete with undo. Delete is disabled with a tooltip when something still uses the entry.
+- `/brands` (`?q=`, `?segment[]=`): brand cards with `knownFor` chips, piece thumbnails, owned /
+  wishlist counts (linking to the closet filtered by brand) and spend; add/edit via `BrandDialog`
+  (`useFieldArray` for `knownFor`). Brands used by any item can't be deleted.
+
 ## How we work
 
 Build in phases and stop after each for review. Commit at the end of each phase.
@@ -228,5 +242,5 @@ Build in phases and stop after each for review. Commit at the end of each phase.
    pattern, material, tag, "no photo", text search), sort (recent, most/least worn, last worn),
    add/edit Dialog (photo upload from files, brand Combobox), detail page
 4. ✅ Outfits + wear log
-5. Stats + settings (categories, occasions) + `/brands`
+5. ✅ Stats + settings (categories, occasions) + `/brands`
 6. Stylist (scope to be agreed): e.g. what to wear today, items that pair well, wardrobe gaps
