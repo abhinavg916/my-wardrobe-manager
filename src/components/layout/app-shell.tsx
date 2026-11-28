@@ -11,10 +11,11 @@ function NavLink({ destination, location }: { destination: Destination; location
   return (
     <Link
       {...link}
-      aria-current={isActive(location) ? 'page' : undefined}
+      activeOptions={{ exact: true, includeSearch: true }}
+      data-current={isActive(location) || undefined}
       onMouseEnter={start}
       onMouseLeave={stop}
-      className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent-ink"
+      className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg data-current:bg-accent-soft data-current:text-accent-ink"
     >
       <AnimatedIcon ref={iconRef} size={18} className="flex" />
       {label}

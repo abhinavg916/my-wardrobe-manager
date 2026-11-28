@@ -1,0 +1,99 @@
+import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
+import type {
+  Brand,
+  BrandInput,
+  Category,
+  Item,
+  ItemInput,
+  Occasion,
+  Outfit,
+  WearLog,
+} from '#shared/schema.ts'
+import { api } from './client'
+
+export const queryKeys = {
+  items: ['items'] as const,
+  categories: ['categories'] as const,
+  occasions: ['occasions'] as const,
+  brands: ['brands'] as const,
+  outfits: ['outfits'] as const,
+  wearLogs: ['wear-logs'] as const,
+}
+
+export const itemsQuery = queryOptions({
+  queryKey: queryKeys.items,
+  queryFn: () => api.get<Item[]>('/items'),
+})
+
+export const categoriesQuery = queryOptions({
+  queryKey: queryKeys.categories,
+  queryFn: () => api.get<Category[]>('/categories'),
+})
+
+export const occasionsQuery = queryOptions({
+  queryKey: queryKeys.occasions,
+  queryFn: () => api.get<Occasion[]>('/occasions'),
+})
+
+export const brandsQuery = queryOptions({
+  queryKey: queryKeys.brands,
+  queryFn: () => api.get<Brand[]>('/brands'),
+})
+
+export const outfitsQuery = queryOptions({
+  queryKey: queryKeys.outfits,
+  queryFn: () => api.get<Outfit[]>('/outfits'),
+})
+
+export const wearLogsQuery = queryOptions({
+  queryKey: queryKeys.wearLogs,
+  queryFn: () => api.get<WearLog[]>('/wear-logs'),
+})
+
+export const closetQueries = [
+  itemsQuery,
+  categoriesQuery,
+  occasionsQuery,
+  brandsQuery,
+  outfitsQuery,
+  wearLogsQuery,
+] as const
+
+function upsert<T extends { id: string }>(list: T[] | undefined, entity: T): T[] | undefined {
+  if (!list) return list
+  const index = list.findIndex((existing) => existing.id === entity.id)
+  if (index === -1) return [...list, entity]
+  return list.map((existing) => (existing.id === entity.id ? entity : existing))
+}
+
+export function useSaveItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: ItemInput }) =>
+      id ? api.put<Item>(`/items/${id}`, input) : api.post<Item>('/items', input),
+    onSuccess: (item) => {
+      queryClient.setQueryData<Item[]>(queryKeys.items, (items) => upsert(items, item))
+    },
+  })
+}
+
+export function usePatchItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, patch }: { id: string; patch: Partial<ItemInput> }) =>
+      api.patch<Item>(`/items/${id}`, patch),
+    onSuccess: (item) => {
+      queryClient.setQueryData<Item[]>(queryKeys.items, (items) => upsert(items, item))
+    },
+  })
+}
+
+export function useCreateBrand() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (input: BrandInput) => api.post<Brand>('/brands', input),
+    onSuccess: (brand) => {
+      queryClient.setQueryData<Brand[]>(queryKeys.brands, (brands) => upsert(brands, brand))
+    },
+  })
+}

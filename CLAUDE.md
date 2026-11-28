@@ -49,9 +49,9 @@ server/              Hono app. db/ (store, migrate, integrity, seed), routes/, i
 src/components/ui/   Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/features/        items/, outfits/, wear-log/, stats/ (+ kit/: the /kit UI showcase)
-src/lib/             cx(), form helpers
-src/routes/          TanStack Router file routes
-src/lib/api/         Typed fetch client + TanStack Query hooks
+src/lib/             cx(), form helpers, formatting (₹, dates)
+src/routes/          TanStack Router file routes (thin: validateSearch + loader + a feature component)
+src/lib/api/         Typed fetch client (client.ts) + query options/mutations (queries.ts)
 data/                db.json + images/ (DATA_DIR; committed to git)
 ```
 
@@ -78,6 +78,13 @@ data/                db.json + images/ (DATA_DIR; committed to git)
 - Destructive actions use `toast.undoable({ title, onCommit, onUndo })`: hide the thing at once and
   send the DELETE in `onCommit`, which runs only when the toast closes without Undo (pending
   commits are flushed on `pagehide`). Deleted image files can't be restored, hence the delay.
+- Data loading: route loaders call `loadClosetData(queryClient)`; components read it with
+  `useClosetData()` (suspense queries + lookups + wear index). Mutations live in
+  `lib/api/queries.ts` and update the cache with the server's response. A failed mutation shows an
+  error toast automatically (`MutationCache.onError`) unless its `meta.silent` is set.
+- Deleting an item: `useItemActions().remove` hides it through `pendingDeletes` and sends the
+  DELETE when the Undo toast closes. Items used by outfits/wear logs can only be retired; on the
+  wishlist that action is labelled "Remove from wishlist".
 - Prices are in ₹ (INR): `NumberField` with `format={{ style: 'currency', currency: 'INR',
 maximumFractionDigits: 0 }} locale="en-IN"`.
 
@@ -161,13 +168,28 @@ shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`): `{ error, code?
 and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
 `immutable` caching.
 
+## Items (phase 3)
+
+- `/` is the closet. Filters live in URL search params, validated by `closetSearchSchema`
+  (`features/items/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
+  is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]`
+  (a parent includes its children), `weather[]`, `fit[]`, `pattern[]`, `tier[]`, `material[]`,
+  `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn). Within a filter any value
+  matches; across filters all must match.
+- `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
+  `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
+- Items without photos show their colours as bands (`ItemVisual`).
+- `data/db.json` was seeded from the "Capsule Wardrobe – Zara · Uniqlo · H&M (India)" sheet: 42
+  wishlist items (nothing bought yet), 6 brands, 25 outfits, plus the occasions "Weekend" and
+  "Evening out".
+
 ## How we work
 
 Build in phases and stop after each for review. Commit at the end of each phase.
 
 1. ✅ Scaffold, tooling, CLAUDE.md, shared schemas, server + db layer
 2. ✅ `components/ui` wrappers, app shell/nav, theming
-3. Items: grid, filters (URL params: category, brand, colour, occasion, weather, status, fit,
+3. ✅ Items: grid, filters (URL params: category, brand, colour, occasion, weather, status, fit,
    pattern, material, tag, "no photo", text search), sort (recent, most/least worn, last worn),
    add/edit Dialog (photo upload from files, brand Combobox), detail page
 4. Outfits + wear log

@@ -85,7 +85,7 @@ export type ItemStatus = z.infer<typeof ItemStatusSchema>
 const uniq = <T>(values: T[]): T[] => [...new Set(values)]
 
 /** Entity ids. Generated with crypto.randomUUID(), but any non-empty string is accepted. */
-export const IdSchema = z.string().trim().min(1)
+export const IdSchema = z.string().trim().min(1, 'Required')
 const optionalId = z
   .string()
   .trim()
@@ -173,6 +173,7 @@ export const ColorSchema = z.strictObject({
     .transform((v) => v.toLowerCase())
     .optional(),
 })
+export type ColorInput = z.input<typeof ColorSchema>
 export type Color = z.output<typeof ColorSchema>
 
 export const ItemInputSchema = z.strictObject({
@@ -216,6 +217,7 @@ export const ItemSchema = ItemInputSchema.extend({
   updatedAt: IsoDateTimeSchema,
 })
 export type ItemInput = z.input<typeof ItemInputSchema>
+export type ItemInputData = z.output<typeof ItemInputSchema>
 export type Item = z.output<typeof ItemSchema>
 
 // ---------------------------------------------------------------------------------------------

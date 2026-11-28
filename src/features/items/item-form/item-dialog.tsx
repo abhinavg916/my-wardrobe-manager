@@ -1,0 +1,581 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { CloudRainIcon, CloudSunIcon, SnowflakeIcon, SunIcon } from 'lucide-animated'
+import type { ReactNode } from 'react'
+import { useCallback, useState } from 'react'
+import type { Control } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
+import type { Item, ItemInput, ItemInputData, ItemStatus, Weather } from '#shared/schema.ts'
+import {
+  FITS,
+  ITEM_STATUSES,
+  ItemInputSchema,
+  PATTERNS,
+  SLEEVES,
+  TIERS,
+  WEATHERS,
+} from '#shared/schema.ts'
+import { Button } from '@/components/ui/button'
+import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
+import { Combobox, MultiCombobox } from '@/components/ui/combobox'
+import { Dialog, DialogClose, DialogContent } from '@/components/ui/dialog'
+import { Field, FormGrid, Input, Textarea } from '@/components/ui/field'
+import { NumberField } from '@/components/ui/number-field'
+import type { Option } from '@/components/ui/option'
+import { Select } from '@/components/ui/select'
+import { toast } from '@/components/ui/toast'
+import { useCreateBrand, useSaveItem } from '@/lib/api/queries'
+import { fieldStateProps } from '@/lib/form'
+import {
+  fitLabels,
+  patternLabels,
+  sleeveLabels,
+  statusLabels,
+  tierLabels,
+  toOptions,
+  weatherLabels,
+} from '../labels'
+import {
+  brandOptions,
+  categoryOptions,
+  materialOptions,
+  occasionOptions,
+  tagOptions,
+} from '../options'
+import type { ClosetData } from '../use-closet-data'
+import { AttributesField } from './attributes-field'
+import { ColorsField } from './colors-field'
+import { PhotoField } from './photo-field'
+
+const weatherIcons: Record<Weather, ReactNode> = {
+  hot: <SunIcon size={15} className="flex" />,
+  mild: <CloudSunIcon size={15} className="flex" />,
+  cold: <SnowflakeIcon size={15} className="flex" />,
+  rainy: <CloudRainIcon size={15} className="flex" />,
+}
+
+const weatherOptions: Option<Weather>[] = WEATHERS.map((weather) => ({
+  value: weather,
+  label: weatherLabels[weather],
+  icon: weatherIcons[weather],
+}))
+
+const statusOptions = toOptions(ITEM_STATUSES, statusLabels)
+const fitOptions = toOptions(FITS, fitLabels)
+const sleeveOptions = toOptions(SLEEVES, sleeveLabels)
+const patternOptions = toOptions(PATTERNS, patternLabels)
+const tierOptions = toOptions(TIERS, tierLabels)
+
+function inputOf(item: Item): ItemInput {
+  const { id: _id, createdAt: _createdAt, updatedAt: _updatedAt, ...input } = item
+  return input
+}
+
+function blankItem(status: ItemStatus): ItemInput {
+  return {
+    name: '',
+    categoryId: '',
+    colors: [],
+    materials: [],
+    occasionIds: [],
+    weather: [],
+    tags: [],
+    quantity: 1,
+    status,
+    attributes: {},
+    imageIds: [],
+  }
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
+      <h3 className="text-xs font-semibold tracking-wide text-fg-subtle uppercase">{title}</h3>
+      {children}
+    </section>
+  )
+}
+
+function SleeveField({ control, data }: { control: Control<ItemInput>; data: ClosetData }) {
+  const categoryId = useWatch({ control, name: 'categoryId' })
+  const group = data.lookups.categories.get(categoryId)?.group
+  if (group !== 'tops' && group !== 'outerwear' && group !== 'innerwear') return null
+  return (
+    <Controller
+      name="sleeve"
+      control={control}
+      render={({ field, fieldState }) => (
+        <Field label="Sleeve" optional {...fieldStateProps(fieldState)}>
+          <ChoiceChips
+            aria-label="Sleeve"
+            options={sleeveOptions}
+            value={field.value ?? null}
+            onValueChange={(next) => field.onChange(next ?? undefined)}
+          />
+        </Field>
+      )}
+    />
+  )
+}
+
+type ItemFormProps = {
+  item?: Item
+  defaultStatus: ItemStatus
+  data: ClosetData
+  onDone: () => void
+}
+
+function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
+  const saveItem = useSaveItem()
+  const createBrand = useCreateBrand()
+  const [uploading, setUploading] = useState(false)
+  const onUploadingChange = useCallback((value: boolean) => setUploading(value), [])
+
+  const { control, handleSubmit, setValue } = useForm<ItemInput, unknown, ItemInputData>({
+    resolver: zodResolver(ItemInputSchema),
+    defaultValues: item ? inputOf(item) : blankItem(defaultStatus),
+  })
+  const status = useWatch({ control, name: 'status' })
+
+  const submit = handleSubmit((input) => {
+    saveItem.mutate(
+      { id: item?.id, input },
+      {
+        onSuccess: (saved) => {
+          toast.success(item ? `Saved “${saved.name}”` : `Added “${saved.name}”`)
+          onDone()
+        },
+      },
+    )
+  })
+
+  return (
+    <form
+      id="item-form"
+      noValidate
+      onSubmit={(event) => void submit(event)}
+      className="flex flex-col gap-6"
+    >
+      <Section title="Photos">
+        <Controller
+          name="imageIds"
+          control={control}
+          render={({ field }) => (
+            <PhotoField
+              value={field.value ?? []}
+              onChange={field.onChange}
+              onUploadingChange={onUploadingChange}
+            />
+          )}
+        />
+      </Section>
+
+      <Section title="Basics">
+        <Controller
+          name="name"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Name" {...fieldStateProps(fieldState)}>
+              <Input
+                ref={field.ref}
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="e.g. Off-white tee"
+                autoFocus={!item}
+              />
+            </Field>
+          )}
+        />
+        <FormGrid>
+          <Controller
+            name="categoryId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field {...fieldStateProps(fieldState)}>
+                <Select
+                  label="Category"
+                  options={categoryOptions(data)}
+                  value={field.value || null}
+                  onValueChange={(next) => field.onChange(next ?? '')}
+                  inputRef={field.ref}
+                  onBlur={field.onBlur}
+                  placeholder="Choose a category"
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="brandId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Brand" optional {...fieldStateProps(fieldState)}>
+                <Combobox
+                  options={brandOptions(data)}
+                  value={field.value ?? null}
+                  onValueChange={(next) => field.onChange(next ?? undefined)}
+                  onCreate={(name) =>
+                    createBrand.mutate(
+                      { name },
+                      {
+                        onSuccess: (brand) => setValue('brandId', brand.id, { shouldDirty: true }),
+                      },
+                    )
+                  }
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  placeholder="Search or add a brand"
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="status"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field {...fieldStateProps(fieldState)}>
+                <Select
+                  label="Status"
+                  options={statusOptions}
+                  value={field.value ?? 'active'}
+                  onValueChange={(next) => field.onChange(next ?? 'active')}
+                  inputRef={field.ref}
+                  onBlur={field.onBlur}
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="size"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Size" optional {...fieldStateProps(fieldState)}>
+                <Input
+                  ref={field.ref}
+                  value={field.value ?? ''}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="e.g. L, 34/32, UK 9"
+                />
+              </Field>
+            )}
+          />
+        </FormGrid>
+      </Section>
+
+      <Section title="Look">
+        <Controller
+          name="colors"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Colours" {...fieldStateProps(fieldState)}>
+              <ColorsField value={field.value ?? []} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+        <Controller
+          name="pattern"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Pattern" optional {...fieldStateProps(fieldState)}>
+              <ChoiceChips
+                aria-label="Pattern"
+                options={patternOptions}
+                value={field.value ?? null}
+                onValueChange={(next) => field.onChange(next ?? undefined)}
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="fit"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Fit" optional {...fieldStateProps(fieldState)}>
+              <ChoiceChips
+                aria-label="Fit"
+                options={fitOptions}
+                value={field.value ?? null}
+                onValueChange={(next) => field.onChange(next ?? undefined)}
+              />
+            </Field>
+          )}
+        />
+        <SleeveField control={control} data={data} />
+        <Controller
+          name="materials"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Materials" optional {...fieldStateProps(fieldState)}>
+              <MultiCombobox
+                options={materialOptions(data.items)}
+                value={field.value ?? []}
+                onValueChange={field.onChange}
+                onCreate={(text) => field.onChange([...(field.value ?? []), text.toLowerCase()])}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                placeholder="e.g. linen"
+              />
+            </Field>
+          )}
+        />
+      </Section>
+
+      <Section title="When to wear">
+        <Controller
+          name="occasionIds"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Occasions" optional {...fieldStateProps(fieldState)}>
+              <MultiCombobox
+                options={occasionOptions(data)}
+                value={field.value ?? []}
+                onValueChange={field.onChange}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                placeholder="e.g. Office, Date"
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="weather"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Weather" optional {...fieldStateProps(fieldState)}>
+              <ChipGroup
+                aria-label="Weather"
+                options={weatherOptions}
+                value={field.value ?? []}
+                onValueChange={field.onChange}
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="tier"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Tier" optional {...fieldStateProps(fieldState)}>
+              <ChoiceChips
+                aria-label="Tier"
+                options={tierOptions}
+                value={field.value ?? null}
+                onValueChange={(next) => field.onChange(next ?? undefined)}
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="tags"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Tags" optional {...fieldStateProps(fieldState)}>
+              <MultiCombobox
+                options={tagOptions(data.items)}
+                value={field.value ?? []}
+                onValueChange={field.onChange}
+                onCreate={(text) => field.onChange([...(field.value ?? []), text.toLowerCase()])}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                placeholder="e.g. pleated, camp collar"
+              />
+            </Field>
+          )}
+        />
+      </Section>
+
+      <Section title="Purchase">
+        <FormGrid>
+          <Controller
+            name="price"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Price per piece" optional {...fieldStateProps(fieldState)}>
+                <NumberField
+                  value={field.value ?? null}
+                  onValueChange={(next) => field.onChange(next ?? undefined)}
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  min={0}
+                  format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }}
+                  locale="en-IN"
+                  placeholder="₹"
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="quantity"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Quantity" {...fieldStateProps(fieldState)}>
+                <NumberField
+                  steppers
+                  value={field.value ?? 1}
+                  onValueChange={(next) => field.onChange(next ?? 1)}
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  min={1}
+                  max={99}
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="purchasedAt"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Bought on" optional {...fieldStateProps(fieldState)}>
+                <Input
+                  type="date"
+                  ref={field.ref}
+                  value={field.value ?? ''}
+                  onValueChange={(next) => field.onChange(next || undefined)}
+                  onBlur={field.onBlur}
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="articleNo"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Article no." optional {...fieldStateProps(fieldState)}>
+                <Input
+                  ref={field.ref}
+                  value={field.value ?? ''}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                />
+              </Field>
+            )}
+          />
+        </FormGrid>
+        <Controller
+          name="productName"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Product name" optional {...fieldStateProps(fieldState)}>
+              <Input
+                ref={field.ref}
+                value={field.value ?? ''}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="The maker's name, e.g. Supima Cotton Crew Neck T-Shirt"
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="link"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Link" optional {...fieldStateProps(fieldState)}>
+              <Input
+                type="url"
+                ref={field.ref}
+                value={field.value ?? ''}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                placeholder="https://"
+              />
+            </Field>
+          )}
+        />
+      </Section>
+
+      <Section title="Notes">
+        <Controller
+          name="pairsWith"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Pairs with" optional {...fieldStateProps(fieldState)}>
+              <Textarea
+                ref={field.ref}
+                value={field.value ?? ''}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                rows={2}
+                placeholder="e.g. All bottoms, best with dark jeans"
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="notes"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+              <Textarea
+                ref={field.ref}
+                value={field.value ?? ''}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="attributes"
+          control={control}
+          render={({ field }) => (
+            <Field
+              label="More details"
+              optional
+              description="Anything else you want to keep, like fabric weight or care."
+            >
+              <AttributesField value={field.value ?? {}} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+      </Section>
+
+      <div className="sticky -bottom-6 -mx-6 -mb-6 flex items-center justify-end gap-2 border-t border-line bg-elevated px-6 py-3.5">
+        {uploading && <span className="mr-auto text-xs text-fg-muted">Uploading photos…</span>}
+        <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={uploading || saveItem.isPending}
+          focusableWhenDisabled
+        >
+          {item ? 'Save changes' : status === 'wishlist' ? 'Add to wishlist' : 'Add to closet'}
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+type ItemDialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  item?: Item
+  defaultStatus?: ItemStatus
+  data: ClosetData
+}
+
+export function ItemDialog({
+  open,
+  onOpenChange,
+  item,
+  defaultStatus = 'active',
+  data,
+}: ItemDialogProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        size="lg"
+        title={item ? `Edit ${item.name}` : 'Add an item'}
+        description={item ? undefined : 'Only the name and category are required.'}
+      >
+        <ItemForm
+          item={item}
+          defaultStatus={defaultStatus}
+          data={data}
+          onDone={() => onOpenChange(false)}
+        />
+      </DialogContent>
+    </Dialog>
+  )
+}

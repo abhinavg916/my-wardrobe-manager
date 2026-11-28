@@ -1,0 +1,186 @@
+import * as z from 'zod'
+import type { Brand, Category, Item, Occasion } from '#shared/schema.ts'
+import {
+  CategoryGroupSchema,
+  ColorFamilySchema,
+  FitSchema,
+  ItemStatusSchema,
+  PatternSchema,
+  TierSchema,
+  WeatherSchema,
+} from '#shared/schema.ts'
+import { isOwned, ITEM_SORTS } from '#shared/stats.ts'
+import { colorLabel } from './colors'
+import {
+  colorFamilyLabels,
+  fitLabels,
+  groupLabels,
+  patternLabels,
+  tierLabels,
+  weatherLabels,
+} from './labels'
+
+const list = <T extends z.ZodType>(schema: T) => z.array(schema).optional().catch(undefined)
+
+export const closetSearchSchema = z.object({
+  q: z.string().optional().catch(undefined),
+  status: ItemStatusSchema.optional().catch(undefined),
+  group: CategoryGroupSchema.optional().catch(undefined),
+  category: list(z.string()),
+  brand: list(z.string()),
+  color: list(ColorFamilySchema),
+  occasion: list(z.string()),
+  weather: list(WeatherSchema),
+  fit: list(FitSchema),
+  pattern: list(PatternSchema),
+  tier: list(TierSchema),
+  material: list(z.string()),
+  tag: list(z.string()),
+  noPhoto: z.boolean().optional().catch(undefined),
+  sort: z.enum(ITEM_SORTS).optional().catch(undefined),
+})
+
+export type ClosetSearch = z.infer<typeof closetSearchSchema>
+
+export const listFilterKeys = [
+  'category',
+  'brand',
+  'color',
+  'occasion',
+  'weather',
+  'fit',
+  'pattern',
+  'tier',
+  'material',
+  'tag',
+] as const
+
+export type ListFilterKey = (typeof listFilterKeys)[number]
+
+export type ClosetLookups = {
+  categories: ReadonlyMap<string, Category>
+  brands: ReadonlyMap<string, Brand>
+  occasions: ReadonlyMap<string, Occasion>
+}
+
+export function buildLookups(
+  categories: readonly Category[],
+  brands: readonly Brand[],
+  occasions: readonly Occasion[],
+): ClosetLookups {
+  return {
+    categories: new Map(categories.map((category) => [category.id, category])),
+    brands: new Map(brands.map((brand) => [brand.id, brand])),
+    occasions: new Map(occasions.map((occasion) => [occasion.id, occasion])),
+  }
+}
+
+export function occasionLabel(occasion: Occasion, lookups: ClosetLookups) {
+  const parent = occasion.parentId ? lookups.occasions.get(occasion.parentId) : undefined
+  return parent ? `${parent.name} › ${occasion.name}` : occasion.name
+}
+
+function searchText(item: Item, lookups: ClosetLookups) {
+  return [
+    item.name,
+    item.productName,
+    item.articleNo,
+    item.size,
+    item.notes,
+    item.pairsWith,
+    item.brandId && lookups.brands.get(item.brandId)?.name,
+    lookups.categories.get(item.categoryId)?.name,
+    ...item.colors.flatMap((color) => [color.name, colorFamilyLabels[color.family]]),
+    ...item.tags,
+    ...item.materials,
+    ...Object.entries(item.attributes).flat(),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+}
+
+function expandOccasions(selected: readonly string[], lookups: ClosetLookups) {
+  const ids = new Set(selected)
+  for (const occasion of lookups.occasions.values()) {
+    if (occasion.parentId && ids.has(occasion.parentId)) ids.add(occasion.id)
+  }
+  return ids
+}
+
+const anyOf = <T>(selected: readonly T[] | undefined, values: readonly T[]) =>
+  !selected?.length || values.some((value) => selected.includes(value))
+
+const oneOf = <T>(selected: readonly T[] | undefined, value: T | undefined) =>
+  !selected?.length || (value !== undefined && selected.includes(value))
+
+export function filterItems(items: readonly Item[], search: ClosetSearch, lookups: ClosetLookups) {
+  const tokens = (search.q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  const occasions = search.occasion?.length ? expandOccasions(search.occasion, lookups) : null
+
+  return items.filter((item) => {
+    if (search.status ? item.status !== search.status : !isOwned(item)) return false
+    if (search.group && lookups.categories.get(item.categoryId)?.group !== search.group)
+      return false
+    if (!oneOf(search.category, item.categoryId)) return false
+    if (!oneOf(search.brand, item.brandId)) return false
+    if (
+      !anyOf(
+        search.color,
+        item.colors.map((color) => color.family),
+      )
+    )
+      return false
+    if (occasions && !item.occasionIds.some((id) => occasions.has(id))) return false
+    if (!anyOf(search.weather, item.weather)) return false
+    if (!oneOf(search.fit, item.fit)) return false
+    if (!oneOf(search.pattern, item.pattern)) return false
+    if (!oneOf(search.tier, item.tier)) return false
+    if (!anyOf(search.material, item.materials)) return false
+    if (!anyOf(search.tag, item.tags)) return false
+    if (search.noPhoto && item.imageIds.length > 0) return false
+    if (tokens.length > 0) {
+      const text = searchText(item, lookups)
+      if (!tokens.every((token) => text.includes(token))) return false
+    }
+    return true
+  })
+}
+
+export type ActiveFilter = { key: ListFilterKey; value: string; label: string }
+
+export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): ActiveFilter[] {
+  const label = (key: ListFilterKey, value: string): string => {
+    switch (key) {
+      case 'category':
+        return lookups.categories.get(value)?.name ?? value
+      case 'brand':
+        return lookups.brands.get(value)?.name ?? value
+      case 'occasion': {
+        const occasion = lookups.occasions.get(value)
+        return occasion ? occasionLabel(occasion, lookups) : value
+      }
+      case 'color':
+        return colorLabel({ family: ColorFamilySchema.parse(value) })
+      case 'weather':
+        return weatherLabels[WeatherSchema.parse(value)]
+      case 'fit':
+        return fitLabels[FitSchema.parse(value)]
+      case 'pattern':
+        return patternLabels[PatternSchema.parse(value)]
+      case 'tier':
+        return tierLabels[TierSchema.parse(value)]
+      default:
+        return value
+    }
+  }
+  return listFilterKeys.flatMap((key) =>
+    (search[key] ?? []).map((value) => ({ key, value, label: label(key, value) })),
+  )
+}
+
+export const countFilters = (search: ClosetSearch) =>
+  listFilterKeys.reduce((count, key) => count + (search[key]?.length ?? 0), 0) +
+  (search.noPhoto ? 1 : 0)
+
+export const groupLabel = (group: Category['group']) => groupLabels[group]

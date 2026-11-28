@@ -20,7 +20,22 @@ type SelectProps<V extends string> = {
   className?: string
 }
 
-type SelectItem<V extends string> = { value: V | null; label: string; icon?: ReactNode }
+type SelectItem<V extends string> = {
+  value: V | null
+  label: string
+  icon?: ReactNode
+  group?: string
+}
+
+function groupItems<V extends string>(items: readonly SelectItem<V>[]) {
+  const groups: { label: string | undefined; items: SelectItem<V>[] }[] = []
+  for (const item of items) {
+    const last = groups.at(-1)
+    if (last && last.label === item.group) last.items.push(item)
+    else groups.push({ label: item.group, items: [item] })
+  }
+  return groups
+}
 
 export const listItemClass =
   'flex cursor-default items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-2'
@@ -41,6 +56,24 @@ export function Select<V extends string>({
   const items: SelectItem<V>[] = clearable
     ? [{ value: null, label: placeholder }, ...options]
     : [...options]
+
+  const renderItem = (item: SelectItem<V>) => (
+    <BaseSelect.Item
+      key={item.value ?? '__none__'}
+      value={item.value}
+      className={cx(listItemClass, 'pr-2')}
+    >
+      {item.icon}
+      <BaseSelect.ItemText
+        className={cx('flex-1 truncate', item.value === null && 'text-fg-subtle')}
+      >
+        {item.label}
+      </BaseSelect.ItemText>
+      <BaseSelect.ItemIndicator className="text-accent-ink">
+        <Check size={16} />
+      </BaseSelect.ItemIndicator>
+    </BaseSelect.Item>
+  )
 
   return (
     <BaseSelect.Root
@@ -77,23 +110,18 @@ export function Select<V extends string>({
         >
           <BaseSelect.Popup className={cx(popupSurfaceClass, 'min-w-(--anchor-width)')}>
             <BaseSelect.List className="max-h-[min(22rem,var(--available-height))] scroll-py-1 overflow-y-auto p-1">
-              {items.map((item) => (
-                <BaseSelect.Item
-                  key={item.value ?? '__none__'}
-                  value={item.value}
-                  className={cx(listItemClass, 'pr-2')}
-                >
-                  {item.icon}
-                  <BaseSelect.ItemText
-                    className={cx('flex-1 truncate', item.value === null && 'text-fg-subtle')}
-                  >
-                    {item.label}
-                  </BaseSelect.ItemText>
-                  <BaseSelect.ItemIndicator className="text-accent-ink">
-                    <Check size={16} />
-                  </BaseSelect.ItemIndicator>
-                </BaseSelect.Item>
-              ))}
+              {groupItems(items).map((group, index) =>
+                group.label ? (
+                  <BaseSelect.Group key={`${group.label}-${index}`} className="py-0.5">
+                    <BaseSelect.GroupLabel className="px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-fg-subtle uppercase">
+                      {group.label}
+                    </BaseSelect.GroupLabel>
+                    {group.items.map(renderItem)}
+                  </BaseSelect.Group>
+                ) : (
+                  group.items.map(renderItem)
+                ),
+              )}
             </BaseSelect.List>
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
