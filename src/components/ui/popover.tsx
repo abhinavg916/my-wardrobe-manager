@@ -34,9 +34,7 @@ export function PopoverContent({
             widths[width],
           )}
         >
-          {title && (
-            <BasePopover.Title className="mb-3 text-sm font-semibold">{title}</BasePopover.Title>
-          )}
+          {title && <BasePopover.Title className="label-caps mb-3">{title}</BasePopover.Title>}
           {children}
         </BasePopover.Popup>
       </BasePopover.Positioner>

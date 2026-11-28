@@ -89,7 +89,7 @@ function blankItem(status: ItemStatus): ItemInput {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
-      <h3 className="text-xs font-semibold tracking-wide text-fg-subtle uppercase">{title}</h3>
+      <h3 className="label-caps text-fg-subtle">{title}</h3>
       {children}
     </section>
   )
@@ -531,7 +531,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
         />
       </Section>
 
-      <div className="sticky -bottom-6 -mx-6 -mb-6 flex items-center justify-end gap-2 border-t border-line bg-elevated px-6 py-3.5">
+      <div className="sticky -bottom-7 -mx-7 -mb-7 flex items-center justify-end gap-2 border-t border-line bg-elevated px-7 py-4">
         {uploading && <span className="mr-auto text-xs text-fg-muted">Uploading photos…</span>}
         <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
         <Button

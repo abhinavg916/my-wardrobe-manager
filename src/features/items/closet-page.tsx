@@ -210,7 +210,7 @@ export function ClosetPage() {
           action={<Button onClick={resetAll}>Clear search and filters</Button>}
         />
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] gap-x-5 gap-y-7">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-x-4 gap-y-12">
           {visible.map((item) => (
             <ItemCard key={item.id} item={item} data={data} actions={actions} onEdit={openEdit} />
           ))}

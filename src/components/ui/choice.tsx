@@ -15,13 +15,13 @@ type CheckboxProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className' 
 
 export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-fg select-none">
+    <label className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] text-fg select-none">
       <BaseCheckbox.Root
-        className="grid size-5 shrink-0 place-items-center rounded-md border border-line-strong bg-surface text-accent-fg shadow-card transition-colors outline-offset-2 data-checked:border-accent data-checked:bg-accent data-disabled:opacity-50"
+        className="grid size-4 shrink-0 place-items-center border border-fg text-canvas transition-colors outline-offset-2 data-checked:bg-fg data-disabled:opacity-40"
         {...props}
       >
         <BaseCheckbox.Indicator className="flex data-unchecked:hidden">
-          <Check size={14} strokeWidth={3} />
+          <Check size={12} strokeWidth={3} />
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       {label}
@@ -35,12 +35,12 @@ type SwitchProps = Omit<ComponentProps<typeof BaseSwitch.Root>, 'className' | 'c
 
 export function Switch({ label, ...props }: SwitchProps) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-3 text-sm text-fg select-none">
+    <label className="inline-flex cursor-pointer items-center gap-3 text-[13px] text-fg select-none">
       <BaseSwitch.Root
-        className="flex h-6 w-10 shrink-0 items-center rounded-full bg-surface-3 p-0.5 transition-colors outline-offset-2 data-checked:bg-accent data-disabled:opacity-50"
+        className="flex h-5 w-9 shrink-0 items-center border border-fg p-0.5 transition-colors outline-offset-2 data-checked:bg-fg data-disabled:opacity-40"
         {...props}
       >
-        <BaseSwitch.Thumb className="size-5 rounded-full bg-white shadow-card transition-[translate] duration-200 ease-out-soft data-checked:translate-x-4" />
+        <BaseSwitch.Thumb className="size-3.5 bg-fg transition-[translate,background-color] duration-200 ease-out-soft data-checked:translate-x-4 data-checked:bg-canvas" />
       </BaseSwitch.Root>
       {label}
     </label>
@@ -70,14 +70,14 @@ export function SegmentedControl<V extends string>({
         const picked = next[0]
         if (picked) onValueChange(picked)
       }}
-      className={cx('gap-1 rounded-xl bg-surface-2 p-1', fullWidth ? 'flex w-full' : 'inline-flex')}
+      className={cx('gap-6 border-b border-line', fullWidth ? 'flex w-full' : 'inline-flex')}
     >
       {options.map((option) => (
         <BaseToggle
           key={option.value}
           value={option.value}
           className={cx(
-            'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap text-fg-muted transition-[background-color,color,box-shadow] hover:text-fg data-pressed:bg-elevated data-pressed:text-fg data-pressed:shadow-card',
+            'label-caps -mb-px inline-flex h-10 items-center justify-center gap-1.5 border-b border-transparent whitespace-nowrap text-fg-subtle transition-colors hover:text-fg data-pressed:border-fg data-pressed:text-fg',
             fullWidth && 'flex-1',
           )}
         >
@@ -90,7 +90,7 @@ export function SegmentedControl<V extends string>({
 }
 
 const chipClass =
-  'inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium whitespace-nowrap text-fg-muted transition-colors select-none hover:border-line-strong hover:text-fg data-pressed:border-accent data-pressed:bg-accent-soft data-pressed:text-accent-ink data-disabled:opacity-50'
+  'label-caps inline-flex h-8 items-center gap-1.5 border border-line-strong px-3 whitespace-nowrap text-fg transition-colors select-none hover:border-fg data-pressed:border-fg data-pressed:bg-fg data-pressed:text-canvas data-disabled:opacity-40'
 
 type ChipGroupProps<V extends string> = {
   options: readonly Option<V>[]
@@ -151,9 +151,9 @@ export const Tabs = BaseTabs.Root
 
 export function TabsList({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <BaseTabs.List className={cx('relative z-0 flex gap-1 border-b border-line', className)}>
+    <BaseTabs.List className={cx('relative z-0 flex gap-6 border-b border-line', className)}>
       {children}
-      <BaseTabs.Indicator className="absolute bottom-[-1px] left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) rounded-full bg-accent transition-[translate,width] duration-200 ease-out-soft" />
+      <BaseTabs.Indicator className="absolute bottom-[-1px] left-0 h-px w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-200 ease-out-soft" />
     </BaseTabs.List>
   )
 }
@@ -165,7 +165,7 @@ export function Tab({
   return (
     <BaseTabs.Tab
       className={cx(
-        'h-10 px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors outline-offset-[-2px] hover:text-fg data-active:text-fg',
+        'label-caps h-10 whitespace-nowrap text-fg-subtle transition-colors hover:text-fg data-active:text-fg',
         className,
       )}
       {...props}

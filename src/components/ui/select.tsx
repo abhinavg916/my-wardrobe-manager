@@ -38,7 +38,7 @@ function groupItems<V extends string>(items: readonly SelectItem<V>[]) {
 }
 
 export const listItemClass =
-  'flex cursor-default items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-2'
+  'flex cursor-default items-center gap-2.5 px-3 py-2 text-[13px] outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2'
 
 export function Select<V extends string>({
   options,
@@ -69,7 +69,7 @@ export function Select<V extends string>({
       >
         {item.label}
       </BaseSelect.ItemText>
-      <BaseSelect.ItemIndicator className="text-accent-ink">
+      <BaseSelect.ItemIndicator className="text-fg">
         <Check size={16} />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
@@ -113,7 +113,7 @@ export function Select<V extends string>({
               {groupItems(items).map((group, index) =>
                 group.label ? (
                   <BaseSelect.Group key={`${group.label}-${index}`} className="py-0.5">
-                    <BaseSelect.GroupLabel className="px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-fg-subtle uppercase">
+                    <BaseSelect.GroupLabel className="label-caps px-3 pt-2.5 pb-1 text-fg-subtle">
                       {group.label}
                     </BaseSelect.GroupLabel>
                     {group.items.map(renderItem)}

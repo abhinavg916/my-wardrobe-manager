@@ -8,31 +8,37 @@ export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium outline-offset-2 transition-[background-color,color,border-color,scale] duration-150 active:scale-[0.97] data-disabled:pointer-events-none data-disabled:opacity-50'
+  'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap outline-offset-2 transition-colors duration-150 data-disabled:pointer-events-none data-disabled:opacity-40'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-fg shadow-card hover:bg-accent-hover',
+  primary: 'bg-fg text-canvas hover:bg-accent-hover',
   secondary:
-    'border border-line bg-surface text-fg shadow-card hover:border-line-strong hover:bg-surface-2 data-popup-open:bg-surface-2',
-  soft: 'bg-accent-soft text-accent-ink hover:brightness-[0.97]',
-  ghost:
-    'text-fg-muted hover:bg-surface-2 hover:text-fg data-popup-open:bg-surface-2 data-popup-open:text-fg',
-  danger: 'bg-danger text-danger-fg shadow-card hover:bg-danger-hover',
+    'border border-fg text-fg hover:bg-fg hover:text-canvas data-popup-open:bg-fg data-popup-open:text-canvas',
+  soft: 'bg-surface-2 text-fg hover:bg-surface-3',
+  ghost: 'text-fg decoration-1 underline-offset-4 hover:underline data-popup-open:underline',
+  danger: 'bg-danger text-danger-fg hover:bg-danger-hover',
+}
+
+const iconVariants: Record<ButtonVariant, string> = {
+  ...variants,
+  secondary:
+    'border border-line-strong text-fg hover:border-fg data-popup-open:border-fg data-popup-open:bg-surface-2',
+  ghost: 'text-fg hover:bg-surface-2 data-popup-open:bg-surface-2',
 }
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-[13px]',
-  md: 'h-9 px-3.5 text-sm',
-  lg: 'h-11 px-5 text-[15px]',
+  sm: 'label-caps h-8 px-3.5',
+  md: 'label-caps h-10 px-5',
+  lg: 'label-caps h-12 px-7',
 }
 
 const iconOnlySizes: Record<ButtonSize, string> = {
   sm: 'size-8',
-  md: 'size-9',
-  lg: 'size-11',
+  md: 'size-10',
+  lg: 'size-12',
 }
 
-const iconPixels: Record<ButtonSize, number> = { sm: 15, md: 16, lg: 18 }
+const iconPixels: Record<ButtonSize, number> = { sm: 14, md: 15, lg: 17 }
 
 export function buttonClasses(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md') {
   return cx(base, variants[variant], sizes[size])
@@ -108,11 +114,11 @@ export function IconButton({
   onMouseLeave,
   ...props
 }: IconButtonProps) {
-  const { node, start, stop } = useButtonIcon({ icon, animatedIcon }, iconPixels[size] + 2)
+  const { node, start, stop } = useButtonIcon({ icon, animatedIcon }, iconPixels[size] + 3)
   return (
     <BaseButton
       aria-label={label}
-      className={cx(base, variants[variant], iconOnlySizes[size], className)}
+      className={cx(base, iconVariants[variant], iconOnlySizes[size], className)}
       onMouseEnter={chain(onMouseEnter, start)}
       onMouseLeave={chain(onMouseLeave, stop)}
       {...props}

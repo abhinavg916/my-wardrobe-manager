@@ -23,7 +23,7 @@ type NumberFieldProps = {
 }
 
 const stepperClass =
-  'grid size-10 shrink-0 place-items-center border border-line bg-surface text-fg-muted shadow-card transition-colors select-none hover:bg-surface-2 hover:text-fg data-disabled:opacity-40'
+  'grid size-10 shrink-0 place-items-center border border-line-strong text-fg transition-colors select-none hover:bg-surface-2 data-disabled:opacity-30'
 
 export function NumberField({
   value,
@@ -46,7 +46,7 @@ export function NumberField({
         {steppers && (
           <BaseNumberField.Decrement
             aria-label="Decrease"
-            className={cx(stepperClass, 'rounded-l-xl border-r-0')}
+            className={cx(stepperClass, 'border-r-0')}
           >
             <Minus size={16} />
           </BaseNumberField.Decrement>
@@ -58,14 +58,14 @@ export function NumberField({
           placeholder={placeholder}
           className={
             steppers
-              ? cx(controlBaseClass, 'h-10 w-16 rounded-none text-center tabular-nums shadow-none')
+              ? cx(controlBaseClass, 'h-10 w-16 text-center tabular-nums')
               : cx(controlClass, 'tabular-nums')
           }
         />
         {steppers && (
           <BaseNumberField.Increment
             aria-label="Increase"
-            className={cx(stepperClass, 'rounded-r-xl border-l-0')}
+            className={cx(stepperClass, 'border-l-0')}
           >
             <Plus size={16} />
           </BaseNumberField.Increment>

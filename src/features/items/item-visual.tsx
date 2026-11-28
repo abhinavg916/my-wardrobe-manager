@@ -13,11 +13,10 @@ function ColorBands({ colors }: { colors: readonly Color[] }) {
       {bands.map((color, index) => (
         <div
           key={index}
-          className={index === 0 ? 'flex-[3]' : 'flex-1'}
+          className={index === 0 ? 'flex-3' : 'flex-1'}
           style={{ background: swatchBackground(color) }}
         />
       ))}
-      <div className="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-white/10" />
     </div>
   )
 }
@@ -26,28 +25,50 @@ type ItemVisualProps = {
   item: Pick<Item, 'name' | 'colors' | 'imageIds'>
   size?: 'thumb' | 'full'
   imageId?: string
+  swapOnHover?: boolean
   className?: string
 }
 
-export function ItemVisual({ item, size = 'thumb', imageId, className }: ItemVisualProps) {
+export function ItemVisual({
+  item,
+  size = 'thumb',
+  imageId,
+  swapOnHover = false,
+  className,
+}: ItemVisualProps) {
   const cover = imageId ?? item.imageIds[0]
+  const second = swapOnHover ? item.imageIds[1] : undefined
+  const src = (id: string) => (size === 'thumb' ? thumbnailUrl(id) : imageUrl(id))
+
   return (
     <div className={cx('relative overflow-hidden bg-surface-2', className)}>
       {cover ? (
-        <img
-          src={size === 'thumb' ? thumbnailUrl(cover) : imageUrl(cover)}
-          alt={item.name}
-          loading="lazy"
-          draggable={false}
-          className="absolute inset-0 size-full object-cover"
-        />
+        <>
+          <img
+            src={src(cover)}
+            alt={item.name}
+            loading="lazy"
+            draggable={false}
+            className="absolute inset-0 size-full object-cover"
+          />
+          {second && (
+            <img
+              src={src(second)}
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          )}
+        </>
       ) : (
         <>
           <ColorBands colors={item.colors} />
           <ImageOff
-            size={16}
+            size={14}
+            strokeWidth={1.5}
             aria-label="No photo"
-            className="absolute right-2.5 bottom-2.5 text-white/80 drop-shadow"
+            className="absolute right-3 bottom-3 text-white mix-blend-difference"
           />
         </>
       )}

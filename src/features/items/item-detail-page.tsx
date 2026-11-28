@@ -38,7 +38,7 @@ function Gallery({ item }: { item: Item }) {
         item={item}
         size="full"
         imageId={current}
-        className="aspect-[4/5] rounded-2xl border border-line"
+        className="aspect-[2/3] border border-line"
       />
       {item.imageIds.length > 1 && (
         <div className="grid grid-cols-5 gap-2">
@@ -50,13 +50,11 @@ function Gallery({ item }: { item: Item }) {
               aria-label={`Show photo ${index + 1}`}
               aria-pressed={id === current}
               className={cx(
-                'overflow-hidden rounded-lg border transition',
-                id === current
-                  ? 'border-accent ring-2 ring-accent/30'
-                  : 'border-line opacity-70 hover:opacity-100',
+                'overflow-hidden border transition',
+                id === current ? 'border-fg' : 'border-line opacity-70 hover:opacity-100',
               )}
             >
-              <ItemVisual item={item} imageId={id} className="aspect-[4/5]" />
+              <ItemVisual item={item} imageId={id} className="aspect-[2/3]" />
             </button>
           ))}
         </div>
@@ -68,8 +66,8 @@ function Gallery({ item }: { item: Item }) {
 function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <Card className="flex flex-col gap-1">
-      <span className="text-xs font-medium text-fg-muted">{label}</span>
-      <span className="text-xl font-semibold tracking-tight tabular-nums">{value}</span>
+      <span className="label-caps text-fg-muted">{label}</span>
+      <span className="text-2xl font-light tabular-nums">{value}</span>
       {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
     </Card>
   )
@@ -130,7 +128,7 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
-      <dt className="text-sm text-fg-muted">{label}</dt>
+      <dt className="label-caps pt-0.5 text-fg-muted">{label}</dt>
       <dd className="min-w-0 text-sm">{children}</dd>
     </div>
   )
@@ -167,7 +165,7 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
           href={brand.website}
           target="_blank"
           rel="noreferrer"
-          className="text-accent-ink hover:underline"
+          className="underline decoration-1 underline-offset-4 hover:no-underline"
         >
           {brand.name}
         </a>
@@ -201,7 +199,7 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
         href={item.link}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex max-w-full items-center gap-1 text-accent-ink hover:underline"
+        className="inline-flex max-w-full items-center gap-1 underline decoration-1 underline-offset-4 hover:no-underline"
       >
         <span className="truncate">{new URL(item.link).hostname.replace(/^www\d?\./, '')}</span>
         <ExternalLink size={13} className="shrink-0" />
@@ -234,7 +232,7 @@ function Section({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <h2 className="label-caps">{title}</h2>
         {aside && <span className="text-xs text-fg-subtle">{aside}</span>}
       </div>
       {children}
@@ -255,7 +253,7 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
     )
   }
   return (
-    <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+    <ul className="divide-y divide-line border border-line bg-surface">
       {logs.map((log) => {
         const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
         return (
@@ -326,7 +324,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             {item.colors.map((color, index) => (
               <span
                 key={index}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface py-0.5 pr-2.5 pl-1 text-xs"
+                className="inline-flex items-center gap-1.5 border border-line bg-surface py-0.5 pr-2.5 pl-1 text-xs"
               >
                 <Swatch color={color} size={16} />
                 {colorLabel(color)}
@@ -345,13 +343,13 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-3">
               {item.pairsWith && (
                 <Card className="flex flex-col gap-1.5">
-                  <span className="text-xs font-medium text-fg-muted">Pairs with</span>
+                  <span className="label-caps text-fg-muted">Pairs with</span>
                   <p className="text-sm whitespace-pre-line">{item.pairsWith}</p>
                 </Card>
               )}
               {item.notes && (
                 <Card className={cx('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
-                  <span className="text-xs font-medium text-fg-muted">Notes</span>
+                  <span className="label-caps text-fg-muted">Notes</span>
                   <p className="text-sm whitespace-pre-line">{item.notes}</p>
                 </Card>
               )}
@@ -398,7 +396,7 @@ export function ItemDetailPage({ itemId }: { itemId: string }) {
           title="This item doesn't exist"
           description="It may have been deleted."
           action={
-            <Link to="/" className="text-sm font-medium text-accent-ink hover:underline">
+            <Link to="/" className="label-caps underline decoration-1 underline-offset-4">
               Back to your closet
             </Link>
           }

@@ -70,6 +70,14 @@ data/                db.json + images/ (DATA_DIR; committed to git)
 - In `src/`, import app code via `@/…`. Import shared code the same way the server does (`#shared/…`).
 - ESLint enforces the boundaries: feature code can't import `@base-ui/react`, browser code can't
   import `server/`, and `shared/` can't import `node:*`, React or server libraries.
+- **Look: monochrome editorial (Zara / H&M-like), aesthetic only, no brand assets.** Black and
+  white only (red is reserved for errors and destructive actions; item colours show only in
+  swatches and photos). **Sharp corners everywhere**: the radius scale is turned off in
+  `@theme`, so never add `rounded-*`. No shadows (the shadow scale is off too): use hairline
+  borders, with `border-fg` for popups and dialogs. Type is Helvetica Neue; labels, nav,
+  buttons, tabs, chips and headings use the `label-caps` utility (11px uppercase, 0.14em
+  tracking) or the same uppercase-tracked style. Inverted elements (`bg-fg text-canvas`) are
+  primary buttons, pressed chips and toasts. Dark mode is the same system inverted.
 - Style Base UI states through data attributes with Tailwind variants (`data-[open]:`,
   `data-[checked]:`…). Design tokens are CSS variables in `@theme`. Light + dark mode follows the
   system setting; there is no toggle (it would need localStorage).

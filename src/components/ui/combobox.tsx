@@ -31,7 +31,7 @@ function keepValueOnEscape(details: ChangeDetails) {
 }
 
 const iconButtonClass =
-  'grid size-7 place-items-center rounded-lg text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg'
+  'grid size-7 place-items-center text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg'
 
 function ComboPopup({ emptyText }: { emptyText: string }) {
   return (
@@ -48,7 +48,7 @@ function ComboPopup({ emptyText }: { emptyText: string }) {
               <BaseCombobox.Item key={item.value} value={item} className={listItemClass}>
                 {item.create ? (
                   <>
-                    <Plus size={16} className="text-accent-ink" />
+                    <Plus size={15} className="text-fg" />
                     <span className="flex-1 truncate">
                       Add <span className="font-medium">“{item.create}”</span>
                     </span>
@@ -57,7 +57,7 @@ function ComboPopup({ emptyText }: { emptyText: string }) {
                   <>
                     {item.icon}
                     <span className="flex-1 truncate">{item.label}</span>
-                    <BaseCombobox.ItemIndicator className="text-accent-ink">
+                    <BaseCombobox.ItemIndicator className="text-fg">
                       <Check size={16} />
                     </BaseCombobox.ItemIndicator>
                   </>
@@ -196,7 +196,7 @@ export function MultiCombobox({
       <BaseCombobox.InputGroup
         className={cx(
           controlBaseClass,
-          'flex min-h-10 flex-wrap items-center gap-1.5 px-2 py-1.5 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15',
+          'flex min-h-10 flex-wrap items-center gap-1.5 px-2 py-1.5 focus-within:border-accent',
         )}
       >
         <BaseCombobox.Chips className="contents">
@@ -204,12 +204,12 @@ export function MultiCombobox({
             <BaseCombobox.Chip
               key={item.value}
               aria-label={item.label}
-              className="flex h-7 items-center gap-1 rounded-lg bg-surface-2 pr-1 pl-2.5 text-[13px] font-medium text-fg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="label-caps flex h-7 items-center gap-1 bg-fg pr-1 pl-2.5 text-canvas outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-fg"
             >
               {item.label}
               <BaseCombobox.ChipRemove
                 aria-label={`Remove ${item.label}`}
-                className="grid size-5 place-items-center rounded-md text-fg-subtle hover:bg-surface-3 hover:text-fg"
+                className="grid size-5 place-items-center text-canvas/70 hover:text-canvas"
               >
                 <X size={13} />
               </BaseCombobox.ChipRemove>

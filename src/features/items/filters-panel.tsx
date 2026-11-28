@@ -48,7 +48,7 @@ const statusChoices: Option<StatusChoice>[] = [
 function FilterSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2.5 border-b border-line pb-5 last:border-b-0">
-      <h3 className="text-xs font-semibold tracking-wide text-fg-subtle uppercase">{title}</h3>
+      <h3 className="label-caps text-fg">{title}</h3>
       {children}
     </section>
   )
@@ -147,10 +147,10 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
 
   return (
     <Sheet>
-      <SheetTrigger render={<Button animatedIcon={SlidersHorizontalIcon} />}>
+      <SheetTrigger render={<Button animatedIcon={SlidersHorizontalIcon} className="group" />}>
         Filters
         {count > 0 && (
-          <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] leading-5 font-semibold text-accent-fg">
+          <span className="grid min-w-5 place-items-center bg-fg px-1 text-[10px] leading-5 text-canvas group-hover:bg-canvas group-hover:text-fg">
             {count}
           </span>
         )}
@@ -304,7 +304,7 @@ export function ActiveFilterChips({
     })
 
   const chipClass =
-    'inline-flex h-7 items-center gap-1 rounded-full bg-accent-soft pr-1.5 pl-3 text-xs font-medium text-accent-ink transition-colors hover:brightness-95'
+    'label-caps inline-flex h-7 items-center gap-1.5 border border-fg pr-2 pl-3 transition-colors hover:bg-fg hover:text-canvas'
 
   return (
     <div className="mb-5 flex flex-wrap items-center gap-2">

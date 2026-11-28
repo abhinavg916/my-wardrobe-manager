@@ -5,10 +5,10 @@ import type { ComponentProps, ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import type { LucideIcon } from './icon'
 
-export const labelClass = 'text-[13px] font-medium text-fg'
+export const labelClass = 'label-caps text-fg'
 
 export const controlBaseClass =
-  'w-full rounded-xl border border-line bg-surface text-sm text-fg shadow-card outline-none transition-[border-color,box-shadow] placeholder:text-fg-subtle hover:border-line-strong focus:border-accent focus:ring-3 focus:ring-accent/15 data-invalid:border-danger data-invalid:focus:ring-danger/15 data-disabled:opacity-50'
+  'w-full border border-line-strong bg-transparent text-sm text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-fg-muted focus:border-fg data-invalid:border-danger data-disabled:opacity-50'
 
 export const controlClass = cx(controlBaseClass, 'h-10 px-3.5')
 
@@ -51,7 +51,7 @@ export function Field({
       {label && (
         <BaseField.Label className={labelClass}>
           {label}
-          {optional && <span className="ml-1.5 font-normal text-fg-subtle">Optional</span>}
+          {optional && <span className="ml-2 text-fg-subtle">Optional</span>}
         </BaseField.Label>
       )}
       {children}
@@ -62,7 +62,7 @@ export function Field({
       )}
       <BaseField.Error
         match={Boolean(error)}
-        className="flex items-center gap-1 text-xs font-medium text-danger"
+        className="flex items-center gap-1 text-xs text-danger"
       >
         <CircleAlert size={14} />
         {error}
@@ -81,8 +81,8 @@ export function Input({ icon: IconComponent, className, ...props }: InputProps) 
   return (
     <div className="relative">
       <IconComponent
-        size={18}
-        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-fg-subtle"
+        size={16}
+        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-fg-muted"
       />
       <BaseInput className={cx(controlBaseClass, 'h-10 pr-3.5 pl-10', className)} {...props} />
     </div>
@@ -105,5 +105,5 @@ export function Textarea({ className, rows = 3, ...props }: TextareaProps) {
 }
 
 export function FormGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('grid grid-cols-2 gap-4', className)}>{children}</div>
+  return <div className={cx('grid grid-cols-2 gap-x-5 gap-y-4', className)}>{children}</div>
 }

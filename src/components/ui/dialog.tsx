@@ -41,14 +41,14 @@ export function DialogContent({
         <BaseDialog.Popup
           initialFocus={initialFocus}
           className={cx(
-            'relative flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-elevated text-fg shadow-popup outline-none',
-            'transition-[scale,opacity] duration-150 ease-out-soft data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0',
+            'relative flex max-h-[85dvh] w-full flex-col overflow-hidden border border-fg bg-elevated text-fg outline-none',
+            'transition-[translate,opacity] duration-200 ease-out-soft data-starting-style:translate-y-2 data-starting-style:opacity-0 data-ending-style:translate-y-2 data-ending-style:opacity-0',
             sizes[size],
           )}
         >
-          <div className="flex items-start gap-3 px-6 pt-5 pb-3">
+          <div className="flex items-start gap-3 px-7 pt-6 pb-4">
             <div className="min-w-0 flex-1 pt-0.5">
-              <BaseDialog.Title className="text-base leading-6 font-semibold">
+              <BaseDialog.Title className="text-[13px] leading-6 font-medium tracking-[0.18em] uppercase">
                 {title}
               </BaseDialog.Title>
               {description && (
@@ -59,11 +59,11 @@ export function DialogContent({
             </div>
             <BaseDialog.Close render={<IconButton icon={X} label="Close" size="sm" />} />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 pb-7">
             {children}
           </div>
           {footer && (
-            <div className="flex items-center justify-end gap-2 border-t border-line bg-elevated px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2 border-t border-line bg-elevated px-7 py-4">
               {footer}
             </div>
           )}

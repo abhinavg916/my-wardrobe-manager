@@ -14,7 +14,7 @@ type PhotoFieldProps = {
   onUploadingChange: (uploading: boolean) => void
 }
 
-const tileClass = 'relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface-2'
+const tileClass = 'relative aspect-[2/3] overflow-hidden border border-line bg-surface-2'
 
 export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -70,15 +70,15 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
       className={cx(
-        'grid grid-cols-5 gap-2.5 rounded-2xl p-1 transition-colors',
-        dragging && 'bg-accent-soft ring-2 ring-accent',
+        'grid grid-cols-5 gap-2.5 p-1 transition-colors',
+        dragging && 'bg-surface-2 outline-1 outline-offset-2 outline-fg',
       )}
     >
       {value.map((id, index) => (
         <div key={id} className={cx(tileClass, 'group')}>
           <img src={thumbnailUrl(id)} alt="" className="size-full object-cover" />
           {index === 0 && (
-            <span className="absolute bottom-1.5 left-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
+            <span className="absolute bottom-0 left-0 bg-black px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-white uppercase">
               Cover
             </span>
           )}
@@ -89,7 +89,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
                 title="Make cover"
                 aria-label="Make cover photo"
                 onClick={() => makeCover(id)}
-                className="grid size-6 place-items-center rounded-md bg-white/90 text-black hover:bg-white"
+                className="grid size-6 place-items-center bg-white/90 text-black hover:bg-white"
               >
                 <Star size={13} />
               </button>
@@ -99,7 +99,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
               title="Remove"
               aria-label="Remove photo"
               onClick={() => removePhoto(id)}
-              className="grid size-6 place-items-center rounded-md bg-white/90 text-black hover:bg-white"
+              className="grid size-6 place-items-center bg-white/90 text-black hover:bg-white"
             >
               <X size={13} />
             </button>
@@ -117,7 +117,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
         onClick={() => inputRef.current?.click()}
         className={cx(
           tileClass,
-          'flex flex-col items-center justify-center gap-1.5 border-dashed border-line-strong bg-surface text-xs font-medium text-fg-muted transition-colors hover:border-accent hover:text-accent-ink',
+          'flex flex-col items-center justify-center gap-1.5 border-dashed border-line-strong label-caps text-fg-muted transition-colors hover:border-fg hover:text-fg',
         )}
       >
         <ImagePlus size={20} />

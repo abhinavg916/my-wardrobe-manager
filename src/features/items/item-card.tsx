@@ -40,34 +40,33 @@ export function ItemCard({ item, data, actions, onEdit }: ItemCardProps) {
   return (
     <article className="group relative">
       <div className="relative">
-        <ItemVisual
-          item={item}
-          className="aspect-[4/5] rounded-2xl border border-line transition-[box-shadow,border-color] duration-200 group-hover:border-line-strong group-hover:shadow-popup"
-        />
+        <ItemVisual item={item} swapOnHover className="aspect-[2/3]" />
         {showStatus && (
-          <Badge tone={statusTones[item.status]} className="absolute top-2.5 left-2.5 shadow-card">
+          <Badge tone={statusTones[item.status]} className="absolute top-3 left-3">
             {statusLabels[item.status]}
           </Badge>
         )}
       </div>
-      <div className="mt-2.5 px-0.5">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="truncate text-sm font-medium">{item.name}</h3>
+      <div className="mt-3 flex flex-col gap-1">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="truncate text-[11px] leading-4 tracking-[0.08em] uppercase">
+            {item.name}
+          </h3>
           <ColorDots colors={item.colors} />
         </div>
-        <p className="mt-0.5 truncate text-xs text-fg-muted">
+        <p className="truncate text-[11px] leading-4 text-fg-muted">
           {[brand, category].filter(Boolean).join(' · ')}
         </p>
-        <p className="mt-1 truncate text-xs text-fg-subtle">{wearLine(item, data)}</p>
+        <p className="truncate text-[11px] leading-4">{wearLine(item, data)}</p>
       </div>
       <Link
         to="/items/$itemId"
         params={{ itemId: item.id }}
         aria-label={item.name}
-        className="absolute inset-0 rounded-2xl outline-offset-4"
+        className="absolute inset-0 outline-offset-4"
       />
       <div className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
-        <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} />
+        <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} variant="soft" />
       </div>
     </article>
   )

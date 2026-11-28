@@ -2,7 +2,6 @@ import { Toast } from '@base-ui/react/toast'
 import { CircleAlert, CircleCheck, Sparkles, Trash2, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cx } from '@/lib/cx'
-import { buttonClasses } from './button'
 import type { LucideIcon } from './icon'
 
 type ToastTone = 'success' | 'error' | 'info' | 'undo'
@@ -68,10 +67,10 @@ export const toast = {
 }
 
 const toneIcons: Record<ToastTone, { icon: LucideIcon; className: string }> = {
-  success: { icon: CircleCheck, className: 'bg-success-soft text-success' },
-  error: { icon: CircleAlert, className: 'bg-danger-soft text-danger' },
-  info: { icon: Sparkles, className: 'bg-accent-soft text-accent-ink' },
-  undo: { icon: Trash2, className: 'bg-surface-2 text-fg-muted' },
+  success: { icon: CircleCheck, className: 'text-canvas' },
+  error: { icon: CircleAlert, className: 'text-danger' },
+  info: { icon: Sparkles, className: 'text-canvas' },
+  undo: { icon: Trash2, className: 'text-canvas/70' },
 }
 
 const isTone = (value: string | undefined): value is ToastTone =>
@@ -86,22 +85,20 @@ function ToastList() {
       <Toast.Root
         key={item.id}
         toast={item}
-        className="absolute right-0 bottom-0 left-auto z-[calc(1000-var(--toast-index))] mr-0 h-[var(--height)] w-full origin-bottom transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] rounded-2xl border border-line bg-elevated text-fg shadow-popup [transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.5s,height_0.15s] select-none [--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[''] data-ending-style:opacity-0 data-expanded:h-[var(--toast-height)] data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)))] data-limited:opacity-0 data-starting-style:transform-[translateY(150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateY(150%)] data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-expanded:data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-expanded:data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]"
+        className="absolute right-0 bottom-0 left-auto z-[calc(1000-var(--toast-index))] mr-0 h-[var(--height)] w-full origin-bottom transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] bg-fg text-canvas [transition:transform_0.5s_cubic-bezier(0.22,1,0.36,1),opacity_0.5s,height_0.15s] select-none [--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-[''] data-ending-style:opacity-0 data-expanded:h-[var(--toast-height)] data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)))] data-limited:opacity-0 data-starting-style:transform-[translateY(150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateY(150%)] data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-expanded:data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))] data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))] data-expanded:data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]"
       >
-        <Toast.Content className="flex items-center gap-3 overflow-hidden p-3 transition-opacity duration-250 ease-out-soft data-behind:opacity-0 data-expanded:opacity-100">
-          <span
-            className={cx('grid size-8 shrink-0 place-items-center rounded-full', tone.className)}
-          >
+        <Toast.Content className="flex items-center gap-3 overflow-hidden py-3.5 pr-3 pl-4 transition-opacity duration-250 ease-out-soft data-behind:opacity-0 data-expanded:opacity-100">
+          <span className={cx('grid shrink-0 place-items-center', tone.className)}>
             <ToneIcon size={17} />
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <Toast.Title className="text-sm font-semibold" />
-            <Toast.Description className="text-[13px] text-fg-muted" />
+            <Toast.Title className="text-xs font-medium tracking-[0.1em] uppercase" />
+            <Toast.Description className="text-[13px] text-canvas/70" />
           </div>
-          <Toast.Action className={buttonClasses('soft', 'sm')} />
+          <Toast.Action className="label-caps h-8 shrink-0 px-2 text-canvas underline decoration-1 underline-offset-4 hover:opacity-75" />
           <Toast.Close
             aria-label="Dismiss"
-            className="grid size-7 shrink-0 place-items-center rounded-lg text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg"
+            className="grid size-7 shrink-0 place-items-center text-canvas/60 transition-colors hover:text-canvas"
           >
             <X size={16} />
           </Toast.Close>

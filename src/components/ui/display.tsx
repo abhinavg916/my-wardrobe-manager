@@ -7,11 +7,11 @@ export type Tone = 'neutral' | 'accent' | 'success' | 'info' | 'warning' | 'dang
 
 const badgeTones: Record<Tone, string> = {
   neutral: 'bg-surface-2 text-fg-muted',
-  accent: 'bg-accent-soft text-accent-ink',
-  success: 'bg-success-soft text-success',
-  info: 'bg-info-soft text-info',
-  warning: 'bg-warning-soft text-warning',
-  danger: 'bg-danger-soft text-danger',
+  accent: 'bg-fg text-canvas',
+  success: 'text-fg ring-1 ring-fg ring-inset',
+  info: 'bg-surface-3 text-fg',
+  warning: 'text-fg-muted outline-1 -outline-offset-1 outline-fg-muted outline-dashed',
+  danger: 'text-danger ring-1 ring-danger ring-inset',
 }
 
 type BadgeProps = {
@@ -25,12 +25,12 @@ export function Badge({ tone = 'neutral', icon: IconComponent, children, classNa
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] leading-4 font-medium tracking-[0.12em] whitespace-nowrap uppercase',
         badgeTones[tone],
         className,
       )}
     >
-      {IconComponent && <IconComponent size={13} />}
+      {IconComponent && <IconComponent size={11} />}
       {children}
     </span>
   )
@@ -40,21 +40,12 @@ type CardProps = HTMLAttributes<HTMLDivElement> & { padded?: boolean }
 
 export function Card({ padded = true, className, ...props }: CardProps) {
   return (
-    <div
-      className={cx(
-        'rounded-2xl border border-line bg-surface shadow-card',
-        padded && 'p-5',
-        className,
-      )}
-      {...props}
-    />
+    <div className={cx('border border-line bg-surface', padded && 'p-5', className)} {...props} />
   )
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={cx('animate-pulse rounded-lg bg-surface-2', className)} />
-  )
+  return <div aria-hidden="true" className={cx('animate-pulse bg-surface-2', className)} />
 }
 
 export function Spinner({ size = 18, className }: { size?: number; className?: string }) {
@@ -71,7 +62,7 @@ export function Spinner({ size = 18, className }: { size?: number; className?: s
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="text-sm font-semibold text-fg-muted">{children}</h2>
+      <h2 className="label-caps text-fg-muted">{children}</h2>
       {action}
     </div>
   )

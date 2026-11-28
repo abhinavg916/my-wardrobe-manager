@@ -1,5 +1,4 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { Shirt } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useIconHover } from '@/components/ui/icon'
 import type { Destination, NavLocation } from './navigation'
@@ -15,9 +14,9 @@ function NavLink({ destination, location }: { destination: Destination; location
       data-current={isActive(location) || undefined}
       onMouseEnter={start}
       onMouseLeave={stop}
-      className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg data-current:bg-accent-soft data-current:text-accent-ink"
+      className="label-caps flex items-center gap-3 px-3 py-2.5 text-fg-subtle transition-colors hover:text-fg data-current:text-fg data-current:underline data-current:decoration-1 data-current:underline-offset-[6px]"
     >
-      <AnimatedIcon ref={iconRef} size={18} className="flex" />
+      <AnimatedIcon ref={iconRef} size={16} className="flex" />
       {label}
     </Link>
   )
@@ -25,11 +24,8 @@ function NavLink({ destination, location }: { destination: Destination; location
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
-      <span className="grid size-8 place-items-center rounded-xl bg-accent text-accent-fg shadow-card">
-        <Shirt size={17} strokeWidth={2} />
-      </span>
-      <span className="text-[15px] font-semibold tracking-tight">Closetmate</span>
+    <Link to="/" className="px-3 py-2 text-[17px] font-semibold tracking-[0.34em] uppercase">
+      Closetmate
     </Link>
   )
 }
@@ -48,11 +44,11 @@ function Sidebar() {
       ))
 
   return (
-    <aside className="sticky top-0 flex h-dvh flex-col gap-6 border-r border-line bg-surface px-3 py-4">
+    <aside className="sticky top-0 flex h-dvh flex-col gap-10 border-r border-line bg-canvas px-4 py-6">
       <Brand />
       <nav className="flex flex-1 flex-col justify-between" aria-label="Main">
-        <div className="flex flex-col gap-0.5">{section('primary')}</div>
-        <div className="flex flex-col gap-0.5">{section('secondary')}</div>
+        <div className="flex flex-col gap-1">{section('primary')}</div>
+        <div className="flex flex-col gap-1">{section('secondary')}</div>
       </nav>
     </aside>
   )

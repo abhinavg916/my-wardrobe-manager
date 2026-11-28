@@ -7,7 +7,7 @@ export const Menu = BaseMenu.Root
 export const MenuTrigger = BaseMenu.Trigger
 
 export const popupSurfaceClass =
-  'origin-(--transform-origin) rounded-xl border border-line bg-elevated text-fg shadow-popup outline-none transition-[scale,opacity] duration-100 ease-out data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0'
+  'origin-(--transform-origin) border border-fg bg-elevated text-fg outline-none transition-opacity duration-100 ease-out data-starting-style:opacity-0 data-ending-style:opacity-0'
 
 type MenuContentProps = {
   children: ReactNode
@@ -19,7 +19,7 @@ export function MenuContent({ children, align = 'end', side = 'bottom' }: MenuCo
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner sideOffset={6} align={align} side={side} className="outline-none">
-        <BaseMenu.Popup className={cx(popupSurfaceClass, 'min-w-48 p-1')}>
+        <BaseMenu.Popup className={cx(popupSurfaceClass, 'min-w-52 py-1.5')}>
           {children}
         </BaseMenu.Popup>
       </BaseMenu.Positioner>
@@ -41,13 +41,13 @@ export function MenuItem({
   return (
     <BaseMenu.Item
       className={cx(
-        'flex cursor-default items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-2',
+        'label-caps flex cursor-default items-center gap-3 px-4 py-2.5 outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2',
         tone === 'danger' ? 'text-danger' : 'text-fg',
       )}
       {...props}
     >
       {IconComponent && (
-        <IconComponent size={18} className={tone === 'danger' ? undefined : 'text-fg-muted'} />
+        <IconComponent size={15} className={tone === 'danger' ? undefined : 'text-fg-muted'} />
       )}
       {children}
     </BaseMenu.Item>
@@ -55,5 +55,5 @@ export function MenuItem({
 }
 
 export function MenuSeparator() {
-  return <BaseMenu.Separator className="mx-1 my-1 h-px bg-line" />
+  return <BaseMenu.Separator className="my-1.5 h-px bg-line" />
 }

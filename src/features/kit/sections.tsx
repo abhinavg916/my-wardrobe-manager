@@ -36,7 +36,7 @@ import { FormDemo } from './form-demo'
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="text-sm font-semibold text-fg-muted">{title}</h2>
+      <h2 className="label-caps text-fg-muted">{title}</h2>
       {children}
     </Card>
   )
@@ -127,15 +127,11 @@ export function BadgesSection() {
       <Row>
         <Spinner />
         <Skeleton className="h-10 w-32" />
-        <Skeleton className="size-10 rounded-full" />
+        <Skeleton className="size-10" />
       </Row>
       <div className="grid grid-cols-14 gap-2">
         {tokenSwatches.map((swatch) => (
-          <div
-            key={swatch}
-            title={swatch}
-            className={`h-8 rounded-lg border border-line ${swatch}`}
-          />
+          <div key={swatch} title={swatch} className={`h-8 border border-line ${swatch}`} />
         ))}
       </div>
     </Section>

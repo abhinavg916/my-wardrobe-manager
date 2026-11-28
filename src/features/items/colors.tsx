@@ -46,7 +46,7 @@ export function Swatch({ color, size = 14, className, title }: SwatchProps) {
   return (
     <span
       title={title}
-      className={cx('inline-block shrink-0 rounded-full ring-1 ring-fg/15 ring-inset', className)}
+      className={cx('inline-block shrink-0 ring-1 ring-fg/15 ring-inset', className)}
       style={{ width: size, height: size, background: swatchBackground(color) }}
     />
   )
@@ -56,18 +56,17 @@ export function ColorDots({ colors, max = 4 }: { colors: readonly Color[]; max?:
   if (colors.length === 0) return null
   const shown = colors.slice(0, max)
   return (
-    <span className="flex items-center -space-x-1">
+    <span className="flex shrink-0 items-center gap-1 pt-0.5">
       {shown.map((color, index) => (
         <Swatch
           key={`${color.family}-${index}`}
           color={color}
-          size={14}
+          size={10}
           title={colorLabel(color)}
-          className="ring-2 ring-surface"
         />
       ))}
       {colors.length > max && (
-        <span className="pl-2 text-[11px] text-fg-subtle">+{colors.length - max}</span>
+        <span className="text-[10px] text-fg-subtle">+{colors.length - max}</span>
       )}
     </span>
   )

@@ -29,8 +29,8 @@ function FamilyGrid({
             aria-pressed={selected === family}
             onClick={() => onPick(family)}
             className={cx(
-              'grid size-7 place-items-center rounded-full transition-transform hover:scale-110',
-              selected === family && 'ring-2 ring-accent ring-offset-2 ring-offset-elevated',
+              'grid size-7 place-items-center transition-transform hover:scale-110',
+              selected === family && 'outline-1 outline-offset-2 outline-fg',
             )}
           >
             <Swatch color={{ family }} size={24} />
@@ -62,7 +62,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
             render={
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface pr-3.5 pl-1.5 text-[13px] font-medium shadow-card transition-colors hover:border-line-strong data-popup-open:border-accent"
+                className="inline-flex h-9 items-center gap-2 border border-line bg-surface pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-line-strong data-popup-open:border-accent"
               />
             }
           >
@@ -86,10 +86,10 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
                   />
                 </label>
                 <label
-                  className="relative grid size-10 cursor-pointer place-items-center overflow-hidden rounded-xl border border-line shadow-card"
+                  className="relative grid size-10 cursor-pointer place-items-center overflow-hidden border border-line"
                   title="Exact shade"
                 >
-                  <Swatch color={color} size={40} className="rounded-none ring-0" />
+                  <Swatch color={color} size={40} className="ring-0" />
                   <input
                     type="color"
                     aria-label="Exact shade"
