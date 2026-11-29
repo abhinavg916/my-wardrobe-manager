@@ -1289,7 +1289,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "34",
+      "size": "32",
       "occasionIds": [
         "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d"
       ],
@@ -1310,7 +1310,7 @@
       ],
       "id": "399d60f9-416a-4731-b2f4-65ae5e8630b2",
       "createdAt": "2026-11-28T07:38:02.391Z",
-      "updatedAt": "2026-11-28T09:01:02.622Z"
+      "updatedAt": "2026-11-29T08:41:03.079Z"
     },
     {
       "name": "Light-wash jeans",
@@ -1332,7 +1332,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "34/32",
+      "size": "32/32",
       "occasionIds": [
         "a6605cc4-7219-44cd-aa7e-f0747b40516a",
         "eb870eec-656a-4840-82a2-fb044795c833",
@@ -1351,7 +1351,7 @@
       "imageIds": [],
       "id": "0fa11b47-180b-4310-8ffd-a564978c28a3",
       "createdAt": "2026-11-28T07:38:02.396Z",
-      "updatedAt": "2026-11-28T07:38:02.396Z"
+      "updatedAt": "2026-11-29T08:41:03.090Z"
     },
     {
       "name": "Mid-blue jeans",
@@ -1373,7 +1373,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "EU 44 (UK 34)",
+      "size": "EU 42 (UK 32)",
       "occasionIds": [
         "a6605cc4-7219-44cd-aa7e-f0747b40516a",
         "7a4b1d97-e647-4e44-82c3-387497283ef9"
@@ -1393,7 +1393,7 @@
       "imageIds": [],
       "id": "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
       "createdAt": "2026-11-28T07:38:02.404Z",
-      "updatedAt": "2026-11-28T07:38:02.404Z"
+      "updatedAt": "2026-11-29T08:41:03.094Z"
     },
     {
       "name": "Grey jeans",
@@ -1415,7 +1415,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "EU 44 (UK 34)",
+      "size": "EU 42 (UK 32)",
       "occasionIds": [
         "3423bc08-0e92-4122-a814-3b658fccf64f",
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
@@ -1435,7 +1435,7 @@
       "imageIds": [],
       "id": "51ddc8be-2fb4-474b-933b-4e5aa4131458",
       "createdAt": "2026-11-28T07:38:02.417Z",
-      "updatedAt": "2026-11-28T07:38:02.417Z"
+      "updatedAt": "2026-11-29T08:41:03.098Z"
     },
     {
       "name": "Black jeans",
@@ -1457,7 +1457,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "34/32",
+      "size": "32/32",
       "occasionIds": [
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
       ],
@@ -1474,7 +1474,7 @@
       "imageIds": [],
       "id": "03af1004-e716-4715-878e-ab428363ec56",
       "createdAt": "2026-11-28T07:38:02.420Z",
-      "updatedAt": "2026-11-28T07:38:02.420Z"
+      "updatedAt": "2026-11-29T08:41:03.101Z"
     },
     {
       "name": "Anthracite chinos",
@@ -1495,7 +1495,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "EU 44",
+      "size": "EU 42",
       "occasionIds": [
         "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
         "7a4b1d97-e647-4e44-82c3-387497283ef9"
@@ -1521,7 +1521,7 @@
       ],
       "id": "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
       "createdAt": "2026-11-28T07:38:02.423Z",
-      "updatedAt": "2026-11-28T09:01:08.978Z"
+      "updatedAt": "2026-11-29T08:41:03.115Z"
     },
     {
       "name": "Beige chinos",
@@ -1542,7 +1542,7 @@
         "cotton"
       ],
       "fit": "straight",
-      "size": "EU 44",
+      "size": "EU 42",
       "occasionIds": [
         "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
         "eb870eec-656a-4840-82a2-fb044795c833",
@@ -1564,7 +1564,7 @@
       "imageIds": [],
       "id": "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
       "createdAt": "2026-11-28T07:38:02.425Z",
-      "updatedAt": "2026-11-28T07:38:02.425Z"
+      "updatedAt": "2026-11-29T08:41:03.119Z"
     },
     {
       "name": "Brown chinos",
@@ -1585,7 +1585,7 @@
         "cotton"
       ],
       "fit": "relaxed",
-      "size": "EU 44 (UK 34)",
+      "size": "EU 42 (UK 32)",
       "occasionIds": [
         "208cabc5-ae2a-448d-b99e-37ea3f926695",
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
@@ -1609,7 +1609,7 @@
       ],
       "id": "ea7a1809-dad1-4651-aa84-113377b82bc7",
       "createdAt": "2026-11-28T07:38:02.427Z",
-      "updatedAt": "2026-11-28T09:01:10.542Z"
+      "updatedAt": "2026-11-29T08:41:03.122Z"
     },
     {
       "name": "Ecru linen trousers",
@@ -1629,7 +1629,7 @@
         "linen"
       ],
       "fit": "relaxed",
-      "size": "EU 44",
+      "size": "EU 42",
       "occasionIds": [
         "eb870eec-656a-4840-82a2-fb044795c833",
         "7a4b1d97-e647-4e44-82c3-387497283ef9"
@@ -1647,7 +1647,7 @@
       "imageIds": [],
       "id": "538c94c6-0fe7-441c-9eed-544087fca302",
       "createdAt": "2026-11-28T07:38:02.429Z",
-      "updatedAt": "2026-11-28T07:38:02.429Z"
+      "updatedAt": "2026-11-29T08:41:03.125Z"
     },
     {
       "name": "Dark navy linen trousers",
@@ -1667,7 +1667,7 @@
         "linen"
       ],
       "fit": "relaxed",
-      "size": "EU 44",
+      "size": "EU 42",
       "occasionIds": [
         "7a4b1d97-e647-4e44-82c3-387497283ef9",
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
@@ -1685,7 +1685,7 @@
       "imageIds": [],
       "id": "bfe33450-793b-4f9f-8fae-d563fbec5b9f",
       "createdAt": "2026-11-28T07:38:02.431Z",
-      "updatedAt": "2026-11-28T07:38:02.431Z"
+      "updatedAt": "2026-11-29T08:41:03.128Z"
     },
     {
       "name": "Linen Bermuda shorts",
@@ -1705,7 +1705,7 @@
         "linen"
       ],
       "fit": "relaxed",
-      "size": "EU 44",
+      "size": "EU 42",
       "occasionIds": [
         "eb870eec-656a-4840-82a2-fb044795c833"
       ],
@@ -1722,7 +1722,7 @@
       "imageIds": [],
       "id": "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
       "createdAt": "2026-11-28T07:38:02.433Z",
-      "updatedAt": "2026-11-28T07:38:02.433Z"
+      "updatedAt": "2026-11-29T08:41:03.131Z"
     },
     {
       "name": "Chocolate leather jacket",
@@ -3077,6 +3077,327 @@
       "id": "7fe9d138-fdc0-4ad8-9d83-a13d0db51282",
       "createdAt": "2026-11-28T09:27:58.748Z",
       "updatedAt": "2026-11-28T09:27:58.748Z"
+    },
+    {
+      "name": "White jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "8062/430/250",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p08062430.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f6f4ef"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
+      "attributes": {},
+      "imageIds": [
+        "e6dbce90-5da6-448e-bd23-7388aa8d002f",
+        "6cd6fb01-a0e8-4c6c-b2cf-484ea484236b",
+        "02641a95-9d41-4bc7-8488-cc3693c7311f"
+      ],
+      "id": "5a17b535-5e33-4304-97f1-28517292fcf4",
+      "createdAt": "2026-11-29T07:45:11.160Z",
+      "updatedAt": "2026-11-29T08:39:18.004Z"
+    },
+    {
+      "name": "White linen trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Trousers",
+      "articleNo": "9621/910",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#ecebe4"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "active",
+      "notes": "100% linen. Zara India no longer lists 9621/910, so the price and photos come from its current white 100% linen relaxed trousers (5070/902).",
+      "attributes": {
+        "Photo note": "Stand-in photos of Zara’s white 100% linen relaxed trousers (5070/902)."
+      },
+      "imageIds": [
+        "5c2636af-4668-4ecf-baa5-9b1554ba4a12",
+        "a8aa6a19-d803-4717-a4b3-362eccfbe846",
+        "4fbe0beb-6044-4029-bb22-0ab36f0ccab6"
+      ],
+      "id": "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+      "createdAt": "2026-11-29T07:45:12.641Z",
+      "updatedAt": "2026-11-29T08:41:15.343Z"
+    },
+    {
+      "name": "Grey faded jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "0774/360/802",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p00774360.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey",
+          "hex": "#7d7874"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
+      "attributes": {},
+      "imageIds": [
+        "ddbfac83-9ae3-4b24-af77-05dcbf86704b",
+        "d3db8a0c-2d4d-463d-b4c2-248c7484abd2",
+        "ac13e00a-1b0f-4ada-bdfa-08ee38b4e298"
+      ],
+      "id": "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+      "createdAt": "2026-11-29T07:45:14.265Z",
+      "updatedAt": "2026-11-29T08:39:18.151Z"
+    },
+    {
+      "name": "Acid-wash grey jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Acid Wash Straight-Leg Jeans",
+      "articleNo": "4365/335/809",
+      "link": "https://www.zara.com/in/en/acid-wash-straight-leg-jeans-p04365335.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Mid-grey",
+          "hex": "#a2a29c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "acid wash"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, acid wash, button fly.",
+      "attributes": {},
+      "imageIds": [
+        "98741d98-15b6-46c8-8c8e-de0c0b9c4772",
+        "d92505dd-8bc1-419f-8266-4eab66e033a2",
+        "99ceee1b-1c66-4a6b-8667-d844e311da6e"
+      ],
+      "id": "c4f22836-4689-4c5b-9dcd-b8ff5806d197",
+      "createdAt": "2026-11-29T07:45:15.800Z",
+      "updatedAt": "2026-11-29T08:39:18.186Z"
+    },
+    {
+      "name": "Black ripped jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Ripped Straight-Leg Jeans",
+      "articleNo": "8062/313/800",
+      "link": "https://www.zara.com/in/en/ripped-straight-leg-jeans-p08062313.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1f1f20"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "ripped"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, washed, with rips on the legs.",
+      "attributes": {},
+      "imageIds": [
+        "59140c59-af36-4d1c-a767-a687de8e8720",
+        "6cad88b1-31d5-4157-a3f3-fe0e750889d9",
+        "1c20528b-bb67-4739-9697-13cc6900c5ef"
+      ],
+      "id": "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+      "createdAt": "2026-11-29T07:45:17.384Z",
+      "updatedAt": "2026-11-29T08:39:18.230Z"
+    },
+    {
+      "name": "Sky-blue striped linen shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Striped Cotton/Linen Regular Fit Shirt",
+      "articleNo": "1063/411/058",
+      "link": "https://www.zara.com/in/en/regular-fit-linen-cotton-shirt-p01063411.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f6f8"
+        },
+        {
+          "family": "blue",
+          "name": "Sky blue",
+          "hex": "#a8c5e8"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [
+        "linen",
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "button-down collar"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "active",
+      "notes": "59% linen, 41% cotton. Button-down collar, chest pocket, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "fa511ad3-8876-40c5-a650-31348f34ace4",
+        "c4c151a7-9d83-46a0-b206-c3a48e6c7123",
+        "cab9eb96-c4cb-49dc-87fd-a3e42e520844"
+      ],
+      "id": "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
+      "createdAt": "2026-11-29T07:45:19.021Z",
+      "updatedAt": "2026-11-29T08:39:18.320Z"
+    },
+    {
+      "name": "Black leather-effect overshirt",
+      "categoryId": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Leather Effect Overshirt",
+      "articleNo": "0155/751/800",
+      "link": "https://www.zara.com/in/en/regular-fit-leather-effect-overshirt-p00155751.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "faux leather"
+      ],
+      "fit": "regular",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 6550,
+      "quantity": 1,
+      "status": "active",
+      "notes": "Polyurethane-coated polyester with a polyester lining. Front zip, snap cuffs, welt hip pockets. Same Zara piece as the chocolate one on the wishlist.",
+      "attributes": {},
+      "imageIds": [
+        "2d36f40a-8d17-4736-b3a1-61728ee78cf2",
+        "96a34876-1044-4d77-a1e8-71ba8bbcd474",
+        "cf98d149-5414-4b37-828a-7b40367d11eb"
+      ],
+      "id": "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+      "createdAt": "2026-11-29T07:45:20.542Z",
+      "updatedAt": "2026-11-29T08:39:18.269Z"
     }
   ],
   "outfits": [
