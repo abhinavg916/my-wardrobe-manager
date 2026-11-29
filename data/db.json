@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "categories": [
     {
       "name": "T-shirts",
@@ -313,16 +313,25 @@
       "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb"
     },
     {
+      "id": "70397341-7dbc-4796-b046-546717f2ef06",
       "name": "H&M",
-      "knownFor": [],
-      "website": "https://www2.hm.com/en_in/",
-      "id": "70397341-7dbc-4796-b046-546717f2ef06"
+      "knownFor": [
+        {
+          "segment": "Travel"
+        }
+      ],
+      "website": "https://www2.hm.com/en_in/"
     },
     {
+      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "name": "Zara",
-      "knownFor": [],
-      "website": "https://www.zara.com/in/en/",
-      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba"
+      "knownFor": [
+        {
+          "segment": "Partywear",
+          "specialty": "Night"
+        }
+      ],
+      "website": "https://www.zara.com/in/en/"
     },
     {
       "name": "Massimo Dutti",
@@ -337,15 +346,38 @@
       "id": "d0c03045-81c0-46c9-b3ad-a62c73e78c53"
     },
     {
+      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039",
       "name": "Snitch",
-      "knownFor": [],
-      "website": "https://www.snitch.com/",
-      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039"
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Officewear",
+          "specialty": "Formal"
+        },
+        {
+          "segment": "Outdoor",
+          "specialty": "Informal"
+        },
+        {
+          "segment": "Partywear",
+          "specialty": "Night"
+        },
+        {
+          "segment": "Travel"
+        }
+      ],
+      "website": "https://www.snitch.com/"
     },
     {
+      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
       "name": "HRX",
-      "knownFor": [],
-      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2"
+      "knownFor": [
+        {
+          "segment": "Sportswear"
+        }
+      ]
     },
     {
       "name": "Asian",
@@ -353,9 +385,13 @@
       "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d"
     },
     {
+      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae",
       "name": "Cult",
-      "knownFor": [],
-      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae"
+      "knownFor": [
+        {
+          "segment": "Sportswear"
+        }
+      ]
     },
     {
       "name": "RXN",
@@ -373,24 +409,54 @@
       "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb"
     },
     {
+      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "name": "PUMA",
-      "knownFor": [],
-      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9"
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Outdoor",
+          "specialty": "Informal"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
     },
     {
+      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
       "name": "Adidas",
-      "knownFor": [],
-      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4"
+      "knownFor": [
+        {
+          "segment": "Footwear",
+          "specialty": "Running"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
     },
     {
+      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
       "name": "Nike",
-      "knownFor": [],
-      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59"
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
     },
     {
-      "name": "Redtape",
-      "knownFor": [],
-      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2"
+      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
+      "name": "RedTape",
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        }
+      ]
     }
   ],
   "items": [
@@ -1261,13 +1327,13 @@
       "price": 3950,
       "quantity": 1,
       "status": "wishlist",
-      "pairsWith": "All bottoms; tonal with the ecru linen trousers",
+      "pairsWith": "All bottoms, including the white linen trousers",
       "notes": "100% linen. India product page not found; the link opens Zara India's shirts listing.",
       "attributes": {},
       "imageIds": [],
       "id": "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
       "createdAt": "2026-11-28T07:38:02.382Z",
-      "updatedAt": "2026-11-28T07:38:02.382Z"
+      "updatedAt": "2026-11-29T08:49:37.796Z"
     },
     {
       "name": "Selvedge jeans",
@@ -1394,87 +1460,6 @@
       "id": "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
       "createdAt": "2026-11-28T07:38:02.404Z",
       "updatedAt": "2026-11-29T08:41:03.094Z"
-    },
-    {
-      "name": "Grey jeans",
-      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
-      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "Straight-Leg Jeans",
-      "articleNo": "0840/451/802",
-      "link": "https://www.zara.com/in/en/straight-leg-jeans-p00840451.html",
-      "colors": [
-        {
-          "family": "grey",
-          "name": "Grey",
-          "hex": "#7a7d80"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "denim",
-        "cotton"
-      ],
-      "fit": "straight",
-      "size": "EU 42 (UK 32)",
-      "occasionIds": [
-        "3423bc08-0e92-4122-a814-3b658fccf64f",
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [
-        "slightly loose"
-      ],
-      "price": 2950,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops (tonal with grey tee and grey zip polo), all jackets, all shoes",
-      "notes": "Rigid 100% cotton. This page showed ₹4,350 MRP; the current listing shows ₹2,950. Check before buying.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "51ddc8be-2fb4-474b-933b-4e5aa4131458",
-      "createdAt": "2026-11-28T07:38:02.417Z",
-      "updatedAt": "2026-11-29T08:41:03.098Z"
-    },
-    {
-      "name": "Black jeans",
-      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
-      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
-      "productName": "Original Straight Jeans",
-      "articleNo": "1314217 (pick Denim black)",
-      "link": "https://www2.hm.com/en_in/productpage.1314217012.html",
-      "colors": [
-        {
-          "family": "black",
-          "name": "Black (Denim black)",
-          "hex": "#1c1c1c"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "denim",
-        "cotton"
-      ],
-      "fit": "straight",
-      "size": "32/32",
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [],
-      "price": 2699,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops and jackets; best with trainers",
-      "notes": "Same model as the light-wash pair. The only black piece; brown boots and loafers are its weaker match.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "03af1004-e716-4715-878e-ab428363ec56",
-      "createdAt": "2026-11-28T07:38:02.420Z",
-      "updatedAt": "2026-11-29T08:41:03.101Z"
     },
     {
       "name": "Anthracite chinos",
@@ -1612,44 +1597,6 @@
       "updatedAt": "2026-11-29T08:41:03.122Z"
     },
     {
-      "name": "Ecru linen trousers",
-      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
-      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "100% Linen Relaxed Fit Trousers",
-      "link": "https://www.zara.com/in/en/man-linen-l708.html",
-      "colors": [
-        {
-          "family": "cream",
-          "name": "Ecru",
-          "hex": "#ede6d6"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "linen"
-      ],
-      "fit": "relaxed",
-      "size": "EU 42",
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833",
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "weather": [
-        "hot"
-      ],
-      "tags": [],
-      "price": 4350,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops; trainers and loafers",
-      "notes": "100% linen. The link opens Zara India's linen collection.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "538c94c6-0fe7-441c-9eed-544087fca302",
-      "createdAt": "2026-11-28T07:38:02.429Z",
-      "updatedAt": "2026-11-29T08:41:03.125Z"
-    },
-    {
       "name": "Dark navy linen trousers",
       "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
@@ -1723,50 +1670,6 @@
       "id": "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
       "createdAt": "2026-11-28T07:38:02.433Z",
       "updatedAt": "2026-11-29T08:41:03.131Z"
-    },
-    {
-      "name": "Chocolate leather jacket",
-      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
-      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "Regular Fit Leather Effect Jacket",
-      "articleNo": "0155/751/717",
-      "link": "https://www.zara.com/in/en/regular-fit-leather-effect-jacket-p00155751.html",
-      "colors": [
-        {
-          "family": "brown",
-          "name": "Chocolate",
-          "hex": "#4e3527"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "faux leather"
-      ],
-      "fit": "regular",
-      "size": "L",
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9",
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "weather": [
-        "mild",
-        "cold"
-      ],
-      "tags": [],
-      "price": 6550,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All 11 tops",
-      "notes": "Faux leather. Replaces black.",
-      "attributes": {},
-      "imageIds": [
-        "e5944331-af4b-4d0d-a379-c99cb6a0967e",
-        "2b4bda8e-b3e1-454e-868c-75a7f771c88c",
-        "d3bcbe16-cfee-4a94-8339-b4e3a2498d1a"
-      ],
-      "id": "93669089-1d5e-4a80-a22f-7d83fdc97829",
-      "createdAt": "2026-11-28T07:38:02.435Z",
-      "updatedAt": "2026-11-28T09:01:12.112Z"
     },
     {
       "name": "Camel suede jacket",
@@ -2350,6 +2253,9 @@
       "name": "White Sparx sneakers",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb",
+      "productName": "SM-439",
+      "articleNo": "SM 439",
+      "link": "https://www.amazon.in/dp/B07Y4Y3DGB",
       "colors": [
         {
           "family": "white",
@@ -2357,7 +2263,9 @@
           "hex": "#f5f5f2"
         }
       ],
-      "materials": [],
+      "materials": [
+        "synthetic"
+      ],
       "occasionIds": [
         "a6605cc4-7219-44cd-aa7e-f0747b40516a"
       ],
@@ -2366,17 +2274,22 @@
       "quantity": 1,
       "status": "active",
       "pairsWith": "Slim outfits",
+      "notes": "Synthetic upper, cushioned footbed, rubber sole. Sparx is made by Relaxo. Bought on Amazon.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "6c6a6eb1-e3e3-4f2f-9710-2a9d2de65831",
+        "dc857e63-2ced-43e8-94de-8012ee21141d"
+      ],
       "id": "f6c05ddf-1b6f-456e-b45f-9ccfbd7eb98c",
       "createdAt": "2026-11-28T09:27:58.663Z",
-      "updatedAt": "2026-11-28T09:27:58.663Z"
+      "updatedAt": "2026-11-29T08:55:25.285Z"
     },
     {
-      "name": "PUMA Colourbound sneakers",
+      "name": "PUMA C-Block sneakers",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
-      "productName": "Colourbound",
+      "productName": "C-Block",
+      "link": "https://www.myntra.com/22154020",
       "colors": [
         {
           "family": "white",
@@ -2386,29 +2299,43 @@
         {
           "family": "blue",
           "name": "Blue",
-          "hex": "#2a5db0"
+          "hex": "#3a6cc6"
         },
         {
           "family": "green",
-          "name": "Green bluish",
-          "hex": "#2e8b7e"
+          "name": "Green",
+          "hex": "#2ea866"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
         }
       ],
-      "materials": [],
+      "materials": [
+        "synthetic",
+        "mesh"
+      ],
+      "size": "UK 10",
       "occasionIds": [
         "a6605cc4-7219-44cd-aa7e-f0747b40516a"
       ],
       "weather": [],
       "tags": [],
       "quantity": 1,
+      "purchasedAt": "2025-07",
       "status": "active",
       "pairsWith": "Relaxed outfits",
-      "notes": "Model name in your sheet was marked \"temp\".",
+      "notes": "Synthetic and mesh upper, cushioned footbed, rubber outsole. Bought on Myntra.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "1a1420b5-28cd-4762-8d91-d7a77cdab20a",
+        "53c55235-909c-4b61-844b-54f06b77c4da",
+        "931a1ebb-b50c-4d88-b6d4-da5dd88dfc9a"
+      ],
       "id": "4ae3c982-fbea-4681-8647-acb7ca802c19",
       "createdAt": "2026-11-28T09:27:58.667Z",
-      "updatedAt": "2026-11-28T09:27:58.667Z"
+      "updatedAt": "2026-11-29T08:55:25.019Z"
     },
     {
       "name": "Black RS Surge",
@@ -3111,6 +3038,7 @@
       "tags": [],
       "price": 2950,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
       "attributes": {},
@@ -3121,7 +3049,7 @@
       ],
       "id": "5a17b535-5e33-4304-97f1-28517292fcf4",
       "createdAt": "2026-11-29T07:45:11.160Z",
-      "updatedAt": "2026-11-29T08:39:18.004Z"
+      "updatedAt": "2026-11-29T08:55:24.629Z"
     },
     {
       "name": "White linen trousers",
@@ -3153,6 +3081,7 @@
       "tags": [],
       "price": 4350,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "100% linen. Zara India no longer lists 9621/910, so the price and photos come from its current white 100% linen relaxed trousers (5070/902).",
       "attributes": {
@@ -3165,7 +3094,7 @@
       ],
       "id": "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
       "createdAt": "2026-11-29T07:45:12.641Z",
-      "updatedAt": "2026-11-29T08:41:15.343Z"
+      "updatedAt": "2026-11-29T08:55:24.640Z"
     },
     {
       "name": "Grey faded jeans",
@@ -3198,6 +3127,7 @@
       "tags": [],
       "price": 2950,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
       "attributes": {},
@@ -3208,7 +3138,7 @@
       ],
       "id": "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
       "createdAt": "2026-11-29T07:45:14.265Z",
-      "updatedAt": "2026-11-29T08:39:18.151Z"
+      "updatedAt": "2026-11-29T08:55:24.653Z"
     },
     {
       "name": "Acid-wash grey jeans",
@@ -3244,6 +3174,7 @@
       ],
       "price": 4350,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "Rigid 100% cotton denim. Mid-waist, acid wash, button fly.",
       "attributes": {},
@@ -3254,7 +3185,7 @@
       ],
       "id": "c4f22836-4689-4c5b-9dcd-b8ff5806d197",
       "createdAt": "2026-11-29T07:45:15.800Z",
-      "updatedAt": "2026-11-29T08:39:18.186Z"
+      "updatedAt": "2026-11-29T08:55:24.658Z"
     },
     {
       "name": "Black ripped jeans",
@@ -3290,6 +3221,7 @@
       ],
       "price": 2950,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "Rigid 100% cotton denim. Mid-waist, washed, with rips on the legs.",
       "attributes": {},
@@ -3300,7 +3232,7 @@
       ],
       "id": "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
       "createdAt": "2026-11-29T07:45:17.384Z",
-      "updatedAt": "2026-11-29T08:39:18.230Z"
+      "updatedAt": "2026-11-29T08:55:24.664Z"
     },
     {
       "name": "Sky-blue striped linen shirt",
@@ -3343,6 +3275,7 @@
       ],
       "price": 2950,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
       "notes": "59% linen, 41% cotton. Button-down collar, chest pocket, buttoned cuffs.",
       "attributes": {},
@@ -3353,7 +3286,7 @@
       ],
       "id": "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
       "createdAt": "2026-11-29T07:45:19.021Z",
-      "updatedAt": "2026-11-29T08:39:18.320Z"
+      "updatedAt": "2026-11-29T08:55:24.678Z"
     },
     {
       "name": "Black leather-effect overshirt",
@@ -3387,8 +3320,9 @@
       "tags": [],
       "price": 6550,
       "quantity": 1,
+      "purchasedAt": "2026-11",
       "status": "active",
-      "notes": "Polyurethane-coated polyester with a polyester lining. Front zip, snap cuffs, welt hip pockets. Same Zara piece as the chocolate one on the wishlist.",
+      "notes": "Polyurethane-coated polyester with a polyester lining. Front zip, snap cuffs, welt hip pockets. Zara also makes it in chocolate.",
       "attributes": {},
       "imageIds": [
         "2d36f40a-8d17-4736-b3a1-61728ee78cf2",
@@ -3397,7 +3331,7 @@
       ],
       "id": "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
       "createdAt": "2026-11-29T07:45:20.542Z",
-      "updatedAt": "2026-11-29T08:39:18.269Z"
+      "updatedAt": "2026-11-29T08:55:24.685Z"
     }
   ],
   "outfits": [
@@ -3406,7 +3340,7 @@
       "itemIds": [
         "63ed4e8f-2911-493e-9439-62be9253dad0",
         "399d60f9-416a-4731-b2f4-65ae5e8630b2",
-        "93669089-1d5e-4a80-a22f-7d83fdc97829",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
       "occasionIds": [
@@ -3532,7 +3466,7 @@
       "itemIds": [
         "8c1f6689-59ef-42f8-944c-e1da0599477e",
         "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
-        "93669089-1d5e-4a80-a22f-7d83fdc97829",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
       "occasionIds": [
@@ -3580,8 +3514,8 @@
       "name": "Evening out #12",
       "itemIds": [
         "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "51ddc8be-2fb4-474b-933b-4e5aa4131458",
-        "93669089-1d5e-4a80-a22f-7d83fdc97829",
+        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
       "occasionIds": [
@@ -3596,7 +3530,7 @@
       "name": "Casual #13",
       "itemIds": [
         "8c1f6689-59ef-42f8-944c-e1da0599477e",
-        "03af1004-e716-4715-878e-ab428363ec56",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
         "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
@@ -3661,7 +3595,7 @@
       "itemIds": [
         "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
         "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
-        "93669089-1d5e-4a80-a22f-7d83fdc97829",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
       "occasionIds": [
@@ -3676,7 +3610,7 @@
       "name": "Night party #18",
       "itemIds": [
         "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "03af1004-e716-4715-878e-ab428363ec56",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
         "e25ed14b-8324-454d-973d-fa0e7d11faa0",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
@@ -3692,8 +3626,8 @@
       "name": "Night party #19",
       "itemIds": [
         "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
-        "51ddc8be-2fb4-474b-933b-4e5aa4131458",
-        "93669089-1d5e-4a80-a22f-7d83fdc97829",
+        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
       "occasionIds": [
@@ -3725,7 +3659,7 @@
       "itemIds": [
         "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
         "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "538c94c6-0fe7-441c-9eed-544087fca302",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
       "occasionIds": [
@@ -3771,7 +3705,7 @@
       "name": "Night party #24",
       "itemIds": [
         "5c493f2b-8f83-49d0-887d-d87d95af3b51",
-        "538c94c6-0fe7-441c-9eed-544087fca302",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
       "occasionIds": [
@@ -3786,7 +3720,7 @@
       "name": "Night party #25",
       "itemIds": [
         "ddd9f6af-0732-426f-a07a-6e7a11341237",
-        "03af1004-e716-4715-878e-ab428363ec56",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
       "occasionIds": [
