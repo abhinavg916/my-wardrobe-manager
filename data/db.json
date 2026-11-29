@@ -461,17 +461,17 @@
   ],
   "items": [
     {
-      "name": "Off-white tee",
+      "name": "White tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
       "productName": "Supima Cotton Crew Neck T-Shirt",
-      "articleNo": "E455365 (ID 489931)",
-      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00",
+      "articleNo": "455365-00",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=00",
       "colors": [
         {
-          "family": "cream",
-          "name": "Off-white",
-          "hex": "#eee8dc"
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f1"
         }
       ],
       "pattern": "solid",
@@ -495,22 +495,22 @@
       "quantity": 2,
       "status": "wishlist",
       "pairsWith": "All bottoms, all jackets",
-      "notes": "Buy 2: most-worn piece. A 185 cm model wears L. Pick colour on page.",
+      "notes": "Buy 2: most-worn piece. A 185 cm model wears L.",
       "attributes": {},
       "imageIds": [
         "304b1133-8cef-4a41-96af-d5223eafc6ef"
       ],
       "id": "63ed4e8f-2911-493e-9439-62be9253dad0",
       "createdAt": "2026-11-28T07:38:02.327Z",
-      "updatedAt": "2026-11-28T09:01:00.344Z"
+      "updatedAt": "2026-11-29T09:20:09.211Z"
     },
     {
       "name": "Navy tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
       "productName": "Supima Cotton Crew Neck T-Shirt",
-      "articleNo": "E455365 (ID 489931)",
-      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00",
+      "articleNo": "455365-69",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=69",
       "colors": [
         {
           "family": "navy",
@@ -538,22 +538,21 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All; tonal under varsity",
-      "notes": "Pick colour on page.",
       "attributes": {},
       "imageIds": [
         "de998325-888e-4456-8565-f1b3453e4b66"
       ],
       "id": "efdb1faf-8598-4258-b99a-56460cad890a",
       "createdAt": "2026-11-28T07:38:02.333Z",
-      "updatedAt": "2026-11-28T09:01:00.777Z"
+      "updatedAt": "2026-11-29T09:20:09.223Z"
     },
     {
       "name": "Grey tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
       "productName": "Supima Cotton Crew Neck T-Shirt",
-      "articleNo": "E455365 (ID 489931)",
-      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00",
+      "articleNo": "455365-04",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=04",
       "colors": [
         {
           "family": "grey",
@@ -581,22 +580,21 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All; tonal with anthracite chinos",
-      "notes": "Pick colour on page.",
       "attributes": {},
       "imageIds": [
         "5db86047-a543-4be7-b853-44bf094505d0"
       ],
       "id": "f8dd8ec8-251b-4328-bf04-668e18466288",
       "createdAt": "2026-11-28T07:38:02.337Z",
-      "updatedAt": "2026-11-28T09:01:01.232Z"
+      "updatedAt": "2026-11-29T09:20:09.229Z"
     },
     {
       "name": "Olive tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
       "productName": "Supima Cotton Crew Neck T-Shirt",
-      "articleNo": "E455365 (ID 489931)",
-      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00",
+      "articleNo": "455365-07",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=07",
       "colors": [
         {
           "family": "olive",
@@ -624,7 +622,6 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All bottoms; all jackets except olive bomber",
-      "notes": "Pick colour on page.",
       "attributes": {
         "Photo note": "Photo shows the closest colour Uniqlo has (muted grey-green); there is no olive."
       },
@@ -633,7 +630,7 @@
       ],
       "id": "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
       "createdAt": "2026-11-28T07:38:02.340Z",
-      "updatedAt": "2026-11-28T09:01:01.654Z"
+      "updatedAt": "2026-11-29T09:20:09.232Z"
     },
     {
       "name": "Stripe half-sleeve shirt",
@@ -2491,28 +2488,32 @@
       "updatedAt": "2026-11-28T09:27:58.680Z"
     },
     {
-      "name": "Adidas Grand Court",
+      "name": "Adidas Grand Court Base 2.0",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
-      "productName": "Grand Court",
+      "productName": "Grand Court Base 2.0 Tennis Sneakers",
+      "link": "https://www.myntra.com/20702922",
       "colors": [
         {
           "family": "white",
-          "name": "White",
+          "name": "Cloud white",
           "hex": "#f5f5f2"
         },
         {
           "family": "blue",
-          "name": "Blue",
-          "hex": "#2a5db0"
+          "name": "Royal blue",
+          "hex": "#2b4c9b"
         },
         {
           "family": "red",
-          "name": "Red",
-          "hex": "#c8102e"
+          "name": "Vivid red",
+          "hex": "#d6332f"
         }
       ],
-      "materials": [],
+      "materials": [
+        "synthetic"
+      ],
+      "size": "UK 10",
       "occasionIds": [
         "87b3c709-68bd-435e-9634-74c04dd24a89"
       ],
@@ -2521,12 +2522,18 @@
         "special edition"
       ],
       "quantity": 1,
+      "purchasedAt": "2026-07",
       "status": "active",
+      "notes": "Synthetic-leather upper (at least 50% recycled), rubber cupsole. Bought on Myntra.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "69c08fc1-d270-4bf0-9c72-168f51d53066",
+        "b6807f57-d29c-46cd-82f6-a8eae6e1f1fb",
+        "a2d47838-bb60-43cc-9d99-caa91a0dee2b"
+      ],
       "id": "3e5abaa9-8499-4238-a90e-e922cd644e27",
       "createdAt": "2026-11-28T09:27:58.685Z",
-      "updatedAt": "2026-11-28T09:27:58.685Z"
+      "updatedAt": "2026-11-29T09:08:36.220Z"
     },
     {
       "name": "Porsche Court Classic",
@@ -2597,15 +2604,17 @@
       "updatedAt": "2026-11-28T09:27:58.693Z"
     },
     {
-      "name": "PUMA suede moccasin sneakers",
+      "name": "PUMA Suede Charles F. Stead II",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
-      "productName": "Suede Moccasin Sneakers",
+      "productName": "Suede Charles F. Stead II Sneakers",
+      "articleNo": "403701-01",
+      "link": "https://in.puma.com/in/en/pd/suede-charles-f-stead-ii-sneakers-unisex/403701",
       "colors": [
         {
-          "family": "beige",
-          "name": "Beige suede",
-          "hex": "#c8ae8a"
+          "family": "cream",
+          "name": "PUMA White (cream suede)",
+          "hex": "#ebe4d3"
         }
       ],
       "materials": [
@@ -2621,11 +2630,16 @@
       ],
       "quantity": 1,
       "status": "active",
+      "notes": "Made with the English tannery Charles F. Stead: cowhide suede upper, rubber sole, spare laces and a suede lace tag.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "04fe17ed-2daa-4f0c-b3b8-61fcd1ede8f6",
+        "0b88b7db-0b9f-4ea1-835c-8cf0a5424489",
+        "702aa0d9-b3d4-4b4f-942f-f0fdb1910725"
+      ],
       "id": "da712754-c76c-4b52-a0c0-29ad2ad58cb8",
       "createdAt": "2026-11-28T09:27:58.696Z",
-      "updatedAt": "2026-11-28T09:27:58.696Z"
+      "updatedAt": "2026-11-29T09:08:36.554Z"
     },
     {
       "name": "Ferrari Suede OG",
@@ -3332,6 +3346,92 @@
       "id": "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
       "createdAt": "2026-11-29T07:45:20.542Z",
       "updatedAt": "2026-11-29T08:55:24.685Z"
+    },
+    {
+      "name": "Black tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-09",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=09",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; tonal under the black leather-effect overshirt",
+      "attributes": {},
+      "imageIds": [
+        "6d7e74f2-2bfc-4b2f-915c-0780be198ec9"
+      ],
+      "id": "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
+      "createdAt": "2026-11-29T09:20:09.687Z",
+      "updatedAt": "2026-11-29T09:20:09.687Z"
+    },
+    {
+      "name": "Beige tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-31",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=31",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d8ccb6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White linen trousers, white and grey jeans; the cream suede PUMAs",
+      "attributes": {},
+      "imageIds": [
+        "bbba1ee4-80db-4406-9d38-0d928a081daa"
+      ],
+      "id": "b7847e45-78fb-4f37-a164-20045d7f905c",
+      "createdAt": "2026-11-29T09:20:09.918Z",
+      "updatedAt": "2026-11-29T09:20:09.918Z"
     }
   ],
   "outfits": [
