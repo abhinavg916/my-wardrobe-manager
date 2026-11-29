@@ -3,6 +3,7 @@ import type { Item } from '#shared/schema.ts'
 import { costPerWear, wearStatsFor } from '#shared/stats.ts'
 import { Badge } from '@/components/ui/display'
 import { formatPrice, formatRelativeDay } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import { ColorDots } from './colors'
 import type { ItemActions } from './item-actions'
 import { ItemMenu } from './item-actions'
@@ -65,9 +66,11 @@ export function ItemCard({ item, data, actions, onEdit }: ItemCardProps) {
         aria-label={item.name}
         className="absolute inset-0 outline-offset-4"
       />
-      <div className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
-        <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} variant="soft" />
-      </div>
+      {!readOnly && (
+        <div className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
+          <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} variant="soft" />
+        </div>
+      )}
     </article>
   )
 }

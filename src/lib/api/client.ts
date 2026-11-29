@@ -1,4 +1,5 @@
 import type { ApiErrorBody, UploadImageResponse } from '#shared/api.ts'
+import { readOnly } from '@/lib/read-only'
 
 export class ApiRequestError extends Error {
   readonly status: number
@@ -22,7 +23,24 @@ async function readBody(response: Response): Promise<unknown> {
   }
 }
 
+const readOnlyError: ApiErrorBody = {
+  error: 'This is a read-only copy. Make changes in Closetmate on your laptop.',
+}
+
+async function readSnapshot<T>(method: string, path: string): Promise<T> {
+  if (method !== 'GET') throw new ApiRequestError(403, readOnlyError)
+  let response: Response
+  try {
+    response = await fetch(`${import.meta.env.BASE_URL}api${path}.json`)
+  } catch {
+    throw new ApiRequestError(0, { error: 'Could not load the closet data.' })
+  }
+  if (!response.ok) throw new ApiRequestError(response.status, { error: `Could not load ${path}` })
+  return (await response.json()) as T
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (readOnly) return readSnapshot<T>(method, path)
   let response: Response
   try {
     response = await fetch(`/api${path}`, {
@@ -48,6 +66,7 @@ export const api = {
 }
 
 export async function uploadImage(file: File): Promise<string> {
+  if (readOnly) throw new ApiRequestError(403, readOnlyError)
   const form = new FormData()
   form.append('file', file)
   let response: Response
@@ -61,8 +80,8 @@ export async function uploadImage(file: File): Promise<string> {
   return (data as UploadImageResponse).id
 }
 
-export const imageUrl = (id: string) => `/images/${id}.webp`
-export const thumbnailUrl = (id: string) => `/images/${id}-thumb.webp`
+export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}images/${id}.webp`
+export const thumbnailUrl = (id: string) => `${import.meta.env.BASE_URL}images/${id}-thumb.webp`
 
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiRequestError) {

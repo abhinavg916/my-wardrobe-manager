@@ -11,6 +11,7 @@ import { toast } from '@/components/ui/toast'
 import { queryKeys, useSaveOutfit } from '@/lib/api/queries'
 import { formatDate, formatRelativeDay, plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
+import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '../items/item-visual'
 import { statusLabels, statusTones } from '../items/labels'
 import type { ClosetData } from '../items/use-closet-data'
@@ -82,50 +83,52 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
       subtitle={[plural(items.length, 'piece'), ...occasions].join(' · ')}
       leading={<IconButton icon={ArrowLeft} label="Back" onClick={goBack} />}
       actions={
-        <>
-          <Button
-            variant="primary"
-            icon={Shirt}
-            disabled={wishlistItems.length > 0 || items.length === 0}
-            focusableWhenDisabled
-            title={
-              wishlistItems.length > 0
-                ? 'Buy the wishlist pieces first: only pieces you own can be logged'
-                : undefined
-            }
-            onClick={() =>
-              wearToday(
-                title,
-                items.map((item) => item.id),
-                outfit.id,
-              )
-            }
-          >
-            {loggedToday ? 'Wear again today' : 'Wear today'}
-          </Button>
-          <Link
-            to="/outfits/$outfitId/edit"
-            params={{ outfitId: outfit.id }}
-            className={buttonClasses('secondary')}
-          >
-            <Pencil size={15} />
-            Edit
-          </Link>
-          <Menu>
-            <MenuTrigger
-              render={<IconButton icon={Ellipsis} label="More actions" variant="secondary" />}
-            />
-            <MenuContent>
-              <MenuItem icon={Copy} onClick={duplicate}>
-                Duplicate
-              </MenuItem>
-              <MenuSeparator />
-              <MenuItem icon={Trash2} tone="danger" onClick={remove}>
-                Delete
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-        </>
+        !readOnly && (
+          <>
+            <Button
+              variant="primary"
+              icon={Shirt}
+              disabled={wishlistItems.length > 0 || items.length === 0}
+              focusableWhenDisabled
+              title={
+                wishlistItems.length > 0
+                  ? 'Buy the wishlist pieces first: only pieces you own can be logged'
+                  : undefined
+              }
+              onClick={() =>
+                wearToday(
+                  title,
+                  items.map((item) => item.id),
+                  outfit.id,
+                )
+              }
+            >
+              {loggedToday ? 'Wear again today' : 'Wear today'}
+            </Button>
+            <Link
+              to="/outfits/$outfitId/edit"
+              params={{ outfitId: outfit.id }}
+              className={buttonClasses('secondary')}
+            >
+              <Pencil size={15} />
+              Edit
+            </Link>
+            <Menu>
+              <MenuTrigger
+                render={<IconButton icon={Ellipsis} label="More actions" variant="secondary" />}
+              />
+              <MenuContent>
+                <MenuItem icon={Copy} onClick={duplicate}>
+                  Duplicate
+                </MenuItem>
+                <MenuSeparator />
+                <MenuItem icon={Trash2} tone="danger" onClick={remove}>
+                  Delete
+                </MenuItem>
+              </MenuContent>
+            </Menu>
+          </>
+        )
       }
     >
       <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-start gap-12">
@@ -187,8 +190,9 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
           {wishlistItems.length > 0 && (
             <p className="border border-line-strong p-4 text-sm text-fg-muted">
               {plural(wishlistItems.length, 'piece')} in this outfit{' '}
-              {wishlistItems.length === 1 ? 'is' : 'are'} still on your wishlist. Mark{' '}
-              {wishlistItems.length === 1 ? 'it' : 'them'} as bought to log this outfit.
+              {wishlistItems.length === 1 ? 'is' : 'are'} still on your wishlist.
+              {!readOnly &&
+                ` Mark ${wishlistItems.length === 1 ? 'it' : 'them'} as bought to log this outfit.`}
             </p>
           )}
 

@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
 import { formatPrice, plural } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import { useClosetSearch } from './closet-search'
 import { ActiveFilterChips, FiltersPanel } from './filters-panel'
 import { useItemActions } from './item-actions'
@@ -78,7 +79,7 @@ export function ClosetPage() {
       if (event.key === '/') {
         event.preventDefault()
         searchRef.current?.focus()
-      } else if (event.key === 'n') {
+      } else if (event.key === 'n' && !readOnly) {
         event.preventDefault()
         setDialog({ open: true })
       }
@@ -105,9 +106,11 @@ export function ClosetPage() {
       title={title}
       subtitle={subtitle}
       actions={
-        <Button variant="primary" animatedIcon={PlusIcon} onClick={openAdd} title="Add item (N)">
-          Add item
-        </Button>
+        !readOnly && (
+          <Button variant="primary" animatedIcon={PlusIcon} onClick={openAdd} title="Add item (N)">
+            Add item
+          </Button>
+        )
       }
     >
       {!emptyScope && (
@@ -195,9 +198,11 @@ export function ClosetPage() {
                     Open wishlist
                   </Link>
                 )}
-                <Button variant="primary" onClick={openAdd}>
-                  Add item
-                </Button>
+                {!readOnly && (
+                  <Button variant="primary" onClick={openAdd}>
+                    Add item
+                  </Button>
+                )}
               </div>
             }
           />

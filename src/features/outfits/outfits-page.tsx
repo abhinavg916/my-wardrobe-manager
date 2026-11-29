@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
 import { plural } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import { sortOccasions } from '../items/options'
 import { occasionLabel } from '../items/search'
 import { useClosetData } from '../items/use-closet-data'
@@ -57,9 +58,11 @@ export function OutfitsPage() {
           : plural(data.outfits.length, 'outfit')
       }
       actions={
-        <Link to="/outfits/new" className={buttonClasses('primary')}>
-          New outfit
-        </Link>
+        !readOnly && (
+          <Link to="/outfits/new" className={buttonClasses('primary')}>
+            New outfit
+          </Link>
+        )
       }
     >
       {data.outfits.length === 0 ? (

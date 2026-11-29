@@ -32,7 +32,7 @@ const local = {
 }
 
 export default defineConfig([
-  globalIgnores(['dist', 'data', 'node_modules', 'src/routeTree.gen.ts']),
+  globalIgnores(['dist', 'dist-pages', 'data', 'node_modules', 'src/routeTree.gen.ts']),
 
   { files: ['**/*.js'], extends: [js.configs.recommended] },
 

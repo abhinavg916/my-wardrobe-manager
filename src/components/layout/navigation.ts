@@ -9,13 +9,14 @@ import {
   SettingsIcon,
   SparklesIcon,
 } from 'lucide-animated'
+import { readOnly } from '@/lib/read-only'
 
 export type NavLocation = { pathname: string; search: { status?: string } }
 
 const underPath = (prefix: string) => (location: NavLocation) =>
   location.pathname === prefix || location.pathname.startsWith(`${prefix}/`)
 
-export const destinations = linkOptions([
+const allDestinations = linkOptions([
   {
     to: '/',
     label: 'Closet',
@@ -77,5 +78,11 @@ export const destinations = linkOptions([
     section: 'secondary',
   },
 ])
+
+const editingOnly = new Set<string>(['/log', '/settings'])
+
+export const destinations = readOnly
+  ? allDestinations.filter((destination) => !editingOnly.has(destination.to))
+  : allDestinations
 
 export type Destination = (typeof destinations)[number]

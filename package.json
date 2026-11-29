@@ -15,6 +15,7 @@
     "dev:server": "node --watch server/index.ts",
     "dev:web": "vite",
     "build": "vite build",
+    "build:pages": "VITE_READ_ONLY=true vite build --base=./ --outDir dist-pages --emptyOutDir && node server/export-static.ts dist-pages",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",

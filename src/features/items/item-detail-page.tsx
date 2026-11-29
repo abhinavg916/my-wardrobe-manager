@@ -12,6 +12,7 @@ import { Button, IconButton } from '@/components/ui/button'
 import { Badge, Card } from '@/components/ui/display'
 import { cx } from '@/lib/cx'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import { OutfitCollage } from '../outfits/outfit-card'
 import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
 import { useStylistContext } from '../stylist/stylist-context'
@@ -346,31 +347,37 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
       subtitle={[brand, category].filter(Boolean).join(' · ')}
       leading={<IconButton icon={ArrowLeft} label="Back" onClick={goBack} />}
       actions={
-        <>
-          {item.status === 'wishlist' && (
-            <Button
-              variant="primary"
-              icon={ShoppingBag}
-              onClick={() => actions.setStatus(item, 'active')}
-            >
-              Mark as bought
+        !readOnly && (
+          <>
+            {item.status === 'wishlist' && (
+              <Button
+                variant="primary"
+                icon={ShoppingBag}
+                onClick={() => actions.setStatus(item, 'active')}
+              >
+                Mark as bought
+              </Button>
+            )}
+            {isOwned(item) && (
+              <Button
+                variant="primary"
+                icon={Shirt}
+                onClick={() => wearToday(item.name, [item.id])}
+              >
+                {wornToday ? 'Wear again today' : 'Wear today'}
+              </Button>
+            )}
+            <Button animatedIcon={SquarePenIcon} onClick={() => setEditing(true)}>
+              Edit
             </Button>
-          )}
-          {isOwned(item) && (
-            <Button variant="primary" icon={Shirt} onClick={() => wearToday(item.name, [item.id])}>
-              {wornToday ? 'Wear again today' : 'Wear today'}
-            </Button>
-          )}
-          <Button animatedIcon={SquarePenIcon} onClick={() => setEditing(true)}>
-            Edit
-          </Button>
-          <ItemMenu
-            item={item}
-            actions={actions}
-            onEdit={() => setEditing(true)}
-            onRemoved={goBack}
-          />
-        </>
+            <ItemMenu
+              item={item}
+              actions={actions}
+              onEdit={() => setEditing(true)}
+              onRemoved={goBack}
+            />
+          </>
+        )
       }
     >
       <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-10">
@@ -423,7 +430,8 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
           <Section
             title={outfits.length > 0 ? `In ${plural(outfits.length, 'outfit')}` : 'Outfits'}
             aside={
-              item.status !== 'retired' && (
+              item.status !== 'retired' &&
+              !readOnly && (
                 <Link
                   to="/outfits/new"
                   search={{ item: item.id }}

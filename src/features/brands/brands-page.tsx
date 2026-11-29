@@ -14,6 +14,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/compo
 import { queryKeys } from '@/lib/api/queries'
 import { formatPrice, plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
+import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '../items/item-visual'
 import type { ClosetData } from '../items/use-closet-data'
 import { useClosetData } from '../items/use-closet-data'
@@ -67,35 +68,37 @@ function BrandCard({
             </a>
           )}
         </div>
-        <Menu>
-          <MenuTrigger render={<IconButton icon={Ellipsis} label={`${brand.name} actions`} />} />
-          <MenuContent>
-            <MenuItem icon={Pencil} onClick={onEdit}>
-              Edit
-            </MenuItem>
-            <MenuSeparator />
-            {used > 0 ? (
-              <MenuItem icon={Trash2} disabled>
-                Used by {plural(used, 'piece')}
+        {!readOnly && (
+          <Menu>
+            <MenuTrigger render={<IconButton icon={Ellipsis} label={`${brand.name} actions`} />} />
+            <MenuContent>
+              <MenuItem icon={Pencil} onClick={onEdit}>
+                Edit
               </MenuItem>
-            ) : (
-              <MenuItem
-                icon={Trash2}
-                tone="danger"
-                onClick={() =>
-                  undoableDelete({
-                    id: brand.id,
-                    path: `/brands/${brand.id}`,
-                    title: `Deleted “${brand.name}”`,
-                    invalidate: [queryKeys.brands],
-                  })
-                }
-              >
-                Delete
-              </MenuItem>
-            )}
-          </MenuContent>
-        </Menu>
+              <MenuSeparator />
+              {used > 0 ? (
+                <MenuItem icon={Trash2} disabled>
+                  Used by {plural(used, 'piece')}
+                </MenuItem>
+              ) : (
+                <MenuItem
+                  icon={Trash2}
+                  tone="danger"
+                  onClick={() =>
+                    undoableDelete({
+                      id: brand.id,
+                      path: `/brands/${brand.id}`,
+                      title: `Deleted “${brand.name}”`,
+                      invalidate: [queryKeys.brands],
+                    })
+                  }
+                >
+                  Delete
+                </MenuItem>
+              )}
+            </MenuContent>
+          </Menu>
+        )}
       </header>
 
       {brand.knownFor.length > 0 && (
@@ -222,9 +225,11 @@ export function BrandsPage() {
           : `${plural(data.brands.length, 'brand')} · your shopping guide`
       }
       actions={
-        <Button variant="primary" animatedIcon={PlusIcon} onClick={() => setEditing({})}>
-          New brand
-        </Button>
+        !readOnly && (
+          <Button variant="primary" animatedIcon={PlusIcon} onClick={() => setEditing({})}>
+            New brand
+          </Button>
+        )
       }
     >
       {data.brands.length === 0 ? (

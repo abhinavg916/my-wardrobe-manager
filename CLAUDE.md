@@ -2,18 +2,19 @@
 
 My personal stylist and closet manager: catalog my clothes, build outfits, track what I wear and
 help me decide what to wear. Single user, runs locally on my laptop. **Desktop only: no phone
-or responsive layouts.** No auth, no deployment, no multi-tenancy. Optimize for simplicity and a
-fast, polished UI over scalability.
+or responsive layouts.** No auth, no deployment (except the temporary read-only copy, see below),
+no multi-tenancy. Optimize for simplicity and a fast, polished UI over scalability.
 
 ## Commands
 
-| Command             | What it does                                                          |
-| ------------------- | --------------------------------------------------------------------- |
-| `npm run dev`       | API on 127.0.0.1:3001 (Node `--watch`) + Vite, via `concurrently`     |
-| `npm run dev:lan`   | Same, but Vite listens on the LAN (`--host`); the API stays localhost |
-| `npm run typecheck` | `tsc -b` over both tsconfig projects (app + node)                     |
-| `npm run lint`      | ESLint, type-aware                                                    |
-| `npm run format`    | Prettier                                                              |
+| Command               | What it does                                                          |
+| --------------------- | --------------------------------------------------------------------- |
+| `npm run dev`         | API on 127.0.0.1:3001 (Node `--watch`) + Vite, via `concurrently`     |
+| `npm run dev:lan`     | Same, but Vite listens on the LAN (`--host`); the API stays localhost |
+| `npm run typecheck`   | `tsc -b` over both tsconfig projects (app + node)                     |
+| `npm run lint`        | ESLint, type-aware                                                    |
+| `npm run format`      | Prettier                                                              |
+| `npm run build:pages` | Read-only static copy in `dist-pages/` (see "Read-only copy")         |
 
 **`typecheck` and `lint` must both pass after every change.**
 
@@ -251,6 +252,23 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
   and Save as outfit, then the wardrobe gaps. Without `seed`, the day's date seeds it, so the
   page is stable for the day; Shuffle sets a random seed.
 - The item detail page shows "Goes well with" (`pairsWellWith`).
+
+## Read-only copy (GitHub Pages, temporary)
+
+The one exception to "no deployment": a browse-only copy published to GitHub Pages so the closet
+can be viewed from any computer. It is public, so it only ever contains what's committed.
+
+- `npm run build:pages` builds with `VITE_READ_ONLY=true` and `--base=./` into `dist-pages/`, then
+  `server/export-static.ts` validates `data/db.json` (migrate + schema + integrity, no writes) and
+  writes `dist-pages/api/<collection>.json` plus the referenced images.
+- `readOnly` (`src/lib/read-only.ts`) switches the client: `request()` reads `api/<path>.json` and
+  rejects every write, image URLs use `import.meta.env.BASE_URL`, the router uses hash history
+  (Pages can't route deep links), and Log/Settings leave the nav.
+- **Any new edit control must be hidden with `!readOnly`** (buttons, menus, shortcuts, links to
+  editing pages), like the existing ones.
+- `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`. Pages must be turned
+  on once in the repo settings (Source: GitHub Actions). To take the copy down, turn Pages off
+  and delete the workflow.
 
 ## How we work
 

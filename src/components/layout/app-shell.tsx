@@ -1,6 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useIconHover } from '@/components/ui/icon'
+import { readOnly } from '@/lib/read-only'
 import type { Destination, NavLocation } from './navigation'
 import { destinations } from './navigation'
 
@@ -45,7 +46,14 @@ function Sidebar() {
 
   return (
     <aside className="sticky top-0 flex h-dvh flex-col gap-10 border-r border-line bg-canvas px-4 py-6">
-      <Brand />
+      <div className="flex flex-col gap-1">
+        <Brand />
+        {readOnly && (
+          <span className="px-3 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
+            Read-only copy
+          </span>
+        )}
+      </div>
       <nav className="flex flex-1 flex-col justify-between" aria-label="Main">
         <div className="flex flex-col gap-1">{section('primary')}</div>
         <div className="flex flex-col gap-1">{section('secondary')}</div>

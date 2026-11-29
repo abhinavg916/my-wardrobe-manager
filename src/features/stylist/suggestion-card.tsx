@@ -7,6 +7,7 @@ import { toast } from '@/components/ui/toast'
 import { useSaveOutfit } from '@/lib/api/queries'
 import { cx } from '@/lib/cx'
 import { formatWeekday } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '../items/use-closet-data'
 import { OutfitCollage } from '../outfits/outfit-card'
 import { outfitItems } from '../outfits/outfit-utils'
@@ -89,37 +90,39 @@ export function SuggestionCard({
           </li>
         ))}
       </ul>
-      <div className="mt-auto flex gap-2 pt-1">
-        <Button
-          variant="primary"
-          icon={Shirt}
-          className="flex-1"
-          disabled={onWishlist}
-          onClick={() =>
-            wearToday(
-              name,
-              items.map((item) => item.id),
-              savedId,
-            )
-          }
-        >
-          Wear today
-        </Button>
-        {savedId ? (
-          <Link
-            to="/outfits/$outfitId"
-            params={{ outfitId: savedId }}
-            className={cx(buttonClasses('secondary'), 'flex-1')}
+      {!readOnly && (
+        <div className="mt-auto flex gap-2 pt-1">
+          <Button
+            variant="primary"
+            icon={Shirt}
+            className="flex-1"
+            disabled={onWishlist}
+            onClick={() =>
+              wearToday(
+                name,
+                items.map((item) => item.id),
+                savedId,
+              )
+            }
           >
-            <Check size={15} />
-            {suggestion.outfitId ? 'In your outfits' : 'Saved'}
-          </Link>
-        ) : (
-          <Button className="flex-1" disabled={saveOutfit.isPending} onClick={save}>
-            Save as outfit
+            Wear today
           </Button>
-        )}
-      </div>
+          {savedId ? (
+            <Link
+              to="/outfits/$outfitId"
+              params={{ outfitId: savedId }}
+              className={cx(buttonClasses('secondary'), 'flex-1')}
+            >
+              <Check size={15} />
+              {suggestion.outfitId ? 'In your outfits' : 'Saved'}
+            </Link>
+          ) : (
+            <Button className="flex-1" disabled={saveOutfit.isPending} onClick={save}>
+              Save as outfit
+            </Button>
+          )}
+        </div>
+      )}
     </article>
   )
 }

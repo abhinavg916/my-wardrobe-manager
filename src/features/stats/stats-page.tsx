@@ -17,6 +17,7 @@ import {
 } from '#shared/stats.ts'
 import { Page } from '@/components/layout/page'
 import { formatPrice, formatRelativeDay, plural } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import { Swatch } from '../items/colors'
 import { ItemVisual } from '../items/item-visual'
 import { colorFamilyLabels, groupLabels } from '../items/labels'
@@ -121,11 +122,16 @@ export function StatsPage() {
           <Panel title="Days logged per week" aside="Last 12 weeks">
             {summary.daysLogged === 0 ? (
               <Quiet>
-                Nothing logged yet.{' '}
-                <Link to="/log" className="text-fg underline underline-offset-4">
-                  Log what you wore
-                </Link>{' '}
-                to fill this in.
+                Nothing logged yet.
+                {!readOnly && (
+                  <>
+                    {' '}
+                    <Link to="/log" className="text-fg underline underline-offset-4">
+                      Log what you wore
+                    </Link>{' '}
+                    to fill this in.
+                  </>
+                )}
               </Quiet>
             ) : (
               <WeeklyChart weeks={stats.weeks} />
