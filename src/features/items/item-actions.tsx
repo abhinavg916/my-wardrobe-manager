@@ -9,7 +9,7 @@ import {
   WashingMachine,
 } from 'lucide-react'
 import type { Item, ItemInput, ItemStatus } from '#shared/schema.ts'
-import { toLocalIsoDate } from '#shared/dates.ts'
+import { toLocalIsoMonth } from '#shared/dates.ts'
 import type { ButtonVariant } from '@/components/ui/button'
 import { IconButton } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
@@ -37,7 +37,7 @@ export function useItemActions(data: Pick<ClosetData, 'outfits' | 'wearLogs'>) {
   const setStatus = (item: Item, status: ItemStatus) => {
     const patch: Partial<ItemInput> = { status }
     if (item.status === 'wishlist' && status === 'active' && !item.purchasedAt) {
-      patch.purchasedAt = toLocalIsoDate()
+      patch.purchasedAt = toLocalIsoMonth()
     }
     const previous = item.status
     patchItem.mutate(

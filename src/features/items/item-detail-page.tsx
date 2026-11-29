@@ -11,7 +11,7 @@ import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
 import { Badge, Card } from '@/components/ui/display'
 import { cx } from '@/lib/cx'
-import { formatDate, formatPrice, formatRelativeDay, plural } from '@/lib/format'
+import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { OutfitCollage } from '../outfits/outfit-card'
 import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
 import { useStylistContext } from '../stylist/stylist-context'
@@ -196,7 +196,7 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
     item.price !== undefined &&
       `${formatPrice(item.price)}${item.quantity > 1 ? ` × ${item.quantity}` : ''}`,
   )
-  add('Bought', item.purchasedAt && formatDate(item.purchasedAt))
+  add('Bought', item.purchasedAt && formatMonth(item.purchasedAt))
   add(
     'Link',
     item.link && (

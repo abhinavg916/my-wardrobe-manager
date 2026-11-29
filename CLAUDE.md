@@ -144,8 +144,8 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
   `{id}-thumb.webp` (max 300px); items hold only `imageIds` (UUIDs, because they become file
   names). Unreferenced image files older than 24h are removed on startup.
 - Ids come from `crypto.randomUUID()`. Timestamps are ISO strings. Calendar dates
-  (`WearLog.date`, `purchasedAt`) are `YYYY-MM-DD`, using the _local_ date on the client
-  (`toLocalIsoDate`).
+  (`WearLog.date`) are `YYYY-MM-DD`, using the _local_ date on the client (`toLocalIsoDate`).
+  `purchasedAt` keeps only the month: `YYYY-MM` (`toLocalIsoMonth`), picked from a month list.
 - **Don't store wear counts.** Derive wear count, last worn and cost per wear from `wearLogs` with
   `shared/stats.ts`. Wearing something more than once on the same day counts as one wear.
 - Referential rules (enforced in `server/db/integrity.ts` + routes):
@@ -167,7 +167,7 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
 - **Item**: name, categoryId, brandId, productName, articleNo, link,
   `colors[{ family, name?, hex? }]` (the first is the main colour), pattern, materials, fit, sleeve,
   size (free text), tier (plain|comfort|premium), occasionIds, weather, tags, price, quantity,
-  purchasedAt, status (wishlist|active|laundry|stored|retired), pairsWith, notes,
+  purchasedAt (YYYY-MM), status (wishlist|active|laundry|stored|retired), pairsWith, notes,
   `attributes` (free key→value), imageIds (the first is the cover), createdAt, updatedAt.
 - **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
 - **WearLog**: date, itemIds, outfitId?.

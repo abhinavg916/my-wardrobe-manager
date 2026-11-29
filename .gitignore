@@ -3,8 +3,10 @@ node_modules
 dist
 *.local
 
-# data/ (db.json + images) is tracked. Only lowdb's in-progress temp file is ignored.
+# data/ (db.json + images) is tracked. Ignored: lowdb's in-progress temp file and the backups
+# written before a schema migration (git history already has the old file).
 data/.db.json.tmp
+data/db.backup-v*.json
 
 # Env
 .env

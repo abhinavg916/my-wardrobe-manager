@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -98,6 +98,10 @@ export const ImageIdSchema = z.uuid()
 
 /** Calendar date, YYYY-MM-DD. */
 export const IsoDateSchema = z.iso.date()
+/** Calendar month, YYYY-MM. */
+export const IsoMonthSchema = z
+  .string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM, e.g. 2026-11')
 /** Timestamp, as produced by Date#toISOString(). */
 export const IsoDateTimeSchema = z.iso.datetime({ offset: true })
 
@@ -201,7 +205,8 @@ export const ItemInputSchema = z.strictObject({
   /** Price per piece, in ₹. */
   price: z.number().nonnegative().max(100_000_000).optional(),
   quantity: z.int().min(1).max(99).default(1),
-  purchasedAt: IsoDateSchema.optional(),
+  /** Month and year only, YYYY-MM. */
+  purchasedAt: IsoMonthSchema.optional(),
   status: ItemStatusSchema.default('active'),
 
   pairsWith: optionalText(1000),

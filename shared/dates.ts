@@ -10,6 +10,11 @@ export function toLocalIsoDate(date: Date = new Date()): string {
   return `${y}-${m}-${d}`
 }
 
+/** The local calendar month of `date`, YYYY-MM. */
+export function toLocalIsoMonth(date: Date = new Date()): string {
+  return toLocalIsoDate(date).slice(0, 7)
+}
+
 /** Whole days from `from` to `to` (both YYYY-MM-DD). Negative if `to` is earlier. */
 export function daysBetween(from: string, to: string): number {
   return Math.round((parseIsoDate(to) - parseIsoDate(from)) / DAY_MS)

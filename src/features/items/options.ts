@@ -1,4 +1,5 @@
 import type { Item, Occasion } from '#shared/schema.ts'
+import { toLocalIsoMonth } from '#shared/dates.ts'
 import type { Option } from '@/components/ui/option'
 import { commonMaterials, groupLabels } from './labels'
 import type { ClosetLookups } from './search'
@@ -58,4 +59,25 @@ export function tagOptions(items: readonly Item[]): Option[] {
 
 export function usedValues(items: readonly Item[], pick: (item: Item) => readonly string[]) {
   return distinctValues(items, pick)
+}
+
+const PURCHASE_YEARS = 10
+const monthYearLabel = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' })
+
+export function purchaseMonthOptions(selected?: string, today = new Date()): Option[] {
+  const monthCount = (PURCHASE_YEARS - 1) * 12 + today.getMonth() + 1
+  const options: Option[] = Array.from({ length: monthCount }, (_, monthsBack) => {
+    const month = new Date(today.getFullYear(), today.getMonth() - monthsBack, 1)
+    return {
+      value: toLocalIsoMonth(month),
+      label: monthYearLabel.format(month),
+      group: String(month.getFullYear()),
+    }
+  })
+  if (selected && !options.some((option) => option.value === selected)) {
+    const [year = 1970, month = 1] = selected.split('-').map(Number)
+    const date = new Date(year, month - 1, 1)
+    options.push({ value: selected, label: monthYearLabel.format(date), group: String(year) })
+  }
+  return options
 }

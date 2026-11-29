@@ -9,7 +9,24 @@ export type Migration = (db: RawDb) => RawDb
  * MIGRATIONS[n] upgrades a version-n file to version n + 1. To change the schema:
  * bump SCHEMA_VERSION in shared/schema.ts and add MIGRATIONS[old].
  */
-export const MIGRATIONS: Readonly<Record<number, Migration>> = {}
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  // v2: items[].purchasedAt keeps only the month and year (YYYY-MM-DD → YYYY-MM).
+  1: (db) => ({
+    ...db,
+    items: Array.isArray(db.items)
+      ? db.items.map((item: unknown) =>
+          isRecord(item) &&
+          typeof item.purchasedAt === 'string' &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.purchasedAt)
+            ? { ...item, purchasedAt: item.purchasedAt.slice(0, 7) }
+            : item,
+        )
+      : db.items,
+  }),
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
 
 export class MigrationError extends Error {
   override name = 'MigrationError'

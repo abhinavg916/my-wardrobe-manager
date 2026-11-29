@@ -39,6 +39,7 @@ import {
   categoryOptions,
   materialOptions,
   occasionOptions,
+  purchaseMonthOptions,
   tagOptions,
 } from '../options'
 import type { ClosetData } from '../use-closet-data'
@@ -426,12 +427,19 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
             name="purchasedAt"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Bought on" optional {...fieldStateProps(fieldState)}>
-                <Input
-                  type="date"
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={(next) => field.onChange(next || undefined)}
+              <Field {...fieldStateProps(fieldState)}>
+                <Select
+                  label={
+                    <>
+                      Bought in<span className="ml-2 text-fg-subtle">Optional</span>
+                    </>
+                  }
+                  options={purchaseMonthOptions(field.value)}
+                  clearable
+                  placeholder="Not set"
+                  value={field.value ?? null}
+                  onValueChange={(next) => field.onChange(next ?? undefined)}
+                  inputRef={field.ref}
                   onBlur={field.onBlur}
                 />
               </Field>

@@ -124,7 +124,9 @@ export function notWornSince<T extends Item>(
   for (const item of items) {
     if (!isInRotation(item)) continue
     const { lastWorn } = wearStatsFor(index, item.id)
-    const since = lastWorn ?? item.purchasedAt ?? item.createdAt.slice(0, 10)
+    // purchasedAt is a month (YYYY-MM): count from its first day.
+    const since =
+      lastWorn ?? (item.purchasedAt ? `${item.purchasedAt}-01` : item.createdAt.slice(0, 10))
     const idleDays = daysBetween(since, today)
     if (idleDays >= minDays) entries.push({ item, lastWorn, idleDays })
   }
