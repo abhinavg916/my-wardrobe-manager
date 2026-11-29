@@ -73,7 +73,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
       path: `/outfits/${outfit.id}`,
       title: `Deleted “${title}”`,
       description: history.length > 0 ? 'Your wear history keeps the pieces.' : undefined,
-      invalidate: [queryKeys.outfits, queryKeys.wearLogs],
+      invalidate: [queryKeys.outfits, queryKeys.wearLogs, queryKeys.trips],
       onRemoved: () => void navigate({ to: '/outfits' }),
     })
 

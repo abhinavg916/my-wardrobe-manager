@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -259,6 +259,37 @@ export type WearLogInputData = z.output<typeof WearLogInputSchema>
 export type WearLog = z.output<typeof WearLogSchema>
 
 // ---------------------------------------------------------------------------------------------
+// Trip: a day-by-day plan of looks. Each look points at a saved outfit.
+
+export const TripLookSchema = z.strictObject({
+  label: name(60), // "Day", "Night", "Kayaking"
+  outfitId: optionalId, // cleared when the outfit is deleted, so the plan keeps its slot
+  notes: optionalText(1000),
+})
+export const TripDaySchema = z.strictObject({
+  date: IsoDateSchema,
+  label: optionalText(40), // splits one date into parts, e.g. "Day" and "Night"
+  places: optionalText(500),
+  dressCode: optionalText(100),
+  vibe: optionalText(500),
+  looks: z.array(TripLookSchema).max(10).default([]),
+})
+export const TripInputSchema = z.strictObject({
+  name: name(100),
+  destination: optionalText(100),
+  notes: optionalText(5000),
+  days: z.array(TripDaySchema).max(60).default([]),
+})
+export const TripSchema = TripInputSchema.extend({
+  id: IdSchema,
+  createdAt: IsoDateTimeSchema,
+})
+export type TripInput = z.input<typeof TripInputSchema>
+export type TripDay = z.output<typeof TripDaySchema>
+export type TripLook = z.output<typeof TripLookSchema>
+export type Trip = z.output<typeof TripSchema>
+
+// ---------------------------------------------------------------------------------------------
 // The whole db.json file
 
 export const DbSchema = z.strictObject({
@@ -269,6 +300,7 @@ export const DbSchema = z.strictObject({
   items: z.array(ItemSchema).default([]),
   outfits: z.array(OutfitSchema).default([]),
   wearLogs: z.array(WearLogSchema).default([]),
+  trips: z.array(TripSchema).default([]),
 })
 export type Db = z.output<typeof DbSchema>
 export type CollectionName = Exclude<keyof Db, 'schemaVersion'>

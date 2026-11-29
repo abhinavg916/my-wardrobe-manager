@@ -23,6 +23,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
         )
       : db.items,
   }),
+  // v3: trips (day-by-day plans of looks) join the file.
+  2: (db) => ({ ...db, trips: Array.isArray(db.trips) ? db.trips : [] }),
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

@@ -49,7 +49,7 @@ shared/              Zod schemas + inferred types, pure functions (stats, dates,
 server/              Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts
 src/components/ui/   Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
-src/features/        items/, outfits/, wear-log/, stats/, settings/, brands/, stylist/ (+ kit/)
+src/features/        items/, outfits/, wear-log/, trips/, stats/, settings/, brands/, stylist/ (+ kit/)
 src/lib/             cx(), form helpers, formatting (₹, dates)
 src/routes/          TanStack Router file routes (thin: validateSearch + loader + a feature component)
 src/lib/api/         Typed fetch client (client.ts) + query options/mutations (queries.ts)
@@ -128,7 +128,7 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
 
 ## Data layer rules
 
-- `db.json` root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs }`.
+- `db.json` root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips }`.
   `shared/schema.ts` is the source of truth for every shape.
 - **Startup** (`server/db/store.ts` → `openStore`): read the file → `migrate()` (keyed on
   `schemaVersion`) → validate with `DbSchema` → `findIntegrityIssues()`. On any failure, refuse
@@ -153,7 +153,7 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
   - An item referenced by an outfit or wear log can only be retired (DELETE → 409 `item_in_use`).
     An unreferenced item is hard-deleted along with its image files.
   - Categories, brands and occasions in use (or occasions with children) can't be deleted (409 `in_use`).
-  - Deleting an outfit keeps its wear logs; they just lose `outfitId`.
+  - Deleting an outfit keeps its wear logs and trip looks; they just lose `outfitId`.
   - Wishlist items can be in outfits but never in wear logs.
   - Occasions nest one level deep (Fitness › Running). Names are unique, ignoring case.
 - **Changing the schema:** bump `SCHEMA_VERSION` and add `MIGRATIONS[oldVersion]` in
@@ -172,11 +172,13 @@ maximumFractionDigits: 0 }} locale="en-IN"`.
   `attributes` (free key→value), imageIds (the first is the cover), createdAt, updatedAt.
 - **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
 - **WearLog**: date, itemIds, outfitId?.
+- **Trip**: name, destination?, notes?, days (date, label?, places?, dressCode?, vibe?, looks of
+  `{ label, outfitId?, notes? }`), createdAt. A date can have several rows (`label` Day / Night).
 
 ## API
 
-REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`
-(GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items and outfits also have GET `/:id`;
+REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`
+(GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have GET `/:id`;
 items have PATCH `/:id` = partial merge, re-validated in full). Every body is validated with the
 shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`): `{ error, code?, issues?[{ path, message }] }`.
 `POST /api/images` takes a multipart `file` field (auto-rotated from EXIF, metadata stripped, webp)
@@ -252,6 +254,17 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
   and Save as outfit, then the wardrobe gaps. Without `seed`, the day's date seeds it, so the
   page is stable for the day; Shuffle sets a random seed.
 - The item detail page shows "Goes well with" (`pairsWellWith`).
+
+## Trips
+
+- `/trips` lists trips (newest first) with look previews; `/trips/$tripId` shows the plan day by
+  day: date, dress code, places and vibe, then each look (outfit collage, pieces with wishlist
+  markers, notes). A sticky sidebar lists what's still on the wishlist (with the total) and a
+  packing list grouped by category group. Helpers live in `features/trips/trip-utils.ts`.
+- Looks are saved outfits (the Goa ones are tagged `goa`); edit their pieces in the outfit builder.
+  There's no trip editor yet: trips are created and changed through `/api/trips`.
+- The Goa Trip (26–31 Dec 2026) also added five wishlist pieces the closet lacked (swim shorts,
+  quick-dry tee and shorts, hiking sandals, sunglasses) and the Decathlon brand.
 
 ## Read-only copy (GitHub Pages, temporary)
 

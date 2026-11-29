@@ -8,6 +8,7 @@ import { imageFileRoutes, imageUploadRoutes } from './routes/images.ts'
 import { itemRoutes } from './routes/items.ts'
 import { occasionRoutes } from './routes/occasions.ts'
 import { outfitRoutes } from './routes/outfits.ts'
+import { tripRoutes } from './routes/trips.ts'
 import { wearLogRoutes } from './routes/wear-logs.ts'
 
 export function createApp(store: Store) {
@@ -20,6 +21,7 @@ export function createApp(store: Store) {
     .route('/api/items', itemRoutes(store))
     .route('/api/outfits', outfitRoutes(store))
     .route('/api/wear-logs', wearLogRoutes(store))
+    .route('/api/trips', tripRoutes(store))
     .route('/api/images', imageUploadRoutes(store))
     .route('/images', imageFileRoutes(store))
 }

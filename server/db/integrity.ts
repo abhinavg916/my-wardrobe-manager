@@ -26,6 +26,7 @@ export function findIntegrityIssues(db: Db): Issue[] {
     'items',
     'outfits',
     'wearLogs',
+    'trips',
   ] as const) {
     const seen = new Set<string>()
     db[name].forEach((entry, i) => {
@@ -92,6 +93,14 @@ export function findIntegrityIssues(db: Db): Issue[] {
           ['wearLogs', i, 'itemIds', j],
           `"${item.name}" is on the wishlist; only items you own can be logged as worn`,
         )
+    })
+  })
+
+  db.trips.forEach((trip, i) => {
+    trip.days.forEach((day, j) => {
+      day.looks.forEach((look, k) =>
+        ref(['trips', i, 'days', j, 'looks', k, 'outfitId'], look.outfitId, 'outfits', 'outfit'),
+      )
     })
   })
 

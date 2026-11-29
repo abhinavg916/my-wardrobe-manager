@@ -39,6 +39,7 @@ const collections = {
   items: db.items,
   outfits: db.outfits,
   'wear-logs': db.wearLogs,
+  trips: db.trips,
 }
 await mkdir(join(outDir, 'api'), { recursive: true })
 for (const [name, rows] of Object.entries(collections)) {

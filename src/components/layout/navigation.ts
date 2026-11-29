@@ -6,6 +6,7 @@ import {
   HeartIcon,
   LayersIcon,
   LayoutGridIcon,
+  MapPinIcon,
   SettingsIcon,
   SparklesIcon,
 } from 'lucide-animated'
@@ -47,6 +48,13 @@ const allDestinations = linkOptions([
     label: 'Outfits',
     icon: LayersIcon,
     isActive: underPath('/outfits'),
+    section: 'primary',
+  },
+  {
+    to: '/trips',
+    label: 'Trips',
+    icon: MapPinIcon,
+    isActive: underPath('/trips'),
     section: 'primary',
   },
   {

@@ -11,6 +11,7 @@ import type {
   OccasionInput,
   Outfit,
   OutfitInput,
+  Trip,
   WearLog,
   WearLogInput,
 } from '#shared/schema.ts'
@@ -23,6 +24,7 @@ export const queryKeys = {
   brands: ['brands'] as const,
   outfits: ['outfits'] as const,
   wearLogs: ['wear-logs'] as const,
+  trips: ['trips'] as const,
 }
 
 export const itemsQuery = queryOptions({
@@ -53,6 +55,11 @@ export const outfitsQuery = queryOptions({
 export const wearLogsQuery = queryOptions({
   queryKey: queryKeys.wearLogs,
   queryFn: () => api.get<WearLog[]>('/wear-logs'),
+})
+
+export const tripsQuery = queryOptions({
+  queryKey: queryKeys.trips,
+  queryFn: () => api.get<Trip[]>('/trips'),
 })
 
 export const closetQueries = [

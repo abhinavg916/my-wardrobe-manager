@@ -33,6 +33,13 @@ export function formatDate(isoDate: string) {
   return longDate.format(parseLocalDate(isoDate))
 }
 
+export function formatDateRange(start: string, end: string) {
+  if (start === end) return formatDate(start)
+  if (start.slice(0, 7) === end.slice(0, 7)) return `${Number(start.slice(8))}–${formatDate(end)}`
+  const sameYear = start.slice(0, 4) === end.slice(0, 4)
+  return `${sameYear ? formatShortDate(start) : formatDate(start)} – ${formatDate(end)}`
+}
+
 export function formatRelativeDay(isoDate: string, today = toLocalIsoDate()) {
   const days = daysBetween(isoDate, today)
   if (days <= 0) return 'today'
