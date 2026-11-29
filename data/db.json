@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "categories": [
     {
       "name": "T-shirts",
@@ -313,17 +313,16 @@
       "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb"
     },
     {
-      "id": "70397341-7dbc-4796-b046-546717f2ef06",
       "name": "H&M",
       "knownFor": [
         {
           "segment": "Travel"
         }
       ],
-      "website": "https://www2.hm.com/en_in/"
+      "website": "https://www2.hm.com/en_in/",
+      "id": "70397341-7dbc-4796-b046-546717f2ef06"
     },
     {
-      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "name": "Zara",
       "knownFor": [
         {
@@ -331,7 +330,8 @@
           "specialty": "Night"
         }
       ],
-      "website": "https://www.zara.com/in/en/"
+      "website": "https://www.zara.com/in/en/",
+      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba"
     },
     {
       "name": "Massimo Dutti",
@@ -346,7 +346,6 @@
       "id": "d0c03045-81c0-46c9-b3ad-a62c73e78c53"
     },
     {
-      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039",
       "name": "Snitch",
       "knownFor": [
         {
@@ -368,16 +367,17 @@
           "segment": "Travel"
         }
       ],
-      "website": "https://www.snitch.com/"
+      "website": "https://www.snitch.com/",
+      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039"
     },
     {
-      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
       "name": "HRX",
       "knownFor": [
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2"
     },
     {
       "name": "Asian",
@@ -385,13 +385,13 @@
       "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d"
     },
     {
-      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae",
       "name": "Cult",
       "knownFor": [
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae"
     },
     {
       "name": "RXN",
@@ -409,7 +409,6 @@
       "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb"
     },
     {
-      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "name": "PUMA",
       "knownFor": [
         {
@@ -422,10 +421,10 @@
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9"
     },
     {
-      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
       "name": "Adidas",
       "knownFor": [
         {
@@ -435,10 +434,10 @@
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4"
     },
     {
-      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
       "name": "Nike",
       "knownFor": [
         {
@@ -447,16 +446,27 @@
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59"
     },
     {
-      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
       "name": "RedTape",
       "knownFor": [
         {
           "segment": "Footwear"
         }
-      ]
+      ],
+      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2"
+    },
+    {
+      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "name": "Decathlon",
+      "knownFor": [
+        {
+          "segment": "Adventure"
+        }
+      ],
+      "website": "https://www.decathlon.in/"
     }
   ],
   "items": [
@@ -3432,6 +3442,167 @@
       "id": "b7847e45-78fb-4f37-a164-20045d7f905c",
       "createdAt": "2026-11-29T09:20:09.918Z",
       "updatedAt": "2026-11-29T09:20:09.918Z"
+    },
+    {
+      "name": "Swim shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "materials": [
+        "polyester"
+      ],
+      "fit": "regular",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "quick-dry",
+        "swim"
+      ],
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "For the Goa trip (Dec 31): water sports and parasailing. The colour is a suggestion.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "11dff86d-ff8d-4753-8047-fd402fac2bff",
+      "createdAt": "2026-11-29T09:47:13.036Z",
+      "updatedAt": "2026-11-29T09:47:13.036Z"
+    },
+    {
+      "name": "Quick-dry tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Charcoal",
+          "hex": "#4a4d50"
+        }
+      ],
+      "materials": [
+        "polyester"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "occasionIds": [
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "quick-dry"
+      ],
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "For Dudhsagar (Dec 30): dries fast after a swim or the spray. The colour is a suggestion.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "41504136-a988-4f1b-8478-afde11edf797",
+      "createdAt": "2026-11-29T09:47:13.046Z",
+      "updatedAt": "2026-11-29T09:47:13.046Z"
+    },
+    {
+      "name": "Quick-dry shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1f1f20"
+        }
+      ],
+      "materials": [
+        "polyester"
+      ],
+      "fit": "regular",
+      "occasionIds": [
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "quick-dry"
+      ],
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "For Dudhsagar (Dec 30). The colour is a suggestion.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "f49d4d40-5817-4e70-b2ff-828f364acc21",
+      "createdAt": "2026-11-29T09:47:13.051Z",
+      "updatedAt": "2026-11-29T09:47:13.051Z"
+    },
+    {
+      "name": "Hiking sandals",
+      "categoryId": "96831908-9d13-4ba2-9b82-43f08bd41763",
+      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "rainy"
+      ],
+      "tags": [
+        "grip"
+      ],
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "Grippy sole for the wet rocks at Dudhsagar; fine on the beach too.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "e48af371-ff6d-43ac-aead-f6d84837cb6d",
+      "createdAt": "2026-11-29T09:47:13.054Z",
+      "updatedAt": "2026-11-29T09:47:13.054Z"
+    },
+    {
+      "name": "Sunglasses",
+      "categoryId": "c48d5e38-9f59-4285-84af-19451a1e8fb3",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "For the beach days in Goa.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "2f4d9737-b65e-4766-bf0d-39ede28f009f",
+      "createdAt": "2026-11-29T09:47:13.057Z",
+      "updatedAt": "2026-11-29T09:47:13.057Z"
     }
   ],
   "outfits": [
@@ -3830,7 +4001,317 @@
       "notes": "Pinterest: brown linen shirt black jeans white sneakers night out men",
       "id": "649c21fe-d46c-4845-8db0-da0903e10c51",
       "createdAt": "2026-11-28T07:38:02.537Z"
+    },
+    {
+      "name": "Goa · Coastal smart-casual",
+      "itemIds": [
+        "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+        "c6857394-fe3e-4c36-9c48-b886b65fc631",
+        "82aee236-758b-42c5-95b5-6a30de5fa455"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "03398254-946c-45d9-80d2-672200350e72",
+      "createdAt": "2026-11-29T09:47:13.062Z"
+    },
+    {
+      "name": "Goa · Bali day",
+      "itemIds": [
+        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "ee306ad0-1073-47fa-ab5f-8b4a570497b1",
+      "createdAt": "2026-11-29T09:47:13.070Z"
+    },
+    {
+      "name": "Goa · All-white night",
+      "itemIds": [
+        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "c6857394-fe3e-4c36-9c48-b886b65fc631"
+      ],
+      "occasionIds": [
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "282d914a-6606-4688-aff3-856928b285a1",
+      "createdAt": "2026-11-29T09:47:13.073Z"
+    },
+    {
+      "name": "Goa · Kayaking",
+      "itemIds": [
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "09120aca-f579-41a8-a57b-0a8eec7c94bd",
+      "createdAt": "2026-11-29T09:47:13.076Z"
+    },
+    {
+      "name": "Goa · Mediterranean",
+      "itemIds": [
+        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
+        "5a17b535-5e33-4304-97f1-28517292fcf4",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "33734e91-6520-4090-9787-1566e6dd1caf",
+      "createdAt": "2026-11-29T09:47:13.079Z"
+    },
+    {
+      "name": "Goa · Casino black & white",
+      "itemIds": [
+        "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
+        "5a17b535-5e33-4304-97f1-28517292fcf4",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "4f0d5d2a-2431-4f34-836a-ddaae111d747",
+      "createdAt": "2026-11-29T09:47:13.081Z"
+    },
+    {
+      "name": "Goa · Earthy explorer",
+      "itemIds": [
+        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
+        "66854eaf-0c41-4895-a134-e1da803f8e54",
+        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "c6857394-fe3e-4c36-9c48-b886b65fc631"
+      ],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "b0aa1601-1752-4bf1-a13b-9bc643b2fa31",
+      "createdAt": "2026-11-29T09:47:13.084Z"
+    },
+    {
+      "name": "Goa · Dudhsagar",
+      "itemIds": [
+        "41504136-a988-4f1b-8478-afde11edf797",
+        "f49d4d40-5817-4e70-b2ff-828f364acc21",
+        "e48af371-ff6d-43ac-aead-f6d84837cb6d",
+        "82aee236-758b-42c5-95b5-6a30de5fa455"
+      ],
+      "occasionIds": [
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "818a180c-319a-40ab-b49e-63d5e0b3b6ae",
+      "createdAt": "2026-11-29T09:47:13.086Z"
+    },
+    {
+      "name": "Goa · Beach & water sports",
+      "itemIds": [
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "11dff86d-ff8d-4753-8047-fd402fac2bff",
+        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
+        "82aee236-758b-42c5-95b5-6a30de5fa455",
+        "2f4d9737-b65e-4766-bf0d-39ede28f009f"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "4f5f5bda-b09f-4efd-bfc2-2826019132d4",
+      "createdAt": "2026-11-29T09:47:13.088Z"
+    },
+    {
+      "name": "Goa · New Year’s Eve",
+      "itemIds": [
+        "ddd9f6af-0732-426f-a07a-6e7a11341237",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "ae1719ba-847e-4066-9e6c-2e6aa584fdeb",
+      "createdAt": "2026-11-29T09:47:13.091Z"
+    },
+    {
+      "name": "Goa · NYE club alternative",
+      "itemIds": [
+        "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "91a50660-0812-4c3d-b894-a786a458969f",
+      "createdAt": "2026-11-29T09:47:13.094Z"
     }
   ],
-  "wearLogs": []
+  "wearLogs": [],
+  "trips": [
+    {
+      "name": "Goa Trip",
+      "destination": "Goa",
+      "notes": "Late December in Goa runs about 31–33°C and humid by day and 21–23°C at night: linen and cotton by day, rigid denim only after dark, and the faux-leather overshirt only in air-conditioned places.",
+      "days": [
+        {
+          "date": "2026-12-26",
+          "places": "Chapora Fort / Aguada Fort, kayaking (optional), Vagator sunset, Café Antonio / Curlies",
+          "dressCode": "Coastal smart-casual",
+          "vibe": "Relaxed resortwear, breathable layering, fort-photo ready, sunset-to-beach-party versatility",
+          "looks": [
+            {
+              "label": "Day to night",
+              "outfitId": "03398254-946c-45d9-80d2-672200350e72",
+              "notes": "Wear the shirt open with the sleeves rolled over the tee, and button it for Curlies. Swap to the brown sandals for kayaking. The blue stripe stands out against the red fort walls and the sea."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "places": "Parra Road, Sweet Lake, Querim Cave, Morjim sunset, Thalassa / Baga / karaoke",
+          "dressCode": "Tropical casual / beach exploration",
+          "vibe": "Bali-inspired relaxed styling, photogenic casual, beach-walk friendly, easy evening transition",
+          "looks": [
+            {
+              "label": "Day",
+              "outfitId": "ee306ad0-1073-47fa-ab5f-8b4a570497b1"
+            },
+            {
+              "label": "Night",
+              "outfitId": "282d914a-6606-4688-aff3-856928b285a1",
+              "notes": "Same shirt: swap the Bermudas for the white linen trousers and the sandals for the Porsche Court Classic."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "places": "Kayaking, Panjim ferry, sunset cruise, Fontainhas, casino / Purple Martini / Kiki / Eva",
+          "dressCode": "Elevated smart-casual",
+          "vibe": "Mediterranean city-resort, polished, sophisticated, cruise-ready and club/casino appropriate",
+          "looks": [
+            {
+              "label": "Kayaking",
+              "outfitId": "09120aca-f579-41a8-a57b-0a8eec7c94bd"
+            },
+            {
+              "label": "Day",
+              "outfitId": "33734e91-6520-4090-9787-1566e6dd1caf",
+              "notes": "Shirt tucked in, loafers without socks."
+            },
+            {
+              "label": "Night",
+              "outfitId": "4f0d5d2a-2431-4f34-836a-ddaae111d747",
+              "notes": "Carry the overshirt for the air-conditioned casino. Casinos usually turn away shorts, sleeveless tops and slippers; this look avoids all three."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "places": "Agonda temple, Agonda beach, Cabo de Rama fort & cliffs, Cola kayaking (optional)",
+          "dressCode": "Earthy resortwear / versatile casual",
+          "vibe": "Coastal explorer, earthy tones, temple-appropriate coverage, cliffside photography",
+          "looks": [
+            {
+              "label": "All day",
+              "outfitId": "b0aa1601-1752-4bf1-a13b-9bc643b2fa31",
+              "notes": "Shirt open over the tee. The chinos cover your knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "places": "Dudhsagar Falls, jeep ride, rocky walk, swimming/water exposure, Salaulim Dam (optional)",
+          "dressCode": "Technical adventurewear",
+          "vibe": "Functional, quick-dry, rugged, wet-weather and grip-focused",
+          "looks": [
+            {
+              "label": "All day",
+              "outfitId": "818a180c-319a-40ab-b49e-63d5e0b3b6ae",
+              "notes": "Skip cotton and denim: they stay wet and heavy. Your Delta-20 mesh runners are the backup shoes."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Day",
+          "places": "Beach, water sports, parasailing",
+          "dressCode": "Beachwear / sporty resortwear",
+          "vibe": "Swim-ready, relaxed, tropical, water-friendly",
+          "looks": [
+            {
+              "label": "Beach",
+              "outfitId": "4f5f5bda-b09f-4efd-bfc2-2826019132d4",
+              "notes": "Pull the linen Bermudas over the swim shorts for lunch."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Night",
+          "places": "New Year’s Eve beach party",
+          "dressCode": "Elevated partywear",
+          "vibe": "Statement but understated, night-resort chic, premium beach-club aesthetic",
+          "looks": [
+            {
+              "label": "Beach party",
+              "outfitId": "ae1719ba-847e-4066-9e6c-2e6aa584fdeb",
+              "notes": "Loafers without socks. The deep brown linen against white looks rich in night photos without trying too hard."
+            },
+            {
+              "label": "If it’s a club",
+              "outfitId": "91a50660-0812-4c3d-b894-a786a458969f"
+            }
+          ]
+        }
+      ],
+      "id": "2a9a966d-7117-4f5d-8502-7b46f65a2da5",
+      "createdAt": "2026-11-29T09:47:13.097Z"
+    }
+  ]
 }
