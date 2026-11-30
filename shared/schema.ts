@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -69,6 +69,11 @@ export type Tier = z.infer<typeof TierSchema>
 export const WEATHERS = ['hot', 'mild', 'cold', 'rainy'] as const
 export const WeatherSchema = z.enum(WEATHERS)
 export type Weather = z.infer<typeof WeatherSchema>
+
+/** Indian seasons: spring Feb–Mar, summer Apr–Jun, monsoon Jul–Sep, autumn Oct–Nov, winter Dec–Jan. */
+export const SEASONS = ['spring', 'summer', 'monsoon', 'autumn', 'winter'] as const
+export const SeasonSchema = z.enum(SEASONS)
+export type Season = z.infer<typeof SeasonSchema>
 
 /**
  * - wishlist: not owned yet (can go in outfits for planning; can't be logged as worn)
@@ -200,6 +205,8 @@ export const ItemInputSchema = z.strictObject({
 
   occasionIds: idList.default([]),
   weather: z.array(WeatherSchema).transform(uniq).default([]),
+  /** Seasons the piece suits, from its fabric and type (several are fine). */
+  seasons: z.array(SeasonSchema).transform(uniq).default([]),
   tags: tagList.default([]),
 
   /** Price per piece, in ₹. */

@@ -39,7 +39,23 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 | `price`                    | The retailer's listed price (sale prices aren't tracked)                                                                  |
 | `purchasedAt`              | Month and year only, when known                                                                                           |
 | `size`                     | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                 |
+| `seasons`                  | Every season the fabric suits (see below)                                                                                 |
 | `attributes["Photo note"]` | Only when the photos are a stand-in                                                                                       |
+
+## Seasons
+
+Pick by fabric first, then garment type; several seasons are normal.
+
+| Fabric / piece                                                 | Seasons                         |
+| -------------------------------------------------------------- | ------------------------------- |
+| Cotton tees (short sleeve), sneakers, sports shoes, innerwear  | all five                        |
+| Linen, seersucker, short-sleeve shirts, non-denim shorts, swim | spring, summer, monsoon, autumn |
+| Sandals, caps                                                  | spring, summer, monsoon, autumn |
+| Knit polos (short sleeve), light/white denim, cotton-hemp      | spring, summer, autumn          |
+| Long-sleeve shirts, chinos, leather shoes, suede sneakers      | spring, summer, autumn, winter  |
+| Mid/dark denim, cotton knits, long-sleeve tees, overshirts     | spring, autumn, winter          |
+| Boots (suede and leather)                                      | spring, autumn, winter          |
+| Wool, leather/suede jackets, bombers, beanies                  | autumn, winter                  |
 
 ## When something on the wishlist is bought
 

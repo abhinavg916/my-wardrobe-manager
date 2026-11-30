@@ -29,6 +29,7 @@ import {
   statusLabels,
   statusTones,
   tierLabels,
+  seasonLabels,
   weatherLabels,
 } from './labels'
 import { occasionLabel } from './search'
@@ -190,6 +191,10 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
   add(
     'Weather',
     item.weather.length > 0 && <Chips values={item.weather.map((w) => weatherLabels[w])} />,
+  )
+  add(
+    'Seasons',
+    item.seasons.length > 0 && <Chips values={item.seasons.map((s) => seasonLabels[s])} />,
   )
   add('Tags', item.tags.length > 0 && <Chips values={item.tags} />)
   add(

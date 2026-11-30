@@ -25,6 +25,15 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   }),
   // v3: trips (day-by-day plans of looks) join the file.
   2: (db) => ({ ...db, trips: Array.isArray(db.trips) ? db.trips : [] }),
+  // v4: items[].seasons (which seasons a piece suits) starts empty.
+  3: (db) => ({
+    ...db,
+    items: Array.isArray(db.items)
+      ? db.items.map((item: unknown) =>
+          isRecord(item) && !Array.isArray(item.seasons) ? { ...item, seasons: [] } : item,
+        )
+      : db.items,
+  }),
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

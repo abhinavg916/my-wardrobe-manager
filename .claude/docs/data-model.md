@@ -1,6 +1,6 @@
 # Data model
 
-`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **3**.
+`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **4**.
 
 ## db.json
 
@@ -23,9 +23,13 @@
   guide.
 - **Item**: name, categoryId, brandId, productName, articleNo, link,
   `colors[{ family, name?, hex? }]` (the first is the main colour), pattern, materials, fit,
-  sleeve, size (free text), tier (plain|comfort|premium), occasionIds, weather, tags, price,
+  sleeve, size (free text), tier (plain|comfort|premium), occasionIds, weather, seasons, tags,
+  price,
   quantity, purchasedAt (YYYY-MM), status (wishlist|active|laundry|stored|retired), pairsWith,
   notes, `attributes` (free key→value), imageIds (the first is the cover), createdAt, updatedAt.
+- **Seasons** (`SEASONS`, Indian calendar): spring Feb–Mar, summer Apr–Jun, monsoon Jul–Sep,
+  autumn Oct–Nov, winter Dec–Jan. An item lists every season its fabric suits (see
+  catalog-curation.md); `weather` stays separate (the stylist scores on it).
 - **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
 - **WearLog**: date, itemIds, outfitId?.
 - **Trip**: name, destination?, notes?, days (date, label?, places?, dressCode?, vibe?, looks of
@@ -53,3 +57,4 @@ can't load). A backup `db.backup-v{n}.json` is written before upgrading (git-ign
 | 1       | Initial schema                                         |
 | 2       | `items[].purchasedAt` keeps only the month (`YYYY-MM`) |
 | 3       | `trips` collection                                     |
+| 4       | `items[].seasons` (empty until filled in)              |

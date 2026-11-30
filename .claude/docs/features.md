@@ -4,7 +4,7 @@
 
 - `/` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
   much as possible in as few clicks as possible: no page header (Add item sits in the top bar), a
-  toolbar with the item summary, search, **Brand** and **Occasion** dropdown filters
+  toolbar with the item summary, search, **Brand**, **Occasion** and **Season** dropdown filters
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
   everything else, and sort; category tabs with counts and a cards-per-row switch (Compact 8, name
   and colour only; Default 6; Comfortable 4, from `features/items/density.tsx`); active filters as
@@ -13,7 +13,7 @@
 - Filters live in URL search params, validated by `closetSearchSchema`
   (`features/items/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
-  parent includes its children), `weather[]`, `fit[]`, `pattern[]`, `tier[]`, `material[]`,
+  parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`, `material[]`,
   `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
   (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.

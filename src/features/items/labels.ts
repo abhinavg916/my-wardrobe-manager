@@ -4,6 +4,7 @@ import type {
   Fit,
   ItemStatus,
   Pattern,
+  Season,
   Sleeve,
   Tier,
   Weather,
@@ -72,6 +73,17 @@ export const weatherLabels: Record<Weather, string> = {
   cold: 'Cold',
   rainy: 'Rainy',
 }
+
+export const seasonLabels: Record<Season, string> = {
+  spring: 'Spring',
+  summer: 'Summer',
+  monsoon: 'Monsoon',
+  autumn: 'Autumn',
+  winter: 'Winter',
+}
+
+export const seasonMonths =
+  'Spring Feb–Mar · Summer Apr–Jun · Monsoon Jul–Sep · Autumn Oct–Nov · Winter Dec–Jan'
 
 export const colorFamilyLabels: Record<ColorFamily, string> = {
   black: 'Black',

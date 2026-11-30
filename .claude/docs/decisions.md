@@ -46,3 +46,6 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     so a trip is a grid of day cards (shared cards-per-row switch); a day opens its own page with
     that day's looks. Detail moved into ChatGPT image prompts (per look, per day and a whole-trip
     collage), marked with a wand icon because they generate prompts rather than share.
+20. **Seasons per item** (2026-11-30). Each item lists the Indian seasons its fabric suits
+    (`seasons`, schema v4; several per item), shown on the detail page and filterable in the
+    closet. Kept separate from `weather`, which the stylist scores on.

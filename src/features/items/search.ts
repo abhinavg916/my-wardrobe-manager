@@ -6,6 +6,7 @@ import {
   FitSchema,
   ItemStatusSchema,
   PatternSchema,
+  SeasonSchema,
   TierSchema,
   WeatherSchema,
 } from '#shared/schema.ts'
@@ -17,6 +18,7 @@ import {
   fitLabels,
   groupLabels,
   patternLabels,
+  seasonLabels,
   tierLabels,
   weatherLabels,
 } from './labels'
@@ -32,6 +34,7 @@ export const closetSearchSchema = z.object({
   color: list(ColorFamilySchema),
   occasion: list(z.string()),
   weather: list(WeatherSchema),
+  season: list(SeasonSchema),
   fit: list(FitSchema),
   pattern: list(PatternSchema),
   tier: list(TierSchema),
@@ -56,6 +59,7 @@ export const listFilterKeys = [
   'color',
   'occasion',
   'weather',
+  'season',
   'fit',
   'pattern',
   'tier',
@@ -147,6 +151,7 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
       return false
     if (occasions && !item.occasionIds.some((id) => occasions.has(id))) return false
     if (!anyOf(search.weather, item.weather)) return false
+    if (!anyOf(search.season, item.seasons)) return false
     if (!oneOf(search.fit, item.fit)) return false
     if (!oneOf(search.pattern, item.pattern)) return false
     if (!oneOf(search.tier, item.tier)) return false
@@ -161,7 +166,7 @@ export function facetCounts(
   items: readonly Item[],
   search: ClosetSearch,
   lookups: ClosetLookups,
-  facet: 'group' | 'brand' | 'occasion',
+  facet: 'group' | 'brand' | 'occasion' | 'season',
 ): Map<string, number> {
   const rest = filterItems(items, { ...search, [facet]: undefined }, lookups)
   const counts = new Map<string, number>()
@@ -173,6 +178,8 @@ export function facetCounts(
     }
   } else if (facet === 'brand') {
     for (const item of rest) if (item.brandId) bump(item.brandId)
+  } else if (facet === 'season') {
+    for (const item of rest) for (const season of item.seasons) bump(season)
   } else {
     for (const occasion of lookups.occasions.values()) {
       const ids = expandOccasions([occasion.id], lookups)
@@ -206,6 +213,8 @@ export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): Act
         return patternLabels[PatternSchema.parse(value)]
       case 'tier':
         return tierLabels[TierSchema.parse(value)]
+      case 'season':
+        return seasonLabels[SeasonSchema.parse(value)]
       default:
         return value
     }

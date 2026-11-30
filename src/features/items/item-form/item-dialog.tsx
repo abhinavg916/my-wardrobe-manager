@@ -4,12 +4,13 @@ import type { ReactNode } from 'react'
 import { useCallback, useState } from 'react'
 import type { Control } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import type { Item, ItemInput, ItemInputData, ItemStatus, Weather } from '#shared/schema.ts'
+import type { Item, ItemInput, ItemInputData, ItemStatus, Season, Weather } from '#shared/schema.ts'
 import {
   FITS,
   ITEM_STATUSES,
   ItemInputSchema,
   PATTERNS,
+  SEASONS,
   SLEEVES,
   TIERS,
   WEATHERS,
@@ -32,6 +33,8 @@ import {
   statusLabels,
   tierLabels,
   toOptions,
+  seasonLabels,
+  seasonMonths,
   weatherLabels,
 } from '../labels'
 import {
@@ -53,6 +56,11 @@ const weatherIcons: Record<Weather, ReactNode> = {
   cold: <SnowflakeIcon size={15} className="flex" />,
   rainy: <CloudRainIcon size={15} className="flex" />,
 }
+
+const seasonOptions: Option<Season>[] = SEASONS.map((season) => ({
+  value: season,
+  label: seasonLabels[season],
+}))
 
 const weatherOptions: Option<Weather>[] = WEATHERS.map((weather) => ({
   value: weather,
@@ -79,6 +87,7 @@ function blankItem(status: ItemStatus): ItemInput {
     materials: [],
     occasionIds: [],
     weather: [],
+    seasons: [],
     tags: [],
     quantity: 1,
     status,
@@ -347,6 +356,25 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
               <ChipGroup
                 aria-label="Weather"
                 options={weatherOptions}
+                value={field.value ?? []}
+                onValueChange={field.onChange}
+              />
+            </Field>
+          )}
+        />
+        <Controller
+          name="seasons"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field
+              label="Seasons"
+              optional
+              description={seasonMonths}
+              {...fieldStateProps(fieldState)}
+            >
+              <ChipGroup
+                aria-label="Seasons"
+                options={seasonOptions}
                 value={field.value ?? []}
                 onValueChange={field.onChange}
               />

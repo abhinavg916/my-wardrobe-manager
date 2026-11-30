@@ -2,8 +2,8 @@ import { Link } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
 import { Heart, Search, SearchX, Shirt } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CategoryGroup, Item } from '#shared/schema.ts'
-import { CATEGORY_GROUPS } from '#shared/schema.ts'
+import type { CategoryGroup, Item, Season } from '#shared/schema.ts'
+import { CATEGORY_GROUPS, SEASONS } from '#shared/schema.ts'
 import type { ItemSort } from '#shared/stats.ts'
 import { sortItems } from '#shared/stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -22,7 +22,7 @@ import { ActiveFilterChips, FiltersPanel } from './filters-panel'
 import { useItemActions } from './item-actions'
 import { ItemCard } from './item-card'
 import { ItemDialog } from './item-form/item-dialog'
-import { groupLabels, statusLabels } from './labels'
+import { groupLabels, seasonLabels, statusLabels } from './labels'
 import { sortOccasions } from './options'
 import type { Density } from './density'
 import { densityGrids, densityOptions, densityParam } from './density'
@@ -35,6 +35,8 @@ const sortOptions: Option<ItemSort>[] = [
   { value: 'least-worn', label: 'Least worn' },
   { value: 'last-worn', label: 'Last worn' },
 ]
+
+const isSeason = (value: string): value is Season => SEASONS.some((season) => season === value)
 
 function isTyping(target: EventTarget | null) {
   return (
@@ -82,6 +84,10 @@ export function ClosetPage() {
     () => facetCounts(data.items, search, data.lookups, 'occasion'),
     [data.items, data.lookups, search],
   )
+  const seasonCounts = useMemo(
+    () => facetCounts(data.items, search, data.lookups, 'season'),
+    [data.items, data.lookups, search],
+  )
 
   const groupOptions: Option<CategoryGroup | 'all'>[] = [
     {
@@ -110,6 +116,15 @@ export function ClosetPage() {
       label: occasion.name,
       count: occasionCounts.get(occasion.id) ?? 0,
     }))
+
+  const selectedSeasons = search.season ?? []
+  const seasonOptions = SEASONS.filter(
+    (season) => seasonCounts.has(season) || selectedSeasons.includes(season),
+  ).map((season) => ({
+    value: season,
+    label: seasonLabels[season],
+    count: seasonCounts.get(season) ?? 0,
+  }))
 
   const filtering = countFilters(search) > 0 || Boolean(search.q) || Boolean(search.group)
 
@@ -190,6 +205,12 @@ export function ClosetPage() {
                 options={occasionOptions}
                 value={selectedOccasions}
                 onValueChange={(occasion) => update({ occasion })}
+              />
+              <FacetFilter
+                label="Season"
+                options={seasonOptions}
+                value={selectedSeasons}
+                onValueChange={(season) => update({ season: season.filter(isSeason) })}
               />
               <FiltersPanel
                 data={data}
