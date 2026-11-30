@@ -824,100 +824,17 @@
       "updatedAt": "2026-11-30T10:15:44.190Z"
     },
     {
-      "name": "White Oxford",
-      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
-      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
-      "productName": "Oxford Long Sleeve Shirt",
-      "articleNo": "E450259 (ID 489496)",
-      "link": "https://www.uniqlo.com/in/en/products/E450259-000/00",
-      "colors": [
-        {
-          "family": "white",
-          "name": "White",
-          "hex": "#f7f7f5"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "cotton"
-      ],
-      "fit": "regular",
-      "sleeve": "full",
-      "size": "L (XL if broad)",
-      "occasionIds": [
-        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [],
-      "price": 2490,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All",
-      "notes": "Price not confirmed; check page.",
-      "attributes": {},
-      "imageIds": [
-        "cd2ed9b2-94c1-46d3-a9bb-79d5858a7d3e"
-      ],
-      "id": "8c1f6689-59ef-42f8-944c-e1da0599477e",
-      "createdAt": "2026-11-28T07:38:02.354Z",
-      "updatedAt": "2026-11-28T09:01:02.122Z"
-    },
-    {
-      "name": "Striped Oxford",
-      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
-      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
-      "productName": "Oxford Striped Long Sleeve Shirt",
-      "colors": [
-        {
-          "family": "blue",
-          "name": "Blue/white stripe",
-          "hex": "#a9c1dd"
-        },
-        {
-          "family": "white",
-          "name": "White"
-        }
-      ],
-      "pattern": "striped",
-      "materials": [
-        "cotton"
-      ],
-      "fit": "regular",
-      "sleeve": "full",
-      "size": "L",
-      "occasionIds": [
-        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
-        "208cabc5-ae2a-448d-b99e-37ea3f926695"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [],
-      "price": 2490,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All",
-      "notes": "Price not confirmed. Replaces plain pale-blue Oxford. Product page not found for India; verify before buying.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "18b75a1f-ea76-4c5c-a008-c155b3564b79",
-      "createdAt": "2026-11-28T07:38:02.356Z",
-      "updatedAt": "2026-11-28T07:38:02.356Z"
-    },
-    {
       "name": "Deep blue linen-cotton shirt",
       "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "productName": "Relaxed Fit Linen/Cotton Shirt",
-      "link": "https://www.zara.com/in/en/man-linen-l708.html",
+      "articleNo": "1063/412/462",
+      "link": "https://www.zara.com/in/en/relaxed-fit-linen-cotton-shirt-p01063412.html",
       "colors": [
         {
           "family": "blue",
           "name": "Deep blue",
-          "hex": "#2b3f6b"
+          "hex": "#273450"
         }
       ],
       "pattern": "solid",
@@ -941,12 +858,17 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All bottoms, all jackets",
-      "notes": "Linen-cotton blend. India product page not found; the link opens Zara India's linen collection.",
+      "notes": "55% linen, 45% cotton. Mandarin collar, buttoned cuffs.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "617956ef-0865-40c5-a738-d0f8cdc08a37",
+        "5be89da9-8dd0-4390-8122-56131dea36fb",
+        "4d29affb-d3a4-4d76-88f4-1e21dfa9d681",
+        "bfe43934-072b-4e7e-b6a9-fff8b4806d70"
+      ],
       "id": "5c493f2b-8f83-49d0-887d-d87d95af3b51",
       "createdAt": "2026-11-28T07:38:02.358Z",
-      "updatedAt": "2026-11-28T07:38:02.358Z"
+      "updatedAt": "2026-11-30T10:32:29.816Z"
     },
     {
       "name": "Navy zip polo",
@@ -1032,49 +954,6 @@
       "id": "1cfb15c7-acf5-4e25-87ef-65f7c46edf94",
       "createdAt": "2026-11-28T07:38:02.363Z",
       "updatedAt": "2026-11-28T07:38:02.363Z"
-    },
-    {
-      "name": "Navy knit zip sweater",
-      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
-      "brandId": "135f17bf-0c55-4573-b3e5-85b7039855e6",
-      "productName": "Cotton Blend Zip-Up Knit Polo Sweater (long sleeve)",
-      "link": "https://www.massimodutti.com/in/men/jumpers/zip-jumpers-n5182",
-      "colors": [
-        {
-          "family": "navy",
-          "name": "Navy (check on page)",
-          "hex": "#1f2a44"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "knit",
-        "cotton"
-      ],
-      "sleeve": "full",
-      "size": "L",
-      "tier": "premium",
-      "occasionIds": [
-        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "weather": [
-        "mild",
-        "cold"
-      ],
-      "tags": [
-        "zip polo"
-      ],
-      "price": 7250,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All bottoms; all jackets (tonal under varsity)",
-      "notes": "Premium pick. India product page not found; the link opens Massimo Dutti India's zip sweaters, where it shows at ₹7,250. Colour not confirmed.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "45146b6d-c7d3-4ef7-8027-2a835c58e3c8",
-      "createdAt": "2026-11-28T07:38:02.365Z",
-      "updatedAt": "2026-11-28T07:38:02.365Z"
     },
     {
       "name": "Khaki zip polo",
@@ -1218,19 +1097,22 @@
       "name": "Camel half-sleeve zip polo",
       "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "Quarter-Zip Knit Polo Shirt (half sleeve)",
-      "link": "https://www.zara.com/in/en/man-knitwear-quarter-zip-l7129.html",
+      "productName": "Knit Quarter-Zip Polo Shirt",
+      "articleNo": "3003/401/707",
+      "link": "https://www.zara.com/in/en/quarter-zip-knit-polo-shirt-p03003401.html",
       "colors": [
         {
           "family": "beige",
           "name": "Camel",
-          "hex": "#b8946a"
+          "hex": "#a89580"
         }
       ],
       "pattern": "solid",
       "materials": [
+        "cotton",
         "knit"
       ],
+      "fit": "regular",
       "sleeve": "half",
       "size": "L",
       "occasionIds": [
@@ -1248,12 +1130,17 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All bottoms; all jackets (tonal under camel suede)",
-      "notes": "India product page not found; the link opens Zara India's quarter-zip listing.",
+      "notes": "100% cotton knit (excluding trims). Front zip, ribbed trims.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "390b4b70-317a-4e02-b036-324b82927940",
+        "f7117e0e-db54-4243-a21a-a01bf4f0d07a",
+        "acf220c8-96f3-4e82-8460-9726eaefd7cc",
+        "48adc211-7085-4979-9226-20eab9d5ceb9"
+      ],
       "id": "9adabae6-c72a-4dde-8771-08c765d93f71",
       "createdAt": "2026-11-28T07:38:02.378Z",
-      "updatedAt": "2026-11-28T07:38:02.378Z"
+      "updatedAt": "2026-11-30T10:32:28.228Z"
     },
     {
       "name": "Brown contrast-collar zip polo",
@@ -1312,12 +1199,13 @@
       "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "productName": "Boxy Fit 100% Linen Polo Shirt",
-      "link": "https://www.zara.com/in/en/man-shirts-l737.html",
+      "articleNo": "2634/324/712",
+      "link": "https://www.zara.com/in/en/boxy-fit-100-linen-polo-shirt-p02634324.html",
       "colors": [
         {
           "family": "cream",
           "name": "Ecru",
-          "hex": "#e8e0cf"
+          "hex": "#ece5d3"
         }
       ],
       "pattern": "solid",
@@ -1325,6 +1213,7 @@
         "linen"
       ],
       "fit": "boxy",
+      "sleeve": "half",
       "size": "L",
       "occasionIds": [
         "7a4b1d97-e647-4e44-82c3-387497283ef9",
@@ -1338,12 +1227,17 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All bottoms, including the white linen trousers",
-      "notes": "100% linen. India product page not found; the link opens Zara India's shirts listing.",
+      "notes": "100% linen. Boxy fit, button-up front, short sleeves.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "93766757-e76b-461e-9c46-e403079fc1c6",
+        "bdde1aec-5567-4c97-b9d3-0880d403f61a",
+        "185f6a51-1472-460b-bc73-b7b208691f02",
+        "31e85fb3-08ad-497c-ae43-53cf88369c07"
+      ],
       "id": "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
       "createdAt": "2026-11-28T07:38:02.382Z",
-      "updatedAt": "2026-11-29T08:49:37.796Z"
+      "updatedAt": "2026-11-30T10:32:30.546Z"
     },
     {
       "name": "Anthracite chinos",
@@ -4424,6 +4318,717 @@
       "id": "ec8abec0-06c2-4f20-a5e6-d94f1f0b1911",
       "createdAt": "2026-11-30T10:16:19.600Z",
       "updatedAt": "2026-11-30T10:16:19.600Z"
+    },
+    {
+      "name": "White Oxford shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Oxford Shirt",
+      "articleNo": "3725/300/250",
+      "link": "https://www.zara.com/in/en/regular-fit-oxford-shirt-p03725300.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f6f6f4"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim",
+      "notes": "100% cotton Oxford. Button-down collar, chest pocket, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "172063a9-2d74-455c-bc57-566448dd936e",
+        "4c3b08a1-8467-4793-9e2d-ac7d73ea1e78",
+        "082389a5-dd19-494d-939a-258072c4305f",
+        "3712986e-11d7-4363-826e-2baeb601dc67"
+      ],
+      "id": "6ec8edbd-0932-4758-beda-179456d02b95",
+      "createdAt": "2026-11-30T10:32:10.772Z",
+      "updatedAt": "2026-11-30T10:32:10.772Z"
+    },
+    {
+      "name": "Sky-blue Oxford shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Oxford Shirt",
+      "articleNo": "3725/300/403",
+      "link": "https://www.zara.com/in/en/regular-fit-oxford-shirt-p03725300.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Sky blue",
+          "hex": "#b8cbe6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Dark indigo, black, grey, white and chocolate denim",
+      "notes": "100% cotton Oxford. Button-down collar, chest pocket, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "df1074a8-490c-49b0-938a-1eba877d6114",
+        "cb378043-6f98-40c0-a67b-6f410ffbfb8a",
+        "e7eeffee-d0aa-4366-9438-151710021013",
+        "4bd3bf2d-0b93-4eb5-8387-1fa4cce636d5"
+      ],
+      "id": "879e3dae-a419-43fe-82bf-3c5919a4b077",
+      "createdAt": "2026-11-30T10:32:11.728Z",
+      "updatedAt": "2026-11-30T10:32:11.728Z"
+    },
+    {
+      "name": "White linen button-down",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Shirt",
+      "articleNo": "1957/102/250",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-shirt-p01957102.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f3f1ec"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim; best in the heat",
+      "notes": "100% linen. Button-down collar, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "35a1ac44-a813-4402-b861-3d6ab33706fa",
+        "81a16dc6-cfbd-4d3a-a32f-40e8a2b21076",
+        "988fd10a-86d6-4b7e-965a-0df12548f771",
+        "b538d259-5339-4bdd-a7bd-0b8fb98041b8"
+      ],
+      "id": "61ffc5e9-020e-422f-bd30-3fee1c677ef0",
+      "createdAt": "2026-11-30T10:32:12.562Z",
+      "updatedAt": "2026-11-30T10:32:12.562Z"
+    },
+    {
+      "name": "Navy linen button-down",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Shirt",
+      "articleNo": "1957/102/422",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-shirt-p01957102.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Dark navy",
+          "hex": "#1f2638"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White, vanilla, grey and light blue denim",
+      "notes": "100% linen. Button-down collar, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "34af7fe4-cbc7-4fd5-844d-54cc028250e8",
+        "abd31493-0d3e-4fb1-b14b-21d37ab3856e",
+        "fd9a7c8a-c897-40d0-b879-b66129a43483",
+        "bb53a673-bfc0-4afc-859d-e6031b2312f3"
+      ],
+      "id": "59da6609-1870-45a5-8428-760254913720",
+      "createdAt": "2026-11-30T10:32:13.411Z",
+      "updatedAt": "2026-11-30T10:32:13.411Z"
+    },
+    {
+      "name": "Light beige linen button-down",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Shirt",
+      "articleNo": "1957/102/052",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-shirt-p01957102.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Light beige",
+          "hex": "#d6c8b8"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Indigo, black, white and chocolate denim",
+      "notes": "100% linen. Button-down collar, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "1ba72b40-1041-4814-b658-21cf382788b4",
+        "578be67d-1089-4aaf-8684-132ebb85722c",
+        "34156a3c-868e-439b-ace3-f2a9ae5b9b6f",
+        "fd642567-77c4-4353-8e19-742b3504b46a"
+      ],
+      "id": "f14d1fc0-2550-4ab0-ab6f-4b7423ac0f5b",
+      "createdAt": "2026-11-30T10:32:14.107Z",
+      "updatedAt": "2026-11-30T10:32:14.107Z"
+    },
+    {
+      "name": "Olive linen button-down",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Shirt",
+      "articleNo": "1957/102/507",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-shirt-p01957102.html",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Dark khaki",
+          "hex": "#4f4e40"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Black, white, light blue and vanilla denim",
+      "notes": "100% linen. Button-down collar, buttoned cuffs. Zara calls the colour dark khaki.",
+      "attributes": {},
+      "imageIds": [
+        "04ea47f7-204a-4518-bbbd-18a8ddf22936",
+        "507ad8ca-77c2-4145-9b93-46ea3b853dbb",
+        "7e5e9a46-ca54-4c24-8900-7b617bea98da",
+        "0d79dfee-373c-43b6-b783-cc4ceab7eccf"
+      ],
+      "id": "465fbbbe-da4a-42c8-a946-343807c407d4",
+      "createdAt": "2026-11-30T10:32:15.174Z",
+      "updatedAt": "2026-11-30T10:32:15.174Z"
+    },
+    {
+      "name": "Navy knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Knit Polo Shirt",
+      "articleNo": "2142/304/401",
+      "link": "https://www.zara.com/in/en/regular-fit-knit-polo-shirt-p02142304.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy blue",
+          "hex": "#1d2b4a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White, vanilla, grey and light blue denim",
+      "notes": "Spun 100% cotton knit. Button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "bf063ba9-870f-46a2-baf1-2b5fabdcb0db",
+        "c33b1886-8c3a-4010-a3b8-3de2157f076e",
+        "38d9bb2f-e10c-42e5-9adf-69786fd8afde",
+        "f3f2e2b4-db38-4e25-976d-dc31956edb94"
+      ],
+      "id": "d2432310-9857-48f3-b6ff-fe7bfb894e18",
+      "createdAt": "2026-11-30T10:32:15.914Z",
+      "updatedAt": "2026-11-30T10:32:15.914Z"
+    },
+    {
+      "name": "Ecru knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Knit Polo Shirt",
+      "articleNo": "2142/304/712",
+      "link": "https://www.zara.com/in/en/regular-fit-knit-polo-shirt-p02142304.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Ecru",
+          "hex": "#efeadb"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim",
+      "notes": "Spun 100% cotton knit. Button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "f625944c-0b8c-4c00-8278-1ccc00b4a14d",
+        "8f65c2f4-e9dd-4ad5-9a35-4af616ec3b07",
+        "fe01273d-e503-474c-99f3-7904a06ebac4",
+        "587d411e-a42b-4e61-8391-205f8e87144c"
+      ],
+      "id": "7579ce56-e22c-4e25-ab4d-4782038c1c30",
+      "createdAt": "2026-11-30T10:32:16.832Z",
+      "updatedAt": "2026-11-30T10:32:16.832Z"
+    },
+    {
+      "name": "Chocolate knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Ribbed Knit Polo Shirt",
+      "articleNo": "2893/335/717",
+      "link": "https://www.zara.com/in/en/regular-fit-ribbed-knit-polo-shirt-p02893335.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Chocolate",
+          "hex": "#3a2a24"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White, vanilla, light blue and black denim",
+      "notes": "Ribbed 100% cotton knit. Open collar without buttons, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "4fd8e4c0-74e1-4696-bf03-664e6efa6201",
+        "654719e2-c394-4671-a78c-37be2bd30c64",
+        "0622ba1c-1eff-4acb-8a55-2257634b38a6",
+        "3cc7e53a-333c-4d05-8e2f-18944674f3c7"
+      ],
+      "id": "48528234-af9b-48fb-ba02-80caa4bdb926",
+      "createdAt": "2026-11-30T10:32:18.257Z",
+      "updatedAt": "2026-11-30T10:32:18.257Z"
+    },
+    {
+      "name": "Navy half-sleeve zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Zip-Up Knit Polo Shirt",
+      "articleNo": "3284/330/401",
+      "link": "https://www.zara.com/in/en/regular-fit-knit-zip-polo-shirt-p03284330.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy blue",
+          "hex": "#1e2640"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White, vanilla, grey and light blue denim",
+      "notes": "100% cotton knit. Front zip, ribbed trims. Same model as the ecru half-sleeve zip polo.",
+      "attributes": {},
+      "imageIds": [
+        "054a04d7-3bb5-4924-b746-3f74da93d818",
+        "7a7c5b79-0402-4466-9fba-f9e4ac79f8dd",
+        "b0bd780c-056f-4b22-a47c-dcb1f3fa4ac4",
+        "d8625b34-c09b-4ed5-9775-7ff13fe58742"
+      ],
+      "id": "51294ba8-3e61-4c08-bf2a-e8ba895d4d18",
+      "createdAt": "2026-11-30T10:32:19.476Z",
+      "updatedAt": "2026-11-30T10:32:19.476Z"
+    },
+    {
+      "name": "Navy crew-neck sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Textured Cotton Jumper",
+      "articleNo": "3332/302/401",
+      "link": "https://www.zara.com/in/en/textured-cotton-jumper-p03332302.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy blue",
+          "hex": "#1f2a40"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim except raw indigo",
+      "notes": "Textured 100% cotton knit. Round neck, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "aa53faef-7b2e-4785-911e-1ddd8ee963a7",
+        "d1d83a7c-c5a3-459b-9753-7c913842d45d",
+        "9f957ddc-2e4d-45b7-b66f-725a35c74fd7",
+        "ea27821a-8ef3-464b-9384-4c18c3e73471"
+      ],
+      "id": "916ac4bf-26f0-41d8-a5f0-7e1bc65540d2",
+      "createdAt": "2026-11-30T10:32:20.587Z",
+      "updatedAt": "2026-11-30T10:32:20.587Z"
+    },
+    {
+      "name": "Ecru crew-neck sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Textured Cotton Jumper",
+      "articleNo": "3332/302/712",
+      "link": "https://www.zara.com/in/en/textured-cotton-jumper-p03332302.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Ecru",
+          "hex": "#efe6d2"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim",
+      "notes": "Textured 100% cotton knit. Round neck, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "6b54739d-5965-4404-85a0-0d858858557e",
+        "6041ba06-face-49fc-8308-64549ef380db",
+        "c2550841-257b-4943-a8d2-97ab47ad089f",
+        "162c8af9-d2b8-464d-b65d-1f7e19abd3bb"
+      ],
+      "id": "480eb623-e85e-4056-bafd-461b0cc009ab",
+      "createdAt": "2026-11-30T10:32:21.754Z",
+      "updatedAt": "2026-11-30T10:32:21.754Z"
+    },
+    {
+      "name": "Grey marl V-neck sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit V-Neck Jumper",
+      "articleNo": "2893/304/803",
+      "link": "https://www.zara.com/in/en/regular-fit-v-neck-jumper-p02893304.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey marl",
+          "hex": "#b5b5b3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "cashmere",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Indigo, black, white and light blue denim; over a white tee or Oxford",
+      "notes": "95% cotton, 5% cashmere. V-neck with a rolled edge, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "67b1b9db-1139-4595-91c7-5dfa0b91353a",
+        "25f0c962-ddb9-4383-8570-1c7bb89b43d3",
+        "8d02fa84-8d74-4f82-8893-90b1a422783a",
+        "e3671faa-628d-4ba9-8d63-47137910f426"
+      ],
+      "id": "96a7c762-13d9-475a-9344-08739d33aadb",
+      "createdAt": "2026-11-30T10:32:23.395Z",
+      "updatedAt": "2026-11-30T10:32:23.395Z"
+    },
+    {
+      "name": "Charcoal wool sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Lightweight 100% Wool Jumper",
+      "articleNo": "2893/366/922",
+      "link": "https://www.zara.com/in/en/100-wool-lightweight-jumper-p02893366.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Dark grey",
+          "hex": "#4b4b4d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "cold"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim",
+      "notes": "Lightweight 100% wool. Round neck, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "4bf15cc5-7599-4e6b-80b7-377a02ac9a2b",
+        "8aee2f45-aeb6-48ab-bba3-910665a51422",
+        "f5872d8d-a56b-4bb1-87af-e0cba78841eb",
+        "4954e9dc-a5c3-4ebe-bace-3c28c6cf6221"
+      ],
+      "id": "1ae3fb12-4106-4985-84eb-17d789588660",
+      "createdAt": "2026-11-30T10:32:25.207Z",
+      "updatedAt": "2026-11-30T10:32:25.207Z"
+    },
+    {
+      "name": "White waffle long-sleeve tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Waffle-Knit Texture T-Shirt",
+      "articleNo": "4161/307/251",
+      "link": "https://www.zara.com/in/en/waffle-texture-t-shirt-p04161307.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "Oyster-white",
+          "hex": "#f5f4f0"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "hemp"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Every denim; under open shirts and overshirts",
+      "notes": "97% cotton, 3% hemp waffle knit. Round neck, long sleeves.",
+      "attributes": {},
+      "imageIds": [
+        "9374cdd0-2f44-417b-8946-bec2e4c63066",
+        "63d0b967-cf98-4bf5-b259-7e0199fceb56",
+        "2a8701e7-1ec7-4dd4-b7bc-81caacf17fba",
+        "1d2d153b-a95f-47a5-a1c4-7d270df811ab"
+      ],
+      "id": "1200a976-9400-4aa8-83d3-39e0b82c96fc",
+      "createdAt": "2026-11-30T10:32:26.714Z",
+      "updatedAt": "2026-11-30T10:32:26.714Z"
     }
   ],
   "outfits": [
@@ -4476,7 +5081,7 @@
     {
       "name": "Office #4",
       "itemIds": [
-        "18b75a1f-ea76-4c5c-a008-c155b3564b79",
+        "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
         "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
         "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
@@ -4556,7 +5161,7 @@
     {
       "name": "Evening out #9",
       "itemIds": [
-        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "6ec8edbd-0932-4758-beda-179456d02b95",
         "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
@@ -4621,7 +5226,7 @@
     {
       "name": "Casual #13",
       "itemIds": [
-        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "6ec8edbd-0932-4758-beda-179456d02b95",
         "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
         "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
@@ -4669,7 +5274,7 @@
     {
       "name": "Date #16",
       "itemIds": [
-        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "6ec8edbd-0932-4758-beda-179456d02b95",
         "c457a692-69f5-46d0-a06d-21afa46b7bb1",
         "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
