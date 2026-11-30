@@ -81,7 +81,7 @@ export function StatsPage() {
     }))
 
   return (
-    <Page title="Stats" subtitle={`As of ${formatRelativeDay(today)}`}>
+    <Page bare title="Stats" subtitle={`As of ${formatRelativeDay(today)}`}>
       <div className="flex flex-col gap-14">
         <div className="grid grid-cols-4 gap-3">
           <StatTile

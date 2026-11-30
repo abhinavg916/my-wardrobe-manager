@@ -81,11 +81,22 @@ export function SegmentedControl<V extends string>({
             fullWidth && 'flex-1',
           )}
         >
-          {option.icon}
-          {option.label}
+          <OptionLabel option={option} />
         </BaseToggle>
       ))}
     </BaseToggleGroup>
+  )
+}
+
+function OptionLabel<V extends string>({ option }: { option: Option<V> }) {
+  return (
+    <>
+      {option.icon}
+      {option.label}
+      {option.count !== undefined && (
+        <span className="tabular-nums opacity-55">{option.count}</span>
+      )}
+    </>
   )
 }
 
@@ -115,8 +126,7 @@ export function ChipGroup<V extends string>({
     >
       {options.map((option) => (
         <BaseToggle key={option.value} value={option.value} className={chipClass}>
-          {option.icon}
-          {option.label}
+          <OptionLabel option={option} />
         </BaseToggle>
       ))}
     </BaseToggleGroup>

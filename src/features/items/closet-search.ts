@@ -18,13 +18,20 @@ export function useClosetSearch() {
 
   const clearFilters = () =>
     void navigate({
-      search: (previous) => clean({ status: previous.status, sort: previous.sort, q: previous.q }),
+      search: (previous) =>
+        clean({
+          status: previous.status,
+          sort: previous.sort,
+          q: previous.q,
+          density: previous.density,
+        }),
       replace: true,
     })
 
   const resetAll = () =>
     void navigate({
-      search: (previous) => clean({ status: previous.status, sort: previous.sort }),
+      search: (previous) =>
+        clean({ status: previous.status, sort: previous.sort, density: previous.density }),
       replace: true,
     })
 

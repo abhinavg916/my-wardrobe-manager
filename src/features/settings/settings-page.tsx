@@ -19,7 +19,7 @@ export function SettingsPage() {
   const navigate = useNavigate({ from: '/settings' })
 
   return (
-    <Page title="Settings" subtitle="The lists your pieces and outfits are sorted into">
+    <Page bare title="Settings" subtitle="The lists your pieces and outfits are sorted into">
       <Tabs
         value={tab}
         onValueChange={(next: SettingsTab) =>

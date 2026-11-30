@@ -61,6 +61,7 @@ export function StylistPage() {
         weather: search.weather,
         includeWishlist: search.wishlist ?? false,
         seed: search.seed ?? seedForDay(ctx.today),
+        count: 4,
       }),
     [ctx, occasion?.id, search.weather, search.wishlist, search.seed],
   )
@@ -71,10 +72,13 @@ export function StylistPage() {
 
   return (
     <Page
+      bare
+      width="full"
       title="Stylist"
       subtitle={`What to wear on ${formatWeekday(ctx.today)}, ${formatDate(ctx.today)}`}
       actions={
         <Button
+          size="sm"
           icon={Shuffle}
           onClick={() => update({ seed: Math.floor(Math.random() * 2 ** 31) + 1 })}
         >
@@ -82,7 +86,7 @@ export function StylistPage() {
         </Button>
       }
     >
-      <div className="mb-10 flex flex-wrap items-end gap-x-8 gap-y-4 border-b border-line pb-6">
+      <div className="mb-8 flex flex-wrap items-end gap-x-8 gap-y-4 border-b border-line pb-5">
         <div className="w-60">
           <Select
             label="Occasion"
@@ -136,7 +140,7 @@ export function StylistPage() {
           }
         />
       ) : (
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-4 gap-6">
           {result.suggestions.map((suggestion, index) => (
             <SuggestionCard
               key={suggestion.key}

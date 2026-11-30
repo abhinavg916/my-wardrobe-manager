@@ -2,11 +2,20 @@
 
 ## Closet and items
 
-- `/` is the closet. Filters live in URL search params, validated by `closetSearchSchema`
+- `/` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
+  much as possible in as few clicks as possible: no page header (Add item sits in the top bar), a
+  toolbar with the item summary, search, **Brand** and **Occasion** dropdown filters
+  (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
+  everything else, and sort; category tabs with counts and a cards-per-row switch (Compact 8, name
+  and colour only; Default 6; Comfortable 4, from `features/items/density.tsx`); active filters as
+  removable chips. Cards have hover quick actions: Wear today (active
+  pieces), Mark as bought (wishlist) and the ⋯ menu.
+- Filters live in URL search params, validated by `closetSearchSchema`
   (`features/items/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
   parent includes its children), `weather[]`, `fit[]`, `pattern[]`, `tier[]`, `material[]`,
-  `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn). Within a filter any value
+  `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
+  (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
@@ -19,8 +28,10 @@
 ## Outfits and wear log
 
 - `/outfits` lists outfits as collages (`OutfitCollage`, ordered outerwear → tops → bottoms →
-  footwear → accessories via `slotRank`). Search params (`outfitsSearchSchema`): `q`,
-  `occasion[]`, `sort` (recent|rating|most-worn|least-worn).
+  footwear → accessories via `slotRank`), with the same toolbar as the closet: summary,
+  cards-per-row switch, search, Brand (outfits containing a piece of that brand) and Occasion
+  dropdowns with counts (`outfitFacetCounts`), sort. Search params (`outfitsSearchSchema`): `q`,
+  `brand[]`, `occasion[]`, `sort` (recent|rating|most-worn|least-worn), `density`.
 - `/outfits/new` (`?item=` preselects a piece) and `/outfits/$outfitId/edit` are full pages built
   on `OutfitBuilder`: `ItemPicker` on the left, a sticky form on the right. Outfits can mix owned
   and wishlist pieces.
@@ -56,16 +67,24 @@
   - `pairsWellWith(ctx, itemId)`: pieces from complementary slots, spread across slots.
   - `findGaps(ctx)`: wishlist pieces that would complete saved outfits, slots with nothing owned,
     weather (cold/rain) coverage, and occasions missing a slot.
-- `/stylist` (`?occasion=`, `?weather=`, `?wishlist=true`, `?seed=`): three looks with Wear today
+- `/stylist` (`?occasion=`, `?weather=`, `?wishlist=true`, `?seed=`): four looks with Wear today
   and Save as outfit, then the wardrobe gaps. Without `seed`, the day's date seeds it; Shuffle
   sets a random seed.
 
 ## Trips
 
-- `/trips` lists trips (newest first) with look previews; `/trips/$tripId` shows the plan day by
-  day: date, dress code, places and vibe, then each look (outfit collage, pieces with wishlist
-  markers, notes). A sticky sidebar lists what's still on the wishlist (with the total) and a
-  packing list grouped by category group. Helpers live in `features/trips/trip-utils.ts`.
+- `/trips` lists trips (newest first) with look previews. `/trips/$tripId` is a quiet grid of
+  **day cards**, one per date (Day and Night rows of a date merge; `tripDays` in
+  `features/trips/trip-utils.ts`), with the shared cards-per-row switch (`?density=`). A card's
+  cover is the look's collage on one-look days, or one lead piece per look; the caption is the
+  date and look count, plus the dress code (Default) and look names (Comfortable).
+- Clicking a day opens `/trips/$tripId/$date`: places on one line, then each look with its collage
+  (links to the outfit), pieces (owned in black, wishlist in grey) and note. The header has
+  previous / next day buttons.
+- Prompt generation (wand icon, `features/trips/look-prompt.ts`, copied by `copy-prompt.ts`):
+  "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
+  on a day, and a button per look. Pieces are listed as category, brand, product name, article
+  number, colour, fit and fabric.
 - Looks are saved outfits (the Goa ones are tagged `goa`); edit their pieces in the outfit
   builder. There's no trip editor yet: trips are created and changed through `/api/trips`.
 

@@ -157,6 +157,7 @@ export function LogPage() {
 
   return (
     <Page
+      bare
       title="Wear log"
       subtitle={
         data.wearLogs.length === 0

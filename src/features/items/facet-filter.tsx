@@ -1,0 +1,59 @@
+import { ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/choice'
+import type { Option } from '@/components/ui/option'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+type FacetFilterProps = {
+  label: string
+  options: readonly Option[]
+  value: readonly string[]
+  onValueChange: (value: string[]) => void
+}
+
+export function FacetFilter({ label, options, value, onValueChange }: FacetFilterProps) {
+  const selected = new Set(value)
+  const toggle = (id: string, checked: boolean) =>
+    onValueChange(checked ? [...value, id] : value.filter((existing) => existing !== id))
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button variant={value.length > 0 ? 'primary' : 'secondary'}>
+            {value.length > 0 ? `${label} · ${value.length}` : label}
+            <ChevronDown size={14} />
+          </Button>
+        }
+      />
+      <PopoverContent width="sm" align="end">
+        {options.length === 0 ? (
+          <p className="text-xs text-fg-subtle">Nothing to filter in this view.</p>
+        ) : (
+          <ul className="flex flex-col gap-2.5">
+            {options.map((option) => (
+              <li key={option.value} className="flex items-center justify-between gap-3">
+                <Checkbox
+                  checked={selected.has(option.value)}
+                  onCheckedChange={(checked) => toggle(option.value, checked)}
+                  label={option.label}
+                />
+                <span className="text-xs text-fg-subtle tabular-nums">{option.count}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {value.length > 0 && (
+          <Button
+            size="sm"
+            variant="ghost"
+            className="mt-3 -ml-2"
+            onClick={() => onValueChange([])}
+          >
+            Clear {label.toLowerCase()}
+          </Button>
+        )}
+      </PopoverContent>
+    </Popover>
+  )
+}

@@ -218,6 +218,8 @@ export function BrandsPage() {
 
   return (
     <Page
+      bare
+      width="full"
       title="Brands"
       subtitle={
         filtering

@@ -1,7 +1,9 @@
-import type { CategoryGroup, Item, Outfit, Trip } from '#shared/schema.ts'
-import { CATEGORY_GROUPS } from '#shared/schema.ts'
+import * as z from 'zod'
+import type { Outfit, Trip, TripDay, TripLook } from '#shared/schema.ts'
+import { DensityParamSchema } from '../items/density'
 import type { ClosetData } from '../items/use-closet-data'
-import { outfitItems } from '../outfits/outfit-utils'
+
+export const tripSearchSchema = z.object({ density: DensityParamSchema })
 
 export function tripDates(trip: Pick<Trip, 'days'>) {
   const dates = trip.days.map((day) => day.date).sort()
@@ -23,23 +25,20 @@ export function tripOutfits(trip: Pick<Trip, 'days'>, data: Pick<ClosetData, 'ou
   return [...outfits.values()]
 }
 
-export function tripPieces(trip: Pick<Trip, 'days'>, data: ClosetData) {
-  const pieces = new Map<string, Item>()
-  for (const outfit of tripOutfits(trip, data)) {
-    for (const item of outfitItems(outfit, data)) pieces.set(item.id, item)
-  }
-  return [...pieces.values()]
+export type TripDate = {
+  date: string
+  rows: TripDay[]
+  looks: { row: TripDay; look: TripLook }[]
 }
 
-export function piecesByGroup(items: readonly Item[], data: Pick<ClosetData, 'lookups'>) {
-  const groups = new Map<CategoryGroup, Item[]>()
-  for (const item of items) {
-    const group = data.lookups.categories.get(item.categoryId)?.group
-    if (!group) continue
-    groups.set(group, [...(groups.get(group) ?? []), item])
+export function tripDays(trip: Pick<Trip, 'days'>): TripDate[] {
+  const groups: TripDate[] = []
+  for (const row of trip.days) {
+    const last = groups[groups.length - 1]
+    const group = last?.date === row.date ? last : { date: row.date, rows: [], looks: [] }
+    if (group !== last) groups.push(group)
+    group.rows.push(row)
+    group.looks.push(...row.looks.map((look) => ({ row, look })))
   }
-  return CATEGORY_GROUPS.flatMap((group) => {
-    const list = groups.get(group)
-    return list ? [{ group, items: list }] : []
-  })
+  return groups
 }

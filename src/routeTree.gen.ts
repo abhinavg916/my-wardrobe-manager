@@ -20,9 +20,10 @@ import { Route as ItemsItemIdRouteImport } from './routes/items/$itemId'
 import { Route as OutfitsIndexRouteImport } from './routes/outfits/index'
 import { Route as OutfitsNewRouteImport } from './routes/outfits/new'
 import { Route as TripsIndexRouteImport } from './routes/trips/index'
-import { Route as TripsTripIdRouteImport } from './routes/trips/$tripId'
 import { Route as OutfitsOutfitIdIndexRouteImport } from './routes/outfits/$outfitId/index'
 import { Route as OutfitsOutfitIdEditRouteImport } from './routes/outfits/$outfitId/edit'
+import { Route as TripsTripIdIndexRouteImport } from './routes/trips/$tripId/index'
+import { Route as TripsTripIdDateRouteImport } from './routes/trips/$tripId/$date'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -79,11 +80,6 @@ const TripsIndexRoute = TripsIndexRouteImport.update({
   path: '/trips/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TripsTripIdRoute = TripsTripIdRouteImport.update({
-  id: '/trips/$tripId',
-  path: '/trips/$tripId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const OutfitsOutfitIdIndexRoute = OutfitsOutfitIdIndexRouteImport.update({
   id: '/outfits/$outfitId/',
   path: '/outfits/$outfitId/',
@@ -92,6 +88,16 @@ const OutfitsOutfitIdIndexRoute = OutfitsOutfitIdIndexRouteImport.update({
 const OutfitsOutfitIdEditRoute = OutfitsOutfitIdEditRouteImport.update({
   id: '/outfits/$outfitId/edit',
   path: '/outfits/$outfitId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripsTripIdIndexRoute = TripsTripIdIndexRouteImport.update({
+  id: '/trips/$tripId/',
+  path: '/trips/$tripId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripsTripIdDateRoute = TripsTripIdDateRouteImport.update({
+  id: '/trips/$tripId/$date',
+  path: '/trips/$tripId/$date',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -105,11 +111,12 @@ export interface FileRoutesByFullPath {
   '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
-  '/trips/$tripId': typeof TripsTripIdRoute
   '/outfits/': typeof OutfitsIndexRoute
   '/trips/': typeof TripsIndexRoute
   '/outfits/$outfitId/edit': typeof OutfitsOutfitIdEditRoute
+  '/trips/$tripId/$date': typeof TripsTripIdDateRoute
   '/outfits/$outfitId/': typeof OutfitsOutfitIdIndexRoute
+  '/trips/$tripId/': typeof TripsTripIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -121,11 +128,12 @@ export interface FileRoutesByTo {
   '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
-  '/trips/$tripId': typeof TripsTripIdRoute
   '/outfits': typeof OutfitsIndexRoute
   '/trips': typeof TripsIndexRoute
   '/outfits/$outfitId/edit': typeof OutfitsOutfitIdEditRoute
+  '/trips/$tripId/$date': typeof TripsTripIdDateRoute
   '/outfits/$outfitId': typeof OutfitsOutfitIdIndexRoute
+  '/trips/$tripId': typeof TripsTripIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -138,11 +146,12 @@ export interface FileRoutesById {
   '/stylist': typeof StylistRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
-  '/trips/$tripId': typeof TripsTripIdRoute
   '/outfits/': typeof OutfitsIndexRoute
   '/trips/': typeof TripsIndexRoute
   '/outfits/$outfitId/edit': typeof OutfitsOutfitIdEditRoute
+  '/trips/$tripId/$date': typeof TripsTripIdDateRoute
   '/outfits/$outfitId/': typeof OutfitsOutfitIdIndexRoute
+  '/trips/$tripId/': typeof TripsTripIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -156,11 +165,12 @@ export interface FileRouteTypes {
     | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
-    | '/trips/$tripId'
     | '/outfits/'
     | '/trips/'
     | '/outfits/$outfitId/edit'
+    | '/trips/$tripId/$date'
     | '/outfits/$outfitId/'
+    | '/trips/$tripId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -172,11 +182,12 @@ export interface FileRouteTypes {
     | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
-    | '/trips/$tripId'
     | '/outfits'
     | '/trips'
     | '/outfits/$outfitId/edit'
+    | '/trips/$tripId/$date'
     | '/outfits/$outfitId'
+    | '/trips/$tripId'
   id:
     | '__root__'
     | '/'
@@ -188,11 +199,12 @@ export interface FileRouteTypes {
     | '/stylist'
     | '/items/$itemId'
     | '/outfits/new'
-    | '/trips/$tripId'
     | '/outfits/'
     | '/trips/'
     | '/outfits/$outfitId/edit'
+    | '/trips/$tripId/$date'
     | '/outfits/$outfitId/'
+    | '/trips/$tripId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -205,11 +217,12 @@ export interface RootRouteChildren {
   StylistRoute: typeof StylistRoute
   ItemsItemIdRoute: typeof ItemsItemIdRoute
   OutfitsNewRoute: typeof OutfitsNewRoute
-  TripsTripIdRoute: typeof TripsTripIdRoute
   OutfitsIndexRoute: typeof OutfitsIndexRoute
   TripsIndexRoute: typeof TripsIndexRoute
   OutfitsOutfitIdEditRoute: typeof OutfitsOutfitIdEditRoute
+  TripsTripIdDateRoute: typeof TripsTripIdDateRoute
   OutfitsOutfitIdIndexRoute: typeof OutfitsOutfitIdIndexRoute
+  TripsTripIdIndexRoute: typeof TripsTripIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -291,13 +304,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TripsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/trips/$tripId': {
-      id: '/trips/$tripId'
-      path: '/trips/$tripId'
-      fullPath: '/trips/$tripId'
-      preLoaderRoute: typeof TripsTripIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/outfits/$outfitId/': {
       id: '/outfits/$outfitId/'
       path: '/outfits/$outfitId'
@@ -310,6 +316,20 @@ declare module '@tanstack/react-router' {
       path: '/outfits/$outfitId/edit'
       fullPath: '/outfits/$outfitId/edit'
       preLoaderRoute: typeof OutfitsOutfitIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trips/$tripId/': {
+      id: '/trips/$tripId/'
+      path: '/trips/$tripId'
+      fullPath: '/trips/$tripId/'
+      preLoaderRoute: typeof TripsTripIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trips/$tripId/$date': {
+      id: '/trips/$tripId/$date'
+      path: '/trips/$tripId/$date'
+      fullPath: '/trips/$tripId/$date'
+      preLoaderRoute: typeof TripsTripIdDateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -325,11 +345,12 @@ const rootRouteChildren: RootRouteChildren = {
   StylistRoute: StylistRoute,
   ItemsItemIdRoute: ItemsItemIdRoute,
   OutfitsNewRoute: OutfitsNewRoute,
-  TripsTripIdRoute: TripsTripIdRoute,
   OutfitsIndexRoute: OutfitsIndexRoute,
   TripsIndexRoute: TripsIndexRoute,
   OutfitsOutfitIdEditRoute: OutfitsOutfitIdEditRoute,
+  TripsTripIdDateRoute: TripsTripIdDateRoute,
   OutfitsOutfitIdIndexRoute: OutfitsOutfitIdIndexRoute,
+  TripsTripIdIndexRoute: TripsTripIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,7 +3,6 @@ import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { ColorFamily, ItemStatus } from '#shared/schema.ts'
 import { CATEGORY_GROUPS, COLOR_FAMILIES, FITS, PATTERNS, TIERS, WEATHERS } from '#shared/schema.ts'
-import { isOwned } from '#shared/stats.ts'
 import { Button } from '@/components/ui/button'
 import { ChipGroup, SegmentedControl, Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
@@ -19,7 +18,7 @@ import {
 } from './labels'
 import { sortOccasions, usedValues } from './options'
 import type { ActiveFilter, ClosetSearch, ListFilterKey } from './search'
-import { activeFilters, countFilters, occasionLabel } from './search'
+import { activeFilters, countFilters, inScope, occasionLabel } from './search'
 import type { ClosetData } from './use-closet-data'
 import { weatherIcons } from './weather-icons'
 
@@ -52,9 +51,7 @@ type FiltersProps = {
 
 export function FiltersPanel({ data, search, update, clearFilters, resultCount }: FiltersProps) {
   const isWishlist = search.status === 'wishlist'
-  const scope = data.items.filter((item) =>
-    search.status ? item.status === search.status : isOwned(item),
-  )
+  const scope = data.items.filter((item) => inScope(item, search.status))
   const count = countFilters(search) + (search.status && !isWishlist ? 1 : 0)
 
   const present = <K extends ListFilterKey>(key: K, values: readonly string[]) =>
@@ -295,7 +292,7 @@ export function ActiveFilterChips({
     'label-caps inline-flex h-7 items-center gap-1.5 border border-fg pr-2 pl-3 transition-colors hover:bg-fg hover:text-canvas'
 
   return (
-    <div className="mb-5 flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {filters.map((filter) => (
         <button
           key={`${filter.key}-${filter.value}`}

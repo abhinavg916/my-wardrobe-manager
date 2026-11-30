@@ -49,7 +49,8 @@
   (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
   optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl`, `ChipGroup`
   (multi), `ChoiceChips` (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`,
-  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable). See them all at `/kit`, and keep
+  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable). Options (`Option`) can carry a
+  `count`, shown after the label in `SegmentedControl` and the chip groups. See them all at `/kit`, and keep
   that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
   animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons via

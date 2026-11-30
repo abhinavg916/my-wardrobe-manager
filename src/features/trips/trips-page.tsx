@@ -21,7 +21,7 @@ export function TripsPage() {
   )
 
   return (
-    <Page title="Trips" subtitle={plural(trips.length, 'trip')}>
+    <Page bare title="Trips" subtitle={plural(trips.length, 'trip')}>
       {trips.length === 0 ? (
         <EmptyState
           icon={MapPin}

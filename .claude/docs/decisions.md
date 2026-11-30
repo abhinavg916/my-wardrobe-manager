@@ -33,3 +33,16 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     follow, so pieces can be compared at a glance.
 16. **Conventions live in `.claude/`** (2026-11-30). One place for preferences, architecture,
     standards and decisions, imported by `CLAUDE.md` for Claude Code and readable by developers.
+17. **Top navigation and a dense closet** (2026-11-30). To see more at once with fewer clicks, the
+    sidebar became a top bar holding each page's main action, top-level pages lost their header
+    band, grid pages run edge to edge, and grids use a cards-per-row switch (8 / 6 / 4). Brands
+    and occasions are dropdown filters with counts (the owner preferred filters over sub-tabs), and
+    item cards have hover quick actions. The Closet / Wishlist / All tabs were dropped because the
+    top bar already links to Closet and Wishlist.
+18. **Trips show just the days and looks** (2026-11-30). The owner removed "To buy" and the packing
+    list; the
+    Goa looks were rebuilt from the curated Zara catalogue (regular, boxy and straight fits).
+19. **Trips as day cards with prompt generation** (2026-11-30). The day-by-day page was too wordy,
+    so a trip is a grid of day cards (shared cards-per-row switch); a day opens its own page with
+    that day's looks. Detail moved into ChatGPT image prompts (per look, per day and a whole-trip
+    collage), marked with a wand icon because they generate prompts rather than share.

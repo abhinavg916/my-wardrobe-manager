@@ -5,22 +5,28 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CategoryGroup, Item } from '#shared/schema.ts'
 import { CATEGORY_GROUPS } from '#shared/schema.ts'
 import type { ItemSort } from '#shared/stats.ts'
-import { isOwned, sortItems } from '#shared/stats.ts'
+import { sortItems } from '#shared/stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
+import { cx } from '@/lib/cx'
 import { formatPrice, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
+import { useWearToday } from '../wear-log/use-wear-today'
 import { useClosetSearch } from './closet-search'
+import { FacetFilter } from './facet-filter'
 import { ActiveFilterChips, FiltersPanel } from './filters-panel'
 import { useItemActions } from './item-actions'
 import { ItemCard } from './item-card'
 import { ItemDialog } from './item-form/item-dialog'
 import { groupLabels, statusLabels } from './labels'
-import { countFilters, filterItems } from './search'
+import { sortOccasions } from './options'
+import type { Density } from './density'
+import { densityGrids, densityOptions, densityParam } from './density'
+import { countFilters, facetCounts, filterItems, inScope } from './search'
 import { useClosetData } from './use-closet-data'
 
 const sortOptions: Option<ItemSort>[] = [
@@ -28,11 +34,6 @@ const sortOptions: Option<ItemSort>[] = [
   { value: 'most-worn', label: 'Most worn' },
   { value: 'least-worn', label: 'Least worn' },
   { value: 'last-worn', label: 'Last worn' },
-]
-
-const groupOptions: Option<CategoryGroup | 'all'>[] = [
-  { value: 'all', label: 'All' },
-  ...CATEGORY_GROUPS.map((group) => ({ value: group, label: groupLabels[group] })),
 ]
 
 function isTyping(target: EventTarget | null) {
@@ -45,14 +46,15 @@ function isTyping(target: EventTarget | null) {
 export function ClosetPage() {
   const data = useClosetData()
   const actions = useItemActions(data)
+  const wearToday = useWearToday()
   const { search, update, clearFilters, resetAll } = useClosetSearch()
   const searchRef = useRef<HTMLInputElement>(null)
   const [dialog, setDialog] = useState<{ open: boolean; item?: Item }>({ open: false })
 
   const isWishlist = search.status === 'wishlist'
-  const inScope = useMemo(
-    () =>
-      data.items.filter((item) => (search.status ? item.status === search.status : isOwned(item))),
+  const density: Density = search.density ?? 'default'
+  const scoped = useMemo(
+    () => data.items.filter((item) => inScope(item, search.status)),
     [data.items, search.status],
   )
   const visible = useMemo(
@@ -68,6 +70,47 @@ export function ClosetPage() {
     () => data.items.filter((item) => item.status === 'wishlist').length,
     [data.items],
   )
+  const groupCounts = useMemo(
+    () => facetCounts(data.items, search, data.lookups, 'group'),
+    [data.items, data.lookups, search],
+  )
+  const brandCounts = useMemo(
+    () => facetCounts(data.items, search, data.lookups, 'brand'),
+    [data.items, data.lookups, search],
+  )
+  const occasionCounts = useMemo(
+    () => facetCounts(data.items, search, data.lookups, 'occasion'),
+    [data.items, data.lookups, search],
+  )
+
+  const groupOptions: Option<CategoryGroup | 'all'>[] = [
+    {
+      value: 'all',
+      label: 'All',
+      count: [...groupCounts.values()].reduce((sum, count) => sum + count, 0),
+    },
+    ...CATEGORY_GROUPS.map((group) => ({
+      value: group,
+      label: groupLabels[group],
+      count: groupCounts.get(group) ?? 0,
+    })),
+  ]
+  const selectedBrands = search.brand ?? []
+  const brandOptions = data.brands
+    .filter((brand) => brandCounts.has(brand.id) || selectedBrands.includes(brand.id))
+    .map((brand) => ({ value: brand.id, label: brand.name, count: brandCounts.get(brand.id) ?? 0 }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+  const selectedOccasions = search.occasion ?? []
+  const occasionOptions = sortOccasions(data.occasions)
+    .filter(
+      (occasion) => occasionCounts.has(occasion.id) || selectedOccasions.includes(occasion.id),
+    )
+    .map((occasion) => ({
+      value: occasion.id,
+      label: occasion.name,
+      count: occasionCounts.get(occasion.id) ?? 0,
+    }))
+
   const filtering = countFilters(search) > 0 || Boolean(search.q) || Boolean(search.group)
 
   const openAdd = () => setDialog({ open: true })
@@ -88,45 +131,66 @@ export function ClosetPage() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  const title = isWishlist ? 'Wishlist' : search.status ? statusLabels[search.status] : 'Closet'
-  const wishlistTotal = inScope.reduce((sum, item) => sum + (item.price ?? 0) * item.quantity, 0)
-  const subtitle = [
+  const wishlistTotal = isWishlist
+    ? scoped.reduce((sum, item) => sum + (item.price ?? 0) * item.quantity, 0)
+    : 0
+  const summary = [
+    search.status && !isWishlist ? statusLabels[search.status] : null,
     filtering
-      ? `${visible.length} of ${plural(inScope.length, 'item')}`
-      : plural(inScope.length, 'item'),
-    isWishlist && wishlistTotal > 0 ? `${formatPrice(wishlistTotal)} to buy` : null,
+      ? `${visible.length} of ${plural(scoped.length, 'item')}`
+      : plural(scoped.length, 'item'),
+    wishlistTotal > 0 ? `${formatPrice(wishlistTotal)} to buy` : null,
   ]
     .filter(Boolean)
     .join(' · ')
 
-  const emptyScope = inScope.length === 0
+  const emptyScope = scoped.length === 0
 
   return (
     <Page
-      title={title}
-      subtitle={subtitle}
+      bare
+      width="full"
       actions={
         !readOnly && (
-          <Button variant="primary" animatedIcon={PlusIcon} onClick={openAdd} title="Add item (N)">
+          <Button
+            size="sm"
+            variant="primary"
+            animatedIcon={PlusIcon}
+            onClick={openAdd}
+            title="Add item (N)"
+          >
             Add item
           </Button>
         )
       }
     >
       {!emptyScope && (
-        <>
-          <div className="mb-4 flex items-center gap-3">
-            <div className="w-96">
-              <Input
-                ref={searchRef}
-                icon={Search}
-                value={search.q ?? ''}
-                onValueChange={(q) => update({ q: q || undefined })}
-                placeholder="Search name, brand, colour, notes…  ( / )"
-                aria-label="Search items"
-              />
-            </div>
+        <div className="mb-6 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="text-xs text-fg-muted">{summary}</p>
             <div className="ml-auto flex items-center gap-2">
+              <div className="w-80">
+                <Input
+                  ref={searchRef}
+                  icon={Search}
+                  value={search.q ?? ''}
+                  onValueChange={(q) => update({ q: q || undefined })}
+                  placeholder="Search name, brand, colour, notes…  ( / )"
+                  aria-label="Search items"
+                />
+              </div>
+              <FacetFilter
+                label="Brand"
+                options={brandOptions}
+                value={selectedBrands}
+                onValueChange={(brand) => update({ brand })}
+              />
+              <FacetFilter
+                label="Occasion"
+                options={occasionOptions}
+                value={selectedOccasions}
+                onValueChange={(occasion) => update({ occasion })}
+              />
               <FiltersPanel
                 data={data}
                 search={search}
@@ -145,12 +209,18 @@ export function ClosetPage() {
               </div>
             </div>
           </div>
-          <div className="mb-5">
+          <div className="flex items-end justify-between gap-6">
             <SegmentedControl
               aria-label="Category group"
               options={groupOptions}
               value={search.group ?? 'all'}
               onValueChange={(group) => update({ group: group === 'all' ? undefined : group })}
+            />
+            <SegmentedControl
+              aria-label="Cards per row"
+              options={densityOptions}
+              value={density}
+              onValueChange={(next) => update({ density: densityParam(next) })}
             />
           </div>
           <ActiveFilterChips
@@ -159,7 +229,7 @@ export function ClosetPage() {
             update={update}
             clearFilters={clearFilters}
           />
-        </>
+        </div>
       )}
 
       {emptyScope ? (
@@ -169,9 +239,11 @@ export function ClosetPage() {
             title="Nothing on your wishlist"
             description="Add things you plan to buy. You can plan outfits with them before they arrive."
             action={
-              <Button variant="primary" onClick={openAdd}>
-                Add to wishlist
-              </Button>
+              !readOnly && (
+                <Button variant="primary" onClick={openAdd}>
+                  Add to wishlist
+                </Button>
+              )
             }
           />
         ) : (
@@ -215,9 +287,17 @@ export function ClosetPage() {
           action={<Button onClick={resetAll}>Clear search and filters</Button>}
         />
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-x-4 gap-y-12">
+        <div className={cx('grid', densityGrids[density])}>
           {visible.map((item) => (
-            <ItemCard key={item.id} item={item} data={data} actions={actions} onEdit={openEdit} />
+            <ItemCard
+              key={item.id}
+              item={item}
+              data={data}
+              actions={actions}
+              onEdit={openEdit}
+              onWear={(worn) => wearToday(worn.name, [worn.id])}
+              compact={density === 'compact'}
+            />
           ))}
         </div>
       )}

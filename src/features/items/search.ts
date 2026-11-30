@@ -11,6 +11,7 @@ import {
 } from '#shared/schema.ts'
 import { isOwned, ITEM_SORTS } from '#shared/stats.ts'
 import { colorLabel } from './colors'
+import { DensityParamSchema } from './density'
 import {
   colorFamilyLabels,
   fitLabels,
@@ -38,9 +39,16 @@ export const closetSearchSchema = z.object({
   tag: list(z.string()),
   noPhoto: z.boolean().optional().catch(undefined),
   sort: z.enum(ITEM_SORTS).optional().catch(undefined),
+  density: DensityParamSchema,
 })
 
 export type ClosetSearch = z.infer<typeof closetSearchSchema>
+
+export type ClosetStatus = ClosetSearch['status']
+
+export function inScope(item: Item, status: ClosetStatus) {
+  return status ? item.status === status : isOwned(item)
+}
 
 export const listFilterKeys = [
   'category',
@@ -125,7 +133,7 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
   const occasions = search.occasion?.length ? expandOccasions(search.occasion, lookups) : null
 
   return items.filter((item) => {
-    if (search.status ? item.status !== search.status : !isOwned(item)) return false
+    if (!inScope(item, search.status)) return false
     if (search.group && lookups.categories.get(item.categoryId)?.group !== search.group)
       return false
     if (!oneOf(search.category, item.categoryId)) return false
@@ -147,6 +155,32 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
     if (search.noPhoto && item.imageIds.length > 0) return false
     return matchesQuery(item, search.q, lookups)
   })
+}
+
+export function facetCounts(
+  items: readonly Item[],
+  search: ClosetSearch,
+  lookups: ClosetLookups,
+  facet: 'group' | 'brand' | 'occasion',
+): Map<string, number> {
+  const rest = filterItems(items, { ...search, [facet]: undefined }, lookups)
+  const counts = new Map<string, number>()
+  const bump = (key: string) => counts.set(key, (counts.get(key) ?? 0) + 1)
+  if (facet === 'group') {
+    for (const item of rest) {
+      const group = lookups.categories.get(item.categoryId)?.group
+      if (group) bump(group)
+    }
+  } else if (facet === 'brand') {
+    for (const item of rest) if (item.brandId) bump(item.brandId)
+  } else {
+    for (const occasion of lookups.occasions.values()) {
+      const ids = expandOccasions([occasion.id], lookups)
+      const count = rest.filter((item) => item.occasionIds.some((id) => ids.has(id))).length
+      if (count > 0) counts.set(occasion.id, count)
+    }
+  }
+  return counts
 }
 
 export type ActiveFilter = { key: ListFilterKey; value: string; label: string }

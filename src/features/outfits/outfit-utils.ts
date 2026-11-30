@@ -3,6 +3,7 @@ import type { CategoryGroup, Item, Outfit, WearLog } from '#shared/schema.ts'
 import type { ClosetLookups } from '../items/search'
 import { occasionLabel } from '../items/search'
 import type { ClosetData } from '../items/use-closet-data'
+import { DensityParamSchema } from '../items/density'
 
 const outfitOrder: CategoryGroup[] = [
   'outerwear',
@@ -52,7 +53,9 @@ export type OutfitSort = (typeof OUTFIT_SORTS)[number]
 
 export const outfitsSearchSchema = z.object({
   q: z.string().optional().catch(undefined),
+  brand: z.array(z.string()).optional().catch(undefined),
   occasion: z.array(z.string()).optional().catch(undefined),
+  density: DensityParamSchema,
   sort: z.enum(OUTFIT_SORTS).optional().catch(undefined),
 })
 
@@ -64,8 +67,14 @@ export function filterOutfits(outfits: readonly Outfit[], search: OutfitsSearch,
   for (const occasion of data.occasions) {
     if (occasion.parentId && wanted.has(occasion.parentId)) wanted.add(occasion.id)
   }
+  const brands = new Set(search.brand ?? [])
   const filtered = outfits.filter((outfit) => {
     if (wanted.size > 0 && !outfit.occasionIds.some((id) => wanted.has(id))) return false
+    if (
+      brands.size > 0 &&
+      !outfitItems(outfit, data).some((item) => item.brandId && brands.has(item.brandId))
+    )
+      return false
     if (tokens.length === 0) return true
     const text = [
       outfit.name,
@@ -89,4 +98,22 @@ export function filterOutfits(outfits: readonly Outfit[], search: OutfitsSearch,
     'least-worn': (a, b) => count(a) - count(b) || byRecent(a, b),
   }
   return [...filtered].sort(compare[search.sort ?? 'recent'])
+}
+
+export function outfitFacetCounts(
+  outfits: readonly Outfit[],
+  search: OutfitsSearch,
+  data: ClosetData,
+  facet: 'brand' | 'occasion',
+): Map<string, number> {
+  const rest = filterOutfits(outfits, { ...search, [facet]: undefined }, data)
+  const counts = new Map<string, number>()
+  for (const outfit of rest) {
+    const keys =
+      facet === 'brand'
+        ? new Set(outfitItems(outfit, data).flatMap((item) => (item.brandId ? [item.brandId] : [])))
+        : new Set(outfit.occasionIds)
+    for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  return counts
 }

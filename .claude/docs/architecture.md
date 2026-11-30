@@ -60,6 +60,18 @@ with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`):
 and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
 `immutable` caching.
 
+## App shell
+
+- A sticky top navigation bar (`h-12`, `components/layout/app-shell.tsx`) holds every section, so
+  the content gets the full width; there is no sidebar.
+- Top-level pages (closet, outfits, stylist, trips, log, stats, brands, settings) are `bare`: no
+  page header, their actions render in the top bar through `TopBarActions` (a portal into the
+  bar's slot) and their subtitle becomes a summary line. Detail pages (item, outfit, outfit
+  builder, trip) keep a sticky `Page` header just below the bar (`top-12`, `h-16`) for the back
+  button and title; their sticky panels use `top-32`.
+- `Page` widths: `full` (edge to edge: closet, outfits, brands, stylist, trip), `default`
+  (`max-w-6xl`) and `narrow` (`max-w-3xl`).
+
 ## Client data flow
 
 - Route loaders call `loadClosetData(queryClient)` (plus `tripsQuery` on trip routes);

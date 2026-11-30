@@ -5,4 +5,5 @@ export type Option<V extends string = string> = {
   label: string
   icon?: ReactNode
   group?: string
+  count?: number
 }

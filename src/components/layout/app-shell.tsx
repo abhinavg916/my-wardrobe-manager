@@ -1,5 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { createContext, useContext, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useIconHover } from '@/components/ui/icon'
 import { readOnly } from '@/lib/read-only'
 import type { Destination, NavLocation } from './navigation'
@@ -15,23 +17,22 @@ function NavLink({ destination, location }: { destination: Destination; location
       data-current={isActive(location) || undefined}
       onMouseEnter={start}
       onMouseLeave={stop}
-      className="label-caps flex items-center gap-3 px-3 py-2.5 text-fg-subtle transition-colors hover:text-fg data-current:text-fg data-current:underline data-current:decoration-1 data-current:underline-offset-[6px]"
+      className="label-caps -mb-px flex h-12 items-center gap-2 border-b border-transparent px-2.5 text-fg-subtle transition-colors hover:text-fg data-current:border-fg data-current:text-fg"
     >
-      <AnimatedIcon ref={iconRef} size={16} className="flex" />
+      <AnimatedIcon ref={iconRef} size={14} className="flex" />
       {label}
     </Link>
   )
 }
 
-function Brand() {
-  return (
-    <Link to="/" className="px-3 py-2 text-[17px] font-semibold tracking-[0.34em] uppercase">
-      Closetmate
-    </Link>
-  )
+const TopBarSlotContext = createContext<HTMLElement | null>(null)
+
+export function TopBarActions({ children }: { children: ReactNode }) {
+  const slot = useContext(TopBarSlotContext)
+  return slot ? createPortal(children, slot) : null
 }
 
-function Sidebar() {
+function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) => void }) {
   const routerLocation = useLocation()
   const location: NavLocation = {
     pathname: routerLocation.pathname,
@@ -45,28 +46,34 @@ function Sidebar() {
       ))
 
   return (
-    <aside className="sticky top-0 flex h-dvh flex-col gap-10 border-r border-line bg-canvas px-4 py-6">
-      <div className="flex flex-col gap-1">
-        <Brand />
-        {readOnly && (
-          <span className="px-3 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-            Read-only copy
-          </span>
-        )}
+    <header className="sticky top-0 z-20 border-b border-line bg-canvas">
+      <div className="flex h-12 items-center gap-6 px-6">
+        <Link to="/" className="flex items-baseline gap-3 whitespace-nowrap">
+          <span className="text-[15px] font-semibold tracking-[0.3em] uppercase">Closetmate</span>
+          {readOnly && (
+            <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
+              Read-only copy
+            </span>
+          )}
+        </Link>
+        <nav className="flex flex-1 items-center justify-between" aria-label="Main">
+          <div className="flex items-center">{section('primary')}</div>
+          <div className="flex items-center">{section('secondary')}</div>
+        </nav>
+        <div ref={actionsRef} className="flex items-center gap-2 empty:hidden" />
       </div>
-      <nav className="flex flex-1 flex-col justify-between" aria-label="Main">
-        <div className="flex flex-col gap-1">{section('primary')}</div>
-        <div className="flex flex-col gap-1">{section('secondary')}</div>
-      </nav>
-    </aside>
+    </header>
   )
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null)
   return (
-    <div className="grid min-h-dvh min-w-[960px] grid-cols-[15rem_minmax(0,1fr)]">
-      <Sidebar />
-      <div className="min-w-0">{children}</div>
-    </div>
+    <TopBarSlotContext.Provider value={actionsSlot}>
+      <div className="min-h-dvh min-w-[960px]">
+        <TopBar actionsRef={setActionsSlot} />
+        <div className="min-w-0">{children}</div>
+      </div>
+    </TopBarSlotContext.Provider>
   )
 }

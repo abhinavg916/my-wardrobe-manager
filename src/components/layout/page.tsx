@@ -1,15 +1,23 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from '@/components/ui/icon'
 import { cx } from '@/lib/cx'
+import { TopBarActions } from './app-shell'
 
 type PageProps = {
-  title: ReactNode
+  title?: ReactNode
   subtitle?: ReactNode
   actions?: ReactNode
   leading?: ReactNode
   children: ReactNode
-  width?: 'default' | 'narrow'
+  width?: 'default' | 'narrow' | 'full'
+  bare?: boolean
 }
+
+const containerWidths = {
+  narrow: 'max-w-3xl px-8',
+  default: 'max-w-6xl px-8',
+  full: 'max-w-none px-6',
+} as const
 
 export function Page({
   title,
@@ -18,12 +26,24 @@ export function Page({
   leading,
   children,
   width = 'default',
+  bare = false,
 }: PageProps) {
-  const container = cx('mx-auto px-8', width === 'narrow' ? 'max-w-3xl' : 'max-w-6xl')
+  const container = cx('mx-auto', containerWidths[width])
+  if (bare) {
+    return (
+      <>
+        {actions && <TopBarActions>{actions}</TopBarActions>}
+        <main className={cx(container, 'pt-5 pb-16')}>
+          {subtitle && <p className="mb-5 text-xs text-fg-muted">{subtitle}</p>}
+          {children}
+        </main>
+      </>
+    )
+  }
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line bg-canvas/90 backdrop-blur-md">
-        <div className={cx(container, 'flex h-18 items-center gap-3')}>
+      <header className="sticky top-12 z-10 border-b border-line bg-canvas/90 backdrop-blur-md">
+        <div className={cx(container, 'flex h-16 items-center gap-3')}>
           {leading}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-[15px] font-medium tracking-[0.22em] uppercase">
@@ -34,7 +54,7 @@ export function Page({
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </div>
       </header>
-      <main className={cx(container, 'pt-8 pb-16')}>{children}</main>
+      <main className={cx(container, 'pt-6 pb-16')}>{children}</main>
     </>
   )
 }
