@@ -4326,6 +4326,104 @@
       "id": "17255116-1b72-42b7-ae93-56cb19ce434b",
       "createdAt": "2026-11-30T10:03:45.475Z",
       "updatedAt": "2026-11-30T10:15:51.617Z"
+    },
+    {
+      "name": "Light blue ripped jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Ripped Straight-Leg Jeans",
+      "articleNo": "8062/313/406",
+      "link": "https://www.zara.com/in/en/ripped-straight-leg-jeans-p08062313.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light blue",
+          "hex": "#b9cbdd"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "ripped"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, washed, with one knee rip per leg. Same model as your black ripped pair.",
+      "attributes": {},
+      "imageIds": [
+        "5a98dfaa-deed-4262-9cdf-ad5bd21f89f1",
+        "654e4d47-7ba7-40a4-a717-02d5c09eb232",
+        "26205bd2-e7ff-4cc1-8ee4-6c067134260d",
+        "a73411e6-de40-4a5e-91a2-2b6d2ae2d53f"
+      ],
+      "id": "407734a3-81c6-4557-9aae-e163ad121eaa",
+      "createdAt": "2026-11-30T10:16:16.729Z",
+      "updatedAt": "2026-11-30T10:16:16.729Z"
+    },
+    {
+      "name": "Faded blue ripped jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Ripped Straight-Leg Jeans",
+      "articleNo": "8062/365/427",
+      "link": "https://www.zara.com/in/en/ripped-straight-leg-jeans-p08062365.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Faded blue",
+          "hex": "#8ea5c0"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "ripped"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, faded, with heavier distressing: two rips per leg. Zara calls it mid-blue, but it reads light-to-mid.",
+      "attributes": {},
+      "imageIds": [
+        "f6f88602-e2a6-47dc-bad5-d6b380554711",
+        "83abd772-c1f0-4cb9-a6ed-8a566bc5da8c",
+        "1ffb0ad8-15e0-47c0-8666-4f24be957b24",
+        "645f388d-4087-47d1-97a0-46ab759a5559"
+      ],
+      "id": "ec8abec0-06c2-4f20-a5e6-d94f1f0b1911",
+      "createdAt": "2026-11-30T10:16:19.600Z",
+      "updatedAt": "2026-11-30T10:16:19.600Z"
     }
   ],
   "outfits": [
