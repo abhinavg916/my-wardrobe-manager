@@ -1,0 +1,55 @@
+# Data model
+
+`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **3**.
+
+## db.json
+
+- Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips }`.
+- The owner hand-edits it. The schemas are strict (unknown keys are errors, to catch typos), and
+  lists and defaults fill in when left out. **Stop the server before hand-editing.**
+- Ids come from `crypto.randomUUID()` (image ids too, because they become file names).
+  Timestamps are ISO strings. Calendar dates (`WearLog.date`, trip days) are `YYYY-MM-DD`, using
+  the _local_ date on the client (`toLocalIsoDate`). `purchasedAt` keeps only the month:
+  `YYYY-MM` (`toLocalIsoMonth`).
+- **Don't store wear counts.** Derive wear count, last worn and cost per wear from `wearLogs` with
+  `shared/stats.ts`. Wearing something more than once on the same day counts as one wear.
+
+## Entities
+
+- **Category**: garment type (T-shirts, Chinos…) with a `group` (tops, bottoms, outerwear,
+  footwear, innerwear, accessories); body part comes from the group.
+- **Occasion**: managed list, optional `parentId` (one level: Fitness › Running).
+- **Brand**: `name`, `knownFor[{ segment, specialty? }]`, website, notes. Doubles as a shopping
+  guide.
+- **Item**: name, categoryId, brandId, productName, articleNo, link,
+  `colors[{ family, name?, hex? }]` (the first is the main colour), pattern, materials, fit,
+  sleeve, size (free text), tier (plain|comfort|premium), occasionIds, weather, tags, price,
+  quantity, purchasedAt (YYYY-MM), status (wishlist|active|laundry|stored|retired), pairsWith,
+  notes, `attributes` (free key→value), imageIds (the first is the cover), createdAt, updatedAt.
+- **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
+- **WearLog**: date, itemIds, outfitId?.
+- **Trip**: name, destination?, notes?, days (date, label?, places?, dressCode?, vibe?, looks of
+  `{ label, outfitId?, notes? }`), createdAt. A date can have several rows (`label` Day / Night).
+
+## Referential rules (server/db/integrity.ts + routes)
+
+- An item referenced by an outfit or wear log can only be retired (DELETE → 409 `item_in_use`). An
+  unreferenced item is hard-deleted along with its image files.
+- Categories, brands and occasions in use (or occasions with children) can't be deleted
+  (409 `in_use`).
+- Deleting an outfit keeps its wear logs and trip looks; they just lose `outfitId`.
+- Wishlist items can be in outfits but never in wear logs.
+- Occasion, category and brand names are unique, ignoring case.
+- Trip looks may only point at existing outfits.
+
+## Changing the schema
+
+Bump `SCHEMA_VERSION` and add `MIGRATIONS[oldVersion]` in `server/db/migrate.ts` (add the
+migration before bumping the version, so a running dev server never restarts into a state it
+can't load). A backup `db.backup-v{n}.json` is written before upgrading (git-ignored).
+
+| Version | Change                                                 |
+| ------- | ------------------------------------------------------ |
+| 1       | Initial schema                                         |
+| 2       | `items[].purchasedAt` keeps only the month (`YYYY-MM`) |
+| 3       | `trips` collection                                     |

@@ -1,0 +1,61 @@
+# Catalog curation
+
+How wardrobe data gets into Closetmate, so every item looks and reads the same.
+
+## Finding products
+
+1. Start with the brand's official India site.
+2. If it isn't there (discontinued, not listed, page unreadable), look on **Myntra, Amazon.in and
+   Flipkart**. Use the product id only, never order or tracking parameters from the owner's
+   links.
+3. Only then use a stand-in photo of the closest product, and label it with an
+   `attributes["Photo note"]` that says what the photo shows.
+
+- Read product pages like a browser (headless Chrome): Zara exposes `window.zara.viewPayload`,
+  Myntra `window.__myx`. Don't call retailers' private APIs with made-up headers.
+- Uniqlo photos come from the public image CDN by product and colour code
+  (`ingoods_{colour}_{product}_3x4.jpg`).
+- **Check shades in the photos.** Retailer colour names and hex codes are unreliable (Zara has
+  sold a grey-blue as "Light blue" and a near-black as "Navy blue").
+- For core essentials, skip unbranded marketplace stretch denim and other low-rated items.
+
+## Photos
+
+- **The cover (first photo) is the plain product shot** (Zara's `plain` media, `…-e1`; PUMA's side
+  view; Myntra's first image), so items can be compared at a glance in the grid.
+- After it, up to three model/detail shots for the detail page.
+- Photos are downloaded and uploaded through `POST /api/images` (webp, 1200px + 300px thumb).
+
+## Item fields
+
+| Field                      | Convention                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `name`                     | Short: colour + garment, plus the fit when it disambiguates ("Black regular jeans")                                       |
+| `productName`              | The retailer's product name in title case                                                                                 |
+| `articleNo`                | Zara `model/quality/colour` (`0774/360/802`); Uniqlo `product-colour` (`455365-09`); PUMA `style-colourway` (`403701-01`) |
+| `link`                     | Product page (Uniqlo with `?colorDisplayCode=`), never an order link                                                      |
+| `colors`                   | First is the main colour; hex picked from the photo                                                                       |
+| `materials`, `notes`       | From the composition label; notes summarise fabric and construction                                                       |
+| `price`                    | The retailer's listed price (sale prices aren't tracked)                                                                  |
+| `purchasedAt`              | Month and year only, when known                                                                                           |
+| `size`                     | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                 |
+| `attributes["Photo note"]` | Only when the photos are a stand-in                                                                                       |
+
+## When something on the wishlist is bought
+
+Add the bought piece as owned. If a wishlist entry is the same or a close piece, ask the owner;
+the usual answer is to swap the owned piece into that entry's outfits and delete the wishlist
+entry.
+
+## Curated sets so far
+
+- **Zara straight-leg jeans** (rigid 100% cotton, mid-waist): owned black ripped, grey, acid-wash
+  grey, white; wishlist light blue → raw indigo, and two ripped blues.
+- **Zara regular-fit jeans** (slimmer straight leg): black, white, chocolate, blues; beige has no
+  regular fit, so a straight-leg cotton-hemp pair stands in.
+- **Zara tops** (natural fibres, regular fit, pair with every denim): white and sky-blue Oxford
+  button-downs; white, navy, light beige and olive linen button-downs; navy, ecru and chocolate
+  knit polos; ecru, navy and camel zip polos; navy and ecru crew-necks, grey marl V-neck, charcoal
+  wool; a white waffle long-sleeve tee.
+- **Uniqlo Supima Cotton Crew Neck tee** (`455365`) as the layering base: white 00, black 09,
+  navy 69, grey 04, beige 31, grey-green 07.

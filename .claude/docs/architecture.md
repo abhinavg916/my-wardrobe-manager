@@ -1,0 +1,85 @@
+# Architecture
+
+## Stack (decided: don't substitute; ask before adding any dependency)
+
+- Vite + React + TypeScript (strict, `noUncheckedIndexedAccess`). **TypeScript is pinned to
+  ~6.0**: TS 7 is out, but typescript-eslint only supports TypeScript below 6.1.
+- Base UI (`@base-ui/react`, renamed from `@base-ui-components/react`). Check base-ui.com for the
+  current API rather than relying on memory.
+- Tailwind CSS v4 via `@tailwindcss/vite`, CSS-first config (`@theme` in CSS, no
+  tailwind.config.js).
+- TanStack Router, file-based (`src/routes/`). Search params are validated with Zod schemas. In
+  `vite.config.ts`, `tanstackRouter()` must stay before `react()` in the plugin list.
+- TanStack Query for all API calls.
+- React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/schema.ts`.
+- Icons: `lucide-react` and `lucide-animated` (needs `motion`); the app is wrapped in
+  `MotionConfig reducedMotion="user"`.
+- Zod 4 (`import * as z from 'zod'`).
+- Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
+- ESLint (flat config) + Prettier (no semicolons, single quotes, 100 cols).
+- **Not allowed:** Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage, any UI
+  kit other than Base UI.
+
+## Layout
+
+```text
+shared/                 Zod schemas + types, pure functions (stats, dates, stylist). Client AND server.
+server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
+                        export-static.ts (read-only snapshot)
+src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
+src/components/layout/  App shell (sidebar nav), Page, EmptyState
+src/features/           items/, outfits/, wear-log/, trips/, stats/, settings/, brands/, stylist/ (+ kit/)
+src/lib/                cx(), form helpers, formatting (₹, dates), read-only flag
+src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
+src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
+data/                   db.json + images/ (DATA_DIR; committed to git)
+.github/workflows/      pages.yml: builds and deploys the read-only copy
+```
+
+## Server
+
+- **The server runs TypeScript directly in Node (type stripping), with no build step.**
+- **Startup** (`server/db/store.ts` → `openStore`): read the file → `migrate()` (keyed on
+  `schemaVersion`) → validate with `DbSchema` → `findIntegrityIssues()`. On any failure, refuse to
+  start and print the exact path, e.g. `items[3].status (item "Black tee")`. Never silently "fix"
+  the owner's data. A missing file is created, seeded with default categories and occasions.
+- **Every write goes through `store.update(draft => …)`**: clone → mutate (synchronously) →
+  integrity check → atomic save (lowdb/steno writes `.db.json.tmp`, then renames it). Single
+  writer; last write wins.
+- Images are never stored in the JSON: `DATA_DIR/images/{id}.webp` (max 1200px) and
+  `{id}-thumb.webp` (max 300px). Uploads are auto-rotated, stripped of metadata and converted to
+  webp. Unreferenced image files older than 24h are removed on startup.
+
+## API
+
+REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`
+(GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
+GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Every body is validated
+with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`):
+`{ error, code?, issues?[{ path, message }] }`. `POST /api/images` takes a multipart `file` field
+and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
+`immutable` caching.
+
+## Client data flow
+
+- Route loaders call `loadClosetData(queryClient)` (plus `tripsQuery` on trip routes);
+  components read it with `useClosetData()` (suspense queries + lookups + wear index).
+- Mutations live in `lib/api/queries.ts` and update the cache with the server's response. A
+  failed mutation shows an error toast automatically (`MutationCache.onError`) unless its
+  `meta.silent` is set.
+- Undoable deletes hide the entity through `pendingDeletes` (filtered out by `useClosetData()`)
+  and send the DELETE only when the Undo toast closes (see coding-standards.md).
+
+## Read-only copy (GitHub Pages, temporary)
+
+The one exception to "no deployment": a browse-only copy so the closet can be viewed from any
+computer. It is public and only ever contains what's committed.
+
+- `npm run build:pages` builds with `VITE_READ_ONLY=true` and `--base=./` into `dist-pages/`, then
+  `server/export-static.ts` validates `data/db.json` (migrate + schema + integrity, no writes) and
+  writes `dist-pages/api/<collection>.json` plus the referenced images.
+- `readOnly` (`src/lib/read-only.ts`) switches the client: `request()` reads `api/<path>.json` and
+  rejects every write, image URLs use `import.meta.env.BASE_URL`, the router uses hash history
+  (Pages can't route deep links), and Log/Settings leave the nav.
+- `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`. To take the copy
+  down, turn Pages off in the repo settings and delete the workflow.

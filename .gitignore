@@ -9,6 +9,9 @@ dist-pages
 data/.db.json.tmp
 data/db.backup-v*.json
 
+# Personal Claude Code settings (shared conventions live in .claude/docs)
+.claude/settings.local.json
+
 # Env
 .env
 .env.*

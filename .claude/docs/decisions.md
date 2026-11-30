@@ -1,0 +1,35 @@
+# Decision log
+
+Newest last. Each entry: what was decided, why, and what it means for the code.
+
+1. **Local, single-user, desktop-only app** (Nov 2026). It's a personal tool on one laptop. No
+   auth, deployment, multi-tenancy, breakpoints or touch handling.
+2. **Stack** (Nov 2026): Vite + React + TS, Base UI, Tailwind v4, TanStack Router/Query, React Hook
+   Form + Zod, Hono + lowdb + sharp. Chosen for a fast local UI with a typed, validated data
+   layer and no database server. Don't substitute; ask before adding dependencies.
+3. **TypeScript pinned to ~6.0** (Nov 2026). typescript-eslint doesn't support TS 7 yet.
+4. **No tests** (Nov 2026). The owner's choice: verify with typecheck, lint and the running app.
+5. **No comments in frontend code** (Nov 2026). Names should explain the code; lint-enforced in
+   `src/`. Server and shared code may comment the _why_.
+6. **Monochrome editorial look** (Nov 2026): black and white, sharp corners, no shadows, Helvetica
+   Neue, uppercase tracked labels. Item colours appear only in swatches and photos.
+7. **JSON file store with strict schemas** (Nov 2026). `db.json` is hand-editable, validated on
+   startup and before every write, migrated by `schemaVersion`, and never silently fixed.
+8. **Derived stats** (Nov 2026). Wear counts, last worn and cost per wear are computed from wear
+   logs, never stored.
+9. **Data in git** (Nov 2026). `data/` (db.json + images) is committed so the wardrobe is
+   versioned and backed up with the code.
+10. **Purchase month only** (2026-11-29). The owner tracks when, not the exact day: `purchasedAt`
+    is `YYYY-MM` (schema v2), picked from a month list.
+11. **Read-only copy on GitHub Pages** (2026-11-29). To view the closet from any computer, a static,
+    browse-only build is published on every push. Edit controls are hidden with `readOnly`.
+12. **Public repository** (2026-11-29). Needed for Pages on the free plan; the owner accepted that
+    the full history (data and photos) is public. Never commit secrets.
+13. **Trips as their own collection** (2026-11-29). Trips hold days and looks that point at saved
+    outfits (schema v3), so looks stay editable in the outfit builder. No trip editor yet.
+14. **Retailer fallback** (2026-11-29). If the brand's site doesn't have a product, look on
+    Myntra, Amazon.in and Flipkart before using a labelled stand-in.
+15. **Product shot as cover** (2026-11-30). Grid covers show the product itself, model shots
+    follow, so pieces can be compared at a glance.
+16. **Conventions live in `.claude/`** (2026-11-30). One place for preferences, architecture,
+    standards and decisions, imported by `CLAUDE.md` for Claude Code and readable by developers.

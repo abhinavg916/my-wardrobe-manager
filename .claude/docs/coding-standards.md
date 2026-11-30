@@ -1,0 +1,91 @@
+# Coding standards
+
+## General
+
+- **No comments in frontend code**: none in `src/` (TS, TSX and CSS), `vite.config.ts`,
+  `tsconfig.app.json` or `index.html`. Never add any, including JSX comments and
+  eslint-disable/ts-expect-error directives. Make the code self-explanatory with names instead.
+  ESLint's `local/no-comments` rule enforces this for TS/TSX, and inline ESLint directives are
+  turned off there. (The generated `src/routeTree.gen.ts` is exempt.) Comments in `server/` and
+  `shared/` are fine and should explain _why_.
+- **Server and shared code run as TypeScript in Node (type stripping).** In `server/` and
+  `shared/`: relative imports end in `.ts`, shared code is imported as `#shared/…` (Node subpath
+  imports from package.json), types use `import type`, and only erasable syntax is allowed (no
+  enums, namespaces or constructor parameter properties).
+- In `src/`, import app code via `@/…` and shared code via `#shared/…`.
+- ESLint enforces the boundaries: feature code can't import `@base-ui/react`, browser code can't
+  import `server/`, and `shared/` can't import `node:*`, React or server libraries.
+- Pure, deterministic logic (stats, dates, stylist) lives in `shared/` so client and server agree.
+- Prettier: no semicolons, single quotes, 100 columns.
+
+## Look and styling
+
+- **Monochrome editorial (Zara / H&M-like), aesthetic only, no brand assets.** Black and white
+  only; red is reserved for errors and destructive actions; item colours show only in swatches
+  and photos.
+- **Sharp corners everywhere**: the radius scale is turned off in `@theme`, so never add
+  `rounded-*`. **No shadows** (the shadow scale is off too): use hairline borders, with
+  `border-fg` for popups and dialogs.
+- Type is Helvetica Neue. Labels, nav, buttons, tabs, chips and headings use the `label-caps`
+  utility (11px uppercase, 0.14em tracking) or the same uppercase-tracked style. Inverted elements
+  (`bg-fg text-canvas`) are primary buttons, pressed chips and toasts. Dark mode is the same
+  system inverted and follows the system setting; there is no toggle (it would need
+  localStorage).
+- Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
+  turned off): `canvas`, `surface`, `surface-2/3`, `elevated` (popups), `fg`, `fg-muted`,
+  `fg-subtle`, `line`, `line-strong`, `accent` (+ `-hover`, `-fg`, `-soft`, `-ink`),
+  `danger`/`success`/`info`/`warning` (+ `-soft`), `backdrop`.
+- Style Base UI states through data attributes with Tailwind variants (`data-[open]:`,
+  `data-[checked]:`…). Design tokens are CSS variables in `@theme`.
+- **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
+  handling. The shell is a fixed sidebar + content (min width 960px).
+- Charts are plain HTML/CSS bars in `fg` on `surface-2` tracks.
+
+## UI kit (src/components/ui)
+
+- Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
+  `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
+  panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
+  (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
+  optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl`, `ChipGroup`
+  (multi), `ChoiceChips` (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`,
+  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable). See them all at `/kit`, and keep
+  that page up to date when adding wrappers.
+- Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
+  animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons via
+  `icon={…}`, and animated ones via `animatedIcon={…}`, which plays when the whole button/link is
+  hovered (`useIconHover`).
+- Comboboxes keep their value on Escape (Base UI would clear it), and Escape still closes the
+  surrounding dialog.
+
+## Forms
+
+- React Hook Form + `zodResolver` with the schemas from `shared/schema.ts`.
+- One `Controller` per field, rendering `<Field label {...fieldStateProps(fieldState)}>` around
+  the control. Wire `value`/`onValueChange`, `onBlur` and the ref (`ref`, or `inputRef` for
+  `Select`/`Switch`/`Checkbox`). `Select` takes its label through its own `label` prop.
+- Prices are in ₹: `NumberField` with
+  `format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }} locale="en-IN"`.
+- Month-only dates (purchases) use a `Select` of months grouped by year, not a date input
+  (browser month inputs aren't reliable in Safari or Firefox).
+
+## Destructive and reversible actions
+
+- Destructive actions use `toast.undoable({ title, onCommit, onUndo })`: hide the thing at once
+  and send the DELETE in `onCommit`, which runs only when the toast closes without Undo (pending
+  commits are flushed on `pagehide`). Deleted image files can't be restored, hence the delay.
+- For outfits, wear logs, brands, categories and occasions use `useUndoableDelete()`
+  (`lib/undoable-delete.ts`): it adds the id to `pendingDeletes` (`lib/pending-deletes.ts`) and
+  invalidates the given query keys after the DELETE (include `queryKeys.trips` when deleting
+  outfits).
+- Deleting an item: `useItemActions().remove`. Items used by outfits/wear logs can only be
+  retired; on the wishlist that action is labelled "Remove from wishlist".
+- Creating something reversible (logging a wear) uses `toast.undoable({ tone: 'success', onUndo })`
+  with no `onCommit`.
+
+## Read-only copy
+
+- **Every edit control must be hidden with `!readOnly`** (`@/lib/read-only`): buttons, menus,
+  keyboard shortcuts, links to editing pages, and copy that tells the user to edit something.
+- Build image URLs with `imageUrl()`/`thumbnailUrl()` from `lib/api/client.ts`, never a
+  hard-coded `/images/…` path (the static copy lives under a base path).
