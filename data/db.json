@@ -5029,6 +5029,382 @@
       "id": "1200a976-9400-4aa8-83d3-39e0b82c96fc",
       "createdAt": "2026-11-30T10:32:26.714Z",
       "updatedAt": "2026-11-30T10:32:26.714Z"
+    },
+    {
+      "name": "Navy boxy linen polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Boxy Fit 100% Linen Polo Shirt",
+      "articleNo": "2634/324/422",
+      "link": "https://www.zara.com/in/en/boxy-fit-100-linen-polo-shirt-p02634324.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Dark navy",
+          "hex": "#262a36"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "boxy",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% linen. Boxy fit, button-up front, short sleeves. Same model as the ecru linen polo.",
+      "attributes": {},
+      "imageIds": [
+        "f9a109e7-4fd7-47d4-9668-811dc39534a3",
+        "5835bdfc-3390-4d11-8133-9fd090d74686",
+        "4165e811-00bc-4639-ac23-aab693c95f3d",
+        "1b514cc0-4a26-49d6-8aa3-17e1985f61e2"
+      ],
+      "id": "9efed5ef-c33b-4c6d-8ff5-8fc363116c72",
+      "createdAt": "2026-11-30T10:42:02.691Z",
+      "updatedAt": "2026-11-30T10:42:02.691Z"
+    },
+    {
+      "name": "Taupe boxy linen polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Boxy Fit 100% Linen Polo Shirt",
+      "articleNo": "2634/324/737",
+      "link": "https://www.zara.com/in/en/boxy-fit-100-linen-polo-shirt-p02634324.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown / Taupe",
+          "hex": "#6e5a48"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "boxy",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% linen. Boxy fit, button-up front, short sleeves. Same model as the ecru linen polo.",
+      "attributes": {},
+      "imageIds": [
+        "3d51c64a-b2b6-4e0b-a1f6-484c254ee026",
+        "16b23817-cea0-43e6-beb5-fa26ba06fcd7",
+        "9a2817c1-d710-46a3-9b0c-e484508b97df",
+        "ccb54f36-90bc-48be-af78-3220629b609b"
+      ],
+      "id": "ab1cb346-0779-403a-a013-7e455c1eaad3",
+      "createdAt": "2026-11-30T10:42:03.563Z",
+      "updatedAt": "2026-11-30T10:42:03.563Z"
+    },
+    {
+      "name": "Sand open-knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Open-Knit Textured Polo Shirt",
+      "articleNo": "3166/306/711",
+      "link": "https://www.zara.com/in/en/open-knit-textured-polo-shirt-p03166306.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Sand",
+          "hex": "#d2c2a8"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton open knit. Button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "2114399e-a360-45ac-bda8-cba749edb405",
+        "dbb6e4a7-02ff-403b-a723-69353e05c18f",
+        "d7e731d7-380f-4ad9-aa58-407500094e20",
+        "a05fb748-0b99-4bf4-bc9c-a1a8b1420b5f"
+      ],
+      "id": "27880616-4fd0-4c37-9b66-e03417d1c2d3",
+      "createdAt": "2026-11-30T10:42:04.901Z",
+      "updatedAt": "2026-11-30T10:42:04.901Z"
+    },
+    {
+      "name": "Black open-knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Open-Knit Textured Polo Shirt",
+      "articleNo": "3166/306/800",
+      "link": "https://www.zara.com/in/en/open-knit-textured-polo-shirt-p03166306.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton open knit. Button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "911d6b5f-ca51-45ec-85b0-bef5dd6000f6",
+        "107231ab-949f-4eac-a2b8-a00664818af9",
+        "210dd029-d45c-44f0-a3b6-4c1d3bae9928",
+        "94f0e943-cdc2-47f6-bb9f-8b76d0956a62"
+      ],
+      "id": "b1a67a71-ab86-43d2-8e0c-563ba748d557",
+      "createdAt": "2026-11-30T10:42:06.063Z",
+      "updatedAt": "2026-11-30T10:42:06.063Z"
+    },
+    {
+      "name": "White open-collar knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Open-Knit Polo Shirt",
+      "articleNo": "4087/302/251",
+      "link": "https://www.zara.com/in/en/regular-fit-open-knit-polo-shirt-p04087302.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "Oyster-white",
+          "hex": "#f4f2ec"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton open-knit texture. Open collar without buttons, short sleeves.",
+      "attributes": {},
+      "imageIds": [
+        "de57d3ab-9a22-43f2-bfdd-22477771de43",
+        "6dbdc580-f023-47a4-b623-7b8ab27111f7",
+        "99e74747-01fe-4757-bc6c-85119d47b055",
+        "29aa85fa-a471-4992-94fa-79d8eb5a0e27"
+      ],
+      "id": "fe225ffc-6969-45a9-b918-0f3f01c26daa",
+      "createdAt": "2026-11-30T10:42:10.455Z",
+      "updatedAt": "2026-11-30T10:42:10.455Z"
+    },
+    {
+      "name": "Navy seersucker tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Seersucker Regular Fit T-Shirt",
+      "articleNo": "4087/538/401",
+      "link": "https://www.zara.com/in/en/regular-fit-seersucker-t-shirt-p04087538.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy blue",
+          "hex": "#1e2740"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton seersucker. Round neck, short sleeves.",
+      "attributes": {},
+      "imageIds": [
+        "5cc0585e-23ef-4100-a57a-49fa5560e34b",
+        "89e17b1b-a4a4-4721-ab0f-5ba443606863",
+        "bea8655b-642d-4866-b280-a77f97bab423",
+        "69a08489-d759-40a8-8284-99f09c4f96d1"
+      ],
+      "id": "2e1fc0e4-024e-4334-9fe3-5bf26fffbfe3",
+      "createdAt": "2026-11-30T10:42:12.120Z",
+      "updatedAt": "2026-11-30T10:42:12.120Z"
+    },
+    {
+      "name": "Navy-stripe seersucker camp shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Seersucker Shirt",
+      "articleNo": "5679/610/043",
+      "link": "https://www.zara.com/in/en/regular-fit-seersucker-shirt-p05679610.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f2f2f0"
+        },
+        {
+          "family": "navy",
+          "name": "Navy stripe",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "bowling collar"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "99% cotton, 1% elastane seersucker. Bowling collar, chest pocket, side vents, short sleeves.",
+      "attributes": {},
+      "imageIds": [
+        "4937f794-2870-4369-81e9-365d7ae38254",
+        "74d855ab-58d1-46f6-938d-31c7292ff4c4",
+        "b0e9f631-57fc-4584-9cf4-fd5b80f6f2ab",
+        "f6eac72d-1c01-45eb-8c76-04ae7e2f557a"
+      ],
+      "id": "a2cdd9dd-8437-4ca7-9d8b-0f29ccbafc38",
+      "createdAt": "2026-11-30T10:42:13.347Z",
+      "updatedAt": "2026-11-30T10:42:13.347Z"
+    },
+    {
+      "name": "Sky-blue knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Textured Regular Fit Knit Polo Shirt",
+      "articleNo": "2142/435/411",
+      "link": "https://www.zara.com/in/en/textured-regular-fit-knit-polo-shirt-p02142435.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Faded sky blue",
+          "hex": "#4f6f9a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton knit. Open collar without buttons, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "597694f4-0048-4596-ab8c-95365cac2758",
+        "20b411f6-6f9d-47f2-8f6d-3e19a3764997",
+        "3acc24e8-a201-4be7-ba2a-5ff8d572ee18",
+        "b805adc7-ede1-4436-aa10-70645720003a"
+      ],
+      "id": "d4301320-ff2d-4bf1-9386-c2547a94636e",
+      "createdAt": "2026-11-30T10:42:14.984Z",
+      "updatedAt": "2026-11-30T10:42:14.984Z"
     }
   ],
   "outfits": [
