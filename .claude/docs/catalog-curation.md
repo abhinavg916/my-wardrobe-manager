@@ -57,5 +57,10 @@ entry.
   button-downs; white, navy, light beige and olive linen button-downs; navy, ecru and chocolate
   knit polos; ecru, navy and camel zip polos; navy and ecru crew-necks, grey marl V-neck, charcoal
   wool; a white waffle long-sleeve tee.
+- **Zara resort / summer** (regular, straight or boxy fits): navy and taupe boxy linen polos, sand
+  and black open-knit polos, a white open-collar knit polo, a sky-blue knit polo, a navy seersucker
+  tee and a navy-stripe seersucker camp shirt; linen Bermudas (light beige, navy), linen trousers
+  (light beige, navy), stone and sage drawstring trousers, light blue and ecru denim Bermudas, and
+  navy seersucker swim trunks.
 - **Uniqlo Supima Cotton Crew Neck tee** (`455365`) as the layering base: white 00, black 09,
   navy 69, grey 04, beige 31, grey-green 07.
