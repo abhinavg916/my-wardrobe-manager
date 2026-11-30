@@ -467,6 +467,64 @@
       ],
       "website": "https://www.decathlon.in/",
       "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
+    },
+    {
+      "id": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "name": "Aero Armour",
+      "knownFor": [
+        {
+          "segment": "T-shirts",
+          "specialty": "Armed-forces graphic tees"
+        }
+      ]
+    },
+    {
+      "id": "a689e920-06c3-4007-a265-190d6309032f",
+      "name": "Fuaark",
+      "knownFor": [
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "id": "fd3d7117-7f52-4840-9778-8c57652280e8",
+      "name": "Highlander",
+      "knownFor": []
+    },
+    {
+      "id": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
+      "name": "Jockey",
+      "knownFor": [
+        {
+          "segment": "Innerwear"
+        },
+        {
+          "segment": "Loungewear"
+        }
+      ],
+      "website": "https://www.jockey.in/"
+    },
+    {
+      "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8",
+      "name": "Nobero",
+      "knownFor": []
+    },
+    {
+      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402",
+      "name": "Peter England",
+      "knownFor": [
+        {
+          "segment": "Officewear",
+          "specialty": "Formal"
+        }
+      ],
+      "website": "https://www.peterengland.com/"
+    },
+    {
+      "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
+      "name": "Teamspirit",
+      "knownFor": []
     }
   ],
   "items": [
@@ -6930,6 +6988,3503 @@
       "id": "4789a9cd-cdee-440f-ba92-6c639e80ef38",
       "createdAt": "2026-11-30T12:17:38.517Z",
       "updatedAt": "2026-11-30T14:32:15.266Z"
+    },
+    {
+      "name": "Black Built Different tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Built Different T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Built Different print."
+      },
+      "imageIds": [
+        "57847998-9f32-4df9-a6d0-b0c8908b84a8"
+      ],
+      "id": "9ef9e754-8119-4ea0-9438-e9b9fffea963",
+      "createdAt": "2026-11-30T14:54:14.540Z",
+      "updatedAt": "2026-11-30T14:54:14.540Z"
+    },
+    {
+      "name": "White A Battle to Remember tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "A Battle to Remember T-Shirt",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's A Battle to Remember print."
+      },
+      "imageIds": [
+        "120f6e00-93f4-4bd5-9110-01ad3a1dc6e3"
+      ],
+      "id": "11cba802-25d4-4b8b-b8a7-43a5955b444d",
+      "createdAt": "2026-11-30T14:54:14.705Z",
+      "updatedAt": "2026-11-30T14:54:14.705Z"
+    },
+    {
+      "name": "White Bon Voyage tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Bon Voyage T-Shirt",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Bon Voyage print."
+      },
+      "imageIds": [
+        "f39e98d1-c131-4252-9f22-b806941f42de"
+      ],
+      "id": "45bbc3eb-80ee-4aed-92e9-04ae4acae373",
+      "createdAt": "2026-11-30T14:54:14.784Z",
+      "updatedAt": "2026-11-30T14:54:14.784Z"
+    },
+    {
+      "name": "White Sentient tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Sentient T-Shirt",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Sentient print."
+      },
+      "imageIds": [
+        "e8a15c81-e734-4575-b188-df7f25078c0a"
+      ],
+      "id": "f036db7c-6e78-4c37-a41e-9c871b8d8b8a",
+      "createdAt": "2026-11-30T14:54:14.869Z",
+      "updatedAt": "2026-11-30T14:54:14.869Z"
+    },
+    {
+      "name": "Black Western Fleet tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Western Fleet T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Western Fleet print."
+      },
+      "imageIds": [
+        "fa37788e-d723-44bb-a467-d78fbd31ea1a"
+      ],
+      "id": "b951826f-e6d9-4b92-b21d-ed4b27206ebd",
+      "createdAt": "2026-11-30T14:54:14.976Z",
+      "updatedAt": "2026-11-30T14:54:14.976Z"
+    },
+    {
+      "name": "Black Airborne tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Airborne T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Airborne print."
+      },
+      "imageIds": [
+        "ad4e6284-cc3d-4370-abc4-37a516b962d2"
+      ],
+      "id": "44ce41bf-9823-41a6-85a3-5b165cba0bed",
+      "createdAt": "2026-11-30T14:54:15.061Z",
+      "updatedAt": "2026-11-30T14:54:15.061Z"
+    },
+    {
+      "name": "Blue Waves of Freedom tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Waves of Freedom T-Shirt",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in blue. The real tee is Aero Armour's Waves of Freedom print."
+      },
+      "imageIds": [
+        "cb20c0c5-e230-4090-bd38-d7d78f11c81e"
+      ],
+      "id": "5d44320b-b150-4455-aa4a-9a499cc6c4ff",
+      "createdAt": "2026-11-30T14:54:16.164Z",
+      "updatedAt": "2026-11-30T14:54:16.164Z"
+    },
+    {
+      "name": "Black Panther tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Panther T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Panther print."
+      },
+      "imageIds": [
+        "d0c7e14d-daa2-44b9-9c0e-962a25f1f44b"
+      ],
+      "id": "cead1937-2f53-4c9e-9ea0-48862bea97ac",
+      "createdAt": "2026-11-30T14:54:16.252Z",
+      "updatedAt": "2026-11-30T14:54:16.252Z"
+    },
+    {
+      "name": "Black Maverick tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Maverick T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Maverick print."
+      },
+      "imageIds": [
+        "ea55ce3d-2ce6-45dd-a17e-2e7702f29cf5"
+      ],
+      "id": "71e75e97-ba4f-4436-b0e7-0df2596b96ad",
+      "createdAt": "2026-11-30T14:54:16.329Z",
+      "updatedAt": "2026-11-30T14:54:16.329Z"
+    },
+    {
+      "name": "Green Navy Seals tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Navy Seals T-Shirt",
+      "colors": [
+        {
+          "family": "green",
+          "name": "Green",
+          "hex": "#3d5a40"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in dark green. The real tee is Aero Armour's Navy Seals print."
+      },
+      "imageIds": [
+        "84fbe215-71ba-4d69-9601-8cceedd3dd44"
+      ],
+      "id": "f786220e-4991-4ed4-bb89-a88058c463e5",
+      "createdAt": "2026-11-30T14:54:16.588Z",
+      "updatedAt": "2026-11-30T14:54:16.588Z"
+    },
+    {
+      "name": "Beige Cult tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Cult T-Shirt",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in beige. The real tee is Aero Armour's Cult print."
+      },
+      "imageIds": [
+        "fc62526f-aa91-4c1f-a5f7-163f0da82c3b"
+      ],
+      "id": "171b07fe-c252-4a0b-8b22-0eb5e9312067",
+      "createdAt": "2026-11-30T14:54:16.942Z",
+      "updatedAt": "2026-11-30T14:54:16.942Z"
+    },
+    {
+      "name": "Black Falcon Spirit tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Falcon Spirit T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Falcon Spirit print."
+      },
+      "imageIds": [
+        "5a6fbe20-b8a7-45d7-a573-e686b3ab2394"
+      ],
+      "id": "54f57ac5-a702-4e5f-94b8-902aa83fd4d6",
+      "createdAt": "2026-11-30T14:54:17.019Z",
+      "updatedAt": "2026-11-30T14:54:17.019Z"
+    },
+    {
+      "name": "White Resilience tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Resilience T-Shirt",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Resilience print."
+      },
+      "imageIds": [
+        "8fe80b93-a4a7-44e9-a516-cc7c7cb6c5f1"
+      ],
+      "id": "3caf5552-f1ac-468a-917b-5ccc658a4324",
+      "createdAt": "2026-11-30T14:54:17.097Z",
+      "updatedAt": "2026-11-30T14:54:17.097Z"
+    },
+    {
+      "name": "Black EME tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "EME T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's EME print."
+      },
+      "imageIds": [
+        "92ac7af0-9dd9-48bc-9bd0-efb369b36072"
+      ],
+      "id": "015a6324-3928-4c52-8d87-b54992666324",
+      "createdAt": "2026-11-30T14:54:17.174Z",
+      "updatedAt": "2026-11-30T14:54:17.174Z"
+    },
+    {
+      "name": "Black Balidan tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Balidan T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Balidan print."
+      },
+      "imageIds": [
+        "2b45a55b-abf6-4553-b325-6967ea59818e"
+      ],
+      "id": "9283e6dc-1b64-4a42-8cd8-c13d206a18c9",
+      "createdAt": "2026-11-30T14:54:17.250Z",
+      "updatedAt": "2026-11-30T14:54:17.250Z"
+    },
+    {
+      "name": "Black Berserker tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Berserker T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Berserker print."
+      },
+      "imageIds": [
+        "5b74439c-de27-4b00-998d-58bf24c6b15e"
+      ],
+      "id": "b66a5716-263b-47ef-9c75-be3bbf5a05c3",
+      "createdAt": "2026-11-30T14:54:17.326Z",
+      "updatedAt": "2026-11-30T14:54:17.326Z"
+    },
+    {
+      "name": "Black NO MORE WITHDRAWALS tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "NO MORE WITHDRAWALS T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's NO MORE WITHDRAWALS print."
+      },
+      "imageIds": [
+        "2797480d-9a50-456f-bc68-ab00cbdf9964"
+      ],
+      "id": "39c5571c-2c16-43b6-a63e-a2fd3f26cb5f",
+      "createdAt": "2026-11-30T14:54:17.411Z",
+      "updatedAt": "2026-11-30T14:54:17.411Z"
+    },
+    {
+      "name": "Black APVP Explorer tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "APVP Explorer T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's APVP Explorer print."
+      },
+      "imageIds": [
+        "4c2dc5c1-8e42-4dfd-8b3e-a3b510faac81"
+      ],
+      "id": "1feb97d1-972a-48e2-a3cc-869b5755de7c",
+      "createdAt": "2026-11-30T14:54:17.505Z",
+      "updatedAt": "2026-11-30T14:54:17.505Z"
+    },
+    {
+      "name": "Black Only Easy Day was Yesterday tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Only Easy Day was Yesterday T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Only Easy Day was Yesterday print."
+      },
+      "imageIds": [
+        "555d053d-fc8f-429b-b631-1eef54c7e474"
+      ],
+      "id": "2dc39fc6-d82b-40b1-85d1-fcd60db52f0b",
+      "createdAt": "2026-11-30T14:54:17.582Z",
+      "updatedAt": "2026-11-30T14:54:17.582Z"
+    },
+    {
+      "name": "Black Army's Worthy Goals tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Army's Worthy Goals T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Army's Worthy Goals print."
+      },
+      "imageIds": [
+        "19492995-8715-4cd3-b230-fc55e448962d"
+      ],
+      "id": "3b9bb9fc-efc0-400c-a012-31ff1f19522b",
+      "createdAt": "2026-11-30T14:54:17.671Z",
+      "updatedAt": "2026-11-30T14:54:17.671Z"
+    },
+    {
+      "name": "Black Para Troopers Special Edition tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Para Troopers Special Edition T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Para Troopers Special Edition print."
+      },
+      "imageIds": [
+        "2c2ce8e2-210c-4e74-90db-4944ed3fee1f"
+      ],
+      "id": "fcebaafc-174e-4257-93b2-335eef8de10c",
+      "createdAt": "2026-11-30T14:54:17.747Z",
+      "updatedAt": "2026-11-30T14:54:17.747Z"
+    },
+    {
+      "name": "Black MARCOS AGENT tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "MARCOS AGENT T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's MARCOS AGENT print."
+      },
+      "imageIds": [
+        "35eb9106-69a7-4b5b-96f2-dee1566f6d98"
+      ],
+      "id": "c8407db1-800b-4183-a9c2-298161ffa33b",
+      "createdAt": "2026-11-30T14:54:17.823Z",
+      "updatedAt": "2026-11-30T14:54:17.823Z"
+    },
+    {
+      "name": "Black Yeh Dil Mange More tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Yeh Dil Mange More T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Yeh Dil Mange More print."
+      },
+      "imageIds": [
+        "718ad68e-b55d-4619-b919-b5242b8e7499"
+      ],
+      "id": "d4dbb400-b3ee-4f02-bc7c-3a2ffb73c30a",
+      "createdAt": "2026-11-30T14:54:17.899Z",
+      "updatedAt": "2026-11-30T14:54:17.899Z"
+    },
+    {
+      "name": "Black 10 Para SF tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "10 Para SF T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's 10 Para SF print."
+      },
+      "imageIds": [
+        "b0df3e1c-b311-409b-87e0-41046998ecb0"
+      ],
+      "id": "c22c085f-8197-4ded-aedb-1dba8b2b6456",
+      "createdAt": "2026-11-30T14:54:17.975Z",
+      "updatedAt": "2026-11-30T14:54:17.975Z"
+    },
+    {
+      "name": "Black DEAD MEN TELL NO TALES tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "DEAD MEN TELL NO TALES T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's DEAD MEN TELL NO TALES print."
+      },
+      "imageIds": [
+        "762c275d-aa1e-45d8-bd62-0afc2e7b9b66"
+      ],
+      "id": "37e21e2c-3de1-460a-a42e-bd92f73bf64a",
+      "createdAt": "2026-11-30T14:54:18.050Z",
+      "updatedAt": "2026-11-30T14:54:18.050Z"
+    },
+    {
+      "name": "Black PARA AGENT tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "PARA AGENT T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "fit": "oversized",
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's PARA AGENT print."
+      },
+      "imageIds": [
+        "5107c0e3-de14-4c11-90fd-735fb2595271"
+      ],
+      "id": "0ca1c869-9ded-4ed3-825a-a2dfc803df62",
+      "createdAt": "2026-11-30T14:54:18.126Z",
+      "updatedAt": "2026-11-30T14:54:18.126Z"
+    },
+    {
+      "name": "Black Fierce long-sleeve tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Fierce Full Sleeve T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "full",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Fierce print."
+      },
+      "imageIds": [
+        "d441e9d5-faa1-4567-a5af-c250de444b33"
+      ],
+      "id": "1ebefc2d-fa09-4728-a18c-9c659b93d70c",
+      "createdAt": "2026-11-30T14:54:18.203Z",
+      "updatedAt": "2026-11-30T14:54:18.203Z"
+    },
+    {
+      "name": "Black Core long-sleeve tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Core Full Sleeve T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "full",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Core print."
+      },
+      "imageIds": [
+        "05aa3c69-50be-47e0-9c01-5486c93f8a24"
+      ],
+      "id": "686548b6-ccfd-4005-a324-c143a3ce5b31",
+      "createdAt": "2026-11-30T14:54:18.296Z",
+      "updatedAt": "2026-11-30T14:54:18.296Z"
+    },
+    {
+      "name": "Black Origin long-sleeve tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Origin Full Sleeve T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "full",
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Origin print."
+      },
+      "imageIds": [
+        "b6b12034-b216-493f-a0d0-a9b1a8c51d3c"
+      ],
+      "id": "cdb88a37-ecc3-4eaa-991b-52858ac0875f",
+      "createdAt": "2026-11-30T14:54:18.372Z",
+      "updatedAt": "2026-11-30T14:54:18.372Z"
+    },
+    {
+      "name": "Yellow Take Off Flight tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Take Off Flight T-Shirt",
+      "colors": [
+        {
+          "family": "yellow",
+          "name": "Yellow",
+          "hex": "#e5c33a"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "a239f286-3322-42d9-b2bf-1107a670fd7e",
+      "createdAt": "2026-11-30T14:54:18.376Z",
+      "updatedAt": "2026-11-30T14:54:18.376Z"
+    },
+    {
+      "name": "Navy Tigers Sqrdn tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "Tigers Sqrdn T-Shirt",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in navy. The real tee is Aero Armour's Tigers Sqrdn print."
+      },
+      "imageIds": [
+        "0e38188f-a396-4cec-b123-c3b0e444e58c"
+      ],
+      "id": "6229b27d-eeb6-426f-b62d-6c2c38d8cf74",
+      "createdAt": "2026-11-30T14:54:21.696Z",
+      "updatedAt": "2026-11-30T14:54:21.696Z"
+    },
+    {
+      "name": "Black NSG tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "productName": "NSG T-Shirt",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Aero Armour armed-forces graphic tee.",
+      "attributes": {
+        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's NSG print."
+      },
+      "imageIds": [
+        "593cc64c-778b-4b5a-8143-001a936fb4fa"
+      ],
+      "id": "87faf8e6-7f69-4153-a9ba-11ac3d3dd189",
+      "createdAt": "2026-11-30T14:54:21.772Z",
+      "updatedAt": "2026-11-30T14:54:21.772Z"
+    },
+    {
+      "name": "Black track pants with orange detail",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "orange",
+          "name": "Orange",
+          "hex": "#e07a2e"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "polyester"
+      ],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Cult Polyester 1 Orange"
+      },
+      "imageIds": [],
+      "id": "2ee72a28-4319-4b50-a969-f45cb48bbaa4",
+      "createdAt": "2026-11-30T14:54:21.776Z",
+      "updatedAt": "2026-11-30T14:54:21.776Z"
+    },
+    {
+      "name": "Black polyester track pants",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "polyester"
+      ],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Cult Polyester 2"
+      },
+      "imageIds": [],
+      "id": "046159d2-e4f7-4ed6-b205-59351ab5e82e",
+      "createdAt": "2026-11-30T14:54:21.779Z",
+      "updatedAt": "2026-11-30T14:54:21.779Z"
+    },
+    {
+      "name": "Black training shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Cult - Black Shorts"
+      },
+      "imageIds": [],
+      "id": "2b71807f-6141-45ab-a5aa-071ad34c198e",
+      "createdAt": "2026-11-30T14:54:21.790Z",
+      "updatedAt": "2026-11-30T14:54:21.790Z"
+    },
+    {
+      "name": "Black hoodie with chain",
+      "categoryId": "1a314927-5626-4c29-8771-3c237bd78892",
+      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black with chain"
+      },
+      "imageIds": [],
+      "id": "bf071cf7-0bf4-463c-afb7-65003bd066c6",
+      "createdAt": "2026-11-30T14:54:21.794Z",
+      "updatedAt": "2026-11-30T14:54:21.794Z"
+    },
+    {
+      "name": "Beige training cargos",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Beige - Fuaark Cargo"
+      },
+      "imageIds": [],
+      "id": "6283c83d-13b1-4971-9715-f0f124ab0f96",
+      "createdAt": "2026-11-30T14:54:21.799Z",
+      "updatedAt": "2026-11-30T14:54:21.799Z"
+    },
+    {
+      "name": "Black training cargos",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Fuaark Cargo"
+      },
+      "imageIds": [],
+      "id": "5c8fcfc8-bf60-473e-b13c-43e690e60ae5",
+      "createdAt": "2026-11-30T14:54:21.804Z",
+      "updatedAt": "2026-11-30T14:54:21.804Z"
+    },
+    {
+      "name": "Black gym shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Fuaark Shorts"
+      },
+      "imageIds": [],
+      "id": "21b94e43-d01f-437e-9baf-5f8588eab6f8",
+      "createdAt": "2026-11-30T14:54:21.823Z",
+      "updatedAt": "2026-11-30T14:54:21.823Z"
+    },
+    {
+      "name": "Red gym shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Red - Fuaark Shorts"
+      },
+      "imageIds": [],
+      "id": "b7c89867-80be-4444-9aef-91150d5a7d87",
+      "createdAt": "2026-11-30T14:54:21.827Z",
+      "updatedAt": "2026-11-30T14:54:21.827Z"
+    },
+    {
+      "name": "Beige gym shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Beige - Fuaark Shorts"
+      },
+      "imageIds": [],
+      "id": "80d82cce-e7f5-4c98-9412-e00dfa695473",
+      "createdAt": "2026-11-30T14:54:21.871Z",
+      "updatedAt": "2026-11-30T14:54:21.871Z"
+    },
+    {
+      "name": "Black underwear, plain waistband",
+      "categoryId": "b506fa1f-bd34-44ba-a858-1607577a9dd3",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black Fuaark without brand"
+      },
+      "imageIds": [],
+      "id": "2c02a9d4-a6c1-40cf-bbce-6aca1cc5a847",
+      "createdAt": "2026-11-30T14:54:21.879Z",
+      "updatedAt": "2026-11-30T14:54:21.879Z"
+    },
+    {
+      "name": "Black underwear, logo waistband",
+      "categoryId": "b506fa1f-bd34-44ba-a858-1607577a9dd3",
+      "brandId": "a689e920-06c3-4007-a265-190d6309032f",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black Fuaark with brand"
+      },
+      "imageIds": [],
+      "id": "f4435982-b810-47e8-80e9-0d1e9f232f4f",
+      "createdAt": "2026-11-30T14:54:21.885Z",
+      "updatedAt": "2026-11-30T14:54:21.885Z"
+    },
+    {
+      "name": "Black joggers",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "fd3d7117-7f52-4840-9778-8c57652280e8",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - HIGHLANDER"
+      },
+      "imageIds": [],
+      "id": "ca7bc64f-a86a-4258-b853-f50403f74893",
+      "createdAt": "2026-11-30T14:54:21.899Z",
+      "updatedAt": "2026-11-30T14:54:21.899Z"
+    },
+    {
+      "name": "Black running track pants",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - HRX Running"
+      },
+      "imageIds": [],
+      "id": "28641ca9-e693-4cd0-807f-e299c1e533bc",
+      "createdAt": "2026-11-30T14:54:21.904Z",
+      "updatedAt": "2026-11-30T14:54:21.904Z"
+    },
+    {
+      "name": "Blue sleep tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Blue - Jockey"
+      },
+      "imageIds": [],
+      "id": "40e2d675-d282-4323-9af4-6fd5bf36103e",
+      "createdAt": "2026-11-30T14:54:21.910Z",
+      "updatedAt": "2026-11-30T14:54:21.910Z"
+    },
+    {
+      "name": "Red sleep tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Red - Jockey"
+      },
+      "imageIds": [],
+      "id": "1ef90055-c194-4a0d-926f-e2d1a3782d55",
+      "createdAt": "2026-11-30T14:54:21.921Z",
+      "updatedAt": "2026-11-30T14:54:21.921Z"
+    },
+    {
+      "name": "Grey lounge shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey",
+          "hex": "#8c8c8c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Grey - Jockey Shorts"
+      },
+      "imageIds": [],
+      "id": "12624d1d-e0e4-482f-93ad-a646fb0b0dc7",
+      "createdAt": "2026-11-30T14:54:21.933Z",
+      "updatedAt": "2026-11-30T14:54:21.933Z"
+    },
+    {
+      "name": "Black lounge shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Jockey Shorts"
+      },
+      "imageIds": [],
+      "id": "a99e7b1b-4538-412a-ae7a-787c04903e26",
+      "createdAt": "2026-11-30T14:54:21.937Z",
+      "updatedAt": "2026-11-30T14:54:21.937Z"
+    },
+    {
+      "name": "Red Manchester tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Red - Manchester"
+      },
+      "imageIds": [],
+      "id": "84c33760-fc99-40f4-83fe-500cb6322ca1",
+      "createdAt": "2026-11-30T14:54:21.942Z",
+      "updatedAt": "2026-11-30T14:54:21.942Z"
+    },
+    {
+      "name": "Sky-blue polo tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Sky blue",
+          "hex": "#9cc3e6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Blue - Polo"
+      },
+      "imageIds": [],
+      "id": "8d9ca949-6169-4993-a2fa-f3e78b245d1b",
+      "createdAt": "2026-11-30T14:54:21.946Z",
+      "updatedAt": "2026-11-30T14:54:21.946Z"
+    },
+    {
+      "name": "Black Juventus joggers",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Juventus"
+      },
+      "imageIds": [],
+      "id": "65607ddf-5eaa-490e-8ccf-3762fce1e04e",
+      "createdAt": "2026-11-30T14:54:21.951Z",
+      "updatedAt": "2026-11-30T14:54:21.951Z"
+    },
+    {
+      "name": "Black football shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "green",
+          "name": "Green",
+          "hex": "#3d5a40"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Football Green Shorts"
+      },
+      "imageIds": [],
+      "id": "c56ad50e-2302-4736-bce7-cf18bb6e4ea6",
+      "createdAt": "2026-11-30T14:54:21.961Z",
+      "updatedAt": "2026-11-30T14:54:21.961Z"
+    },
+    {
+      "name": "Black joggers with blue lining",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Blue Lining"
+      },
+      "imageIds": [],
+      "id": "12792eca-a2e9-4b31-8baf-5ebf8027f6f9",
+      "createdAt": "2026-11-30T14:54:21.967Z",
+      "updatedAt": "2026-11-30T14:54:21.967Z"
+    },
+    {
+      "name": "Beige patterned shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Beige with black pattern"
+      },
+      "imageIds": [],
+      "id": "f4f24aa7-1c18-45c6-a47a-cd59c9d620cc",
+      "createdAt": "2026-11-30T14:54:21.972Z",
+      "updatedAt": "2026-11-30T14:54:21.972Z"
+    },
+    {
+      "name": "White chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "White Pant"
+      },
+      "imageIds": [],
+      "id": "204bf46f-3df6-4b23-89c7-38756a74476c",
+      "createdAt": "2026-11-30T14:54:21.976Z",
+      "updatedAt": "2026-11-30T14:54:21.976Z"
+    },
+    {
+      "name": "Black chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black Pant"
+      },
+      "imageIds": [],
+      "id": "a0a80a08-d489-4b10-9ced-36c35f5a8267",
+      "createdAt": "2026-11-30T14:54:21.981Z",
+      "updatedAt": "2026-11-30T14:54:21.981Z"
+    },
+    {
+      "name": "Navy and red check shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        },
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "checked",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Navy Blue with red stripes checks"
+      },
+      "imageIds": [],
+      "id": "4ebe86b6-694d-4715-b476-99496bce13b3",
+      "createdAt": "2026-11-30T14:54:21.985Z",
+      "updatedAt": "2026-11-30T14:54:21.985Z"
+    },
+    {
+      "name": "White and blue check shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        },
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "checked",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "White with blue stripes checks"
+      },
+      "imageIds": [],
+      "id": "2022229a-7bc7-4423-8711-7b4e9f94b3d7",
+      "createdAt": "2026-11-30T14:54:21.992Z",
+      "updatedAt": "2026-11-30T14:54:21.992Z"
+    },
+    {
+      "name": "Grey striped polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey",
+          "hex": "#8c8c8c"
+        },
+        {
+          "family": "yellow",
+          "name": "Yellow",
+          "hex": "#e5c33a"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Grey with yellow stripes"
+      },
+      "imageIds": [],
+      "id": "a202c426-ca50-4dcc-b338-da0cefe9ddf8",
+      "createdAt": "2026-11-30T14:54:21.998Z",
+      "updatedAt": "2026-11-30T14:54:21.998Z"
+    },
+    {
+      "name": "Black track pants",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "10493e5a-5a6a-4575-9a41-c81631b2c1d8",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black - Nobero"
+      },
+      "imageIds": [],
+      "id": "aec0735f-46bb-4016-b059-cb42bb6e7cbd",
+      "createdAt": "2026-11-30T14:54:22.004Z",
+      "updatedAt": "2026-11-30T14:54:22.004Z"
+    },
+    {
+      "name": "Light grey joggers",
+      "categoryId": "7547e43c-f426-489b-bf7b-6fb868b1853e",
+      "brandId": "10493e5a-5a6a-4575-9a41-c81631b2c1d8",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Light grey",
+          "hex": "#c9c9c7"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "White - Nobero"
+      },
+      "imageIds": [],
+      "id": "c6099979-0e50-4b0a-bef1-0263a3e1d914",
+      "createdAt": "2026-11-30T14:54:22.009Z",
+      "updatedAt": "2026-11-30T14:54:22.009Z"
+    },
+    {
+      "name": "Navy polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "d720494a-f370-4e0d-867e-2e3c9d6d4402",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "premium",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Peter England Logo"
+      },
+      "imageIds": [],
+      "id": "9b3649ce-8c31-4488-b9de-212ade087fdf",
+      "createdAt": "2026-11-30T14:54:22.013Z",
+      "updatedAt": "2026-11-30T14:54:22.013Z"
+    },
+    {
+      "name": "All-black jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "All Black"
+      },
+      "imageIds": [],
+      "id": "3129f213-7bde-4788-afe1-0dd578f3e3b9",
+      "createdAt": "2026-11-30T14:54:22.018Z",
+      "updatedAt": "2026-11-30T14:54:22.018Z"
+    },
+    {
+      "name": "Off-white cargo jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Off-white",
+          "hex": "#eee8da"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Cargo Jeans"
+      },
+      "imageIds": [],
+      "id": "e133fa87-e376-4fc0-8b97-77dbbec9f7f5",
+      "createdAt": "2026-11-30T14:54:22.022Z",
+      "updatedAt": "2026-11-30T14:54:22.022Z"
+    },
+    {
+      "name": "Light grey cargo pants",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Light grey",
+          "hex": "#c9c9c7"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Cargo"
+      },
+      "imageIds": [],
+      "id": "d9cac6c5-9484-4757-b5b9-581b92a6ba7c",
+      "createdAt": "2026-11-30T14:54:22.025Z",
+      "updatedAt": "2026-11-30T14:54:22.025Z"
+    },
+    {
+      "name": "Black cargo pants",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Cargo"
+      },
+      "imageIds": [],
+      "id": "647cb110-b860-4b46-b60e-ee1812790339",
+      "createdAt": "2026-11-30T14:54:22.029Z",
+      "updatedAt": "2026-11-30T14:54:22.029Z"
+    },
+    {
+      "name": "Black cargo pants with chain",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Cargo with chain"
+      },
+      "imageIds": [],
+      "id": "f5adc99c-7291-42c6-8150-fed6afa2fbe2",
+      "createdAt": "2026-11-30T14:54:22.033Z",
+      "updatedAt": "2026-11-30T14:54:22.033Z"
+    },
+    {
+      "name": "Navy jeans with gold threads",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        },
+        {
+          "family": "yellow",
+          "name": "Gold",
+          "hex": "#c9a227"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Jeans with Golden Threads"
+      },
+      "imageIds": [],
+      "id": "13a82d33-c2f1-4e3a-bbf2-87da4fb4783d",
+      "createdAt": "2026-11-30T14:54:22.038Z",
+      "updatedAt": "2026-11-30T14:54:22.038Z"
+    },
+    {
+      "name": "Black and beige check overshirt",
+      "categoryId": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        }
+      ],
+      "pattern": "checked",
+      "materials": [],
+      "fit": "oversized",
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Beige Black Checks (oversized overlay shirt)"
+      },
+      "imageIds": [],
+      "id": "57d1efa0-0571-48d3-b5f6-7eab9cda0b4f",
+      "createdAt": "2026-11-30T14:54:22.042Z",
+      "updatedAt": "2026-11-30T14:54:22.042Z"
+    },
+    {
+      "name": "Dark grey mid-wash jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Dark grey",
+          "hex": "#4d4d4d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Medium Washed Jeans"
+      },
+      "imageIds": [],
+      "id": "5f986c32-a310-4995-8afa-753269a2a9dc",
+      "createdAt": "2026-11-30T14:54:22.046Z",
+      "updatedAt": "2026-11-30T14:54:22.046Z"
+    },
+    {
+      "name": "Black light-wash jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Light Washed Jeans"
+      },
+      "imageIds": [],
+      "id": "b14c24ee-9e1a-4dd3-9349-7f7cca56c9fd",
+      "createdAt": "2026-11-30T14:54:22.050Z",
+      "updatedAt": "2026-11-30T14:54:22.050Z"
+    },
+    {
+      "name": "Black oversized quote tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "pink",
+          "name": "Pink",
+          "hex": "#e58fae"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "fit": "oversized",
+      "sleeve": "half",
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black with Pink accent quote"
+      },
+      "imageIds": [],
+      "id": "5880b2c2-f7b9-4a18-a0c3-8777e6abbddc",
+      "createdAt": "2026-11-30T14:54:22.054Z",
+      "updatedAt": "2026-11-30T14:54:22.054Z"
+    },
+    {
+      "name": "Black textured shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Textured Black Shirt"
+      },
+      "imageIds": [],
+      "id": "fa46e9b4-41bc-4c5c-9862-361dfaef2dff",
+      "createdAt": "2026-11-30T14:54:22.058Z",
+      "updatedAt": "2026-11-30T14:54:22.058Z"
+    },
+    {
+      "name": "Red abstract-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Red abstract"
+      },
+      "imageIds": [],
+      "id": "3fab9eb0-0af9-4261-9f21-52a003148eaf",
+      "createdAt": "2026-11-30T14:54:22.062Z",
+      "updatedAt": "2026-11-30T14:54:22.062Z"
+    },
+    {
+      "name": "White and light blue abstract-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        },
+        {
+          "family": "blue",
+          "name": "Light blue",
+          "hex": "#a9c8e8"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Light blue abstract"
+      },
+      "imageIds": [],
+      "id": "095d2f6c-d95b-4230-9c2c-b8a5125e3237",
+      "createdAt": "2026-11-30T14:54:22.066Z",
+      "updatedAt": "2026-11-30T14:54:22.066Z"
+    },
+    {
+      "name": "Black check shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "grey",
+          "name": "Dark grey",
+          "hex": "#4d4d4d"
+        }
+      ],
+      "pattern": "checked",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black with dark grey checks"
+      },
+      "imageIds": [],
+      "id": "355f3026-fd5a-4323-8de0-91403841faee",
+      "createdAt": "2026-11-30T14:54:22.070Z",
+      "updatedAt": "2026-11-30T14:54:22.070Z"
+    },
+    {
+      "name": "Brown oversized quote tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6a4b37"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "fit": "oversized",
+      "sleeve": "half",
+      "tier": "premium",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Brown with white quote"
+      },
+      "imageIds": [],
+      "id": "259994f4-ddf3-490c-8332-74975fa592ff",
+      "createdAt": "2026-11-30T14:54:22.074Z",
+      "updatedAt": "2026-11-30T14:54:22.074Z"
+    },
+    {
+      "name": "Black waist bag",
+      "categoryId": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "premium",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Waist bag"
+      },
+      "imageIds": [],
+      "id": "f118b35d-731c-414b-a7d7-f13e825db587",
+      "createdAt": "2026-11-30T14:54:22.078Z",
+      "updatedAt": "2026-11-30T14:54:22.078Z"
+    },
+    {
+      "name": "Blue check shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "checked",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Blue with white checks"
+      },
+      "imageIds": [],
+      "id": "869f928f-eba7-4450-b054-8c9ade966122",
+      "createdAt": "2026-11-30T14:54:22.082Z",
+      "updatedAt": "2026-11-30T14:54:22.082Z"
+    },
+    {
+      "name": "Brown abstract-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6a4b37"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Brown abstract"
+      },
+      "imageIds": [],
+      "id": "a1c981fe-1035-4d4b-a315-7ebd7c24d607",
+      "createdAt": "2026-11-30T14:54:22.095Z",
+      "updatedAt": "2026-11-30T14:54:22.095Z"
+    },
+    {
+      "name": "Red polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#b3262b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Red Polo"
+      },
+      "imageIds": [],
+      "id": "14f6debf-f2eb-4e85-b9d5-6ed045211ed1",
+      "createdAt": "2026-11-30T14:54:22.099Z",
+      "updatedAt": "2026-11-30T14:54:22.099Z"
+    },
+    {
+      "name": "Beige polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d6c4a3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Beige Polo"
+      },
+      "imageIds": [],
+      "id": "0f1eedf1-b794-4f4d-8b3d-cb3e33eb435a",
+      "createdAt": "2026-11-30T14:54:22.103Z",
+      "updatedAt": "2026-11-30T14:54:22.103Z"
+    },
+    {
+      "name": "Green tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
+      "colors": [
+        {
+          "family": "green",
+          "name": "Green",
+          "hex": "#3d5a40"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Green - Teamspirit"
+      },
+      "imageIds": [],
+      "id": "ce72edba-67ec-40b6-b995-7263eaaea462",
+      "createdAt": "2026-11-30T14:54:22.111Z",
+      "updatedAt": "2026-11-30T14:54:22.111Z"
+    },
+    {
+      "name": "White dotted shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        },
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "White with blue dot patterns"
+      },
+      "imageIds": [],
+      "id": "fd637802-07d9-4cb0-ae73-8f049969d746",
+      "createdAt": "2026-11-30T14:54:22.116Z",
+      "updatedAt": "2026-11-30T14:54:22.116Z"
+    },
+    {
+      "name": "Dark grey washed jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Dark grey",
+          "hex": "#4d4d4d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Washed Jeans"
+      },
+      "imageIds": [],
+      "id": "9e982517-4968-449b-b560-3e3245015a1f",
+      "createdAt": "2026-11-30T14:54:22.120Z",
+      "updatedAt": "2026-11-30T14:54:22.120Z"
+    },
+    {
+      "name": "Black Adidas hoodie",
+      "categoryId": "1a314927-5626-4c29-8771-3c237bd78892",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Adidas"
+      },
+      "imageIds": [],
+      "id": "8b1efbe3-113f-4b2c-8d1c-e41234a0d6ab",
+      "createdAt": "2026-11-30T14:54:22.124Z",
+      "updatedAt": "2026-11-30T14:54:22.124Z"
+    },
+    {
+      "name": "Navy striped shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Navy blue with white stripes"
+      },
+      "imageIds": [],
+      "id": "89f96b96-ca7f-4ae6-8192-f374e07dbdab",
+      "createdAt": "2026-11-30T14:54:22.127Z",
+      "updatedAt": "2026-11-30T14:54:22.127Z"
+    },
+    {
+      "name": "Navy chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Navy blue"
+      },
+      "imageIds": [],
+      "id": "5d8d1b66-ef96-4943-a099-1d2cb32ec2d8",
+      "createdAt": "2026-11-30T14:54:22.132Z",
+      "updatedAt": "2026-11-30T14:54:22.132Z"
+    },
+    {
+      "name": "White graphic sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f2"
+        },
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3e5f8a"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [],
+      "sleeve": "full",
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "White with blue art in centre"
+      },
+      "imageIds": [],
+      "id": "719b7e13-7b86-4dbd-81f4-ce51a62fb0f3",
+      "createdAt": "2026-11-30T14:54:22.136Z",
+      "updatedAt": "2026-11-30T14:54:22.136Z"
+    },
+    {
+      "name": "Black jacket",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "local"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Black"
+      },
+      "imageIds": [],
+      "id": "e4b96195-472c-4e68-bf1c-071bcd78dac8",
+      "createdAt": "2026-11-30T14:54:22.140Z",
+      "updatedAt": "2026-11-30T14:54:22.140Z"
     }
   ],
   "outfits": [
