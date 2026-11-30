@@ -459,14 +459,14 @@
       "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2"
     },
     {
-      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852",
       "name": "Decathlon",
       "knownFor": [
         {
           "segment": "Adventure"
         }
       ],
-      "website": "https://www.decathlon.in/"
+      "website": "https://www.decathlon.in/",
+      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
     }
   ],
   "items": [
@@ -1820,6 +1820,7 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
       "productName": "Men Woven Design Slip-On Sneakers",
+      "link": "https://www.myntra.com/359364",
       "colors": [
         {
           "family": "black",
@@ -1844,13 +1845,14 @@
       ],
       "id": "13cfee3e-840c-4cf0-aec5-f60fda5516e3",
       "createdAt": "2026-11-28T09:27:58.618Z",
-      "updatedAt": "2026-11-28T11:07:48.728Z"
+      "updatedAt": "2026-11-30T14:32:14.777Z"
     },
     {
       "name": "Delta-20 running shoes",
       "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
       "brandId": "20e7cdad-0d4f-48d5-a47c-915fd796f22d",
       "productName": "Men Grey Mesh Flyknit Delta-20 Running Shoes",
+      "link": "https://www.myntra.com/17650066",
       "colors": [
         {
           "family": "white",
@@ -1876,7 +1878,7 @@
       ],
       "id": "9b98d15a-39fc-4ab2-83c5-5e8f1e4d9a93",
       "createdAt": "2026-11-28T09:27:58.623Z",
-      "updatedAt": "2026-11-28T11:07:48.913Z"
+      "updatedAt": "2026-11-30T14:32:14.781Z"
     },
     {
       "name": "Cult gym shoes",
@@ -1974,6 +1976,7 @@
       "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
       "brandId": "df44e717-5149-4fee-a209-c4da0811b905",
       "productName": "Carbonite 7.0 Football Studs",
+      "link": "https://www.myntra.com/32509398",
       "colors": [
         {
           "family": "red",
@@ -1997,7 +2000,7 @@
       ],
       "id": "b67e4daf-9b60-422a-87a4-a246f89fdc08",
       "createdAt": "2026-11-28T09:27:58.658Z",
-      "updatedAt": "2026-11-28T11:07:49.194Z"
+      "updatedAt": "2026-11-30T14:32:14.797Z"
     },
     {
       "name": "White Sparx sneakers",
@@ -2092,6 +2095,8 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "RS Surge",
+      "articleNo": "402916-01",
+      "link": "https://in.puma.com/in/en/pd/rs-surge-sneakers/402916?swatch=01",
       "colors": [
         {
           "family": "black",
@@ -2118,13 +2123,15 @@
       ],
       "id": "cbe248a9-0b31-4566-bf1f-bd377a956d73",
       "createdAt": "2026-11-28T09:27:58.670Z",
-      "updatedAt": "2026-11-28T11:07:16.902Z"
+      "updatedAt": "2026-11-30T14:32:14.807Z"
     },
     {
       "name": "White RS Surge",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "RS Surge",
+      "articleNo": "402916-02",
+      "link": "https://in.puma.com/in/en/pd/rs-surge-sneakers/402916?swatch=02",
       "colors": [
         {
           "family": "white",
@@ -2151,7 +2158,7 @@
       ],
       "id": "a11bf07b-cae3-472a-abcb-34ef2dd1e240",
       "createdAt": "2026-11-28T09:27:58.672Z",
-      "updatedAt": "2026-11-28T11:07:21.956Z"
+      "updatedAt": "2026-11-30T14:32:14.810Z"
     },
     {
       "name": "Beige chunky sneakers",
@@ -2185,6 +2192,8 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "BMW M Motorsport Caven 2.0",
+      "articleNo": "309336-02",
+      "link": "https://in.puma.com/in/en/pd/bmw-m-motorsport-caven-20-leather-sneakers/309336?swatch=02",
       "colors": [
         {
           "family": "white",
@@ -2210,7 +2219,7 @@
       ],
       "id": "3aec6360-b0e5-4b8f-8260-0addb224bf24",
       "createdAt": "2026-11-28T09:27:58.676Z",
-      "updatedAt": "2026-11-28T11:07:25.589Z"
+      "updatedAt": "2026-11-30T14:32:14.818Z"
     },
     {
       "name": "BMW M Motorsport CA Match",
@@ -2293,6 +2302,8 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "Porsche Court Classic",
+      "articleNo": "309094-04",
+      "link": "https://in.puma.com/in/en/pd/porsche-legacy-court-classic-lux-sneakers/309094?swatch=04",
       "colors": [
         {
           "family": "beige",
@@ -2320,13 +2331,14 @@
       ],
       "id": "c6857394-fe3e-4c36-9c48-b886b65fc631",
       "createdAt": "2026-11-28T09:27:58.688Z",
-      "updatedAt": "2026-11-28T11:07:36.596Z"
+      "updatedAt": "2026-11-30T14:32:14.852Z"
     },
     {
       "name": "Nike Air Force 1 ’07",
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
-      "productName": "Air Force 1 '07",
+      "productName": "Air Force 1 ’07",
+      "link": "https://www.myntra.com/25052700",
       "colors": [
         {
           "family": "white",
@@ -2335,11 +2347,13 @@
         },
         {
           "family": "black",
-          "name": "Black",
+          "name": "Black swoosh",
           "hex": "#1c1c1c"
         }
       ],
-      "materials": [],
+      "materials": [
+        "leather"
+      ],
       "occasionIds": [
         "35210a95-1878-490c-8e0f-6255b8ee4dc0"
       ],
@@ -2350,11 +2364,16 @@
       "quantity": 1,
       "status": "active",
       "pairsWith": "All outfits",
+      "notes": "White leather with a black swoosh.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "43d51651-4e6c-47ab-b8bd-e4f3f9870da1",
+        "06925790-4047-4b55-a84b-109cf5fffbf3",
+        "56a2a29a-cbdb-4945-bddb-36b4e500a3b5"
+      ],
       "id": "3a64f6a3-b9dc-43ae-898f-2c3e2d5a4ca1",
       "createdAt": "2026-11-28T09:27:58.693Z",
-      "updatedAt": "2026-11-28T09:27:58.693Z"
+      "updatedAt": "2026-11-30T14:32:14.856Z"
     },
     {
       "name": "PUMA Suede Charles F. Stead II",
@@ -2399,6 +2418,8 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "Ferrari Suede OG Sneakers",
+      "articleNo": "309428-01",
+      "link": "https://in.puma.com/in/en/pd/ferrari-suede-og-sneakers/309428?swatch=01",
       "colors": [
         {
           "family": "black",
@@ -2433,7 +2454,7 @@
       ],
       "id": "c1ecfaa5-a5df-4143-8df2-fd545125a0bf",
       "createdAt": "2026-11-28T09:27:58.700Z",
-      "updatedAt": "2026-11-28T11:07:48.305Z"
+      "updatedAt": "2026-11-30T14:32:14.868Z"
     },
     {
       "name": "Tan Oxfords",
