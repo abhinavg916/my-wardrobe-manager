@@ -56,20 +56,47 @@
 
 ## Stylist
 
-- `shared/stylist.ts` is pure and deterministic (seeded PRNG), and every result explains itself:
-  - `suggestOutfits(ctx, { occasionId, weather, includeWishlist, seed, count })`: fills top,
-    bottom and shoes (plus outerwear when cold or rainy, optional when mild, never when hot) from
-    active pieces (laundry/stored are unavailable; wishlist only when asked). Scores occasion fit,
-    weather fit (only pieces made purely for the opposite weather are excluded), freshness,
-    saved-outfit ratings, pairs already saved or worn together, colour harmony (neutrals: black,
-    grey, white, cream, beige, brown, navy, olive, and blue on bottoms; at most one accent) and at
-    most one loud pattern. Picks differ by at least two pieces where the closet allows.
-  - `pairsWellWith(ctx, itemId)`: pieces from complementary slots, spread across slots.
-  - `findGaps(ctx)`: wishlist pieces that would complete saved outfits, slots with nothing owned,
-    weather (cold/rain) coverage, and occasions missing a slot.
-- `/stylist` (`?occasion=`, `?weather=`, `?wishlist=true`, `?seed=`): four looks with Wear today
-  and Save as outfit, then the wardrobe gaps. Without `seed`, the day's date seeds it; Shuffle
-  sets a random seed.
+- The stylist plans a **week**: Monday to Friday mix everyday and street fits, Saturday and Sunday
+  are a date night and a party (the seed picks the weekday pattern and the weekend order). All
+  logic is pure and deterministic in `shared/` (seeded PRNG), so the plan recomputes whenever an
+  item is added or changed, and the same week, closet and seed give the same plan. Wear logs only
+  count up to the Monday, so logging this week's wears doesn't reshuffle it.
+- `shared/garment.ts` derives a garment profile per item (neckline, shoulder structure, cling,
+  banded hem, fabric weight, breathability, warmth, texture, top length, rise, leg shape and
+  length, waistband, stripe direction, dress level 1–5, street / resort / evening mood, colour
+  lightness and tone) from the category, fit, sleeve, materials, product name, notes and tags.
+  Attributes override a wrong guess (see catalog-curation.md).
+- `shared/seasons.ts`: the Indian season of a date; within a week of a change the neighbouring
+  season's pieces still count (with a small penalty).
+- `shared/week-plan.ts` → `planWeek(ctx, { weekStart, includeWishlist, seed, weather })`:
+  - Candidates are active pieces (wishlist only when asked) whose `seasons` include the day's
+    season, minus sportswear, swimwear, sleepwear and ethnic wear, pieces tagged only Home or
+    Sleep, and gym-only pieces (except tees on a street day). Evenings drop shorts, joggers and
+    sandals. A weather override replaces the calendar season (hot → summer, cold → winter,
+    rainy → monsoon).
+  - A look is a top, bottoms and shoes, optionally an outerwear layer or a shirt worn open over a
+    tee, plus a cap or sunglasses on daytime looks when available. It's scored on sixteen
+    parameters (silhouette, proportion, fit, fabric, colour, pattern, neckline, footwear, dress
+    level, occasion, season, pieces, brand, aesthetic, rotation, history), each with signed
+    scores and one-line reasons. The rules encode the owner's styling brief (build the shoulder
+    line, clean chest, skim the waist, lengthen the leg, relaxed resort feel); body measurements
+    are never stored.
+  - The week is assembled greedily (weekend first and calendar order; the better week wins) with
+    variety rules: a top once a week, bottoms twice and never on neighbouring days, shoes three
+    times, a layer three times, every look at least two pieces different. When the closet is too
+    small, the day first looks past used pieces, then bends only the short slot, step by step,
+    and says so ("Repeats the white linen trousers…"). Shortages become "This week" gaps with
+    the wishlist pieces that would fill them.
+- `pairsWellWith(ctx, itemId)` (item detail): complementary slots, scored on saved/worn pairs,
+  accents, patterns, shoe–trouser pairing, dress level, shared occasions and shared seasons.
+- `findGaps(ctx)`: wishlist pieces that complete saved outfits, slots with nothing owned, seasons
+  without an owned top, bottoms or shoes, and occasions missing a slot (sportswear and the like
+  don't count).
+- `/stylist` (`?week=` any date in the week, `?day=`, `?wishlist=true`, `?weather=`, `?seed=`):
+  seven day cards (collage, day type, pieces; "Repeats" or "Worn" marks), then the selected day
+  (today by default) with its pieces, the bent rules and the reason per parameter, Wear today
+  (today only) and Save as outfit. Top bar: Shuffle week. Toolbar: previous / this / next week,
+  weather chips, Include wishlist. Wardrobe gaps follow.
 
 ## Trips
 

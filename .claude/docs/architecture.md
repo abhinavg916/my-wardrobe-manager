@@ -23,7 +23,7 @@
 ## Layout
 
 ```text
-shared/                 Zod schemas + types, pure functions (stats, dates, stylist). Client AND server.
+shared/                 Zod schemas + types, pure functions (stats, dates, seasons, garment profiles, stylist, week plan). Client AND server.
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         export-static.ts (read-only snapshot)
 src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.

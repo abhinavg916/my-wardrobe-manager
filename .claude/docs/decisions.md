@@ -49,3 +49,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 20. **Seasons per item** (2026-11-30). Each item lists the Indian seasons its fabric suits
     (`seasons`, schema v4; several per item), shown on the detail page and filterable in the
     closet. Kept separate from `weather`, which the stylist scores on.
+21. **A weekly stylist built on a styling brief** (2026-11-30). The stylist plans Monday to Sunday
+    (weekday everyday or street fits, a weekend date night and party) instead of four looks for
+    today. Looks are scored on sixteen parameters that encode the owner's brief (broader
+    shoulders, cleaner chest, narrower waist, longer legs, relaxed and comfortable); silhouette
+    and proportion details are derived from existing fields rather than stored, so there's no
+    schema change. Body measurements stay out of the repository because it's public.
