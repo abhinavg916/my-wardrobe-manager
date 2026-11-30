@@ -1380,20 +1380,21 @@
       "name": "Dark navy linen trousers",
       "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "100% Linen Relaxed Fit Trousers",
-      "link": "https://www.zara.com/in/en/man-linen-l708.html",
+      "productName": "100% Linen Regular Fit Trousers",
+      "articleNo": "5070/012/401",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-trousers-p05070012.html",
       "colors": [
         {
           "family": "navy",
-          "name": "Dark navy",
-          "hex": "#1e2638"
+          "name": "Navy blue",
+          "hex": "#1f2638"
         }
       ],
       "pattern": "solid",
       "materials": [
         "linen"
       ],
-      "fit": "relaxed",
+      "fit": "regular",
       "size": "EU 42",
       "occasionIds": [
         "7a4b1d97-e647-4e44-82c3-387497283ef9",
@@ -1407,19 +1408,25 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All tops (tonal with navy ones), all shoes",
-      "notes": "100% linen. The link opens Zara India's linen collection.",
+      "notes": "100% linen (excluding linings). Regular fit, elastic waistband, zip fly, pressed crease.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "cee24655-d4a0-4a2a-a50f-548d0f90a88e",
+        "2668cfb2-5e88-4993-90e6-e246f0c560e3",
+        "5746d77f-8e7e-459e-817e-e09fd07ba11c",
+        "8587ee7b-f9e9-42da-a369-9b7d83bd4ad3"
+      ],
       "id": "bfe33450-793b-4f9f-8fae-d563fbec5b9f",
       "createdAt": "2026-11-28T07:38:02.431Z",
-      "updatedAt": "2026-11-29T08:41:03.128Z"
+      "updatedAt": "2026-11-30T10:42:24.322Z"
     },
     {
       "name": "Linen Bermuda shorts",
       "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "100% Linen Relaxed Fit Bermuda Shorts",
-      "link": "https://www.zara.com/in/en/man-shirts-linen-l754.html",
+      "productName": "100% Linen Regular Fit Bermuda Shorts",
+      "articleNo": "1957/121/052",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-bermuda-shorts-p01957121.html",
       "colors": [
         {
           "family": "beige",
@@ -1431,7 +1438,7 @@
       "materials": [
         "linen"
       ],
-      "fit": "relaxed",
+      "fit": "regular",
       "size": "EU 42",
       "occasionIds": [
         "eb870eec-656a-4840-82a2-fb044795c833"
@@ -1444,12 +1451,17 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "Tees, half-sleeve shirts, linen polo; trainers",
-      "notes": "100% linen. Sandals or espadrilles would finish beach looks; there are none in the wardrobe yet.",
+      "notes": "100% linen (excluding linings). Regular fit, zip fly, rear buttoned pockets.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "a1862c9a-7b4e-40ad-bf45-6843db6b6e1e",
+        "6d3c8494-cb0a-4980-888b-83c35629cd80",
+        "dd363af7-a634-45a7-bfb0-781cf768efe1",
+        "f07536ec-b359-4e92-98a4-abc873146fc6"
+      ],
       "id": "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
       "createdAt": "2026-11-28T07:38:02.433Z",
-      "updatedAt": "2026-11-29T08:41:03.131Z"
+      "updatedAt": "2026-11-30T10:42:23.308Z"
     },
     {
       "name": "Camel suede jacket",
@@ -3227,14 +3239,18 @@
     {
       "name": "Swim shorts",
       "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
-      "brandId": "2b3a438e-1460-45ed-9edd-ebeba5454852",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Mid-Length Seersucker Swimming Trunks",
+      "articleNo": "8574/407/401",
+      "link": "https://www.zara.com/in/en/mid-length-seersucker-swimming-trunks-p08574407.html",
       "colors": [
         {
           "family": "navy",
-          "name": "Navy",
-          "hex": "#1f2a44"
+          "name": "Navy blue",
+          "hex": "#23304d"
         }
       ],
+      "pattern": "striped",
       "materials": [
         "polyester"
       ],
@@ -3249,14 +3265,20 @@
         "quick-dry",
         "swim"
       ],
+      "price": 2550,
       "quantity": 1,
       "status": "wishlist",
-      "notes": "For the Goa trip (Dec 31): water sports and parasailing. The colour is a suggestion.",
+      "notes": "Mid-length trunks in a quick-dry textured technical fabric (polyester blend). Elastic drawstring waist, side pockets, back welt pocket. For water sports and parasailing in Goa.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "b1ab2e05-de49-4973-bba9-94f53f1e4c7d",
+        "e5ecc467-ba18-4903-9d5b-c1bf6175ec4f",
+        "a86428b2-ac7a-42f9-8b21-9ac30764784c",
+        "eafec865-208c-4fe8-be54-21091ce8a06b"
+      ],
       "id": "11dff86d-ff8d-4753-8047-fd402fac2bff",
       "createdAt": "2026-11-29T09:47:13.036Z",
-      "updatedAt": "2026-11-29T09:47:13.036Z"
+      "updatedAt": "2026-11-30T10:42:27.295Z"
     },
     {
       "name": "Quick-dry tee",
@@ -5405,6 +5427,274 @@
       "id": "d4301320-ff2d-4bf1-9386-c2547a94636e",
       "createdAt": "2026-11-30T10:42:14.984Z",
       "updatedAt": "2026-11-30T10:42:14.984Z"
+    },
+    {
+      "name": "Navy linen Bermuda shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Bermuda Shorts",
+      "articleNo": "1957/121/401",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-bermuda-shorts-p01957121.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy blue",
+          "hex": "#1f2638"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% linen (excluding linings). Regular fit, zip fly, rear buttoned pockets.",
+      "attributes": {},
+      "imageIds": [
+        "66e82b67-ed86-4c70-97b6-7f9780ef3e6e",
+        "876e39c8-7a29-4956-81ba-0d28be2437b5",
+        "0a7010ad-3968-4d95-8eb3-d83aa8dfa4f3",
+        "d282fc27-450a-4f51-9d3a-5fc0dcd2a632"
+      ],
+      "id": "6e12fda3-65fc-43ff-86e0-291de5cdff82",
+      "createdAt": "2026-11-30T10:42:16.014Z",
+      "updatedAt": "2026-11-30T10:42:16.014Z"
+    },
+    {
+      "name": "Light beige linen trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Regular Fit Trousers",
+      "articleNo": "5070/012/052",
+      "link": "https://www.zara.com/in/en/100-linen-regular-fit-trousers-p05070012.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Light beige",
+          "hex": "#d9ccba"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% linen (excluding linings). Regular fit, elastic waistband, zip fly, pressed crease.",
+      "attributes": {},
+      "imageIds": [
+        "aeb8fe24-da8d-4963-8949-a399939daa13",
+        "b394298a-de6a-48bc-8a41-5596ecdeb8f0",
+        "457cbc01-20ee-4f9b-b4d7-8f31c5ff3328",
+        "be5735ab-f6e0-4513-bce6-982091c2f684"
+      ],
+      "id": "fc5415a6-0430-47fb-ac1a-7a79f3eecf2c",
+      "createdAt": "2026-11-30T10:42:17.037Z",
+      "updatedAt": "2026-11-30T10:42:17.037Z"
+    },
+    {
+      "name": "Stone drawstring trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Cotton/Linen Straight-Leg Trousers",
+      "articleNo": "4575/432/806",
+      "link": "https://www.zara.com/in/en/cotton-linen-straight-leg-trousers-p04575432.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Stone",
+          "hex": "#e9e5dc"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "linen"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "75% cotton, 25% linen. Straight leg, elastic drawstring waist, rear patch pockets.",
+      "attributes": {},
+      "imageIds": [
+        "6bc7ec9f-84ba-449e-9e8a-017605e0cd4b",
+        "9c23ffb8-6b97-474f-857d-a88c57aad488",
+        "225bcfab-29c7-48f1-9684-7f2d2ee78489",
+        "da6f3500-bc19-469e-a6cf-e5f562a70713"
+      ],
+      "id": "9bb6edd3-20e8-4493-b95c-d3edea4ca2cb",
+      "createdAt": "2026-11-30T10:42:18.071Z",
+      "updatedAt": "2026-11-30T10:42:18.071Z"
+    },
+    {
+      "name": "Sage drawstring trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Cotton/Linen Straight-Leg Trousers",
+      "articleNo": "4575/432/506",
+      "link": "https://www.zara.com/in/en/cotton-linen-straight-leg-trousers-p04575432.html",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Light khaki",
+          "hex": "#8e9681"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton",
+        "linen"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "75% cotton, 25% linen. Straight leg, elastic drawstring waist, rear patch pockets. Zara calls the colour light khaki.",
+      "attributes": {},
+      "imageIds": [
+        "205f3374-c3c7-47c6-abcb-8acb1a870144",
+        "ca5df153-4f02-460e-a1be-37f9cd1e5a0f",
+        "95f635fb-012f-4d63-9b30-73043f2fd094",
+        "70024e1b-a3cf-47ff-8a7b-3aa66f7065c3"
+      ],
+      "id": "2a93287b-fbfb-4eb7-a2b3-57de4cb20515",
+      "createdAt": "2026-11-30T10:42:19.127Z",
+      "updatedAt": "2026-11-30T10:42:19.127Z"
+    },
+    {
+      "name": "Light blue denim Bermuda shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Denim Bermuda Shorts",
+      "articleNo": "8062/408/406",
+      "link": "https://www.zara.com/in/en/straight-leg-denim-bermuda-shorts-p08062408.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light blue",
+          "hex": "#b6c9dc"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2550,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "Rigid 100% cotton denim, mid-waist, faded finish. Same denim family as the straight-leg jeans.",
+      "attributes": {},
+      "imageIds": [
+        "29d63696-7062-47ad-92f7-ed1e73e577fa",
+        "7f809132-53fe-4718-889f-30c64df2854f",
+        "f17bb051-2494-430e-9b80-f84fe4b2a5db",
+        "a1467a60-dcef-4e2f-894e-f0ce0ace9047"
+      ],
+      "id": "78645009-5777-4cc7-8be3-753c78c5e3c2",
+      "createdAt": "2026-11-30T10:42:21.327Z",
+      "updatedAt": "2026-11-30T10:42:21.327Z"
+    },
+    {
+      "name": "Ecru denim Bermuda shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Denim Bermuda Shorts",
+      "articleNo": "8062/408/251",
+      "link": "https://www.zara.com/in/en/straight-leg-denim-bermuda-shorts-p08062408.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Oyster-white",
+          "hex": "#e6dccb"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2550,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "Rigid 100% cotton denim, mid-waist, faded finish. Same denim family as the straight-leg jeans.",
+      "attributes": {},
+      "imageIds": [
+        "11cac837-8cb0-4d5c-afd5-1c274c887c83",
+        "b45ae859-0bc5-43fb-8063-3fce728e2d7d",
+        "1e08c3b5-229a-413f-b8ff-5c55d64082bd",
+        "930e17d4-7a33-4ae9-a36b-33813896a177"
+      ],
+      "id": "a5b048f7-0a91-4c4d-b658-1301ec7b3dd6",
+      "createdAt": "2026-11-30T10:42:22.487Z",
+      "updatedAt": "2026-11-30T10:42:22.487Z"
     }
   ],
   "outfits": [
