@@ -1729,49 +1729,6 @@
       "updatedAt": "2026-11-28T07:38:02.461Z"
     },
     {
-      "name": "Chelsea boots",
-      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
-      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "Leather Chelsea Boots",
-      "articleNo": "2001/829/700",
-      "link": "https://www.zara.com/in/en/leather-chelsea-boots-p12001829.html",
-      "colors": [
-        {
-          "family": "brown",
-          "name": "Brown",
-          "hex": "#7a5538"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "leather",
-        "suede"
-      ],
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9",
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "weather": [
-        "mild",
-        "cold"
-      ],
-      "tags": [],
-      "price": 7550,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "Both jeans, all trousers",
-      "notes": "Split-suede finish. Size: your UK size.",
-      "attributes": {},
-      "imageIds": [
-        "16219adb-6bb2-4d3c-ae3a-035f868e8ff9",
-        "7dbb5582-2955-4f7d-b944-be08805c5900",
-        "a5d3b99d-d0d8-4ecb-8f30-09ee8b391d7d"
-      ],
-      "id": "4670c91e-a577-4134-b8f8-b30f95ce4bee",
-      "createdAt": "2026-11-28T07:38:02.467Z",
-      "updatedAt": "2026-11-28T09:01:14.989Z"
-    },
-    {
       "name": "Penny loafers",
       "categoryId": "7401c471-2c23-48eb-ba3a-08369a3c899a",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
@@ -2574,6 +2531,7 @@
     {
       "name": "Beige high-top suede boots",
       "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "beige",
@@ -2584,6 +2542,7 @@
       "materials": [
         "suede"
       ],
+      "size": "UK 10",
       "occasionIds": [
         "35210a95-1878-490c-8e0f-6255b8ee4dc0"
       ],
@@ -2597,7 +2556,7 @@
       "imageIds": [],
       "id": "22845b37-bcc3-4f68-bdd7-3f6a3fd0b425",
       "createdAt": "2026-11-28T09:27:58.711Z",
-      "updatedAt": "2026-11-28T09:27:58.711Z"
+      "updatedAt": "2026-11-30T13:27:37.236Z"
     },
     {
       "name": "Beige suede Chelsea boots",
@@ -2631,34 +2590,53 @@
     {
       "name": "Brown leather Chelsea boots",
       "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Leather Chelsea Boots",
+      "articleNo": "2001/829/700",
+      "link": "https://www.zara.com/in/en/leather-chelsea-boots-p12001829.html",
       "colors": [
         {
           "family": "brown",
           "name": "Brown",
-          "hex": "#5c3a21"
+          "hex": "#7a5538"
         }
       ],
+      "pattern": "solid",
       "materials": [
-        "leather"
+        "leather",
+        "suede"
       ],
+      "size": "UK 10",
       "occasionIds": [
-        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
       ],
-      "weather": [],
+      "weather": [
+        "mild",
+        "cold"
+      ],
       "tags": [
         "chelsea"
       ],
+      "price": 7550,
       "quantity": 1,
       "status": "active",
+      "notes": "Leather with a split-suede finish.",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "16219adb-6bb2-4d3c-ae3a-035f868e8ff9",
+        "7dbb5582-2955-4f7d-b944-be08805c5900",
+        "a5d3b99d-d0d8-4ecb-8f30-09ee8b391d7d"
+      ],
       "id": "056109c4-2df8-43ae-8350-f7a2e99b2d23",
       "createdAt": "2026-11-28T09:27:58.715Z",
-      "updatedAt": "2026-11-28T09:27:58.715Z"
+      "updatedAt": "2026-11-30T13:28:40.993Z"
     },
     {
       "name": "Black leather Chelsea boots",
       "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "black",
@@ -2669,6 +2647,7 @@
       "materials": [
         "leather"
       ],
+      "size": "UK 10",
       "occasionIds": [
         "35210a95-1878-490c-8e0f-6255b8ee4dc0"
       ],
@@ -2682,11 +2661,12 @@
       "imageIds": [],
       "id": "4769c42a-58d1-4872-83fd-892ceaf12a1d",
       "createdAt": "2026-11-28T09:27:58.718Z",
-      "updatedAt": "2026-11-28T09:27:58.718Z"
+      "updatedAt": "2026-11-30T13:27:37.254Z"
     },
     {
       "name": "Beige suede chukka boots",
       "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "beige",
@@ -2697,6 +2677,7 @@
       "materials": [
         "suede"
       ],
+      "size": "UK 10",
       "occasionIds": [
         "35210a95-1878-490c-8e0f-6255b8ee4dc0"
       ],
@@ -2710,7 +2691,7 @@
       "imageIds": [],
       "id": "70688648-af38-4c44-b4cd-3404619e3c45",
       "createdAt": "2026-11-28T09:27:58.721Z",
-      "updatedAt": "2026-11-28T09:27:58.721Z"
+      "updatedAt": "2026-11-30T13:27:37.259Z"
     },
     {
       "name": "Brown sandals",
@@ -2741,6 +2722,7 @@
     {
       "name": "Brown juttis",
       "categoryId": "0b79fe3e-7053-4895-b0b1-a8375c58204b",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "brown",
@@ -2749,6 +2731,7 @@
         }
       ],
       "materials": [],
+      "size": "UK 10",
       "occasionIds": [
         "f7f37d87-7c63-4a5f-9145-2fae6c062122"
       ],
@@ -2761,11 +2744,12 @@
       "imageIds": [],
       "id": "4709d319-1afe-4e66-973c-4c8a59016192",
       "createdAt": "2026-11-28T09:27:58.730Z",
-      "updatedAt": "2026-11-28T09:27:58.730Z"
+      "updatedAt": "2026-11-30T13:27:37.264Z"
     },
     {
       "name": "Black derbies",
       "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "black",
@@ -2774,6 +2758,7 @@
         }
       ],
       "materials": [],
+      "size": "UK 10",
       "occasionIds": [
         "2c69cd91-097c-4f3b-8edc-69764d493ae0"
       ],
@@ -2787,11 +2772,12 @@
       "imageIds": [],
       "id": "573e5bb8-a7c3-4214-bb93-b776fb6f1899",
       "createdAt": "2026-11-28T09:27:58.733Z",
-      "updatedAt": "2026-11-28T09:27:58.733Z"
+      "updatedAt": "2026-11-30T13:27:37.268Z"
     },
     {
       "name": "Brown derbies",
       "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "colors": [
         {
           "family": "brown",
@@ -2800,6 +2786,7 @@
         }
       ],
       "materials": [],
+      "size": "UK 10",
       "occasionIds": [
         "2c69cd91-097c-4f3b-8edc-69764d493ae0"
       ],
@@ -2813,7 +2800,7 @@
       "imageIds": [],
       "id": "7fe9d138-fdc0-4ad8-9d83-a13d0db51282",
       "createdAt": "2026-11-28T09:27:58.748Z",
-      "updatedAt": "2026-11-28T09:27:58.748Z"
+      "updatedAt": "2026-11-30T13:27:37.272Z"
     },
     {
       "name": "White jeans",
@@ -6176,7 +6163,7 @@
         "63ed4e8f-2911-493e-9439-62be9253dad0",
         "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
       ],
       "occasionIds": [
         "3423bc08-0e92-4122-a814-3b658fccf64f"
@@ -6302,7 +6289,7 @@
         "6ec8edbd-0932-4758-beda-179456d02b95",
         "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
       ],
       "occasionIds": [
         "3423bc08-0e92-4122-a814-3b658fccf64f"
@@ -6318,7 +6305,7 @@
         "efdb1faf-8598-4258-b99a-56460cad890a",
         "ea7a1809-dad1-4651-aa84-113377b82bc7",
         "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee",
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23",
         "8a4bd182-e870-43e3-8b6a-c87fec6321ec"
       ],
       "occasionIds": [
@@ -6335,7 +6322,7 @@
         "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
         "c457a692-69f5-46d0-a06d-21afa46b7bb1",
         "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
       ],
       "occasionIds": [
         "208cabc5-ae2a-448d-b99e-37ea3f926695"
@@ -6431,7 +6418,7 @@
         "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
         "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
       ],
       "occasionIds": [
         "7a4b1d97-e647-4e44-82c3-387497283ef9"
@@ -6463,7 +6450,7 @@
         "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
         "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
       ],
       "occasionIds": [
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
