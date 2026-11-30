@@ -62,5 +62,9 @@ entry.
   tee and a navy-stripe seersucker camp shirt; linen Bermudas (light beige, navy), linen trousers
   (light beige, navy), stone and sage drawstring trousers, light blue and ecru denim Bermudas, and
   navy seersucker swim trunks.
+- **Zara party / date nights** (regular or straight fits only): black, chocolate and ecru
+  long-sleeve wool knit polos, a black henley tee, a near-black camp-collar shirt; black and
+  anthracite wool trousers, black and taupe-grey pleated chinos, dark brown straight-leg trousers.
+  Zara's black shirts are relaxed fits right now, so none made the cut.
 - **Uniqlo Supima Cotton Crew Neck tee** (`455365`) as the layering base: white 00, black 09,
   navy 69, grey 04, beige 31, grey-green 07.
