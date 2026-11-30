@@ -5695,6 +5695,246 @@
       "id": "a5b048f7-0a91-4c4d-b658-1301ec7b3dd6",
       "createdAt": "2026-11-30T10:42:22.487Z",
       "updatedAt": "2026-11-30T10:42:22.487Z"
+    },
+    {
+      "name": "Black wool knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Wool-Blend Regular Fit Knit Polo Shirt",
+      "articleNo": "2893/371/800",
+      "link": "https://www.zara.com/in/en/wool-blend-regular-fit-knit-polo-shirt-p02893371.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1b1b1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool",
+        "cashmere",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "94% wool, 6% cashmere. Long sleeves, button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "f5d46cee-01b5-4cd7-a8f5-f65bb81d5e0f",
+        "99d07f78-cfdb-4acc-86bc-21f776924183",
+        "5da519b1-198c-4c59-b538-cdf6544fc9e8",
+        "2bbe7f8e-8352-40b9-b1a0-c01e58143ef6"
+      ],
+      "id": "31ac1086-0823-4e86-98d0-e8a7eb2ec543",
+      "createdAt": "2026-11-30T12:17:19.394Z",
+      "updatedAt": "2026-11-30T12:17:19.394Z"
+    },
+    {
+      "name": "Chocolate wool knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Wool-Blend Regular Fit Knit Polo Shirt",
+      "articleNo": "2893/371/717",
+      "link": "https://www.zara.com/in/en/wool-blend-regular-fit-knit-polo-shirt-p02893371.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Chocolate",
+          "hex": "#3d2e28"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool",
+        "cashmere",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "94% wool, 6% cashmere. Long sleeves, button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "de7604cd-3fda-4e06-8be5-000914202ffb",
+        "7d1e7106-6cf5-4cc8-a1a4-15ddaac0bfad",
+        "4f38a88f-7aeb-409c-85f7-0a430c17a626",
+        "ce3b672b-74f3-4cbe-acc8-9736d2241807"
+      ],
+      "id": "a4b131ee-a5e0-4a4e-9d9a-91023881ec0a",
+      "createdAt": "2026-11-30T12:17:20.710Z",
+      "updatedAt": "2026-11-30T12:17:20.710Z"
+    },
+    {
+      "name": "Ecru wool knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Wool-Blend Regular Fit Knit Polo Shirt",
+      "articleNo": "2893/371/712",
+      "link": "https://www.zara.com/in/en/wool-blend-regular-fit-knit-polo-shirt-p02893371.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Ecru",
+          "hex": "#e3dbcc"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool",
+        "cashmere",
+        "knit"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "94% wool, 6% cashmere. Long sleeves, button placket, ribbed trims.",
+      "attributes": {},
+      "imageIds": [
+        "648021f3-a109-4d74-82e6-add148bba774",
+        "ddfa913a-afeb-4876-8e67-baf2abfc098e",
+        "9b080ecd-36d6-4178-81c7-54880125f23f",
+        "24474470-9298-4c6e-b447-7d1e8798269e"
+      ],
+      "id": "e01ee4da-abdf-478b-845d-b1f2058b4559",
+      "createdAt": "2026-11-30T12:17:22.565Z",
+      "updatedAt": "2026-11-30T12:17:22.565Z"
+    },
+    {
+      "name": "Black henley tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Henley T-Shirt",
+      "articleNo": "4092/355/800",
+      "link": "https://www.zara.com/in/en/regular-fit-henley-t-shirt-p04092355.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "95% cotton, 5% elastane. Button placket, short sleeves.",
+      "attributes": {},
+      "imageIds": [
+        "a95b7884-3e66-4536-8771-179f0babeb53",
+        "e4ea0526-989e-4f21-b41c-3384c55c44f5",
+        "7b58e6e1-01fa-475a-a60a-95451125c6f0",
+        "97515370-6c45-4dc0-b825-b6f814fbe3ba"
+      ],
+      "id": "3b2930db-0cfe-442c-9911-6a2d5d01ffb8",
+      "createdAt": "2026-11-30T12:17:23.333Z",
+      "updatedAt": "2026-11-30T12:17:23.333Z"
+    },
+    {
+      "name": "Charcoal camp-collar shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Textured Regular Fit Shirt",
+      "articleNo": "4795/417/822",
+      "link": "https://www.zara.com/in/en/textured-regular-fit-shirt-p04795417.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Charcoal",
+          "hex": "#2b2b2c"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "polyester"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "camp collar"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "50% cotton, 50% polyester textured fabric. Camp collar, side vents, short sleeves. Reads almost black.",
+      "attributes": {},
+      "imageIds": [
+        "8c4375ef-b241-448e-983f-2875043c7c69",
+        "f796a238-1369-4a94-ae5e-1301d3c8b129",
+        "8967338a-6c22-4edc-b864-78ec88465cb0",
+        "d69fd721-1f49-4f15-9512-b86253c0fe64"
+      ],
+      "id": "eff8500b-8762-47c5-b0f7-01b9cbed9c33",
+      "createdAt": "2026-11-30T12:17:24.883Z",
+      "updatedAt": "2026-11-30T12:17:24.883Z"
     }
   ],
   "outfits": [
