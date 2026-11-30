@@ -6575,9 +6575,10 @@
     {
       "name": "Goa · Bali day",
       "itemIds": [
-        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+        "fe225ffc-6969-45a9-b918-0f3f01c26daa",
         "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
-        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
+        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
+        "2f4d9737-b65e-4766-bf0d-39ede28f009f"
       ],
       "occasionIds": [
         "eb870eec-656a-4840-82a2-fb044795c833",
@@ -6590,10 +6591,10 @@
       "createdAt": "2026-11-29T09:47:13.070Z"
     },
     {
-      "name": "Goa · All-white night",
+      "name": "Goa · Sand and stone night",
       "itemIds": [
-        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
-        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "27880616-4fd0-4c37-9b66-e03417d1c2d3",
+        "9bb6edd3-20e8-4493-b95c-d3edea4ca2cb",
         "c6857394-fe3e-4c36-9c48-b886b65fc631"
       ],
       "occasionIds": [
@@ -6608,8 +6609,8 @@
     {
       "name": "Goa · Kayaking",
       "itemIds": [
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+        "2e1fc0e4-024e-4334-9fe3-5bf26fffbfe3",
+        "6e12fda3-65fc-43ff-86e0-291de5cdff82",
         "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
       ],
       "occasionIds": [
@@ -6624,7 +6625,7 @@
     {
       "name": "Goa · Mediterranean",
       "itemIds": [
-        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
+        "9efed5ef-c33b-4c6d-8ff5-8fc363116c72",
         "5a17b535-5e33-4304-97f1-28517292fcf4",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
@@ -6639,11 +6640,11 @@
       "createdAt": "2026-11-29T09:47:13.079Z"
     },
     {
-      "name": "Goa · Casino black & white",
+      "name": "Goa · Casino all-black",
       "itemIds": [
-        "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
-        "5a17b535-5e33-4304-97f1-28517292fcf4",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99",
+        "b1a67a71-ab86-43d2-8e0c-563ba748d557",
+        "fcbe64d9-e133-4f43-99fd-ae00bfed6704",
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a"
       ],
       "occasionIds": [
@@ -6659,9 +6660,8 @@
     {
       "name": "Goa · Earthy explorer",
       "itemIds": [
-        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
-        "66854eaf-0c41-4895-a134-e1da803f8e54",
-        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "ab1cb346-0779-403a-a013-7e455c1eaad3",
+        "2a93287b-fbfb-4eb7-a2b3-57de4cb20515",
         "c6857394-fe3e-4c36-9c48-b886b65fc631"
       ],
       "occasionIds": [
@@ -6694,7 +6694,7 @@
     {
       "name": "Goa · Beach & water sports",
       "itemIds": [
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "a2cdd9dd-8437-4ca7-9d8b-0f29ccbafc38",
         "11dff86d-ff8d-4753-8047-fd402fac2bff",
         "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
         "82aee236-758b-42c5-95b5-6a30de5fa455",
@@ -6712,7 +6712,7 @@
     {
       "name": "Goa · New Year’s Eve",
       "itemIds": [
-        "ddd9f6af-0732-426f-a07a-6e7a11341237",
+        "59da6609-1870-45a5-8428-760254913720",
         "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
@@ -6728,10 +6728,10 @@
     {
       "name": "Goa · NYE club alternative",
       "itemIds": [
-        "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "eff8500b-8762-47c5-b0f7-01b9cbed9c33",
         "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
-        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a"
       ],
       "occasionIds": [
         "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
@@ -6771,12 +6771,13 @@
           "looks": [
             {
               "label": "Day",
-              "outfitId": "ee306ad0-1073-47fa-ab5f-8b4a570497b1"
+              "outfitId": "ee306ad0-1073-47fa-ab5f-8b4a570497b1",
+              "notes": "Open-collar knit polo and linen Bermudas for the Parra Road photos and the beach walks."
             },
             {
               "label": "Night",
               "outfitId": "282d914a-6606-4688-aff3-856928b285a1",
-              "notes": "Same shirt: swap the Bermudas for the white linen trousers and the sandals for the Porsche Court Classic."
+              "notes": "Sand open-knit polo with stone drawstring trousers and the Porsche Court Classic for Thalassa."
             }
           ]
         },
@@ -6788,17 +6789,18 @@
           "looks": [
             {
               "label": "Kayaking",
-              "outfitId": "09120aca-f579-41a8-a57b-0a8eec7c94bd"
+              "outfitId": "09120aca-f579-41a8-a57b-0a8eec7c94bd",
+              "notes": "Seersucker and linen dry fast."
             },
             {
               "label": "Day",
               "outfitId": "33734e91-6520-4090-9787-1566e6dd1caf",
-              "notes": "Shirt tucked in, loafers without socks."
+              "notes": "Boxy linen polo untucked over the white jeans; loafers without socks."
             },
             {
               "label": "Night",
               "outfitId": "4f0d5d2a-2431-4f34-836a-ddaae111d747",
-              "notes": "Carry the overshirt for the air-conditioned casino. Casinos usually turn away shorts, sleeveless tops and slippers; this look avoids all three."
+              "notes": "All black for the casino and the clubs. Carry the overshirt for the air-conditioned casino; casinos usually turn away shorts, sleeveless tops and slippers, and this look avoids all three."
             }
           ]
         },
@@ -6811,7 +6813,7 @@
             {
               "label": "All day",
               "outfitId": "b0aa1601-1752-4bf1-a13b-9bc643b2fa31",
-              "notes": "Shirt open over the tee. The chinos cover your knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs."
+              "notes": "Earthy taupe and sage that cover the knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs."
             }
           ]
         },
@@ -6838,7 +6840,7 @@
             {
               "label": "Beach",
               "outfitId": "4f5f5bda-b09f-4efd-bfc2-2826019132d4",
-              "notes": "Pull the linen Bermudas over the swim shorts for lunch."
+              "notes": "Wear the seersucker camp shirt open over the swim trunks and button it for lunch."
             }
           ]
         },
@@ -6852,11 +6854,12 @@
             {
               "label": "Beach party",
               "outfitId": "ae1719ba-847e-4066-9e6c-2e6aa584fdeb",
-              "notes": "Loafers without socks. The deep brown linen against white looks rich in night photos without trying too hard."
+              "notes": "Navy linen button-down with the sleeves rolled, white linen trousers and loafers without socks: understated night-resort."
             },
             {
               "label": "If it’s a club",
-              "outfitId": "91a50660-0812-4c3d-b894-a786a458969f"
+              "outfitId": "91a50660-0812-4c3d-b894-a786a458969f",
+              "notes": "Near-black camp-collar shirt with your black ripped jeans and loafers; carry the overshirt for the air-conditioning."
             }
           ]
         }
