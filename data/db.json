@@ -5935,6 +5935,238 @@
       "id": "eff8500b-8762-47c5-b0f7-01b9cbed9c33",
       "createdAt": "2026-11-30T12:17:24.883Z",
       "updatedAt": "2026-11-30T12:17:24.883Z"
+    },
+    {
+      "name": "Black wool trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Wool Regular Fit Trousers",
+      "articleNo": "2381/381/800",
+      "link": "https://www.zara.com/in/en/100-wool-regular-fit-trousers-p02381381.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#161617"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "2c69cd91-097c-4f3b-8edc-69764d493ae0"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% wool (excluding lining). Regular fit, side pockets, buttoned double-welt back pockets, zip fly.",
+      "attributes": {},
+      "imageIds": [
+        "3911aff6-c582-488d-8d14-dfdc5d4a3b65",
+        "0456fbbf-5d60-4a22-ab47-b111aad83670",
+        "3bf051f6-ff55-4993-8377-8333f30e994a",
+        "7bede77c-7eff-47aa-bec4-2f5ea0dbf78a"
+      ],
+      "id": "7613ee39-77e8-42ff-a766-0b74a147dc0d",
+      "createdAt": "2026-11-30T12:17:29.015Z",
+      "updatedAt": "2026-11-30T12:17:29.015Z"
+    },
+    {
+      "name": "Anthracite wool trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Wool Regular Fit Trousers",
+      "articleNo": "2381/381/801",
+      "link": "https://www.zara.com/in/en/100-wool-regular-fit-trousers-p02381381.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Anthracite grey",
+          "hex": "#36373a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "wool"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% wool (excluding lining). Regular fit, side pockets, buttoned double-welt back pockets, zip fly.",
+      "attributes": {},
+      "imageIds": [
+        "59a18a0e-c415-4e90-accd-a3b4998329cb",
+        "435895db-54c0-4b7b-8dc9-c9587d53bd63",
+        "71fa948a-cd2e-4bab-9d8d-b2dd14a56a6f",
+        "96e410e7-cf8f-4c26-ae9d-d4982e0b0d88"
+      ],
+      "id": "b795ec43-921a-499b-9bfb-865f300b8592",
+      "createdAt": "2026-11-30T12:17:32.891Z",
+      "updatedAt": "2026-11-30T12:17:32.891Z"
+    },
+    {
+      "name": "Black pleated chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Pleated Regular Fit Chino Trousers",
+      "articleNo": "6443/898/800",
+      "link": "https://www.zara.com/in/en/pleated-regular-fit-chinos-p06443898.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1a1a1b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "pleated"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton. Regular fit, front pleats, buttoned back flap pockets, zip fly.",
+      "attributes": {},
+      "imageIds": [
+        "0a7d74c8-1b20-4c42-af22-4301dedf3482",
+        "3c36c29e-34a0-4ffa-a5ca-9bec2257c703",
+        "983ded79-4e22-4e25-bc2b-c6b17b246513",
+        "69bfe9ed-14ae-40c3-8db9-8d3c6e67d593"
+      ],
+      "id": "fcbe64d9-e133-4f43-99fd-ae00bfed6704",
+      "createdAt": "2026-11-30T12:17:35.343Z",
+      "updatedAt": "2026-11-30T12:17:35.343Z"
+    },
+    {
+      "name": "Taupe-grey pleated chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Pleated Regular Fit Chino Trousers",
+      "articleNo": "6443/898/832",
+      "link": "https://www.zara.com/in/en/pleated-regular-fit-chinos-p06443898.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Taupe grey",
+          "hex": "#6b6662"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "pleated"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton. Regular fit, front pleats, buttoned back flap pockets, zip fly.",
+      "attributes": {},
+      "imageIds": [
+        "8103194a-da07-4389-b793-b6a5ac177a18",
+        "ceedb7cd-eafa-4099-9734-3326518d6492",
+        "e439dfbb-a217-442c-8a9c-d058d0b24b61",
+        "0265f279-f345-4fd7-8e97-cf0ea5a41cdd"
+      ],
+      "id": "1b520147-7dad-442f-914b-d7ccd08c9ecd",
+      "createdAt": "2026-11-30T12:17:37.308Z",
+      "updatedAt": "2026-11-30T12:17:37.308Z"
+    },
+    {
+      "name": "Dark brown straight-leg trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Washed Straight-Leg Trousers",
+      "articleNo": "1171/399/716",
+      "link": "https://www.zara.com/in/en/washed-straight-leg-trousers-p01171399.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Dark brown",
+          "hex": "#3a2b2a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 4950,
+      "quantity": 1,
+      "status": "wishlist",
+      "notes": "100% cotton with a washed colour. Straight leg, five pockets, zip fly.",
+      "attributes": {},
+      "imageIds": [
+        "e5e84085-b381-42aa-bd45-6686902ffacf",
+        "e4e18d9f-4fc3-4fec-85a7-bc188ff26170",
+        "aed05b5f-797b-4616-a4b3-83ab0e5c74b1",
+        "d100a826-979f-4ce5-8833-80b7062b91d3"
+      ],
+      "id": "4789a9cd-cdee-440f-ba92-6c639e80ef38",
+      "createdAt": "2026-11-30T12:17:38.517Z",
+      "updatedAt": "2026-11-30T12:17:38.517Z"
     }
   ],
   "outfits": [
