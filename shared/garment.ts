@@ -76,6 +76,8 @@ export type GarmentProfile = {
   tone: 'warm' | 'cool' | 'neutral'
   shoe?: ShoeKind
   bottom?: BottomKind
+  /** Bottoms: an elastic or drawstring waist gives; rigid denim doesn't. */
+  waistband?: 'elastic' | 'rigid' | 'standard'
 }
 
 const FAMILY_VALUES: Record<ColorFamily, number> = {
@@ -659,16 +661,41 @@ export function garmentProfile(item: Item, category: Category | undefined): Garm
           : 'neutral',
     shoe,
     bottom,
+    waistband:
+      slot !== 'bottom'
+        ? undefined
+        : has('elastic', 'drawstring') || bottom === 'joggers'
+          ? 'elastic'
+          : denim && has('rigid')
+            ? 'rigid'
+            : 'standard',
   }
 }
 
+const phrases = new WeakMap<Item, string>()
+
+const BRAND_WORDS = new Set([
+  'nike',
+  'adidas',
+  'puma',
+  'cult',
+  'zara',
+  'ferrari',
+  'porsche',
+  'delta-20',
+  'uniqlo',
+  'snitch',
+])
+
 /** "the white linen trousers", keeping proper nouns: "the PUMA Suede Charles F. Stead II". */
 export function piece(profile: Pick<GarmentProfile, 'item'>): string {
+  const cached = phrases.get(profile.item)
+  if (cached) return cached
   const name = profile.item.name
-  const [first = '', second = ''] = name.split(' ')
-  const properNoun =
-    /[A-Z].*[A-Z]/.test(first) ||
-    /^[A-Z]/.test(second) ||
-    /^(nike|adidas|puma|cult|zara)$/i.test(first)
-  return `the ${properNoun ? name : name.charAt(0).toLowerCase() + name.slice(1)}`
+  const first = name.split(' ')[0] ?? ''
+  // Keep brand and model names as written ("PUMA", "Nike Air Force 1"); lower-case the rest.
+  const properNoun = /[A-Z].*[A-Z]/.test(first) || BRAND_WORDS.has(first.toLowerCase())
+  const phrase = `the ${properNoun ? name : name.charAt(0).toLowerCase() + name.slice(1)}`
+  phrases.set(profile.item, phrase)
+  return phrase
 }

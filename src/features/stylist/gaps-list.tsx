@@ -4,9 +4,10 @@ import { ItemVisual } from '../items/item-visual'
 import type { ClosetData } from '../items/use-closet-data'
 
 const kindLabels: Record<GapKind, string> = {
+  week: 'This week',
   unlock: 'Complete an outfit',
   core: 'Basics',
-  weather: 'Weather',
+  season: 'Season',
   occasion: 'Occasion',
 }
 

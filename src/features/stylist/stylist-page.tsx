@@ -1,22 +1,23 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { Shuffle, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react'
 import { useMemo } from 'react'
-import type { CategoryGroup, Weather } from '#shared/schema.ts'
+import { addDays, startOfWeek } from '#shared/dates.ts'
+import type { Weather } from '#shared/schema.ts'
 import { WEATHERS } from '#shared/schema.ts'
-import { findGaps, suggestOutfits } from '#shared/stylist.ts'
-import { EmptyState, Page } from '@/components/layout/page'
-import { Button } from '@/components/ui/button'
+import { findGaps } from '#shared/stylist.ts'
+import { planWeek } from '#shared/week-plan.ts'
+import { Page } from '@/components/layout/page'
+import { Button, IconButton } from '@/components/ui/button'
 import { ChoiceChips, Switch } from '@/components/ui/choice'
-import { Select } from '@/components/ui/select'
-import { formatDate, formatWeekday } from '@/lib/format'
+import { capitalize, formatDateRange, plural } from '@/lib/format'
 import { weatherLabels } from '../items/labels'
-import { occasionOptions } from '../items/options'
 import { useClosetData } from '../items/use-closet-data'
 import { weatherIcons } from '../items/weather-icons'
+import { DayCard } from './day-card'
 import { GapsList } from './gaps-list'
+import { LookDetail } from './look-detail'
 import type { StylistSearch } from './stylist-context'
-import { seedForDay, useStylistContext } from './stylist-context'
-import { SuggestionCard } from './suggestion-card'
+import { useStylistContext } from './stylist-context'
 
 const weatherOptions = WEATHERS.map((weather) => ({
   value: weather,
@@ -24,141 +25,146 @@ const weatherOptions = WEATHERS.map((weather) => ({
   icon: weatherIcons[weather],
 }))
 
-const slotNouns: Record<CategoryGroup, string> = {
-  tops: 'tops',
-  bottoms: 'bottoms',
-  footwear: 'shoes',
-  outerwear: 'outerwear',
-  innerwear: 'innerwear',
-  accessories: 'accessories',
-}
-
-function clean(search: StylistSearch): StylistSearch {
-  return {
-    occasion: search.occasion || undefined,
-    weather: search.weather,
-    wishlist: search.wishlist || undefined,
-    seed: search.seed,
-  }
-}
-
 export function StylistPage() {
   const data = useClosetData()
   const ctx = useStylistContext(data)
   const search = useSearch({ from: '/stylist' })
   const navigate = useNavigate({ from: '/stylist' })
+  const thisWeek = startOfWeek(ctx.today)
+  const weekStart = search.week ? startOfWeek(search.week) : thisWeek
+
   const update = (patch: Partial<StylistSearch>) =>
-    void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })
+    void navigate({
+      search: (previous) => {
+        const next = { ...previous, ...patch }
+        const week = next.week ? startOfWeek(next.week) : undefined
+        return {
+          week: week && week !== thisWeek ? week : undefined,
+          day: next.day,
+          wishlist: next.wishlist || undefined,
+          weather: next.weather,
+          seed: next.seed,
+        }
+      },
+      replace: true,
+    })
 
-  const occasion = search.occasion
-    ? data.occasions.find((entry) => entry.id === search.occasion)
-    : undefined
-
-  const result = useMemo(
+  const includeWishlist = search.wishlist ?? false
+  const plan = useMemo(
     () =>
-      suggestOutfits(ctx, {
-        occasionId: occasion?.id,
+      planWeek(ctx, {
+        weekStart,
+        includeWishlist,
         weather: search.weather,
-        includeWishlist: search.wishlist ?? false,
-        seed: search.seed ?? seedForDay(ctx.today),
-        count: 4,
+        seed: search.seed,
       }),
-    [ctx, occasion?.id, search.weather, search.wishlist, search.seed],
+    [ctx, weekStart, includeWishlist, search.weather, search.seed],
   )
-  const gaps = useMemo(() => findGaps(ctx), [ctx])
+  const gaps = useMemo(() => [...plan.gaps, ...findGaps(ctx)], [plan.gaps, ctx])
 
-  const filtered = Boolean(occasion) || Boolean(search.weather)
-  const missing = result.missing.map((group) => slotNouns[group])
+  const dates = plan.days.map((day) => day.date)
+  const selectedDate =
+    search.day && dates.includes(search.day)
+      ? search.day
+      : dates.includes(ctx.today)
+        ? ctx.today
+        : weekStart
+  const selected = plan.days.find((day) => day.date === selectedDate)
+  const seasons = [...new Set(plan.days.map((day) => day.season))].map(capitalize)
+  const empty = plan.days.filter((day) => !day.look).length
+  const summary = [
+    formatDateRange(weekStart, addDays(weekStart, 6)),
+    search.weather ? `${weatherLabels[search.weather]} weather` : seasons.join(' into '),
+    `planned from ${plural(plan.available, 'piece')}${includeWishlist ? ', wishlist included' : ' you own'}`,
+  ].join(' · ')
 
   return (
     <Page
       bare
       width="full"
-      title="Stylist"
-      subtitle={`What to wear on ${formatWeekday(ctx.today)}, ${formatDate(ctx.today)}`}
       actions={
         <Button
           size="sm"
           icon={Shuffle}
           onClick={() => update({ seed: Math.floor(Math.random() * 2 ** 31) + 1 })}
         >
-          Shuffle
+          Shuffle week
         </Button>
       }
     >
-      <div className="mb-8 flex flex-wrap items-end gap-x-8 gap-y-4 border-b border-line pb-5">
-        <div className="w-60">
-          <Select
-            label="Occasion"
-            options={occasionOptions(data)}
-            clearable
-            placeholder="Any occasion"
-            value={occasion?.id ?? null}
-            onValueChange={(next) => update({ occasion: next ?? undefined })}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <span className="label-caps">Weather</span>
+      <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p className="text-xs text-fg-muted">{summary}</p>
+        <div className="ml-auto flex items-center gap-6">
+          <div className="flex items-center gap-1">
+            <IconButton
+              icon={ChevronLeft}
+              label="Previous week"
+              onClick={() => update({ week: addDays(weekStart, -7), day: undefined })}
+            />
+            <Button
+              size="sm"
+              variant={weekStart === thisWeek ? 'primary' : 'secondary'}
+              onClick={() => update({ week: undefined, day: undefined })}
+            >
+              This week
+            </Button>
+            <IconButton
+              icon={ChevronRight}
+              label="Next week"
+              onClick={() => update({ week: addDays(weekStart, 7), day: undefined })}
+            />
+          </div>
           <ChoiceChips
             aria-label="Weather"
             options={weatherOptions}
             value={search.weather ?? null}
             onValueChange={(weather: Weather | null) => update({ weather: weather ?? undefined })}
           />
-        </div>
-        <div className="ml-auto pb-2">
           <Switch
-            label="Include wishlist pieces"
-            checked={search.wishlist ?? false}
+            label="Include wishlist"
+            checked={includeWishlist}
             onCheckedChange={(wishlist) => update({ wishlist })}
           />
         </div>
       </div>
 
-      {result.suggestions.length === 0 ? (
-        <EmptyState
-          icon={Sparkles}
-          title="Not enough to put a look together"
-          description={
-            missing.length > 0
-              ? `There are no ${missing.join(' or ')} ${search.wishlist ? 'on your wishlist or ' : ''}in your closet${filtered ? ' for this occasion and weather' : ''}.${search.wishlist ? '' : ' Include wishlist pieces to plan ahead.'}`
-              : 'Try another occasion or weather.'
-          }
-          action={
-            <div className="flex gap-2">
-              {!search.wishlist && (
-                <Button variant="primary" onClick={() => update({ wishlist: true })}>
-                  Include wishlist pieces
-                </Button>
-              )}
-              {filtered && (
-                <Button onClick={() => update({ occasion: undefined, weather: undefined })}>
-                  Any occasion and weather
-                </Button>
-              )}
-            </div>
-          }
-        />
-      ) : (
-        <div className="grid grid-cols-4 gap-6">
-          {result.suggestions.map((suggestion, index) => (
-            <SuggestionCard
-              key={suggestion.key}
-              suggestion={suggestion}
-              index={index}
-              data={data}
-              occasionId={occasion?.id}
-              occasionName={occasion?.name}
-              today={ctx.today}
-            />
-          ))}
+      {empty > 0 && !includeWishlist && (
+        <div className="mb-6 flex items-center justify-between gap-6 border border-line px-4 py-3">
+          <p className="text-xs text-fg-muted">
+            The pieces you own can’t dress {plural(empty, 'day')} this week.
+          </p>
+          <Button size="sm" onClick={() => update({ wishlist: true })}>
+            Plan with the wishlist
+          </Button>
         </div>
+      )}
+
+      <div className="grid grid-cols-7 gap-4">
+        {plan.days.map((day) => (
+          <DayCard
+            key={day.date}
+            day={day}
+            data={data}
+            selected={day.date === selectedDate}
+            today={ctx.today}
+            onSelect={() => update({ day: day.date })}
+          />
+        ))}
+      </div>
+
+      {selected && (
+        <LookDetail
+          key={selected.look?.key ?? selected.date}
+          day={selected}
+          data={data}
+          today={ctx.today}
+        />
       )}
 
       <section className="mt-16 flex flex-col gap-4">
         <header className="flex items-baseline justify-between border-b border-fg pb-2">
           <h2 className="label-caps">Wardrobe gaps</h2>
-          <span className="text-xs text-fg-muted">What would make your closet work harder</span>
+          <span className="text-xs text-fg-muted">What would make the week work harder</span>
         </header>
         <GapsList gaps={gaps} data={data} />
       </section>
