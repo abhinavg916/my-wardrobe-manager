@@ -3704,6 +3704,597 @@
       "id": "73305b71-393f-4361-b8b4-f0c23393e62d",
       "createdAt": "2026-11-30T08:57:23.636Z",
       "updatedAt": "2026-11-30T08:57:23.636Z"
+    },
+    {
+      "name": "Black regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/355/800",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470355.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Clean jet black.",
+      "attributes": {},
+      "imageIds": [
+        "d211a631-7c0c-45d6-ae38-2af9da64fdcb",
+        "dbf88ace-7b9f-41a4-91ee-95fcb203b642",
+        "2f1eb044-7c53-41b7-9b04-b3b647854c0b"
+      ],
+      "id": "344e6505-a7ea-444f-aac1-92f3ecad6010",
+      "createdAt": "2026-11-30T10:03:13.215Z",
+      "updatedAt": "2026-11-30T10:03:13.215Z"
+    },
+    {
+      "name": "White regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/350/251",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470350.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "Oyster-white",
+          "hex": "#f4f3ef"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Zara calls it oyster-white; it reads pure white.",
+      "attributes": {},
+      "imageIds": [
+        "7ec448f0-fb92-438f-a2c1-0feecba88f71",
+        "46631a38-4053-420b-b2a7-092ac7843465",
+        "3d5952dd-eff6-4f94-9ab8-e59d198ef9b3"
+      ],
+      "id": "94e6998c-d646-48cd-97d4-b432b8e97bb6",
+      "createdAt": "2026-11-30T10:03:14.221Z",
+      "updatedAt": "2026-11-30T10:03:14.221Z"
+    },
+    {
+      "name": "Chocolate regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "5585/311/753",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p05585311.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Chocolate brown",
+          "hex": "#3b2a22"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Deep chocolate brown.",
+      "attributes": {},
+      "imageIds": [
+        "9891eede-be11-4b05-993e-1f97090078f0",
+        "9322aa62-1160-414c-ac8e-d0fbe638f5fc",
+        "d6d7ad3e-c0ca-47c0-aa96-812e7d8d0e58"
+      ],
+      "id": "b7e52f73-a61d-47da-8f7d-989dd7ac9da7",
+      "createdAt": "2026-11-30T10:03:15.059Z",
+      "updatedAt": "2026-11-30T10:03:15.059Z"
+    },
+    {
+      "name": "Light beige cotton-hemp jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Lightweight Cotton-Hemp Jeans",
+      "articleNo": "3991/301/721",
+      "link": "https://www.zara.com/in/en/lightweight-cotton-hemp-jeans-p03991301.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Light beige",
+          "hex": "#c8bba6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton",
+        "hemp"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "69% cotton, 31% hemp: lightweight and good in heat. Straight leg, mid-waist. Zara has no beige regular fit right now, so this stands in for it.",
+      "attributes": {},
+      "imageIds": [
+        "8740fe4f-5088-4284-a1f9-dad923971324",
+        "431b7700-f2ef-4c81-a866-1567bd3b33ab",
+        "72fe6c72-915f-47f3-9e2e-25aaf4ae2c7d"
+      ],
+      "id": "8af5e1c3-c525-4852-84a6-a9122ff9b843",
+      "createdAt": "2026-11-30T10:03:15.753Z",
+      "updatedAt": "2026-11-30T10:03:15.753Z"
+    },
+    {
+      "name": "Light blue regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/355/406",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470355.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light blue",
+          "hex": "#b5c8da"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Same model as the black regular pair.",
+      "attributes": {},
+      "imageIds": [
+        "f2c5d73e-42a6-4a27-96f5-e1da30e2a810",
+        "81f729cb-e834-42b7-825d-94d2e9fa968b",
+        "36907f5d-3ccd-46c9-a1b5-faee45c2703f"
+      ],
+      "id": "e7fee64c-5fa7-4748-97ed-10d77fa5e5be",
+      "createdAt": "2026-11-30T10:03:16.748Z",
+      "updatedAt": "2026-11-30T10:03:16.748Z"
+    },
+    {
+      "name": "Faded blue regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/350/400",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470350.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue (light faded)",
+          "hex": "#8aa2ba"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Light-mid blue with soft fading.",
+      "attributes": {},
+      "imageIds": [
+        "eeddd4d8-af66-4efd-bcaa-93fb95e22388",
+        "9bac7d39-ccc8-4a47-8a57-58404fde470c",
+        "bc3146bb-86ce-45a8-a83e-ea41956feec3"
+      ],
+      "id": "c201b152-9336-499e-8012-1d481ca9157e",
+      "createdAt": "2026-11-30T10:03:17.683Z",
+      "updatedAt": "2026-11-30T10:03:17.683Z"
+    },
+    {
+      "name": "Mid-blue regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/352/427",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470352.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Mid-blue",
+          "hex": "#34507a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Clean, even mid-blue.",
+      "attributes": {},
+      "imageIds": [
+        "4c291608-182c-4599-bff3-816164407eeb",
+        "a81b15e4-fc51-4e00-a1bb-51efe7a691b0",
+        "67622069-83ce-47ec-b3cb-1f1e6d38574a"
+      ],
+      "id": "21ebb465-d408-4bf1-b772-40f7eb9e774d",
+      "createdAt": "2026-11-30T10:03:18.536Z",
+      "updatedAt": "2026-11-30T10:03:18.536Z"
+    },
+    {
+      "name": "Dark navy regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "5155/300/422",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p05155300.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Dark navy",
+          "hex": "#1e2840"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 6550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Made in Italy. Dark wash with light fading.",
+      "attributes": {},
+      "imageIds": [
+        "3cb78417-0bdb-4f38-a5fd-6442fe004343",
+        "28b11c94-ab55-42b7-9377-0968d6a575d3",
+        "49f8a165-bb76-4ed5-b0cc-661531b03c97"
+      ],
+      "id": "7afcf3eb-536b-485a-9129-f1ba862b90c4",
+      "createdAt": "2026-11-30T10:03:19.342Z",
+      "updatedAt": "2026-11-30T10:03:19.342Z"
+    },
+    {
+      "name": "Indigo regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/350/405",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470350.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Indigo",
+          "hex": "#232838"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Near-uniform dark rinse.",
+      "attributes": {},
+      "imageIds": [
+        "17fa2a7e-9e01-40a9-b29e-6277dea8703e",
+        "917c20e6-cd73-4e7d-ac29-f192aabdb8fa",
+        "c58e3ac5-d058-4196-8415-e7523cc17fc7"
+      ],
+      "id": "442dbdfa-01f8-4aa0-9fb2-a782d8b87e51",
+      "createdAt": "2026-11-30T10:03:20.022Z",
+      "updatedAt": "2026-11-30T10:03:20.022Z"
+    },
+    {
+      "name": "Deep black regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "4470/352/800",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p04470352.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#121213"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. A deeper black than the 4470/355 pair.",
+      "attributes": {},
+      "imageIds": [
+        "4b827e17-baf8-4793-95cc-1df8e571caf9",
+        "29db4a4c-42b8-492e-8910-a6a516feb176",
+        "ed49c67c-f129-445a-9eb9-37a6f9289c15"
+      ],
+      "id": "707df4cd-73f2-4e06-b24f-bcea02afef40",
+      "createdAt": "2026-11-30T10:03:43.075Z",
+      "updatedAt": "2026-11-30T10:03:43.075Z"
+    },
+    {
+      "name": "Vanilla straight-ankle jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight Ankle Fit Jeans",
+      "articleNo": "5585/358/727",
+      "link": "https://www.zara.com/in/en/straight-ankle-fit-jeans-p05585358.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Vanilla",
+          "hex": "#e6dcc4"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim with an all-over faded effect. Straight ankle fit: straight leg, relaxed, mid-waist. A cream alternative to the beige pair.",
+      "attributes": {},
+      "imageIds": [
+        "12f37cd4-1379-4beb-93fb-1bead2e929de",
+        "2d0e6eeb-e263-44f3-9cfc-e2448a327995",
+        "4ab21f34-40fd-4b48-b40c-c4e8bcced7fd"
+      ],
+      "id": "7794dc78-c0fc-4dc0-bb1b-8ed2d9358156",
+      "createdAt": "2026-11-30T10:03:43.873Z",
+      "updatedAt": "2026-11-30T10:03:43.873Z"
+    },
+    {
+      "name": "Navy regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "5359/356/401",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p05359356.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Navy blue",
+          "hex": "#27324d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Dark navy with more fading at the thighs; a cheaper alternative to the Italian dark navy pair.",
+      "attributes": {},
+      "imageIds": [
+        "eb873847-b4ae-4e50-8693-93c000968598",
+        "352ab64e-34e3-4f35-8de9-d4d6de676c36",
+        "b07f636f-ceca-4412-9e3d-0375a73c97d1"
+      ],
+      "id": "940f4b69-a5b1-47d6-ad13-ac9a9da49470",
+      "createdAt": "2026-11-30T10:03:44.526Z",
+      "updatedAt": "2026-11-30T10:03:44.526Z"
+    },
+    {
+      "name": "Whiskered mid-blue regular jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Jeans",
+      "articleNo": "5155/300/427",
+      "link": "https://www.zara.com/in/en/regular-fit-jeans-p05155300.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Mid-blue (whiskered)",
+          "hex": "#3d5a80"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "regular",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 6550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, with a slimmer leg than the straight-leg pairs. Made in Italy. Mid-blue with whiskering at the hips.",
+      "attributes": {},
+      "imageIds": [
+        "0793581f-f1ea-4665-8abb-64a04d760f77",
+        "4af3e746-936d-4a76-8664-3315dd06a21b",
+        "720a78e9-be42-4e14-8b1e-a4a66b6849ea"
+      ],
+      "id": "17255116-1b72-42b7-ae93-56cb19ce434b",
+      "createdAt": "2026-11-30T10:03:45.475Z",
+      "updatedAt": "2026-11-30T10:03:45.475Z"
     }
   ],
   "outfits": [
