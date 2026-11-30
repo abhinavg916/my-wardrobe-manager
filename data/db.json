@@ -1343,132 +1343,6 @@
       "updatedAt": "2026-11-29T08:49:37.796Z"
     },
     {
-      "name": "Selvedge jeans",
-      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
-      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
-      "productName": "Straight Jeans Selvedge",
-      "articleNo": "E485737",
-      "link": "https://www.uniqlo.com/in/en/products/E485737-000/00",
-      "colors": [
-        {
-          "family": "navy",
-          "name": "Dark indigo (69 Navy)",
-          "hex": "#22304f"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "denim",
-        "cotton"
-      ],
-      "fit": "straight",
-      "size": "32",
-      "occasionIds": [
-        "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d"
-      ],
-      "weather": [
-        "mild",
-        "cold"
-      ],
-      "tags": [
-        "selvedge"
-      ],
-      "price": 3490,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops, all shoes",
-      "attributes": {},
-      "imageIds": [
-        "424da7ec-7c94-4ea4-b90f-1c96cab6d754"
-      ],
-      "id": "399d60f9-416a-4731-b2f4-65ae5e8630b2",
-      "createdAt": "2026-11-28T07:38:02.391Z",
-      "updatedAt": "2026-11-29T08:41:03.079Z"
-    },
-    {
-      "name": "Light-wash jeans",
-      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
-      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
-      "productName": "Original Straight Jeans",
-      "articleNo": "1314217012",
-      "link": "https://www2.hm.com/en_in/productpage.1314217012.html",
-      "colors": [
-        {
-          "family": "blue",
-          "name": "Light wash",
-          "hex": "#a7bfd6"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "denim",
-        "cotton"
-      ],
-      "fit": "straight",
-      "size": "32/32",
-      "occasionIds": [
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
-        "eb870eec-656a-4840-82a2-fb044795c833",
-        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [],
-      "price": 2699,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops (striped Oxford, not plain blue), all shoes",
-      "notes": "Rigid 100% cotton denim, button fly.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "0fa11b47-180b-4310-8ffd-a564978c28a3",
-      "createdAt": "2026-11-28T07:38:02.396Z",
-      "updatedAt": "2026-11-29T08:41:03.090Z"
-    },
-    {
-      "name": "Mid-blue jeans",
-      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
-      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
-      "productName": "Straight-Leg Jeans",
-      "articleNo": "4065/431/427",
-      "link": "https://www.zara.com/in/en/straight-leg-jeans-p04065431.html",
-      "colors": [
-        {
-          "family": "blue",
-          "name": "Mid-blue",
-          "hex": "#5f7fa6"
-        }
-      ],
-      "pattern": "solid",
-      "materials": [
-        "denim",
-        "cotton"
-      ],
-      "fit": "straight",
-      "size": "EU 42 (UK 32)",
-      "occasionIds": [
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "weather": [
-        "mild"
-      ],
-      "tags": [
-        "slightly loose"
-      ],
-      "price": 2950,
-      "quantity": 1,
-      "status": "wishlist",
-      "pairsWith": "All tops, all shoes",
-      "notes": "Rigid 100% cotton. Sits between the dark indigo and light-wash pairs.",
-      "attributes": {},
-      "imageIds": [],
-      "id": "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
-      "createdAt": "2026-11-28T07:38:02.404Z",
-      "updatedAt": "2026-11-29T08:41:03.094Z"
-    },
-    {
       "name": "Anthracite chinos",
       "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
       "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
@@ -3603,6 +3477,233 @@
       "id": "2f4d9737-b65e-4766-bf0d-39ede28f009f",
       "createdAt": "2026-11-29T09:47:13.057Z",
       "updatedAt": "2026-11-29T09:47:13.057Z"
+    },
+    {
+      "name": "Light blue jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "8062/430/406",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p08062430.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light blue",
+          "hex": "#bccbdb"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, faded finish. Same model as your white jeans.",
+      "attributes": {},
+      "imageIds": [
+        "e6248343-8936-4db5-bc49-23f9ccb593b4",
+        "98810c2a-973f-4724-8fd3-b1394012ad1a",
+        "ece405ac-17b5-4cdd-b061-67bf82d470d6"
+      ],
+      "id": "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
+      "createdAt": "2026-11-30T08:57:19.523Z",
+      "updatedAt": "2026-11-30T08:57:19.523Z"
+    },
+    {
+      "name": "Faded blue jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "0774/360/400",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p00774360.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue (light faded)",
+          "hex": "#8fa6bd"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, faded effect. Same model as your grey jeans.",
+      "attributes": {},
+      "imageIds": [
+        "b1b7178c-7077-49c1-9595-2b317ef1eab8",
+        "cb942a9f-cef6-4fdc-aa90-83f25e6c6961",
+        "656b6ff4-55f5-43c2-b98c-cfb615f663e2"
+      ],
+      "id": "d67d6da3-48f9-4e71-ad12-47cc8024cc86",
+      "createdAt": "2026-11-30T08:57:20.518Z",
+      "updatedAt": "2026-11-30T08:57:20.518Z"
+    },
+    {
+      "name": "Mid-blue jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "0774/360/427",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p00774360.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Mid-blue",
+          "hex": "#4a6a91"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, faded effect. Same model as your grey jeans.",
+      "attributes": {},
+      "imageIds": [
+        "499e3f05-815d-41c9-bbdb-84014037d6de",
+        "b1f7d62e-5131-435e-b6ca-318514584f08",
+        "9892aaca-1520-4ccc-9f77-18c52aed45bf"
+      ],
+      "id": "c457a692-69f5-46d0-a06d-21afa46b7bb1",
+      "createdAt": "2026-11-30T08:57:21.514Z",
+      "updatedAt": "2026-11-30T08:57:21.514Z"
+    },
+    {
+      "name": "Dark indigo jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "3991/345/405",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p03991345.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Dark indigo",
+          "hex": "#26375c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 4950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton denim. Mid-waist, dark indigo wash with soft fading. The dressiest of the blue set.",
+      "attributes": {},
+      "imageIds": [
+        "53746e0b-4228-4d2e-9e92-4ccd18579af1",
+        "bd08c97c-b193-4995-9862-41cbc69427da",
+        "49875893-c54a-4fcf-bf51-04ede6e33244"
+      ],
+      "id": "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
+      "createdAt": "2026-11-30T08:57:22.580Z",
+      "updatedAt": "2026-11-30T08:57:22.580Z"
+    },
+    {
+      "name": "Raw indigo jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "4470/305/405",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p04470305.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Raw indigo",
+          "hex": "#1f2638"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "raw denim"
+      ],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Unwashed, rigid 100% cotton denim with contrast topstitching; it softens and fades with wear. Wash rarely, inside out, in cold water. The indigo can rub off on white sneakers and light tops at first.",
+      "attributes": {},
+      "imageIds": [
+        "72de7bb6-77fa-4a9a-ae61-d37eb7ffecf5",
+        "6056204b-0e1e-42fc-8f71-970bd913cc1d",
+        "c2183b15-c5c8-47d8-aefb-696902f80d9a"
+      ],
+      "id": "73305b71-393f-4361-b8b4-f0c23393e62d",
+      "createdAt": "2026-11-30T08:57:23.636Z",
+      "updatedAt": "2026-11-30T08:57:23.636Z"
     }
   ],
   "outfits": [
@@ -3610,7 +3711,7 @@
       "name": "Evening out #1",
       "itemIds": [
         "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "399d60f9-416a-4731-b2f4-65ae5e8630b2",
+        "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
         "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
@@ -3641,7 +3742,7 @@
       "name": "Weekend #3",
       "itemIds": [
         "1cfb15c7-acf5-4e25-87ef-65f7c46edf94",
-        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
       "occasionIds": [
@@ -3672,7 +3773,7 @@
       "name": "Casual #5",
       "itemIds": [
         "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
-        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
         "ca0087e1-d13a-4605-9183-80bbd64d6ae5",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7",
         "82aee236-758b-42c5-95b5-6a30de5fa455"
@@ -3720,7 +3821,7 @@
       "name": "Casual #8",
       "itemIds": [
         "f8dd8ec8-251b-4328-bf04-668e18466288",
-        "399d60f9-416a-4731-b2f4-65ae5e8630b2",
+        "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
         "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
@@ -3769,7 +3870,7 @@
       "name": "Smart casual #11",
       "itemIds": [
         "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
-        "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
+        "c457a692-69f5-46d0-a06d-21afa46b7bb1",
         "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
         "4670c91e-a577-4134-b8f8-b30f95ce4bee"
       ],
@@ -3834,7 +3935,7 @@
       "name": "Beach #15",
       "itemIds": [
         "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
-        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
         "e9b87728-a3de-4678-8e6f-765f5e599aa7"
       ],
       "occasionIds": [
@@ -3849,7 +3950,7 @@
       "name": "Date #16",
       "itemIds": [
         "8c1f6689-59ef-42f8-944c-e1da0599477e",
-        "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
+        "c457a692-69f5-46d0-a06d-21afa46b7bb1",
         "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
         "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
       ],
