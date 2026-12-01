@@ -43,6 +43,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/compo
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RatingInput, Stars } from '@/components/ui/rating'
 import { Select } from '@/components/ui/select'
+import { Slider } from '@/components/ui/slider'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { toast } from '@/components/ui/toast'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -309,6 +310,7 @@ export function ControlsSection() {
   const [showRetired, setShowRetired] = useState(false)
   const [weather, setWeather] = useState<string[]>(['hot'])
   const [rating, setRating] = useState<number | null>(4)
+  const [waist, setWaist] = useState(88)
   return (
     <Section title="Controls">
       <Row>
@@ -346,6 +348,16 @@ export function ControlsSection() {
         <RatingInput value={rating} onValueChange={setRating} aria-label="Rating" />
         <Stars value={rating ?? undefined} />
       </Row>
+      <div className="w-72">
+        <Slider
+          label="Waist"
+          value={waist}
+          onValueChange={setWaist}
+          min={60}
+          max={130}
+          format={(value) => `${value} cm`}
+        />
+      </div>
       <Separator />
       <Tabs defaultValue="photos">
         <TabsList>

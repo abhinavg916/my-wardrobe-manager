@@ -9,10 +9,14 @@ import type {
   FeedbackInput,
   Item,
   ItemInput,
+  ItemRequest,
+  ItemRequestInput,
   Occasion,
   OccasionInput,
   Outfit,
   OutfitInput,
+  Profile,
+  ProfileInput,
   Trip,
   TripInput,
   WearLog,
@@ -29,6 +33,8 @@ export const queryKeys = {
   wearLogs: ['wear-logs'] as const,
   trips: ['trips'] as const,
   feedback: ['feedback'] as const,
+  requests: ['requests'] as const,
+  profile: ['profile'] as const,
 }
 
 export const itemsQuery = queryOptions({
@@ -151,5 +157,78 @@ export function useDeleteFeedback() {
         list?.filter((entry) => entry.id !== id),
       )
     },
+  })
+}
+
+const researching = (requests: readonly ItemRequest[] | undefined) =>
+  requests?.some((request) => request.status === 'queued' || request.status === 'researching')
+
+export const requestsQuery = queryOptions({
+  queryKey: queryKeys.requests,
+  queryFn: () => api.get<ItemRequest[]>('/requests'),
+  refetchInterval: (query) => (researching(query.state.data) ? 5000 : false),
+})
+
+export const profileQuery = queryOptions({
+  queryKey: queryKeys.profile,
+  queryFn: () => api.get<Profile>('/profile'),
+})
+
+function useRequestMutation<Variables>(call: (variables: Variables) => Promise<ItemRequest>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: call,
+    onSuccess: (request) => {
+      queryClient.setQueryData<ItemRequest[]>(queryKeys.requests, (list) =>
+        list ? (upsert(list, request) ?? list) : [request],
+      )
+    },
+  })
+}
+
+export const useCreateRequest = () =>
+  useRequestMutation((input: ItemRequestInput) => api.post<ItemRequest>('/requests', input))
+
+export const useRetryRequest = () =>
+  useRequestMutation((id: string) => api.post<ItemRequest>(`/requests/${id}/retry`, {}))
+
+export const useSkipSuggestion = () =>
+  useRequestMutation(
+    ({
+      requestId,
+      suggestionId,
+      skip,
+    }: {
+      requestId: string
+      suggestionId: string
+      skip: boolean
+    }) =>
+      api.patch<ItemRequest>(`/requests/${requestId}/suggestions/${suggestionId}`, {
+        verdict: skip ? 'skipped' : null,
+      }),
+  )
+
+export function useAddSuggestion() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ requestId, suggestionId }: { requestId: string; suggestionId: string }) =>
+      api.post<{ request: ItemRequest; item: Item; brand?: Brand }>(
+        `/requests/${requestId}/suggestions/${suggestionId}/add`,
+        {},
+      ),
+    onSuccess: ({ request, item, brand }) => {
+      queryClient.setQueryData<ItemRequest[]>(queryKeys.requests, (list) => upsert(list, request))
+      queryClient.setQueryData<Item[]>(queryKeys.items, (items) => upsert(items, item))
+      if (brand)
+        queryClient.setQueryData<Brand[]>(queryKeys.brands, (brands) => upsert(brands, brand))
+    },
+  })
+}
+
+export function useSaveProfile() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (input: ProfileInput) => api.put<Profile>('/profile', input),
+    onSuccess: (profile) => queryClient.setQueryData(queryKeys.profile, profile),
   })
 }

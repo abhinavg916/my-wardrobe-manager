@@ -6,6 +6,7 @@ import {
   MapPinIcon,
   SparklesIcon,
   StampIcon,
+  UserIcon,
 } from 'lucide-animated'
 
 export type NavLocation = { pathname: string; search: { status?: string } }
@@ -41,7 +42,8 @@ export const destinations = linkOptions([
     label: 'Wishlist',
     icon: HeartIcon,
     isActive: (location: NavLocation) =>
-      location.pathname === '/' && location.search.status === 'wishlist',
+      (location.pathname === '/' && location.search.status === 'wishlist') ||
+      underPath('/requests')(location),
   },
   {
     to: '/trips',
@@ -54,6 +56,12 @@ export const destinations = linkOptions([
     label: 'Stats',
     icon: ChartColumnIncreasingIcon,
     isActive: underPath('/stats'),
+  },
+  {
+    to: '/profile',
+    label: 'My profile',
+    icon: UserIcon,
+    isActive: underPath('/profile'),
   },
 ])
 

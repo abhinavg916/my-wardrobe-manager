@@ -1,6 +1,7 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
-import { Heart, Search, SearchX, Shirt } from 'lucide-react'
+import { Heart, Search, SearchX, Send, Shirt } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CategoryGroup, Item, Season } from '#shared/model/schema.ts'
 import { CATEGORY_GROUPS, SEASONS } from '#shared/model/schema.ts'
@@ -15,6 +16,8 @@ import { Select } from '@/components/ui/select'
 import { cx } from '@/lib/cx'
 import { formatPrice, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
+import { requestsQuery } from '@/lib/api/queries'
+import { RequestItemDialog } from '@/common/request-item-dialog'
 import { useWearToday } from '@/common/use-wear-today'
 import { useClosetSearch } from './closet-search'
 import { FacetFilter } from './facet-filter'
@@ -52,8 +55,17 @@ export function ClosetPage() {
   const { search, update, clearFilters, resetAll } = useClosetSearch()
   const searchRef = useRef<HTMLInputElement>(null)
   const [dialog, setDialog] = useState<{ open: boolean; item?: Item }>({ open: false })
+  const [requesting, setRequesting] = useState(false)
 
   const isWishlist = search.status === 'wishlist'
+  const requests = useQuery({ ...requestsQuery, enabled: isWishlist && !readOnly })
+  const toReview = (requests.data ?? []).filter(
+    (request) =>
+      request.status === 'ready' && request.suggestions.some((suggestion) => !suggestion.verdict),
+  ).length
+  const researching = (requests.data ?? []).some(
+    (request) => request.status === 'queued' || request.status === 'researching',
+  )
   const density: Density = search.density ?? 'default'
   const scoped = useMemo(
     () => data.items.filter((item) => inScope(item, search.status)),
@@ -245,15 +257,32 @@ export function ClosetPage() {
       }
       actions={
         !readOnly && (
-          <Button
-            size="sm"
-            variant="primary"
-            animatedIcon={PlusIcon}
-            onClick={openAdd}
-            title="Add item (N)"
-          >
-            Add item
-          </Button>
+          <>
+            {isWishlist && (requests.data?.length ?? 0) > 0 && (
+              <Link to="/requests" className={buttonClasses('ghost', 'sm')}>
+                Requests
+                {(toReview > 0 || researching) && (
+                  <span className="text-fg-muted tabular-nums">
+                    {researching ? '· researching' : `· ${toReview} to review`}
+                  </span>
+                )}
+              </Link>
+            )}
+            {isWishlist && (
+              <Button size="sm" icon={Send} onClick={() => setRequesting(true)}>
+                Request item
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant="primary"
+              animatedIcon={PlusIcon}
+              onClick={openAdd}
+              title="Add item (N)"
+            >
+              Add item
+            </Button>
+          </>
         )
       }
     >
@@ -327,6 +356,9 @@ export function ClosetPage() {
         </div>
       )}
 
+      {isWishlist && (
+        <RequestItemDialog open={requesting} onOpenChange={setRequesting} data={data} />
+      )}
       <ItemDialog
         open={dialog.open}
         onOpenChange={(open) => setDialog((current) => ({ ...current, open }))}
