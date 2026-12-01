@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "categories": [
     {
       "name": "T-shirts",
@@ -469,31 +469,30 @@
       "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
     },
     {
-      "id": "42aae519-d3c0-4237-b654-55e667a28a77",
       "name": "Aero Armour",
       "knownFor": [
         {
           "segment": "T-shirts",
           "specialty": "Armed-forces graphic tees"
         }
-      ]
+      ],
+      "id": "42aae519-d3c0-4237-b654-55e667a28a77"
     },
     {
-      "id": "a689e920-06c3-4007-a265-190d6309032f",
       "name": "Fuaark",
       "knownFor": [
         {
           "segment": "Sportswear"
         }
-      ]
+      ],
+      "id": "a689e920-06c3-4007-a265-190d6309032f"
     },
     {
-      "id": "fd3d7117-7f52-4840-9778-8c57652280e8",
       "name": "Highlander",
-      "knownFor": []
+      "knownFor": [],
+      "id": "fd3d7117-7f52-4840-9778-8c57652280e8"
     },
     {
-      "id": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
       "name": "Jockey",
       "knownFor": [
         {
@@ -503,15 +502,15 @@
           "segment": "Loungewear"
         }
       ],
-      "website": "https://www.jockey.in/"
+      "website": "https://www.jockey.in/",
+      "id": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20"
     },
     {
-      "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8",
       "name": "Nobero",
-      "knownFor": []
+      "knownFor": [],
+      "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8"
     },
     {
-      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402",
       "name": "Peter England",
       "knownFor": [
         {
@@ -519,17 +518,18 @@
           "specialty": "Formal"
         }
       ],
-      "website": "https://www.peterengland.com/"
+      "website": "https://www.peterengland.com/",
+      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402"
     },
     {
-      "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
       "name": "Teamspirit",
-      "knownFor": []
+      "knownFor": [],
+      "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e"
     },
     {
-      "id": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7",
       "name": "Oddr",
-      "knownFor": []
+      "knownFor": [],
+      "id": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7"
     }
   ],
   "items": [
@@ -10561,593 +10561,7 @@
       "updatedAt": "2026-12-01T13:51:34.525Z"
     }
   ],
-  "outfits": [
-    {
-      "name": "Evening out #1",
-      "itemIds": [
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
-      ],
-      "occasionIds": [
-        "3423bc08-0e92-4122-a814-3b658fccf64f"
-      ],
-      "tags": [],
-      "notes": "Pinterest: brown leather jacket white tee dark jeans chelsea boots men",
-      "id": "437cd04d-fbfa-47f0-8324-2f3ca10bb716",
-      "createdAt": "2026-11-28T07:38:02.477Z"
-    },
-    {
-      "name": "Office #2",
-      "itemIds": [
-        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
-        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
-      ],
-      "tags": [],
-      "notes": "Pinterest: navy quarter zip polo beige pleated trousers loafers",
-      "id": "ef3c2f62-a6ea-4cc0-94f6-3c49f4cf3971",
-      "createdAt": "2026-11-28T07:38:02.482Z"
-    },
-    {
-      "name": "Weekend #3",
-      "itemIds": [
-        "1cfb15c7-acf5-4e25-87ef-65f7c46edf94",
-        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
-      ],
-      "tags": [],
-      "notes": "Pinterest: grey knit polo light wash straight jeans loafers men",
-      "id": "c60f34e0-fb71-4daf-bd8c-81829cdf3aba",
-      "createdAt": "2026-11-28T07:38:02.485Z"
-    },
-    {
-      "name": "Office #4",
-      "itemIds": [
-        "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
-        "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
-        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
-      ],
-      "tags": [],
-      "notes": "Pinterest: camel suede jacket striped oxford grey trousers loafers",
-      "id": "9d211079-be77-4758-b404-8422e87c0297",
-      "createdAt": "2026-11-28T07:38:02.488Z"
-    },
-    {
-      "name": "Casual #5",
-      "itemIds": [
-        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
-        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
-        "ca0087e1-d13a-4605-9183-80bbd64d6ae5",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
-        "82aee236-758b-42c5-95b5-6a30de5fa455"
-      ],
-      "occasionIds": [
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
-      ],
-      "tags": [],
-      "notes": "Pinterest: navy varsity jacket olive tee light jeans white sneakers",
-      "id": "23b003c4-794b-4cdf-9ff1-7d11303c3719",
-      "createdAt": "2026-11-28T07:38:02.490Z"
-    },
-    {
-      "name": "Weekend #6",
-      "itemIds": [
-        "66854eaf-0c41-4895-a134-e1da803f8e54",
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "ea7a1809-dad1-4651-aa84-113377b82bc7",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
-      ],
-      "tags": [],
-      "notes": "Stripe half-sleeve: open over off-white tee.\nPinterest: striped camp collar shirt brown pleated pants white sneakers men",
-      "id": "2c6f7804-8026-4872-9c22-472017dc983f",
-      "createdAt": "2026-11-28T07:38:02.493Z"
-    },
-    {
-      "name": "Smart casual #7",
-      "itemIds": [
-        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
-        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "208cabc5-ae2a-448d-b99e-37ea3f926695"
-      ],
-      "tags": [],
-      "notes": "Pinterest: navy linen shirt beige trousers penny loafers men",
-      "id": "8a9cf0c7-95ec-41c4-994f-6432fd847a20",
-      "createdAt": "2026-11-28T07:38:02.495Z"
-    },
-    {
-      "name": "Casual #8",
-      "itemIds": [
-        "f8dd8ec8-251b-4328-bf04-668e18466288",
-        "9c127c47-9b4d-4439-9f15-0ef7810eeb82",
-        "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
-      ],
-      "tags": [],
-      "notes": "Pinterest: olive bomber jacket grey tee dark jeans white sneakers",
-      "id": "831cd812-b6f9-4c73-a799-a3ae100e8c9a",
-      "createdAt": "2026-11-28T07:38:02.497Z"
-    },
-    {
-      "name": "Evening out #9",
-      "itemIds": [
-        "6ec8edbd-0932-4758-beda-179456d02b95",
-        "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
-      ],
-      "occasionIds": [
-        "3423bc08-0e92-4122-a814-3b658fccf64f"
-      ],
-      "tags": [],
-      "notes": "Pinterest: white oxford shirt brown leather jacket grey trousers chelsea boots",
-      "id": "898f1522-904e-40ca-ac20-ef297b5f870d",
-      "createdAt": "2026-11-28T07:38:02.500Z"
-    },
-    {
-      "name": "Weekend #10",
-      "itemIds": [
-        "efdb1faf-8598-4258-b99a-56460cad890a",
-        "ea7a1809-dad1-4651-aa84-113377b82bc7",
-        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23",
-        "8a4bd182-e870-43e3-8b6a-c87fec6321ec"
-      ],
-      "occasionIds": [
-        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
-      ],
-      "tags": [],
-      "notes": "Pinterest: camel suede jacket navy tee brown trousers chelsea boots beanie",
-      "id": "27617b26-b315-43a1-85a1-3d2985a51ed3",
-      "createdAt": "2026-11-28T07:38:02.502Z"
-    },
-    {
-      "name": "Smart casual #11",
-      "itemIds": [
-        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
-        "c457a692-69f5-46d0-a06d-21afa46b7bb1",
-        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
-      ],
-      "occasionIds": [
-        "208cabc5-ae2a-448d-b99e-37ea3f926695"
-      ],
-      "tags": [],
-      "notes": "Pinterest: camel suede jacket navy quarter zip mid blue jeans chelsea boots",
-      "id": "80163d58-2aa8-4b74-b34c-b9b4ed977a4a",
-      "createdAt": "2026-11-28T07:38:02.505Z"
-    },
-    {
-      "name": "Evening out #12",
-      "itemIds": [
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "3423bc08-0e92-4122-a814-3b658fccf64f"
-      ],
-      "tags": [],
-      "notes": "Pinterest: brown leather jacket white tee grey jeans loafers men",
-      "id": "f6ecabb9-6766-4ab9-be3f-2ec5743ce47b",
-      "createdAt": "2026-11-28T07:38:02.508Z"
-    },
-    {
-      "name": "Casual #13",
-      "itemIds": [
-        "6ec8edbd-0932-4758-beda-179456d02b95",
-        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
-        "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
-      ],
-      "tags": [],
-      "notes": "Pinterest: olive bomber white oxford shirt black jeans white sneakers",
-      "id": "0df613e0-4cd0-484d-a7c0-21c2496e5476",
-      "createdAt": "2026-11-28T07:38:02.510Z"
-    },
-    {
-      "name": "Beach #14",
-      "itemIds": [
-        "66854eaf-0c41-4895-a134-e1da803f8e54",
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
-        "82aee236-758b-42c5-95b5-6a30de5fa455"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [],
-      "notes": "Stripe half-sleeve: open over off-white tee.\nBeige chinos: rolled.\nPinterest: striped camp collar shirt beige chinos rolled white sneakers beach men",
-      "id": "61bbd5fb-acd0-4b0e-95b9-335594c2d524",
-      "createdAt": "2026-11-28T07:38:02.512Z"
-    },
-    {
-      "name": "Beach #15",
-      "itemIds": [
-        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
-        "1ea3f76a-f394-4c5a-ae5e-5cba69ce32d4",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [],
-      "notes": "Light-wash jeans: rolled.\nPinterest: navy linen shirt light wash jeans rolled white sneakers summer men",
-      "id": "1a4a65f5-7645-4a2c-b176-e3fb67c9ba5c",
-      "createdAt": "2026-11-28T07:38:02.514Z"
-    },
-    {
-      "name": "Date #16",
-      "itemIds": [
-        "6ec8edbd-0932-4758-beda-179456d02b95",
-        "c457a692-69f5-46d0-a06d-21afa46b7bb1",
-        "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "tags": [],
-      "notes": "Pinterest: taupe boxy overshirt white oxford jeans loafers date night men",
-      "id": "278627b0-6a2e-41ad-a47c-c44e5d663073",
-      "createdAt": "2026-11-28T07:38:02.516Z"
-    },
-    {
-      "name": "Date #17",
-      "itemIds": [
-        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
-        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
-      ],
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "tags": [],
-      "notes": "Pinterest: navy knit polo beige trousers brown leather jacket chelsea boots",
-      "id": "5cdf9adf-2990-4e09-b76a-790113a12a2e",
-      "createdAt": "2026-11-28T07:38:02.519Z"
-    },
-    {
-      "name": "Night party #18",
-      "itemIds": [
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
-        "e25ed14b-8324-454d-973d-fa0e7d11faa0",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [],
-      "notes": "Pinterest: grey boxy overshirt white tee black jeans white sneakers night out",
-      "id": "12d2eda2-78c4-4e83-a726-7004db21d019",
-      "createdAt": "2026-11-28T07:38:02.521Z"
-    },
-    {
-      "name": "Night party #19",
-      "itemIds": [
-        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
-        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
-        "056109c4-2df8-43ae-8350-f7a2e99b2d23"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [],
-      "notes": "Pinterest: brown leather jacket olive tee grey jeans chelsea boots night out",
-      "id": "36302b80-2060-4a97-9b49-7a93c396ed81",
-      "createdAt": "2026-11-28T07:38:02.524Z"
-    },
-    {
-      "name": "Beach #20",
-      "itemIds": [
-        "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
-        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
-        "82aee236-758b-42c5-95b5-6a30de5fa455"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [],
-      "notes": "Pinterest: linen polo linen bermuda shorts white sneakers beach men",
-      "id": "901b0506-7eb7-4d1d-aa77-a534eeaaaa53",
-      "createdAt": "2026-11-28T07:38:02.527Z"
-    },
-    {
-      "name": "Beach #21",
-      "itemIds": [
-        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [],
-      "notes": "White linen camp-collar shirt: open over off-white tee.\nPinterest: white linen shirt ecru linen trousers white sneakers beach men",
-      "id": "a954a3f0-51fd-4a13-9e0f-3fd458ba4869",
-      "createdAt": "2026-11-28T07:38:02.529Z"
-    },
-    {
-      "name": "Date #22",
-      "itemIds": [
-        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
-        "bfe33450-793b-4f9f-8fae-d563fbec5b9f",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "tags": [],
-      "notes": "Pinterest: white linen camp collar shirt navy linen trousers loafers men",
-      "id": "6a7c1a94-e00e-4374-af38-86da4adbfcc7",
-      "createdAt": "2026-11-28T07:38:02.531Z"
-    },
-    {
-      "name": "Date #23",
-      "itemIds": [
-        "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
-        "ea7a1809-dad1-4651-aa84-113377b82bc7",
-        "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "7a4b1d97-e647-4e44-82c3-387497283ef9"
-      ],
-      "tags": [],
-      "notes": "Pinterest: linen polo brown pleated trousers overshirt loafers date men",
-      "id": "7d5b1bfd-136f-459f-9766-549c2de03c16",
-      "createdAt": "2026-11-28T07:38:02.533Z"
-    },
-    {
-      "name": "Night party #24",
-      "itemIds": [
-        "5c493f2b-8f83-49d0-887d-d87d95af3b51",
-        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [],
-      "notes": "Pinterest: navy linen shirt ecru linen trousers loafers night out men",
-      "id": "387e5420-93f9-4d1e-8708-3cdcffe2dcef",
-      "createdAt": "2026-11-28T07:38:02.535Z"
-    },
-    {
-      "name": "Night party #25",
-      "itemIds": [
-        "ddd9f6af-0732-426f-a07a-6e7a11341237",
-        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
-        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [],
-      "notes": "Pinterest: brown linen shirt black jeans white sneakers night out men",
-      "id": "649c21fe-d46c-4845-8db0-da0903e10c51",
-      "createdAt": "2026-11-28T07:38:02.537Z"
-    },
-    {
-      "name": "Goa · Coastal smart-casual",
-      "itemIds": [
-        "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
-        "63ed4e8f-2911-493e-9439-62be9253dad0",
-        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
-        "c6857394-fe3e-4c36-9c48-b886b65fc631",
-        "82aee236-758b-42c5-95b5-6a30de5fa455"
-      ],
-      "occasionIds": [
-        "208cabc5-ae2a-448d-b99e-37ea3f926695",
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "03398254-946c-45d9-80d2-672200350e72",
-      "createdAt": "2026-11-29T09:47:13.062Z"
-    },
-    {
-      "name": "Goa · Bali day",
-      "itemIds": [
-        "fe225ffc-6969-45a9-b918-0f3f01c26daa",
-        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
-        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
-        "2f4d9737-b65e-4766-bf0d-39ede28f009f"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833",
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "ee306ad0-1073-47fa-ab5f-8b4a570497b1",
-      "createdAt": "2026-11-29T09:47:13.070Z"
-    },
-    {
-      "name": "Goa · Sand and stone night",
-      "itemIds": [
-        "27880616-4fd0-4c37-9b66-e03417d1c2d3",
-        "9bb6edd3-20e8-4493-b95c-d3edea4ca2cb",
-        "c6857394-fe3e-4c36-9c48-b886b65fc631"
-      ],
-      "occasionIds": [
-        "3423bc08-0e92-4122-a814-3b658fccf64f"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "282d914a-6606-4688-aff3-856928b285a1",
-      "createdAt": "2026-11-29T09:47:13.073Z"
-    },
-    {
-      "name": "Goa · Kayaking",
-      "itemIds": [
-        "2e1fc0e4-024e-4334-9fe3-5bf26fffbfe3",
-        "6e12fda3-65fc-43ff-86e0-291de5cdff82",
-        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "09120aca-f579-41a8-a57b-0a8eec7c94bd",
-      "createdAt": "2026-11-29T09:47:13.076Z"
-    },
-    {
-      "name": "Goa · Mediterranean",
-      "itemIds": [
-        "9efed5ef-c33b-4c6d-8ff5-8fc363116c72",
-        "5a17b535-5e33-4304-97f1-28517292fcf4",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "208cabc5-ae2a-448d-b99e-37ea3f926695",
-        "87b3c709-68bd-435e-9634-74c04dd24a89"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "33734e91-6520-4090-9787-1566e6dd1caf",
-      "createdAt": "2026-11-29T09:47:13.079Z"
-    },
-    {
-      "name": "Goa · Casino all-black",
-      "itemIds": [
-        "b1a67a71-ab86-43d2-8e0c-563ba748d557",
-        "fcbe64d9-e133-4f43-99fd-ae00bfed6704",
-        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
-        "3423bc08-0e92-4122-a814-3b658fccf64f"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "4f0d5d2a-2431-4f34-836a-ddaae111d747",
-      "createdAt": "2026-11-29T09:47:13.081Z"
-    },
-    {
-      "name": "Goa · Earthy explorer",
-      "itemIds": [
-        "ab1cb346-0779-403a-a013-7e455c1eaad3",
-        "2a93287b-fbfb-4eb7-a2b3-57de4cb20515",
-        "c6857394-fe3e-4c36-9c48-b886b65fc631"
-      ],
-      "occasionIds": [
-        "87b3c709-68bd-435e-9634-74c04dd24a89",
-        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "b0aa1601-1752-4bf1-a13b-9bc643b2fa31",
-      "createdAt": "2026-11-29T09:47:13.084Z"
-    },
-    {
-      "name": "Goa · Dudhsagar",
-      "itemIds": [
-        "41504136-a988-4f1b-8478-afde11edf797",
-        "f49d4d40-5817-4e70-b2ff-828f364acc21",
-        "e48af371-ff6d-43ac-aead-f6d84837cb6d",
-        "82aee236-758b-42c5-95b5-6a30de5fa455"
-      ],
-      "occasionIds": [
-        "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "818a180c-319a-40ab-b49e-63d5e0b3b6ae",
-      "createdAt": "2026-11-29T09:47:13.086Z"
-    },
-    {
-      "name": "Goa · Beach & water sports",
-      "itemIds": [
-        "a2cdd9dd-8437-4ca7-9d8b-0f29ccbafc38",
-        "11dff86d-ff8d-4753-8047-fd402fac2bff",
-        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
-        "82aee236-758b-42c5-95b5-6a30de5fa455",
-        "2f4d9737-b65e-4766-bf0d-39ede28f009f"
-      ],
-      "occasionIds": [
-        "eb870eec-656a-4840-82a2-fb044795c833"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "4f5f5bda-b09f-4efd-bfc2-2826019132d4",
-      "createdAt": "2026-11-29T09:47:13.088Z"
-    },
-    {
-      "name": "Goa · New Year’s Eve",
-      "itemIds": [
-        "59da6609-1870-45a5-8428-760254913720",
-        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
-        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "ae1719ba-847e-4066-9e6c-2e6aa584fdeb",
-      "createdAt": "2026-11-29T09:47:13.091Z"
-    },
-    {
-      "name": "Goa · NYE club alternative",
-      "itemIds": [
-        "eff8500b-8762-47c5-b0f7-01b9cbed9c33",
-        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
-        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
-        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a"
-      ],
-      "occasionIds": [
-        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
-      ],
-      "tags": [
-        "goa"
-      ],
-      "id": "91a50660-0812-4c3d-b894-a786a458969f",
-      "createdAt": "2026-11-29T09:47:13.094Z"
-    }
-  ],
+  "outfits": [],
   "wearLogs": [],
   "trips": [
     {
@@ -11163,7 +10577,6 @@
           "looks": [
             {
               "label": "Day to night",
-              "outfitId": "03398254-946c-45d9-80d2-672200350e72",
               "notes": "Wear the shirt open with the sleeves rolled over the tee, and button it for Curlies. Swap to the brown sandals for kayaking. The blue stripe stands out against the red fort walls and the sea."
             }
           ]
@@ -11176,12 +10589,10 @@
           "looks": [
             {
               "label": "Day",
-              "outfitId": "ee306ad0-1073-47fa-ab5f-8b4a570497b1",
               "notes": "Open-collar knit polo and linen Bermudas for the Parra Road photos and the beach walks."
             },
             {
               "label": "Night",
-              "outfitId": "282d914a-6606-4688-aff3-856928b285a1",
               "notes": "Sand open-knit polo with stone drawstring trousers and the Porsche Court Classic for Thalassa."
             }
           ]
@@ -11194,17 +10605,14 @@
           "looks": [
             {
               "label": "Kayaking",
-              "outfitId": "09120aca-f579-41a8-a57b-0a8eec7c94bd",
               "notes": "Seersucker and linen dry fast."
             },
             {
               "label": "Day",
-              "outfitId": "33734e91-6520-4090-9787-1566e6dd1caf",
               "notes": "Boxy linen polo untucked over the white jeans; loafers without socks."
             },
             {
               "label": "Night",
-              "outfitId": "4f0d5d2a-2431-4f34-836a-ddaae111d747",
               "notes": "All black for the casino and the clubs. Carry the overshirt for the air-conditioned casino; casinos usually turn away shorts, sleeveless tops and slippers, and this look avoids all three."
             }
           ]
@@ -11217,7 +10625,6 @@
           "looks": [
             {
               "label": "All day",
-              "outfitId": "b0aa1601-1752-4bf1-a13b-9bc643b2fa31",
               "notes": "Earthy taupe and sage that cover the knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs."
             }
           ]
@@ -11230,7 +10637,6 @@
           "looks": [
             {
               "label": "All day",
-              "outfitId": "818a180c-319a-40ab-b49e-63d5e0b3b6ae",
               "notes": "Skip cotton and denim: they stay wet and heavy. Your Delta-20 mesh runners are the backup shoes."
             }
           ]
@@ -11244,7 +10650,6 @@
           "looks": [
             {
               "label": "Beach",
-              "outfitId": "4f5f5bda-b09f-4efd-bfc2-2826019132d4",
               "notes": "Wear the seersucker camp shirt open over the swim trunks and button it for lunch."
             }
           ]
@@ -11258,12 +10663,10 @@
           "looks": [
             {
               "label": "Beach party",
-              "outfitId": "ae1719ba-847e-4066-9e6c-2e6aa584fdeb",
               "notes": "Navy linen button-down with the sleeves rolled, white linen trousers and loafers without socks: understated night-resort."
             },
             {
               "label": "If it’s a club",
-              "outfitId": "91a50660-0812-4c3d-b894-a786a458969f",
               "notes": "Near-black camp-collar shirt with your black ripped jeans and loafers; carry the overshirt for the air-conditioning."
             }
           ]
@@ -11272,5 +10675,6 @@
       "id": "2a9a966d-7117-4f5d-8502-7b46f65a2da5",
       "createdAt": "2026-11-29T09:47:13.097Z"
     }
-  ]
+  ],
+  "feedback": []
 }
