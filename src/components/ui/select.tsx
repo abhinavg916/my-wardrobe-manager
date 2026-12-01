@@ -39,7 +39,7 @@ function groupItems<V extends string>(items: readonly SelectItem<V>[]) {
 }
 
 export const listItemClass =
-  'flex cursor-default items-center gap-2.5 px-3 py-2 text-[13px] outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2'
+  'flex items-center gap-2.5 px-3 py-2 text-[13px] outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2'
 
 export function Select<V extends string>({
   options,
@@ -91,10 +91,10 @@ export function Select<V extends string>({
         onBlur={onBlur}
         className={cx(
           quiet
-            ? 'label-caps flex h-10 w-full cursor-default items-center justify-between gap-2 border border-line-strong px-3.5 text-left text-fg transition-colors outline-none select-none hover:border-fg data-popup-open:border-fg'
+            ? 'label-caps flex h-10 w-full items-center justify-between gap-2 border border-line-strong px-3.5 text-left text-fg transition-colors outline-none select-none hover:border-fg data-popup-open:border-fg'
             : cx(
                 controlBaseClass,
-                'flex h-10 cursor-default items-center justify-between gap-2 px-3.5 text-left select-none data-popup-open:border-accent',
+                'flex h-10 items-center justify-between gap-2 px-3.5 text-left select-none data-popup-open:border-accent',
               ),
           className,
         )}

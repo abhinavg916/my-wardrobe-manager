@@ -41,7 +41,7 @@ export function MenuItem({
   return (
     <BaseMenu.Item
       className={cx(
-        'label-caps flex cursor-default items-center gap-3 px-4 py-2.5 outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2',
+        'label-caps flex cursor-pointer items-center gap-3 px-4 py-2.5 outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2',
         tone === 'danger' ? 'text-danger' : 'text-fg',
       )}
       {...props}

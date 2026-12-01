@@ -104,6 +104,23 @@
     height: 100dvh;
   }
 
+  a[href],
+  button:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  [role='option'],
+  [role='menuitem'],
+  [role='menuitemcheckbox'],
+  [role='menuitemradio'],
+  [role='combobox']:not(input),
+  [role='switch'],
+  [role='checkbox'],
+  [role='radio'] {
+    cursor: pointer;
+  }
+
   ::selection {
     background-color: var(--color-fg);
     color: var(--color-canvas);
