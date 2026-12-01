@@ -157,9 +157,9 @@
 - Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with `common/image-prompt.ts`):
   "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
   on a day, and a button per look.
-- Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's outfits
-  were deleted with the other seeded outfits on 1 Dec 2026, so its days show their names and
-  notes without pieces until outfits are linked again. There's no trip editor yet: trips are
+- Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's 11 outfits
+  (tagged `goa`) were deleted with the other seeded outfits on 1 Dec 2026 and recreated the same
+  day from `data/archive/db.backup-v4.json`, one per look, day by day. There's no trip editor yet: trips are
   created and changed through `/api/trips`. Pieces in prompts are listed as category, brand,
   product name, article number, colour, fit and fabric (from the fabric map).
 
