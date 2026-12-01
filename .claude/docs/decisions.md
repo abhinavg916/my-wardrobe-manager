@@ -61,3 +61,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     derived from existing fields (no schema change) and can be pinned with a `Fabric` attribute.
     The map decides which cloths go together on top and below for the owner's build, and feeds
     the weekly planner, "Goes well with", the item page and a closet filter.
+23. **Outfits become a tag-based generator that learns from feedback** (2026-12-01). The owner
+    wanted suggestions on request instead of a list of pre-made outfits, so the 36 seeded outfits
+    were deleted (the Goa trip days kept their slots without outfits) and `/outfits` became a tag
+    picker with predicted next tags and generated looks. Save, Wear today and Skip record feedback
+    (schema v5) so the owner's taste can be learned; for now it steers the generator with simple
+    rules, and the stylist stays in TypeScript (product/learning-suggestions.md).

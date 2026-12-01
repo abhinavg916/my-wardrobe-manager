@@ -49,11 +49,28 @@
 
 ## Outfits and wear log
 
-- `/outfits` lists outfits as collages (`OutfitCollage`, ordered outerwear → tops → bottoms →
-  footwear → accessories via `slotRank`), with the same toolbar as the closet: summary,
-  cards-per-row switch, search, Brand (outfits containing a piece of that brand) and Occasion
-  dropdowns with counts (`outfitFacetCounts`), sort. Search params (`outfitsSearchSchema`): `q`,
-  `brand[]`, `occasion[]`, `sort` (recent|rating|most-worn|least-worn), `density`.
+- `/outfits` is the outfit generator (`shared/outfit-ideas.ts`). The owner picks tags: an
+  occasion (Everyday, Street, Date night, Party, Office, Smart casual, Weekend, Travel, Beach,
+  Event), a season or weather, moods (Resort, Minimal, Layered, Tonal, Light and airy, Dark
+  palette, Smart, Relaxed, Textured, One print), pieces (categories), colours and fabrics. With no
+  picks it starts with the occasions; after each pick it suggests the five tags most worth adding
+  next, judged on the best looks the closet can make for the current picks (a tag about half of
+  them answer narrows the choice without emptying it). "All tags" lists every tag by kind; a
+  second occasion replaces the first, a season replaces a weather, and conflicting moods drop out.
+- Generate outfits (`exploreIdeas`) builds looks with the weekly planner's scoring
+  (`searchLooks` in `week-plan.ts`): picked pieces, colours and fabrics must appear, moods must
+  hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
+  the limits loosen). Six looks show, each with its collage, pieces, three strongest reasons and
+  Save, Wear today and Skip; a skipped look is replaced by the next one. More ideas reshuffles
+  (`?seed=`); a wand copies a ChatGPT image prompt per look and a collage prompt for all six
+  (`image-prompt.ts`, shared with trips). Results stay put while the owner acts on them and
+  update on the next Generate. Saved outfits are listed below; Build your own opens the builder.
+- Every Save, Wear today and Skip records feedback (`/api/feedback`: verdict, pieces, the tags
+  and the stylist's per-parameter scores). The generator learns from it straight away: a skipped
+  look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
+  skipped looks lower ("You've liked … with … before"). Fitting the parameter weights to it is the
+  next step (product/learning-suggestions.md). Search params (`outfitIdeasSearchSchema`):
+  `tags[]`, `go`, `seed`, `wishlist`.
 - `/outfits/new` (`?item=` preselects a piece) and `/outfits/$outfitId/edit` are full pages built
   on `OutfitBuilder`: `ItemPicker` on the left, a sticky form on the right. Outfits can mix owned
   and wishlist pieces.
@@ -134,10 +151,12 @@
   previous / next day buttons.
 - Prompt generation (wand icon, `features/trips/look-prompt.ts`, copied by `copy-prompt.ts`):
   "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
-  on a day, and a button per look. Pieces are listed as category, brand, product name, article
-  number, colour, fit and fabric.
-- Looks are saved outfits (the Goa ones are tagged `goa`); edit their pieces in the outfit
-  builder. There's no trip editor yet: trips are created and changed through `/api/trips`.
+  on a day, and a button per look.
+- Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's outfits
+  were deleted with the other seeded outfits on 1 Dec 2026, so its days show their names and
+  notes without pieces until outfits are linked again. There's no trip editor yet: trips are
+  created and changed through `/api/trips`. Pieces in prompts are listed as category, brand,
+  product name, article number, colour, fit and fabric (from the fabric map).
 
 ## Seed data
 

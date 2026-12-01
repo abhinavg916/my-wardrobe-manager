@@ -1,10 +1,10 @@
 # Data model
 
-`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **4**.
+`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **5**.
 
 ## db.json
 
-- Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips }`.
+- Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips, feedback }`.
 - The owner hand-edits it. The schemas are strict (unknown keys are errors, to catch typos), and
   lists and defaults fill in when left out. **Stop the server before hand-editing.**
 - Ids come from `crypto.randomUUID()` (image ids too, because they become file names).
@@ -34,6 +34,10 @@
 - **WearLog**: date, itemIds, outfitId?.
 - **Trip**: name, destination?, notes?, days (date, label?, places?, dressCode?, vibe?, looks of
   `{ label, outfitId?, notes? }`), createdAt. A date can have several rows (`label` Day / Night).
+- **Feedback**: what the owner did with a generated look: verdict (saved|skipped|worn), itemIds,
+  tags (the generator's tag ids, e.g. `occasion:date`), scores (the stylist's total per
+  parameter), outfitId? (the outfit a saved look became), createdAt. The raw material for
+  learning the owner's taste.
 
 ## Referential rules (server/db/integrity.ts + routes)
 
@@ -41,7 +45,9 @@
   unreferenced item is hard-deleted along with its image files.
 - Categories, brands and occasions in use (or occasions with children) can't be deleted
   (409 `in_use`).
-- Deleting an outfit keeps its wear logs and trip looks; they just lose `outfitId`.
+- Deleting an outfit keeps its wear logs, trip looks and feedback; they just lose `outfitId`.
+- Feedback never blocks deleting an item: hard-deleting an item drops the feedback entries that
+  include it. Feedback item and outfit ids must exist.
 - Wishlist items can be in outfits but never in wear logs.
 - Occasion, category and brand names are unique, ignoring case.
 - Trip looks may only point at existing outfits.
@@ -58,3 +64,4 @@ can't load). A backup `db.backup-v{n}.json` is written before upgrading (git-ign
 | 2       | `items[].purchasedAt` keeps only the month (`YYYY-MM`) |
 | 3       | `trips` collection                                     |
 | 4       | `items[].seasons` (empty until filled in)              |
+| 5       | `feedback` collection                                  |

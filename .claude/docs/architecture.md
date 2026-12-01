@@ -23,7 +23,7 @@
 ## Layout
 
 ```text
-shared/                 Zod schemas + types, pure functions (stats, dates, seasons, fabrics, garment profiles, stylist, week plan). Client AND server.
+shared/                 Zod schemas + types, pure functions (stats, dates, seasons, fabrics, garment profiles, stylist, week plan, outfit ideas). Client AND server.
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         export-static.ts (read-only snapshot)
 src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
@@ -53,7 +53,8 @@ product/                Future feature stories in Markdown (README.md lists them
 
 ## API
 
-REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`
+REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`,
+`feedback`
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
 GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Every body is validated
 with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`):

@@ -1,6 +1,6 @@
 # Learning suggestions (machine learning)
 
-**Status:** Future, not started · **Written:** 1 Dec 2026
+**Status:** Step 1 done (feedback is recorded), steps 2–4 future · **Written:** 1 Dec 2026
 
 ## Story
 
@@ -117,9 +117,10 @@ many closets and their feedback would then be worth its complexity.
 
 ## Plan
 
-1. **Record feedback.** Every generated look can be saved, skipped or worn, and each choice is
-   stored through the API. This needs a schema change (a feedback collection), so it starts with the
-   owner's go-ahead.
+1. **Record feedback.** Done on 1 Dec 2026: every generated look on the Outfits page can be
+   saved, worn or skipped, and each choice is stored in the `feedback` collection (schema v5) with
+   the look's pieces, tags and per-parameter scores. The generator already uses it with simple
+   rules: skipped looks never return, and liked pieces and pairs rank higher.
 2. **Fit the taste model.** Once there are roughly 50–100 signals, fit the parameter weights in
    TypeScript. It ships only if it predicts the owner's saved-over-skipped choices better than the
    hand-tuned weights on choices held back from fitting.
@@ -131,7 +132,7 @@ many closets and their feedback would then be worth its complexity.
 
 ## Open questions
 
-- [ ] Add a feedback collection to the data model (step 1)?
+- [x] Add a feedback collection to the data model (step 1)? Yes, added on 1 Dec 2026.
 - [ ] Where does the Python environment live, and which Python version?
 - [ ] Is commercial use ever planned? That decides which licences are acceptable.
 - [ ] Replace the 31 stand-in tee photos with real ones (step 3 depends on it)?
