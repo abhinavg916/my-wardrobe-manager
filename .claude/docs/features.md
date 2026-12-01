@@ -261,13 +261,14 @@ part.
   (feet and inches beside it), weight, body fat, shoulder width and girth, chest, waist at the
   navel and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf and
   inseam in inches (height and inseam have no target), then the smart-scale composition with Now and
-  Target too (fat mass worked out from weight and body fat; age stays, and the scale's references
-  and advice have no target). The body shape now and at the target sits under each column header, worked
+  Target too (fat mass worked out from weight and body fat; age stays as is). The body shape now and at the target sits under each column header, worked
   out from the girths (`shared/profile/shape.ts`). **Clothes that fit** is one table of each
   measurement and its size, now and at the target (chest with the top size, waist with the
   trouser size, then shoulder, length, sleeve, waist range, hip, inseam, shoes UK and foot length
-  cm); Fill targets from target body moves each garment measurement with the body under it
-  (today's ease kept) and works out the target sizes. Saved with Save and committed with the rest
+  cm). Empty sizes and target clothes values are prefilled from the body when the page
+  opens, and the targets recompute whenever a body measurement, a target, a current clothes
+  measurement or a current size changes: each garment measurement moves with the body under it
+  (today's ease kept) and the sizes follow. Saved with Save and committed with the rest
   of the data, by the owner's choice. The proportions use the navel waist; trouser sizes and
   garment waists follow the pelvis waist.
 - **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
