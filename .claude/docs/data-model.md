@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **13**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **14**.
 
 ## db.json
 
@@ -54,7 +54,7 @@ requests, profile }`.
   obesity degree, mineral, standard and best visual weight, weight / fat / muscle control), measuredAt? (YYYY-MM),
   garmentFit and targetGarmentFit (inches measured on clothes that fit well now, and what they
   will measure at the target body: chestIn, shoulderIn, lengthIn, sleeveIn, waistIn, waistMaxIn,
-  hipIn), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
+  hipIn), sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
   footCm), goals, goalNotes?, goalBody (the target measurements, also set by the sliders),
   updatedAt?.
 
@@ -93,3 +93,4 @@ which is committed for history; the app never reads the archive.
 | 11      | Profile shoulder girth, upper arm, calf (optional)     |
 | 12      | Profile `targetGarmentFit` (optional)                  |
 | 13      | Pelvis waist, arm detail, `composition` (optional)     |
+| 14      | Profile `shape` dropped (worked out from measurements) |

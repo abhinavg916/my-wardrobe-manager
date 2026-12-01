@@ -149,3 +149,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     full tape and smart-scale report, so the profile keeps the navel waist (the proportions
     waist) and the pelvis waist (where trousers sit), flexed and relaxed arms and forearms, the
     scale's composition, and what clothes will measure at the target body (schemas v12, v13).
+41. **Body shape worked out, sizes beside the clothes** (2026-12-02). The owner preferred seeing
+    the shape now and at the target over picking one, so it's derived from the girths (schema
+    v14 drops the stored field), and the sizes moved into Clothes that fit so each measurement
+    sits next to the size it buys.

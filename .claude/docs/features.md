@@ -259,13 +259,16 @@ part.
 - `/profile` (the last tab): **Body** as a table of Now, Target and Change (height in cm with
   feet and inches beside it; weight, body fat; shoulder width and girth, chest, waist at the navel
   and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf, inseam in
-  inches; height and inseam have no target) with the month measured and the body shape; **Body
-  composition** from a smart scale, with fat mass worked out from weight and body fat; **Clothes
-  that fit**, Now and Target (Fill target from target body moves each garment measurement with
-  the body under it, so today's ease is kept); **Sizes** now and to target (tops, trouser waist
-  with the EU size, inseam, shoes UK, foot length cm); **Goals** (chips plus notes). Saved with
-  Save and committed with the rest of the data, by the owner's choice. The proportions use the
-  navel waist; trouser sizes and garment waists follow the pelvis waist.
+  inches; height and inseam have no target) with the month measured; the body shape now and at
+  the target sits under each column header, worked out from the girths
+  (`shared/profile/shape.ts`). **Body composition** from a smart scale, with fat mass worked out
+  from weight and body fat. **Clothes that fit** is one table: each row's measurement and size,
+  now and at the target (chest with the top size, waist with the trouser size, then shoulder,
+  length, sleeve, waist range, hip, inseam, shoes UK and foot length cm); Fill targets from target
+  body moves each garment measurement with the body under it (today's ease kept) and works out
+  the target sizes. **Goals** (chips plus notes). Saved with Save and committed with the rest of
+  the data, by the owner's choice. The proportions use the navel waist; trouser sizes and garment
+  waists follow the pelvis waist.
 - **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
   scale from the measurements, typical values filling gaps), the Target shaped with sliders that
   edit the same Target column
