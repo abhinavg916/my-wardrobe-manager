@@ -86,10 +86,13 @@ const MEASURES: readonly [keyof BodyStats, string, string][] = [
   ['shoulderIn', 'shoulder width (across the back)', 'in'],
   ['shouldersAroundIn', 'shoulders around', 'in'],
   ['chestIn', 'chest', 'in'],
-  ['waistIn', 'waist', 'in'],
+  ['waistIn', 'waist at the navel', 'in'],
+  ['lowWaistIn', 'waist at the pelvis', 'in'],
   ['hipsIn', 'hips', 'in'],
   ['neckIn', 'neck', 'in'],
-  ['armIn', 'upper arm', 'in'],
+  ['armIn', 'upper arm flexed', 'in'],
+  ['armRelaxedIn', 'upper arm relaxed', 'in'],
+  ['forearmIn', 'forearm flexed', 'in'],
   ['thighIn', 'thigh', 'in'],
   ['calfIn', 'calf', 'in'],
   ['inseamIn', 'inseam', 'in'],
@@ -126,6 +129,18 @@ const describeSizes = (sizes: Profile['sizes']) =>
     .filter(Boolean)
     .join(', ')
 
+const describeComposition = (composition: Profile['composition']) =>
+  [
+    composition.ageYears && `age ${composition.ageYears}`,
+    composition.leanMassKg && `lean mass ${composition.leanMassKg} kg`,
+    composition.muscleMassKg && `muscle mass ${composition.muscleMassKg} kg`,
+    composition.skeletalMusclePct && `skeletal muscle ${composition.skeletalMusclePct}%`,
+    composition.subcutaneousFatPct && `subcutaneous fat ${composition.subcutaneousFatPct}%`,
+    composition.visceralFat && `visceral fat ${composition.visceralFat}`,
+  ]
+    .filter(Boolean)
+    .join(', ')
+
 /** The physique section: who he is now, the shape and sizes, and where he wants to get to. */
 function physiqueLines(profile: Profile | undefined): string[] {
   if (!profile) return ['Not given. Fall back on the styling aims above.']
@@ -134,8 +149,12 @@ function physiqueLines(profile: Profile | undefined): string[] {
   const ratios = proportions(profile.body)
   const lines = [
     now && `- Now${profile.measuredAt ? ` (measured ${profile.measuredAt})` : ''}: ${now}.`,
+    describeComposition(profile.composition) &&
+      `- Body composition (smart scale): ${describeComposition(profile.composition)}.`,
     describeFit(profile.garmentFit) &&
       `- Clothes that fit him well measure: ${describeFit(profile.garmentFit)}. Compare against size charts where the page has one.`,
+    describeFit(profile.targetGarmentFit) &&
+      `- At his target body those clothes will measure: ${describeFit(profile.targetGarmentFit)}.`,
     profile.shape && `- Body shape: ${profile.shape.replace('-', ' ')}.`,
     ratios.length > 0 &&
       `- Proportions now: ${list(ratios.map((ratio) => `${ratio.label.toLowerCase()} ${ratio.value} (balanced: ${ratio.ideal})`))}.`,

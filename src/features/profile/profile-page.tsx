@@ -7,13 +7,14 @@ import { Controller, useForm, useWatch } from 'react-hook-form'
 import type * as z from 'zod'
 import type {
   BodyShape,
+  Composition,
   BodyStats,
   GarmentFit,
   ProfileGoal,
   TopSize,
 } from '#shared/model/schema.ts'
 import { BODY_SHAPES, PROFILE_GOALS, ProfileSchema, TOP_SIZES } from '#shared/model/schema.ts'
-import { feetAndInches, waistLabel } from '#shared/profile/sizes.ts'
+import { feetAndInches, garmentFitForBody, waistLabel } from '#shared/profile/sizes.ts'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
@@ -43,13 +44,39 @@ const BODY_ROWS: readonly {
   { key: 'shoulderIn', label: 'Shoulder width', unit: 'in', step: 0.25 },
   { key: 'shouldersAroundIn', label: 'Shoulders around', unit: 'in', step: 0.25 },
   { key: 'chestIn', label: 'Chest', unit: 'in', step: 0.25 },
-  { key: 'waistIn', label: 'Waist', unit: 'in', step: 0.25 },
+  { key: 'waistIn', label: 'Waist, navel', unit: 'in', step: 0.25 },
+  { key: 'lowWaistIn', label: 'Waist, pelvis', unit: 'in', step: 0.25 },
   { key: 'hipsIn', label: 'Hips', unit: 'in', step: 0.25 },
   { key: 'neckIn', label: 'Neck', unit: 'in', step: 0.25 },
-  { key: 'armIn', label: 'Upper arm', unit: 'in', step: 0.25 },
+  { key: 'armIn', label: 'Upper arm, flexed', unit: 'in', step: 0.25 },
+  { key: 'armRelaxedIn', label: 'Upper arm, relaxed', unit: 'in', step: 0.25 },
+  { key: 'forearmIn', label: 'Forearm, flexed', unit: 'in', step: 0.25 },
+  { key: 'forearmRelaxedIn', label: 'Forearm, relaxed', unit: 'in', step: 0.25 },
   { key: 'thighIn', label: 'Thigh', unit: 'in', step: 0.25 },
   { key: 'calfIn', label: 'Calf', unit: 'in', step: 0.25 },
   { key: 'inseamIn', label: 'Inseam', unit: 'in', step: 0.25, fixed: true },
+]
+
+const COMPOSITION_FIELDS: readonly { key: keyof Composition; label: string; step: number }[] = [
+  { key: 'ageYears', label: 'Age (years)', step: 1 },
+  { key: 'bmrKcal', label: 'BMR (kcal/day)', step: 1 },
+  { key: 'leanMassKg', label: 'Lean body mass (kg)', step: 0.1 },
+  { key: 'muscleMassKg', label: 'Muscle mass (kg)', step: 0.1 },
+  { key: 'muscleMassPct', label: 'Muscle mass (%)', step: 0.1 },
+  { key: 'skeletalMusclePct', label: 'Skeletal muscle (%)', step: 0.1 },
+  { key: 'proteinPct', label: 'Protein (%)', step: 0.1 },
+  { key: 'boneMassPct', label: 'Bone mass (%)', step: 0.1 },
+  { key: 'hydrationPct', label: 'Body hydration (%)', step: 0.1 },
+  { key: 'subcutaneousFatPct', label: 'Subcutaneous fat (%)', step: 0.1 },
+  { key: 'visceralFat', label: 'Visceral fat (rating)', step: 0.5 },
+  { key: 'metabolicAgeYears', label: 'Metabolic age (years)', step: 1 },
+  { key: 'obesityDegreePct', label: 'Obesity degree (%)', step: 0.1 },
+  { key: 'mineralKg', label: 'Mineral salt (kg)', step: 0.1 },
+  { key: 'standardWeightKg', label: 'Standard weight (kg)', step: 0.1 },
+  { key: 'bestVisualWeightKg', label: 'Best visual weight (kg)', step: 0.1 },
+  { key: 'weightControlKg', label: 'Weight control (kg)', step: 0.1 },
+  { key: 'fatControlKg', label: 'Fat control (kg)', step: 0.1 },
+  { key: 'muscleControlKg', label: 'Muscle control (kg)', step: 0.1 },
 ]
 
 const FIT_FIELDS: readonly { key: keyof GarmentFit; label: string }[] = [
@@ -121,10 +148,19 @@ function Measure({
   control,
   name,
   step,
+  signed = false,
+  wide = false,
 }: {
   control: Control<ProfileValues>
-  name: `body.${keyof BodyStats}` | `goalBody.${keyof BodyStats}` | `garmentFit.${keyof GarmentFit}`
+  name:
+    | `body.${keyof BodyStats}`
+    | `goalBody.${keyof BodyStats}`
+    | `garmentFit.${keyof GarmentFit}`
+    | `targetGarmentFit.${keyof GarmentFit}`
+    | `composition.${keyof Composition}`
   step: number
+  signed?: boolean
+  wide?: boolean
 }) {
   return (
     <Controller
@@ -135,10 +171,10 @@ function Measure({
           value={field.value ?? null}
           onValueChange={(next) => field.onChange(next ?? undefined)}
           onBlur={field.onBlur}
-          min={0}
+          min={signed ? undefined : 0}
           step={step}
           disabled={readOnly}
-          className="w-32"
+          className={wide ? 'w-full' : 'w-32'}
         />
       )}
     />
@@ -160,10 +196,10 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const body = useWatch({ control, name: 'body' })
   const goal = useWatch({ control, name: 'goalBody' })
   return (
-    <table className="w-full max-w-4xl text-sm">
+    <table className="w-full max-w-4xl table-fixed text-sm">
       <thead>
         <tr>
-          <th className={headCell} />
+          <th className={`${headCell} w-48`} />
           <th className={headCell}>Now</th>
           <th className={headCell}>Target</th>
           <th className={headCell}>Change</th>
@@ -174,7 +210,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           const now = body?.[row.key]
           return (
             <tr key={row.key}>
-              <td className="w-48 py-2.5 pr-4">
+              <td className="py-2.5 pr-4">
                 {row.label} <span className="text-fg-muted">({row.unit})</span>
               </td>
               <td className="py-2.5 pr-6">
@@ -203,11 +239,41 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   )
 }
 
+function CompositionSection({ control }: { control: Control<ProfileValues> }) {
+  const body = useWatch({ control, name: 'body' })
+  const fatMass =
+    body?.weightKg && body.bodyFatPct
+      ? Math.round(body.weightKg * body.bodyFatPct) / 100
+      : undefined
+  return (
+    <Section
+      title="Body composition"
+      aside={
+        fatMass !== undefined ? `Fat mass ${fatMass} kg (weight × body fat)` : 'From a smart scale'
+      }
+    >
+      <div className="grid grid-cols-5 gap-x-5 gap-y-4">
+        {COMPOSITION_FIELDS.map((entry) => (
+          <Field key={entry.key} label={entry.label}>
+            <Measure
+              control={control}
+              name={`composition.${entry.key}`}
+              step={entry.step}
+              signed={entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'}
+              wide
+            />
+          </Field>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
 export function ProfilePage() {
   const data = useClosetData()
   const { data: profile } = useSuspenseQuery(profileQuery)
   const saveProfile = useSaveProfile()
-  const { control, handleSubmit, setValue, reset, formState } = useForm<
+  const { control, handleSubmit, setValue, getValues, reset, formState } = useForm<
     ProfileValues,
     unknown,
     ProfileOutput
@@ -289,29 +355,71 @@ export function ProfilePage() {
           />
         </Section>
 
-        <Section title="Clothes that fit" aside="Measured on garments that fit well now, in inches">
-          <div className="grid grid-cols-7 gap-x-5 gap-y-4">
-            {FIT_FIELDS.map((entry) => (
-              <Field key={entry.key} label={entry.label}>
-                <Measure control={control} name={`garmentFit.${entry.key}`} step={0.25} />
-              </Field>
-            ))}
-          </div>
+        <CompositionSection control={control} />
+
+        <Section
+          title="Clothes that fit"
+          aside={
+            !readOnly && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  const { body, goalBody, garmentFit } = getValues()
+                  const now = body ?? {}
+                  setValue(
+                    'targetGarmentFit',
+                    garmentFitForBody({ ...now, ...goalBody }, now, garmentFit ?? {}),
+                    { shouldDirty: true },
+                  )
+                }}
+              >
+                Fill target from target body
+              </Button>
+            )
+          }
+        >
+          <table className="w-full max-w-4xl table-fixed text-sm">
+            <thead>
+              <tr>
+                <th className={`${headCell} w-48`} />
+                <th className={headCell}>Now</th>
+                <th className={headCell}>Target</th>
+                <th className={headCell} />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {FIT_FIELDS.map((entry) => (
+                <tr key={entry.key}>
+                  <td className="py-2.5 pr-4">
+                    {entry.label} <span className="text-fg-muted">(in)</span>
+                  </td>
+                  <td className="py-2.5 pr-6">
+                    <Measure control={control} name={`garmentFit.${entry.key}`} step={0.25} />
+                  </td>
+                  <td className="py-2.5 pr-6">
+                    <Measure control={control} name={`targetGarmentFit.${entry.key}`} step={0.25} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </Section>
 
         <Section title="Sizes" aside="What fits now, and what to aim for">
-          <table className="w-full max-w-3xl text-sm">
+          <table className="w-full max-w-4xl table-fixed text-sm">
             <thead>
               <tr>
-                <th className={headCell} />
+                <th className={`${headCell} w-48`} />
                 <th className={headCell}>Now</th>
                 <th className={headCell}>Target</th>
+                <th className={headCell} />
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {SIZE_ROWS.map((row) => (
                 <tr key={row.key}>
-                  <td className="w-48 py-2.5 pr-4">{row.label}</td>
+                  <td className="py-2.5 pr-4">{row.label}</td>
                   {(['sizes', 'targetSizes'] as const).map((which) => (
                     <td key={which} className="py-2.5 pr-6">
                       <Controller
@@ -341,7 +449,7 @@ export function ProfilePage() {
                                 className="w-32"
                               />
                               {row.key === 'waistIn' && typeof field.value === 'number' && (
-                                <span className="text-xs text-fg-muted">
+                                <span className="text-xs whitespace-nowrap text-fg-muted">
                                   {waistLabel(field.value)}
                                 </span>
                               )}

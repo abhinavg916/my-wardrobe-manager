@@ -38,6 +38,9 @@ export const topSizeForGarmentChest = (chestIn: number): TopSize =>
 export const chestEase = (now: BodyStats, fit: GarmentFit) =>
   now.chestIn && fit.chestIn ? fit.chestIn - now.chestIn : DEFAULT_EASE
 
+/** Where trousers sit: the pelvis waist when measured, else the navel waist. */
+const trouserWaist = (body: BodyStats) => body.lowWaistIn ?? body.waistIn
+
 /** The sizes a body would wear, keeping the owner's ease and trouser offset. */
 export function sizesForBody(
   body: BodyStats,
@@ -45,13 +48,39 @@ export function sizesForBody(
   now: BodyStats,
   fit: GarmentFit,
 ): ClothingSizes {
-  const waistOffset = worn.waistIn && now.waistIn ? worn.waistIn - now.waistIn : 0
+  const nowWaist = trouserWaist(now)
+  const targetWaist = trouserWaist(body)
+  const waistOffset = worn.waistIn && nowWaist ? worn.waistIn - nowWaist : 0
   return {
     top: body.chestIn ? topSizeForGarmentChest(body.chestIn + chestEase(now, fit)) : worn.top,
-    waistIn: body.waistIn ? Math.round(body.waistIn + waistOffset) : worn.waistIn,
+    waistIn: targetWaist ? Math.round(targetWaist + waistOffset) : worn.waistIn,
     inseamIn: body.inseamIn ? Math.round(body.inseamIn) : worn.inseamIn,
     shoeUk: worn.shoeUk,
     footCm: worn.footCm,
+  }
+}
+
+const quarter = (value: number) => Math.round(value * 4) / 4
+
+/**
+ * What clothes that fit will measure at a target body, keeping today's ease: each garment
+ * measurement moves by as much as the body measurement under it (chest with chest, shoulder with
+ * shoulder width, trouser waist with the pelvis waist, hip with hips). Length and sleeve stay, since height and arm
+ * length don't change.
+ */
+export function garmentFitForBody(target: BodyStats, now: BodyStats, fit: GarmentFit): GarmentFit {
+  const moved = (garment: number | undefined, from: number | undefined, to: number | undefined) =>
+    garment === undefined
+      ? undefined
+      : quarter(garment + (to !== undefined && from !== undefined ? to - from : 0))
+  return {
+    chestIn: moved(fit.chestIn, now.chestIn, target.chestIn),
+    shoulderIn: moved(fit.shoulderIn, now.shoulderIn, target.shoulderIn),
+    lengthIn: fit.lengthIn,
+    sleeveIn: fit.sleeveIn,
+    waistIn: moved(fit.waistIn, trouserWaist(now), trouserWaist(target)),
+    waistMaxIn: moved(fit.waistMaxIn, trouserWaist(now), trouserWaist(target)),
+    hipIn: moved(fit.hipIn, now.hipsIn, target.hipsIn),
   }
 }
 

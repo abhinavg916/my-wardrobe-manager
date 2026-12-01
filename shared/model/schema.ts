@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 11
+export const SCHEMA_VERSION = 13
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -458,11 +458,18 @@ export const BodyStatsSchema = z.strictObject({
   /** Around the shoulders at the widest point of the deltoids (the classic V-taper girth). */
   shouldersAroundIn: measure(90),
   chestIn: measure(80),
+  /** Waist at the navel (the proportions waist). */
   waistIn: measure(80),
+  /** Waist at the pelvis, where trousers sit. */
+  lowWaistIn: measure(80),
   hipsIn: measure(80),
   neckIn: measure(28),
-  /** Upper arm at its widest. */
+  /** Upper arm at its widest, flexed (the arm = calf = neck rule). */
   armIn: measure(30),
+  armRelaxedIn: measure(30),
+  /** Forearm at its widest, flexed. */
+  forearmIn: measure(25),
+  forearmRelaxedIn: measure(25),
   thighIn: measure(40),
   calfIn: measure(30),
   inseamIn: measure(48),
@@ -493,11 +500,42 @@ export const ClothingSizesSchema = z.strictObject({
 })
 export type ClothingSizes = z.output<typeof ClothingSizesSchema>
 
+const share = z.number().min(0).max(100).optional()
+
+/** A body composition report, as a smart scale prints it. */
+export const CompositionSchema = z.strictObject({
+  ageYears: z.int().min(10).max(120).optional(),
+  bmrKcal: z.number().positive().max(10_000).optional(),
+  muscleMassKg: z.number().positive().max(300).optional(),
+  muscleMassPct: share,
+  skeletalMusclePct: share,
+  proteinPct: share,
+  boneMassPct: share,
+  hydrationPct: share,
+  subcutaneousFatPct: share,
+  /** The scale's visceral fat rating (1–59). */
+  visceralFat: z.number().min(0).max(60).optional(),
+  metabolicAgeYears: z.int().min(10).max(120).optional(),
+  leanMassKg: z.number().positive().max(300).optional(),
+  obesityDegreePct: z.number().min(-100).max(300).optional(),
+  mineralKg: z.number().positive().max(20).optional(),
+  bestVisualWeightKg: z.number().positive().max(350).optional(),
+  standardWeightKg: z.number().positive().max(350).optional(),
+  /** The scale's advice, in kg to gain (positive) or lose (negative). */
+  weightControlKg: z.number().min(-200).max(200).optional(),
+  fatControlKg: z.number().min(-200).max(200).optional(),
+  muscleControlKg: z.number().min(-200).max(200).optional(),
+})
+export type Composition = z.output<typeof CompositionSchema>
+
 export const ProfileSchema = z.strictObject({
   body: BodyStatsSchema.prefault({}),
   /** When the body was last measured, YYYY-MM. */
   measuredAt: IsoMonthSchema.optional(),
+  composition: CompositionSchema.prefault({}),
   garmentFit: GarmentFitSchema.prefault({}),
+  /** What clothes that fit will measure once the target body is reached. */
+  targetGarmentFit: GarmentFitSchema.prefault({}),
   shape: BodyShapeSchema.optional(),
   sizes: ClothingSizesSchema.prefault({}),
   targetSizes: ClothingSizesSchema.prefault({}),

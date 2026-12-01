@@ -31,10 +31,10 @@ const SLIDERS: readonly {
   { key: 'shoulderIn', label: 'Shoulder width', min: 14, max: 24, step: 0.25, unit: 'in' },
   { key: 'shouldersAroundIn', label: 'Shoulders around', min: 38, max: 60, step: 0.5, unit: 'in' },
   { key: 'chestIn', label: 'Chest', min: 32, max: 54, step: 0.5, unit: 'in' },
-  { key: 'waistIn', label: 'Waist', min: 26, max: 48, step: 0.5, unit: 'in' },
+  { key: 'waistIn', label: 'Waist, navel', min: 26, max: 48, step: 0.5, unit: 'in' },
   { key: 'hipsIn', label: 'Hips', min: 32, max: 50, step: 0.5, unit: 'in' },
   { key: 'neckIn', label: 'Neck', min: 12, max: 20, step: 0.25, unit: 'in' },
-  { key: 'armIn', label: 'Upper arm', min: 10, max: 20, step: 0.25, unit: 'in' },
+  { key: 'armIn', label: 'Upper arm, flexed', min: 10, max: 20, step: 0.25, unit: 'in' },
   { key: 'thighIn', label: 'Thigh', min: 17, max: 30, step: 0.25, unit: 'in' },
   { key: 'calfIn', label: 'Calf', min: 11, max: 20, step: 0.25, unit: 'in' },
   { key: 'bodyFatPct', label: 'Body fat', min: 6, max: 40, step: 0.5, unit: '%' },
@@ -76,7 +76,7 @@ export function GoalVisualizer({
   const garmentFit = useWatch({ control, name: 'garmentFit' })
   const goal: BodyStats = { ...body, ...goalOnly }
   const typical = withTypical(body)
-  const fallback: Required<BodyStats> = {
+  const fallback: BodyStats = {
     ...typical,
     weightKg: body.weightKg ?? 75,
     shouldersAroundIn: body.shouldersAroundIn ?? Math.round(typical.chestIn * 1.18 * 2) / 2,
@@ -218,7 +218,7 @@ export function GoalVisualizer({
             render={({ field }) => (
               <Slider
                 label={slider.label}
-                value={field.value ?? body[slider.key] ?? fallback[slider.key]}
+                value={field.value ?? body[slider.key] ?? fallback[slider.key] ?? slider.min}
                 onValueChange={field.onChange}
                 min={slider.min}
                 max={slider.max}

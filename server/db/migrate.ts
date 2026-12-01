@@ -91,6 +91,11 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v11: optional shoulder girth, upper arm and calf for the golden proportions; nothing to
   // change, the bump only stops an older app from reading a file that uses them.
   10: (db) => db,
+  // v12: optional target garment measurements (what clothes will measure at the target body).
+  11: (db) => db,
+  // v13: optional pelvis waist, relaxed arm and forearm measurements and a body composition
+  // record (a smart-scale report); nothing to change.
+  12: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
