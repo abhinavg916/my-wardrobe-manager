@@ -381,20 +381,24 @@ const CHECKS: Check[] = [
   },
 ]
 
-/** Essentials missing from the closet plus the wishlist, most important first. */
-export function wardrobeGaps(
-  items: readonly Item[],
-  categories: readonly Category[],
-): WardrobeGap[] {
+function piecesOf(items: readonly Item[], categories: readonly Category[]): Piece[] {
   const profileOf = profileLookup(categories)
   const names = new Map(categories.map((entry) => [entry.id, entry.name.toLowerCase()]))
-  const pieces: Piece[] = items
+  return items
     .filter((item) => item.status !== 'retired')
     .map((item) => ({
       ...profileOf(item),
       categoryName: names.get(item.categoryId) ?? '',
       text: [item.name, item.productName ?? '', ...item.tags].join(' ').toLowerCase(),
     }))
+}
+
+/** Essentials missing from the closet plus the wishlist, most important first. */
+export function wardrobeGaps(
+  items: readonly Item[],
+  categories: readonly Category[],
+): WardrobeGap[] {
+  const pieces = piecesOf(items, categories)
   return CHECKS.filter((check) => !check.skip?.(pieces) && !check.covered(pieces))
     .sort((a, b) => GAP_PRIORITIES.indexOf(a.priority) - GAP_PRIORITIES.indexOf(b.priority))
     .map(({ id, priority, area, title, tip, suggestion }) => ({
@@ -405,4 +409,32 @@ export function wardrobeGaps(
       tip,
       suggestion,
     }))
+}
+
+/** How much each rank counts towards the essentials coverage. */
+const PRIORITY_WEIGHTS: Record<GapPriority, number> = { must: 3, should: 2, could: 1 }
+
+export type EssentialsCoverage = {
+  /** 0..1, weighted by rank: a missing must costs three times a missing could. */
+  value: number
+  covered: number
+  total: number
+}
+
+/** How many of the essentials that apply to these pieces they already cover. */
+export function essentialsCoverage(
+  items: readonly Item[],
+  categories: readonly Category[],
+): EssentialsCoverage {
+  const pieces = piecesOf(items, categories)
+  const checks = CHECKS.filter((check) => !check.skip?.(pieces))
+  const done = checks.filter((check) => check.covered(pieces))
+  const weigh = (list: readonly Check[]) =>
+    list.reduce((sum, check) => sum + PRIORITY_WEIGHTS[check.priority], 0)
+  const total = weigh(checks)
+  return {
+    value: total === 0 ? 1 : weigh(done) / total,
+    covered: done.length,
+    total: checks.length,
+  }
 }

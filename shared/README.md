@@ -13,6 +13,7 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `stylist/`      | The styling engine (see below)                                                                   |
 | `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)       |
 | `wardrobe/`     | `gaps.ts` (missing essentials, must / should / could), `balance.ts` (colours, types, seasons…)   |
+| `scores/`       | Scores out of 10 with their breakdown: look, trip day, trip and wardrobe (see below)             |
 
 ## stylist/
 
@@ -29,6 +30,17 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `pairs-well-with.ts` | "Goes well with" on the item page                                             |
 | `gaps.ts`            | Wardrobe gaps                                                                 |
 
-Imports flow one way: `model` → `calendar`, `stats` → `fabrics` → `stylist` → `outfit-ideas`.
+## scores/
+
+| File                | What's in it                                                                  |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `score.ts`          | `Score` and `ScorePart`, `combine` (weighted average of the parts, ×10, caps) |
+| `pieces.ts`         | Per-piece measures: quality (tier and fibres), breathability, care            |
+| `look-score.ts`     | One look: eight of the stylist's parameters, quality and personal taste       |
+| `trip-score.ts`     | Trip days (looks, activity fit, flow, owned) and the whole trip               |
+| `wardrobe-score.ts` | The wardrobe as a whole: nineteen parameters, owned or with the wishlist      |
+
+Imports flow one way: `model` → `calendar`, `stats` → `fabrics` → `stylist` → `outfit-ideas` →
+`wardrobe` → `scores`.
 Inside `stylist/`: `context`, `garment`, `day-types`, `shoes` → `candidates` → `scoring` →
 `look-search` → `week-plan`.
