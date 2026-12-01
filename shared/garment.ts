@@ -5,16 +5,19 @@
  * aren't stored. They're derived from the category, fit, sleeve, materials, product name and
  * notes, which the curation guide keeps descriptive ("Button-down collar, chest pocket",
  * "Mid-waist", "Boxy fit"). When a guess is wrong, an item attribute with the same name pins it:
- * Neckline, Rise, Leg, Length, Weight, Stripes or Formality (1–5).
+ * Neckline, Rise, Leg, Length, Weight, Stripes, Formality (1–5) or Fabric (see fabrics.ts).
  */
+import type { FabricProfile, FabricWeight } from './fabrics.ts'
+import { TEXTILE_TRAITS, fabricOf } from './fabrics.ts'
 import type { Category, CategoryGroup, ColorFamily, Item } from './schema.ts'
+
+export type { FabricWeight } from './fabrics.ts'
 
 export type Slot = 'top' | 'layer' | 'bottom' | 'shoes' | 'accessory' | 'other'
 /** Pieces that never go into a styled everyday or evening look. */
 export type Specialist = 'sport' | 'swim' | 'sleep' | 'ethnic' | 'innerwear'
 export type Neckline =
   'collar' | 'camp-collar' | 'open-collar' | 'band' | 'zip' | 'v-neck' | 'henley' | 'crew'
-export type FabricWeight = 'light' | 'mid' | 'heavy'
 export type Texture =
   'smooth' | 'knit' | 'linen' | 'denim' | 'leather' | 'suede' | 'wool' | 'technical'
 export type TopLength = 'cropped' | 'hip' | 'long'
@@ -50,6 +53,8 @@ export type GarmentProfile = {
   /** A ribbed or banded hem that can gather at the waist. */
   bandedHem: boolean
   weight: FabricWeight
+  /** Textile, fibres and blend; undefined for things that aren't cloth (sunglasses). */
+  fabric?: FabricProfile
   /** 0..1: how freely air moves through it. */
   breathable: number
   /** 0..1: how warm it is. */
@@ -226,7 +231,10 @@ export function garmentProfile(item: Item, category: Category | undefined): Garm
   const openKnit = has('open-knit', 'open knit')
   const seersucker = has('seersucker')
   const denim = made('denim') || categoryName === 'jeans'
+  const fabric = fabricOf(item, category)
+  const cloth = fabric && TEXTILE_TRAITS[fabric.textile]
   const structured =
+    (cloth?.structure === 2 && slot !== 'shoes') ||
     has('oxford', 'twill', 'rigid') ||
     leather ||
     suede ||
@@ -416,7 +424,12 @@ export function garmentProfile(item: Item, category: Category | undefined): Garm
   }
 
   const patterned = ['striped', 'checked', 'printed', 'graphic'].includes(item.pattern ?? '')
-  const textured = item.pattern === 'textured' || openKnit || seersucker || has('waffle')
+  const textured =
+    item.pattern === 'textured' ||
+    openKnit ||
+    seersucker ||
+    has('waffle') ||
+    (cloth?.texture === 2 && slot !== 'shoes' && slot !== 'accessory')
   let stripes: Stripes | undefined
   if (item.pattern === 'striped' || seersucker) {
     stripes =
@@ -636,6 +649,7 @@ export function garmentProfile(item: Item, category: Category | undefined): Garm
       categoryName === 'sweaters & knits' ||
       (categoryName === 'polos' && has('ribbed') && (made('knit') || has('knit'))),
     weight,
+    fabric,
     breathable,
     warmth,
     texture,

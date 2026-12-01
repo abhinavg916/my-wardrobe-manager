@@ -3,8 +3,10 @@ import { SquarePenIcon } from 'lucide-animated'
 import { ArrowLeft, ExternalLink, Plus, SearchX, Shirt, ShoppingBag } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useMemo, useState } from 'react'
-import type { Item } from '#shared/schema.ts'
+import type { CategoryGroup, Item } from '#shared/schema.ts'
 import { toLocalIsoDate } from '#shared/dates.ts'
+import type { FabricPartners, Textile } from '#shared/fabrics.ts'
+import { TEXTILE_TRAITS, describeFabric, fabricOf, fabricPartners } from '#shared/fabrics.ts'
 import { costPerWear, isOwned, wearStatsFor } from '#shared/stats.ts'
 import { pairsWellWith } from '#shared/stylist.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -151,6 +153,36 @@ function Chips({ values }: { values: readonly string[] }) {
   )
 }
 
+const partnerRoles: Partial<Record<CategoryGroup, 'top' | 'bottom' | 'layer'>> = {
+  tops: 'top',
+  bottoms: 'bottom',
+  outerwear: 'layer',
+}
+
+function nouns(textiles: readonly Textile[]) {
+  const words = textiles.map((textile) => TEXTILE_TRAITS[textile].noun)
+  return words.length <= 1
+    ? (words[0] ?? '')
+    : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+}
+
+function FabricMatches({ partners }: { partners: FabricPartners }) {
+  const lines = [
+    { key: 'classic', prefix: 'Best with', textiles: partners.classic, muted: false },
+    { key: 'good', prefix: 'Also', textiles: partners.good, muted: true },
+    { key: 'avoid', prefix: 'Not with', textiles: partners.avoid, muted: true },
+  ].filter((line) => line.textiles.length > 0)
+  return (
+    <div className="flex flex-col gap-1">
+      {lines.map((line) => (
+        <span key={line.key} className={line.muted ? 'text-fg-muted' : undefined}>
+          {line.prefix} {nouns(line.textiles)}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Details({ item, data }: { item: Item; data: ClosetData }) {
   const category = data.lookups.categories.get(item.categoryId)
   const brand = item.brandId ? data.lookups.brands.get(item.brandId) : undefined
@@ -187,6 +219,16 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
   add('Sleeve', item.sleeve && sleeveLabels[item.sleeve])
   add('Pattern', item.pattern && patternLabels[item.pattern])
   add('Materials', item.materials.length > 0 && <Chips values={item.materials} />)
+  const fabric = fabricOf(item, category)
+  const role = category && partnerRoles[category.group]
+  const partners = fabric && role ? fabricPartners(fabric.textile, role) : undefined
+  add('Fabric', fabric && describeFabric(fabric))
+  add(
+    'Fabric pairs',
+    partners && partners.classic.length + partners.good.length + partners.avoid.length > 0 && (
+      <FabricMatches partners={partners} />
+    ),
+  )
   add('Occasions', occasions.length > 0 && <Chips values={occasions} />)
   add(
     'Weather',

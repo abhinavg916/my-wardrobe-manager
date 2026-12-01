@@ -10,6 +10,7 @@
  * bottoms, i.e. denim) go with anything. An outfit reads best with at most one accent colour
  * and at most one pattern.
  */
+import { fabricPairing, layerPairing } from './fabrics.ts'
 import type { GarmentProfile } from './garment.ts'
 import { garmentProfile } from './garment.ts'
 import type {
@@ -248,6 +249,20 @@ export function pairsWellWith(ctx: StylistContext, itemId: string, limit = 6): P
     if (pairing) {
       score += pairing.score
       if (!reason && pairing.score > 0.2) reason = pairing.text
+    }
+    const upper = self.slot === 'top' ? self : that.slot === 'top' ? that : undefined
+    const layer = self.slot === 'layer' ? self : that.slot === 'layer' ? that : undefined
+    const cloth =
+      upper && bottom
+        ? fabricPairing(upper, bottom)
+        : layer && upper
+          ? layerPairing(layer, upper)
+          : layer && bottom
+            ? fabricPairing(layer, bottom)
+            : undefined
+    if (cloth) {
+      score += cloth.score
+      if (!reason && cloth.score >= 0.25) reason = cloth.text
     }
     const formalityGap = Math.abs(self.formality - that.formality)
     if (formalityGap > 1.25) score -= 0.4 * (formalityGap - 1.25)

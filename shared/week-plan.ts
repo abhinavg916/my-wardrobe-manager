@@ -17,7 +17,9 @@
  * rules live here.
  *
  * A look is scored on sixteen parameters (STYLE_PARAMETERS). Each contributes small signed
- * scores with a one-line reason, and the strongest reason per parameter is shown. The week is
+ * scores with a one-line reason, and the strongest reason per parameter is shown. The fabric
+ * parameter reads the stylist's textile map in fabrics.ts: which cloths go together on top and
+ * below, which layers sit over which tops, and what each cloth does on the owner's build. The week is
  * then assembled greedily with variety rules (a top once a week, bottoms twice and not on
  * consecutive days, shoes three times), relaxed step by step only when the closet is too small,
  * and every relaxation is reported.
@@ -27,7 +29,8 @@
  * count up to the Monday, so logging this week's wears doesn't reshuffle the week.
  */
 import { addDays, daysBetween } from './dates.ts'
-import type { GarmentProfile, Texture } from './garment.ts'
+import { TEXTILE_TRAITS, bodyEffect, fabricPairing, layerPairing } from './fabrics.ts'
+import type { GarmentProfile } from './garment.ts'
 import { piece } from './garment.ts'
 import type { Brand, CategoryGroup, Item, Outfit, Season, Weather } from './schema.ts'
 import { blendSeason, seasonOf } from './seasons.ts'
@@ -341,9 +344,11 @@ function pieceScore(p: GarmentProfile, day: Day, env: Env, rand: () => number) {
   score -= 0.5 * Math.max(0, Math.abs(p.formality - day.style.formality) - 0.6)
   if (p.slot === 'top' || p.slot === 'layer') {
     score += 0.25 * p.shoulder - 0.3 * p.cling
+    score += 0.5 * (bodyEffect(p.fabric, 'upper')?.score ?? 0)
     if (item.fit === 'oversized') score -= 0.5
   }
   if (p.slot === 'bottom') {
+    score += 0.5 * (bodyEffect(p.fabric, 'lower')?.score ?? 0)
     if (p.leg === 'straight' || p.leg === 'regular') score += 0.3
     if (p.leg === 'slim' || p.leg === 'wide') score -= 0.4
   }
@@ -381,16 +386,9 @@ type Add = (parameter: StyleParameter, score: number, text: string) => void
 
 const cap = capitalise
 
-const TEXTURE_WORDS: Record<Texture, string> = {
-  smooth: 'cotton',
-  knit: 'knit',
-  linen: 'linen',
-  denim: 'denim',
-  leather: 'leather',
-  suede: 'suede',
-  wool: 'wool',
-  technical: 'technical fabric',
-}
+const clothOf = (p: GarmentProfile) => (p.fabric ? TEXTILE_TRAITS[p.fabric.textile] : undefined)
+const clothNoun = (p: GarmentProfile) => clothOf(p)?.noun ?? p.noun
+const breathOf = (p: GarmentProfile) => clothOf(p)?.breathability ?? p.breathable
 
 const list = (words: readonly string[]) =>
   words.length <= 1 ? (words[0] ?? '') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
@@ -572,60 +570,51 @@ function scoreFit({ layer, top, bottom }: Look, add: Add) {
   add('fit', 0, `${cap(piece(top))} with ${piece(bottom)}`)
 }
 
-function scoreFabric(look: Look, day: Day, env: Env, add: Add) {
+function scoreFabric(look: Look, add: Add) {
   const { layer, top, bottom } = look
-  if (!layer && top.weight !== 'light' && top.cling < 0.8)
+  // The stylist's map: the top's cloth against the bottoms', and the layer's over the top's.
+  const pairing = fabricPairing(top, bottom)
+  if (pairing) add('fabric', pairing.score, pairing.text)
+  if (layer) {
+    const over = layerPairing(layer, top)
+    if (over) add('fabric', over.score, over.text)
+  }
+
+  // What each cloth does on the owner's build. An open layer is what shows on top, so it speaks
+  // for the upper body instead of the top under it.
+  const upper = bodyEffect((layer ?? top).fabric, 'upper')
+  if (upper) add('fabric', upper.score * (layer ? 0.5 : 0.6), upper.text)
+  const lower = bodyEffect(bottom.fabric, 'lower')
+  if (lower) add('fabric', lower.score * 0.6, lower.text)
+
+  // Texture up top, smooth below, so the eye goes to the shoulders.
+  const upTexture = Math.max(0, ...[layer, top].map((p) => (p ? (clothOf(p)?.texture ?? 0) : 0)))
+  const downTexture = clothOf(bottom)?.texture ?? 0
+  if (downTexture === 2 && upTexture < 2)
+    add('fabric', -0.15, `Textured ${bottom.noun} draw the eye down: keep the texture up top`)
+  else if (upTexture === 2 && downTexture === 0)
     add(
       'fabric',
-      0.3,
-      `The ${TEXTURE_WORDS[top.texture]} of ${piece(top)} has body, so the chest line stays clean`,
+      0.15,
+      `Texture up top and smooth ${bottom.noun} below take the eye to the shoulders`,
     )
-  if (layer && top.noun === 'tee')
-    add('fabric', 0.25, `${cap(piece(top))} works as a light base under ${piece(layer)}`)
-  const season = env.weather ? (WEATHER_SEASONS[env.weather] ?? day.season) : day.season
-  if (season === 'summer' || season === 'monsoon') {
-    const worn = layer ? [layer, top, bottom] : [top, bottom]
-    const breath = worn.reduce((sum, p) => sum + p.breathable, 0) / worn.length
-    const airy = [
-      ...new Set(worn.filter((p) => p.breathable >= 0.7).map((p) => TEXTURE_WORDS[p.texture])),
-    ]
-    if (breath >= 0.65 && airy.length > 0)
-      add(
-        'fabric',
-        0.45,
-        `${cap(list(airy))} ${airy.length === 1 ? 'breathes' : 'breathe'} in the ${season} heat`,
-      )
-    else if (breath <= 0.42) add('fabric', -0.5, `Heavy fabrics for the ${season} heat`)
-    if (season === 'monsoon' && bottom.value >= 0.85)
-      add('fabric', -0.35, `Light ${bottom.noun} pick up monsoon splashes`)
-  }
-  if (season === 'winter') {
-    const warmest = [layer, top]
-      .filter((p) => p !== undefined)
-      .sort((a, b) => b.warmth - a.warmth)[0]
-    if (warmest && warmest.warmth >= 0.6)
-      add('fabric', 0.4, `${cap(piece(warmest))} keeps winter evenings warm`)
-    else if (!layer)
-      add('fabric', -0.45, `Only a light ${top.noun} for winter: carry a layer for the evening`)
-  }
+
+  // One shiny piece at most.
+  const worn = layer ? [layer, top, bottom] : [top, bottom]
+  const shiny = worn.filter((p) => (clothOf(p)?.sheen ?? 0) > 0)
+  if (shiny.reduce((sum, p) => sum + (clothOf(p)?.sheen ?? 0), 0) >= 3)
+    add('fabric', -0.5, `${cap(list(shiny.map((p) => piece(p))))} all shine: keep it to one`)
+
+  // Several surfaces give a plain palette depth.
   const textures = [
     ...new Set(
       corePieces(look)
-        .map((p) => p.texture)
-        .filter((texture) => texture !== 'smooth' && texture !== 'technical'),
+        .filter((p) => (clothOf(p)?.texture ?? 0) > 0)
+        .map(clothNoun),
     ),
   ]
-  if (textures.length >= 3)
-    add(
-      'fabric',
-      0.3,
-      `${cap(list(textures.map((texture) => TEXTURE_WORDS[texture])))} give the look depth`,
-    )
-  add(
-    'fabric',
-    0,
-    `${cap(TEXTURE_WORDS[top.texture])} on top, ${TEXTURE_WORDS[bottom.texture]} below`,
-  )
+  if (textures.length >= 3) add('fabric', 0.15, `${cap(list(textures))} give the look depth`)
+  add('fabric', 0, `${cap(clothNoun(top))} on top, ${clothNoun(bottom)} below`)
 }
 
 function scoreColour(look: Look, day: Day, add: Add) {
@@ -828,6 +817,34 @@ function scoreSeason(look: Look, day: Day, env: Env, add: Add) {
     )
   }
   if (blended === 0) add('season', 0.3, `Every piece suits ${label}`)
+
+  // Comfort: the cloth has to suit the heat or the cold.
+  const season = env.weather ? (WEATHER_SEASONS[env.weather] ?? day.season) : day.season
+  const { layer, top, bottom } = look
+  const worn = layer ? [layer, top, bottom] : [top, bottom]
+  if (season === 'summer' || season === 'monsoon') {
+    const breath = worn.reduce((sum, p) => sum + breathOf(p), 0) / worn.length
+    const airy = [...new Set(worn.filter((p) => breathOf(p) >= 0.7).map(clothNoun))]
+    if (breath >= 0.65 && airy.length > 0)
+      add(
+        'season',
+        0.45,
+        `${cap(list(airy))} ${airy.length === 1 ? 'breathes' : 'breathe'} in the ${season} heat`,
+      )
+    else if (breath <= 0.42) add('season', -0.5, `Heavy fabrics for the ${season} heat`)
+    if (season === 'monsoon' && bottom.value >= 0.85)
+      add('season', -0.35, `Light ${bottom.noun} pick up monsoon splashes`)
+  }
+  if (season === 'winter') {
+    const warmest = [layer, top]
+      .filter((p) => p !== undefined)
+      .sort((a, b) => b.warmth - a.warmth)[0]
+    if (warmest && warmest.warmth >= 0.6)
+      add('season', 0.4, `${cap(piece(warmest))} keeps winter evenings warm`)
+    else if (!layer)
+      add('season', -0.45, `Only a light ${top.noun} for winter: carry a layer for the evening`)
+  }
+
   if (env.weather) {
     const weather = env.weather
     const tagged = pieces.filter((p) => p.item.weather.includes(weather)).length
@@ -967,7 +984,7 @@ function scoreLook(look: Look, day: Day, env: Env, noise: number): Scored {
   scoreSilhouette(look, add)
   scoreProportion(look, add)
   scoreFit(look, add)
-  scoreFabric(look, day, env, add)
+  scoreFabric(look, add)
   scoreColour(look, day, add)
   scorePattern(look, add)
   scoreNeckline(look, add)

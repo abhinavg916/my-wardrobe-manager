@@ -1,4 +1,6 @@
 import * as z from 'zod'
+import type { Textile } from '#shared/fabrics.ts'
+import { TEXTILE_TRAITS, TEXTILES, fabricOf } from '#shared/fabrics.ts'
 import type { Brand, Category, Item, Occasion } from '#shared/schema.ts'
 import {
   CategoryGroupSchema,
@@ -25,6 +27,8 @@ import {
 
 const list = <T extends z.ZodType>(schema: T) => z.array(schema).optional().catch(undefined)
 
+const TextileSchema = z.enum(TEXTILES)
+
 export const closetSearchSchema = z.object({
   q: z.string().optional().catch(undefined),
   status: ItemStatusSchema.optional().catch(undefined),
@@ -38,6 +42,7 @@ export const closetSearchSchema = z.object({
   fit: list(FitSchema),
   pattern: list(PatternSchema),
   tier: list(TierSchema),
+  fabric: list(TextileSchema),
   material: list(z.string()),
   tag: list(z.string()),
   noPhoto: z.boolean().optional().catch(undefined),
@@ -63,6 +68,7 @@ export const listFilterKeys = [
   'fit',
   'pattern',
   'tier',
+  'fabric',
   'material',
   'tag',
 ] as const
@@ -134,6 +140,8 @@ const oneOf = <T>(selected: readonly T[] | undefined, value: T | undefined) =>
   !selected?.length || (value !== undefined && selected.includes(value))
 
 export function filterItems(items: readonly Item[], search: ClosetSearch, lookups: ClosetLookups) {
+  const textileOf = (item: Item): Textile | undefined =>
+    fabricOf(item, lookups.categories.get(item.categoryId))?.textile
   const occasions = search.occasion?.length ? expandOccasions(search.occasion, lookups) : null
 
   return items.filter((item) => {
@@ -155,6 +163,8 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
     if (!oneOf(search.fit, item.fit)) return false
     if (!oneOf(search.pattern, item.pattern)) return false
     if (!oneOf(search.tier, item.tier)) return false
+    if (search.fabric?.length && !search.fabric.some((textile) => textile === textileOf(item)))
+      return false
     if (!anyOf(search.material, item.materials)) return false
     if (!anyOf(search.tag, item.tags)) return false
     if (search.noPhoto && item.imageIds.length > 0) return false
@@ -215,6 +225,8 @@ export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): Act
         return tierLabels[TierSchema.parse(value)]
       case 'season':
         return seasonLabels[SeasonSchema.parse(value)]
+      case 'fabric':
+        return TEXTILE_TRAITS[TextileSchema.parse(value)].label
       default:
         return value
     }

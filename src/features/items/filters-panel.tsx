@@ -1,6 +1,7 @@
 import { SlidersHorizontalIcon } from 'lucide-animated'
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { TEXTILE_TRAITS, TEXTILES, fabricOf } from '#shared/fabrics.ts'
 import type { ColorFamily, ItemStatus } from '#shared/schema.ts'
 import { CATEGORY_GROUPS, COLOR_FAMILIES, FITS, PATTERNS, TIERS, WEATHERS } from '#shared/schema.ts'
 import { Button } from '@/components/ui/button'
@@ -89,6 +90,16 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
     'tier',
     scope.flatMap((item) => (item.tier ? [item.tier] : [])),
   )
+  const usedFabrics = present(
+    'fabric',
+    scope.flatMap(
+      (item) => fabricOf(item, data.lookups.categories.get(item.categoryId))?.textile ?? [],
+    ),
+  )
+  const fabricOptions = TEXTILES.filter((textile) => usedFabrics.has(textile)).map((textile) => ({
+    value: textile,
+    label: TEXTILE_TRAITS[textile].label,
+  }))
   const materials = [
     ...present(
       'material',
@@ -228,6 +239,7 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
               title: 'Tier',
               options: enumOptions(TIERS, usedTiers, tierLabels),
             },
+            { key: 'fabric' as const, title: 'Fabric', options: fabricOptions },
           ].map(
             (section) =>
               section.options.length > 0 && (
