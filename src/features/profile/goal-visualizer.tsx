@@ -1,44 +1,20 @@
 import { useState } from 'react'
-import type { Control, UseFormSetValue } from 'react-hook-form'
-import { Controller, useWatch } from 'react-hook-form'
+import type { Control } from 'react-hook-form'
+import { useWatch } from 'react-hook-form'
 import type * as z from 'zod'
 import type { BodyStats, ProfileSchema } from '#shared/model/schema.ts'
 import { proportions } from '#shared/profile/proportions.ts'
 import { profileLookup } from '#shared/stylist/context.ts'
-import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
-import { Slider } from '@/components/ui/slider'
 import { cx } from '@/lib/cx'
-import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
 import type { FigureOutfit } from './body-figure'
-import { BodyFigure, withTypical } from './body-figure'
+import { BodyFigure } from './body-figure'
 
 type ProfileValues = z.input<typeof ProfileSchema>
 type Slot = 'top' | 'layer' | 'bottom' | 'shoes'
-
-const SLIDERS: readonly {
-  key: keyof BodyStats
-  label: string
-  min: number
-  max: number
-  step: number
-  unit: string
-}[] = [
-  { key: 'shoulderIn', label: 'Shoulder width', min: 14, max: 24, step: 0.25, unit: 'in' },
-  { key: 'shouldersAroundIn', label: 'Shoulders around', min: 38, max: 60, step: 0.5, unit: 'in' },
-  { key: 'chestIn', label: 'Chest', min: 32, max: 54, step: 0.5, unit: 'in' },
-  { key: 'waistIn', label: 'Waist, navel', min: 26, max: 48, step: 0.5, unit: 'in' },
-  { key: 'hipsIn', label: 'Hips', min: 32, max: 50, step: 0.5, unit: 'in' },
-  { key: 'neckIn', label: 'Neck', min: 12, max: 20, step: 0.25, unit: 'in' },
-  { key: 'armIn', label: 'Upper arm, flexed', min: 10, max: 20, step: 0.25, unit: 'in' },
-  { key: 'thighIn', label: 'Thigh', min: 17, max: 30, step: 0.25, unit: 'in' },
-  { key: 'calfIn', label: 'Calf', min: 11, max: 20, step: 0.25, unit: 'in' },
-  { key: 'bodyFatPct', label: 'Body fat', min: 6, max: 40, step: 0.5, unit: '%' },
-  { key: 'weightKg', label: 'Weight', min: 50, max: 130, step: 0.5, unit: 'kg' },
-]
 
 const SLOT_LABELS: Record<Slot, string> = {
   top: 'Top',
@@ -52,22 +28,14 @@ const defined = (body: BodyStats | undefined): BodyStats =>
 
 export function GoalVisualizer({
   control,
-  setValue,
   data,
 }: {
   control: Control<ProfileValues>
-  setValue: UseFormSetValue<ProfileValues>
   data: ClosetData
 }) {
   const body = defined(useWatch({ control, name: 'body' }))
   const goalOnly = defined(useWatch({ control, name: 'goalBody' }))
   const goal: BodyStats = { ...body, ...goalOnly }
-  const typical = withTypical(body)
-  const fallback: BodyStats = {
-    ...typical,
-    weightKg: body.weightKg ?? 75,
-    shouldersAroundIn: body.shouldersAroundIn ?? Math.round(typical.chestIn * 1.18 * 2) / 2,
-  }
   const [dressed, setDressed] = useState(false)
   const [picked, setPicked] = useState<Partial<Record<Slot, string>>>({})
 
@@ -184,39 +152,7 @@ export function GoalVisualizer({
       </div>
 
       <div className="flex flex-col gap-6">
-        <div className="flex items-baseline justify-between">
-          <span className="label-caps">Shape your target</span>
-          {!readOnly && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setValue('goalBody', {}, { shouldDirty: true })}
-            >
-              Reset to now
-            </Button>
-          )}
-        </div>
-        {SLIDERS.map((slider) => (
-          <Controller
-            key={slider.key}
-            name={`goalBody.${slider.key}`}
-            control={control}
-            render={({ field }) => (
-              <Slider
-                label={slider.label}
-                value={field.value ?? body[slider.key] ?? fallback[slider.key] ?? slider.min}
-                onValueChange={field.onChange}
-                min={slider.min}
-                max={slider.max}
-                step={slider.step}
-                format={(value) => `${value} ${slider.unit}`}
-                disabled={readOnly}
-              />
-            )}
-          />
-        ))}
-
-        <div className="flex flex-col gap-4 border-t border-line pt-5">
+        <div className="flex flex-col gap-4">
           <Switch label="Add outfit" checked={dressed} onCheckedChange={setDressed} />
           {dressed && (
             <>

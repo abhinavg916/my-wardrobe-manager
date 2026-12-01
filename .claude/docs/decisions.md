@@ -156,3 +156,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 42. **Goals first, as a reminder; one Body table** (2026-12-02). The owner wanted the target at
     the top in plain words rather than goal chips (schema v15 drops them; research prompts read
     the text), and the body measurements and scale composition in one table.
+43. **One place to set targets** (2026-12-02). The goal physique's sliders, Reset to now and
+    Sizes at your target repeated the Body table's Target column and the Clothes that fit table,
+    so they went: the figures, proportions and outfit overlay stay. (The `Slider` wrapper stays
+    in the UI kit.)

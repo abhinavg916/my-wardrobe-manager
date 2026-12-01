@@ -272,16 +272,13 @@ part.
   of the data, by the owner's choice. The proportions use the navel waist; trouser sizes and
   garment waists follow the pelvis waist.
 - **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
-  scale from the measurements, typical values filling gaps), the Target shaped with sliders that
-  edit the same Target column
-  (shoulder width and girth, chest, waist, hips, neck, upper arm, thigh, calf, body fat, weight).
-  Proportions now vs target follow the owner's golden-aesthetic rules
-  (`shared/profile/proportions.ts`): shoulder to waist ~1.6 (girths; by width when the shoulder
-  girth isn't measured), chest to waist 1.3–1.4, waist 43–45 % of height, thigh to waist
-  0.70–0.75, arm = calf = neck, plus BMI and leg to height; every rule either column has gets a
-  row), and **Add
-  outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes (their
-  colours, fits, sleeves and lengths).
+  scale from the Body table, typical values filling gaps), the proportions now vs target, and
+  **Add outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes
+  (their colours, fits, sleeves and lengths). Targets are set only in the Body table's Target
+  column. Proportions follow the owner's golden-aesthetic rules (`shared/profile/proportions.ts`):
+  shoulder to waist ~1.6 (girths; by width when the shoulder girth isn't measured), chest to
+  waist 1.3–1.4, waist 43–45 % of height, thigh to waist 0.70–0.75, arm = calf = neck, plus BMI
+  and leg to height; every rule either column has gets a row.
 - Item research uses the profile (sizes for the suggestions, physique and goals in the prompt).
 
 ## Seed data

@@ -556,9 +556,9 @@ export function ProfilePage() {
 
         <Section
           title="Goal physique"
-          aside="Shape the target with the sliders; put clothes on to see the proportions"
+          aside="Drawn to scale from Body; put clothes on to see the proportions"
         >
-          <GoalVisualizer control={control} setValue={setValue} data={data} />
+          <GoalVisualizer control={control} data={data} />
         </Section>
       </form>
     </Page>
