@@ -144,6 +144,8 @@ function physiqueLines(profile: Profile | undefined): string[] {
     now && `- Now${profile.measuredAt ? ` (measured ${profile.measuredAt})` : ''}: ${now}.`,
     describeComposition(profile.composition) &&
       `- Body composition (smart scale): ${describeComposition(profile.composition)}.`,
+    describeComposition(profile.goalComposition) &&
+      `- Composition he is aiming for: ${describeComposition(profile.goalComposition)}.`,
     describeFit(profile.garmentFit) &&
       `- Clothes that fit him well measure: ${describeFit(profile.garmentFit)}. Compare against size charts where the page has one.`,
     describeFit(profile.targetGarmentFit) &&

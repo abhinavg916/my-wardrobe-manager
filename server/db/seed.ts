@@ -72,6 +72,7 @@ export function createSeedDb(): Db {
     profile: {
       body: {},
       composition: {},
+      goalComposition: {},
       garmentFit: {},
       targetGarmentFit: {},
       sizes: {},

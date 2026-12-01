@@ -109,6 +109,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
     const { goals: _goals, ...profile } = db.profile
     return { ...db, profile }
   },
+  // v16: optional target body composition; nothing to change.
+  15: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

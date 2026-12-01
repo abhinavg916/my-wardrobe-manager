@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 15
+export const SCHEMA_VERSION = 16
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -522,6 +522,8 @@ export const ProfileSchema = z.strictObject({
   /** When the body was last measured, YYYY-MM. */
   measuredAt: IsoMonthSchema.optional(),
   composition: CompositionSchema.prefault({}),
+  /** The composition to reach at the target body. */
+  goalComposition: CompositionSchema.prefault({}),
   garmentFit: GarmentFitSchema.prefault({}),
   /** What clothes that fit will measure once the target body is reached. */
   targetGarmentFit: GarmentFitSchema.prefault({}),

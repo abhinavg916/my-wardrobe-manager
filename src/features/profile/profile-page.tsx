@@ -68,6 +68,7 @@ const COMPOSITION_FIELDS: readonly {
   label: string
   unit: string
   step: number
+  fixed?: string
 }[] = [
   { key: 'leanMassKg', label: 'Lean body mass', unit: 'kg', step: 0.1 },
   { key: 'muscleMassKg', label: 'Muscle mass', unit: 'kg', step: 0.1 },
@@ -80,14 +81,32 @@ const COMPOSITION_FIELDS: readonly {
   { key: 'hydrationPct', label: 'Body hydration', unit: '%', step: 0.1 },
   { key: 'mineralKg', label: 'Mineral salt', unit: 'kg', step: 0.1 },
   { key: 'bmrKcal', label: 'BMR', unit: 'kcal/day', step: 1 },
-  { key: 'ageYears', label: 'Age', unit: 'years', step: 1 },
+  { key: 'ageYears', label: 'Age', unit: 'years', step: 1, fixed: 'Stays as is' },
   { key: 'metabolicAgeYears', label: 'Metabolic age', unit: 'years', step: 1 },
-  { key: 'obesityDegreePct', label: 'Obesity degree', unit: '%', step: 0.1 },
-  { key: 'standardWeightKg', label: 'Standard weight', unit: 'kg', step: 0.1 },
-  { key: 'bestVisualWeightKg', label: 'Best visual weight', unit: 'kg', step: 0.1 },
-  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1 },
-  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1 },
-  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1 },
+  {
+    key: 'obesityDegreePct',
+    label: 'Obesity degree',
+    unit: '%',
+    step: 0.1,
+    fixed: 'Scale reference',
+  },
+  {
+    key: 'standardWeightKg',
+    label: 'Standard weight',
+    unit: 'kg',
+    step: 0.1,
+    fixed: 'Scale reference',
+  },
+  {
+    key: 'bestVisualWeightKg',
+    label: 'Best visual weight',
+    unit: 'kg',
+    step: 0.1,
+    fixed: 'Scale reference',
+  },
+  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
+  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
+  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
 ]
 
 const CLOTHES_ROWS: readonly {
@@ -145,6 +164,7 @@ function Measure({
     | `garmentFit.${keyof GarmentFit}`
     | `targetGarmentFit.${keyof GarmentFit}`
     | `composition.${keyof Composition}`
+    | `goalComposition.${keyof Composition}`
   step: number
   signed?: boolean
   wide?: boolean
@@ -184,15 +204,12 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const body = useWatch({ control, name: 'body' })
   const goal = useWatch({ control, name: 'goalBody' })
   const composition = useWatch({ control, name: 'composition' })
+  const goalComposition = useWatch({ control, name: 'goalComposition' })
   const target = { ...body, ...goal }
   const fatOf = (weight?: number, fat?: number) =>
     weight && fat !== undefined ? Math.round(weight * fat) / 100 : undefined
   const fatNow = fatOf(body?.weightKg, body?.bodyFatPct)
   const fatTarget = fatOf(target.weightKg, target.bodyFatPct)
-  const leanTarget =
-    target.weightKg && fatTarget !== undefined
-      ? Math.round((target.weightKg - fatTarget) * 10) / 10
-      : undefined
   const shapeNow = bodyShape(body ?? {})
   const shapeTarget = bodyShape(target)
   const shapeNote = (shape: BodyShape | undefined) =>
@@ -267,7 +284,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           </td>
         </tr>
         {COMPOSITION_FIELDS.map((entry) => {
-          const derivedTarget = entry.key === 'leanMassKg' ? leanTarget : undefined
+          const signed = entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'
           return (
             <tr key={entry.key}>
               <td className="py-2.5 pr-4">
@@ -278,13 +295,28 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
                   control={control}
                   name={`composition.${entry.key}`}
                   step={entry.step}
-                  signed={entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'}
+                  signed={signed}
                 />
               </td>
-              <td className="py-2.5 pr-6 text-sm tabular-nums">{derivedTarget ?? ''}</td>
+              <td className="py-2.5 pr-6">
+                {entry.fixed ? (
+                  <span className="text-xs text-fg-subtle">{entry.fixed}</span>
+                ) : (
+                  <Measure
+                    control={control}
+                    name={`goalComposition.${entry.key}`}
+                    step={entry.step}
+                    signed={signed}
+                  />
+                )}
+              </td>
               <td className="py-2.5">
-                {derivedTarget !== undefined && (
-                  <Change now={composition?.[entry.key]} target={derivedTarget} unit={entry.unit} />
+                {!entry.fixed && (
+                  <Change
+                    now={composition?.[entry.key]}
+                    target={goalComposition?.[entry.key]}
+                    unit={entry.unit}
+                  />
                 )}
               </td>
             </tr>
