@@ -525,6 +525,11 @@
       "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
       "name": "Teamspirit",
       "knownFor": []
+    },
+    {
+      "id": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7",
+      "name": "Oddr",
+      "knownFor": []
     }
   ],
   "items": [
@@ -10485,6 +10490,75 @@
       "id": "e4b96195-472c-4e68-bf1c-071bcd78dac8",
       "createdAt": "2026-11-30T14:54:22.140Z",
       "updatedAt": "2026-11-30T14:54:22.140Z"
+    },
+    {
+      "name": "Navy logo polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "sleeve": "half",
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Oddr Logo"
+      },
+      "imageIds": [],
+      "id": "7a76c1c4-d270-48c8-8b27-38219a52f1e3",
+      "createdAt": "2026-12-01T13:51:34.517Z",
+      "updatedAt": "2026-12-01T13:51:34.517Z"
+    },
+    {
+      "name": "Black logo hoodie",
+      "categoryId": "1a314927-5626-4c29-8771-3c237bd78892",
+      "brandId": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "plain",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Your name": "Oddr Logo"
+      },
+      "imageIds": [],
+      "id": "1af3d49d-d3df-4cc6-bb4d-14453ebd84bf",
+      "createdAt": "2026-12-01T13:51:34.525Z",
+      "updatedAt": "2026-12-01T13:51:34.525Z"
     }
   ],
   "outfits": [
