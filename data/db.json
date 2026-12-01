@@ -180,6 +180,18 @@
       "group": "accessories",
       "sortOrder": 4,
       "id": "c48d5e38-9f59-4285-84af-19451a1e8fb3"
+    },
+    {
+      "id": "f0e004e6-2e99-42ad-85b6-597549e26a69",
+      "name": "Garment care",
+      "group": "accessories",
+      "sortOrder": 5
+    },
+    {
+      "id": "02abf25c-01b8-4244-bfcb-0ecd220be758",
+      "name": "Laundry & cleaning",
+      "group": "accessories",
+      "sortOrder": 6
     }
   ],
   "occasions": [
