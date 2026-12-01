@@ -145,3 +145,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     thigh to waist 0.70–0.75, arm = calf = neck) and a target of 80 kg at 15 % body fat, so the
     profile gained shoulder girth, upper arm and calf (schema v11), the proportions check those
     rules, and the target measurements meet all of them. Top sizes go to the nearest chart size.
+40. **A fuller profile: two waists, composition, target clothes** (2026-12-02). The owner shared a
+    full tape and smart-scale report, so the profile keeps the navel waist (the proportions
+    waist) and the pelvis waist (where trousers sit), flexed and relaxed arms and forearms, the
+    scale's composition, and what clothes will measure at the target body (schemas v12, v13).

@@ -256,13 +256,16 @@ part.
 
 ## My profile
 
-- `/profile` (the last tab): **Body** as a table of Now, Target and Change (height, weight, body
-  fat, shoulder width and girth, chest, waist, hips, neck, upper arm, thigh, calf, inseam; height in cm with feet and inches beside
-  it, girths in inches, kg and %; height and inseam have no target) with the month it was measured and the body
-  shape; **Clothes that fit** (chest, shoulder, length, sleeve, waist range and hip measured on
-  garments that fit well); **Sizes** now and to target (tops, trouser waist in inches with the EU
-  size, inseam, shoes UK, foot length cm); **Goals** (chips plus notes). Saved with Save and
-  committed with the rest of the data, by the owner's choice.
+- `/profile` (the last tab): **Body** as a table of Now, Target and Change (height in cm with
+  feet and inches beside it; weight, body fat; shoulder width and girth, chest, waist at the navel
+  and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf, inseam in
+  inches; height and inseam have no target) with the month measured and the body shape; **Body
+  composition** from a smart scale, with fat mass worked out from weight and body fat; **Clothes
+  that fit**, Now and Target (Fill target from target body moves each garment measurement with
+  the body under it, so today's ease is kept); **Sizes** now and to target (tops, trouser waist
+  with the EU size, inseam, shoes UK, foot length cm); **Goals** (chips plus notes). Saved with
+  Save and committed with the rest of the data, by the owner's choice. The proportions use the
+  navel waist; trouser sizes and garment waists follow the pelvis waist.
 - **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
   scale from the measurements, typical values filling gaps), the Target shaped with sliders that
   edit the same Target column

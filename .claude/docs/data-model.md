@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **11**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **13**.
 
 ## db.json
 
@@ -47,10 +47,14 @@ requests, profile }`.
   colors, materials, fit?, sleeve?, pattern?, tier?, seasons, why?, imageIds, verdict?
   (added|skipped), itemId?). Ids inside a request are history, never blocking deletes.
 - **Profile** (one): body as the owner measures it, height in cm and the rest in inches (heightCm, weightKg, bodyFatPct,
-  shoulderIn (width), shouldersAroundIn (girth), chestIn, waistIn, hipsIn, neckIn, armIn, thighIn,
-  calfIn, inseamIn), measuredAt? (YYYY-MM),
-  garmentFit (inches measured on clothes that fit well: chestIn, shoulderIn, lengthIn, sleeveIn,
-  waistIn, waistMaxIn, hipIn), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
+  shoulderIn (width), shouldersAroundIn (girth), chestIn, waistIn (navel), lowWaistIn (pelvis),
+  hipsIn, neckIn, armIn (flexed), armRelaxedIn, forearmIn (flexed), forearmRelaxedIn, thighIn,
+  calfIn, inseamIn), composition (a smart-scale report: age, BMR, lean and muscle mass,
+  skeletal muscle, protein, bone, hydration, subcutaneous and visceral fat, metabolic age,
+  obesity degree, mineral, standard and best visual weight, weight / fat / muscle control), measuredAt? (YYYY-MM),
+  garmentFit and targetGarmentFit (inches measured on clothes that fit well now, and what they
+  will measure at the target body: chestIn, shoulderIn, lengthIn, sleeveIn, waistIn, waistMaxIn,
+  hipIn), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
   footCm), goals, goalNotes?, goalBody (the target measurements, also set by the sliders),
   updatedAt?.
 
@@ -87,3 +91,5 @@ which is committed for history; the app never reads the archive.
 | 9       | Profile measurements in inches; `garmentFit`, `footCm` |
 | 10      | Profile height back in cm (`heightCm`)                 |
 | 11      | Profile shoulder girth, upper arm, calf (optional)     |
+| 12      | Profile `targetGarmentFit` (optional)                  |
+| 13      | Pelvis waist, arm detail, `composition` (optional)     |
