@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **15**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **16**.
 
 ## db.json
 
@@ -51,7 +51,8 @@ requests, profile }`.
   hipsIn, neckIn, armIn (flexed), armRelaxedIn, forearmIn (flexed), forearmRelaxedIn, thighIn,
   calfIn, inseamIn), composition (a smart-scale report: age, BMR, lean and muscle mass,
   skeletal muscle, protein, bone, hydration, subcutaneous and visceral fat, metabolic age,
-  obesity degree, mineral, standard and best visual weight, weight / fat / muscle control), measuredAt? (YYYY-MM),
+  obesity degree, mineral, standard and best visual weight, weight / fat / muscle control) and
+  goalComposition (the same figures to reach at the target), measuredAt? (YYYY-MM),
   garmentFit and targetGarmentFit (inches measured on clothes that fit well now, and what they
   will measure at the target body: chestIn, shoulderIn, lengthIn, sleeveIn, waistIn, waistMaxIn,
   hipIn), sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
@@ -95,3 +96,4 @@ which is committed for history; the app never reads the archive.
 | 13      | Pelvis waist, arm detail, `composition` (optional)     |
 | 14      | Profile `shape` dropped (worked out from measurements) |
 | 15      | Profile `goals` chips dropped (goalNotes says it)      |
+| 16      | Profile `goalComposition` (optional)                   |

@@ -260,9 +260,9 @@ part.
   words; **Body**, one table of Now, Target and Change with the month measured: height in cm
   (feet and inches beside it), weight, body fat, shoulder width and girth, chest, waist at the
   navel and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf and
-  inseam in inches (height and inseam have no target), then the smart-scale composition (fat mass
-  and lean mass worked out now and at the target from weight and body fat; the other scale
-  figures now only). The body shape now and at the target sits under each column header, worked
+  inseam in inches (height and inseam have no target), then the smart-scale composition with Now and
+  Target too (fat mass worked out from weight and body fat; age stays, and the scale's references
+  and advice have no target). The body shape now and at the target sits under each column header, worked
   out from the girths (`shared/profile/shape.ts`). **Clothes that fit** is one table of each
   measurement and its size, now and at the target (chest with the top size, waist with the
   trouser size, then shoulder, length, sleeve, waist range, hip, inseam, shoes UK and foot length
