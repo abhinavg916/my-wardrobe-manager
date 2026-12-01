@@ -11,7 +11,7 @@ import type { ClosetData } from '../items/use-closet-data'
 import { useClosetData } from '../items/use-closet-data'
 import { OutfitCollage } from '../outfits/outfit-card'
 import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
-import { copyPrompt } from './copy-prompt'
+import { copyPrompt } from '../outfits/image-prompt'
 import { dayPrompt, lookPrompt } from './look-prompt'
 import { lookOutfit, tripDays } from './trip-utils'
 

@@ -103,6 +103,26 @@ function OptionLabel<V extends string>({ option }: { option: Option<V> }) {
 const chipClass =
   'label-caps inline-flex h-8 items-center gap-1.5 border border-line-strong px-3 whitespace-nowrap text-fg transition-colors select-none hover:border-fg data-pressed:border-fg data-pressed:bg-fg data-pressed:text-canvas data-disabled:opacity-40'
 
+type ChipProps = Omit<ComponentProps<'button'>, 'type'> & {
+  pressed?: boolean
+  icon?: ReactNode
+}
+
+export function Chip({ pressed, icon, className, children, ...props }: ChipProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      data-pressed={pressed ? '' : undefined}
+      className={cx(chipClass, className)}
+      {...props}
+    >
+      {icon}
+      {children}
+    </button>
+  )
+}
+
 type ChipGroupProps<V extends string> = {
   options: readonly Option<V>[]
   'aria-label'?: string

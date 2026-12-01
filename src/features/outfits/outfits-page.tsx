@@ -1,79 +1,139 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { Layers, Search, SearchX } from 'lucide-react'
-import { useMemo } from 'react'
+import { SearchX, Shuffle, Sparkles, WandSparkles } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import type { IdeaExploration, OutfitIdea } from '#shared/outfit-ideas.ts'
+import { addIdeaTag, exploreIdeas, ideaTags } from '#shared/outfit-ideas.ts'
+import { listNouns } from '#shared/stylist.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { buttonClasses } from '@/components/ui/button'
-import { SegmentedControl } from '@/components/ui/choice'
-import { Input } from '@/components/ui/field'
-import type { Option } from '@/components/ui/option'
-import { Select } from '@/components/ui/select'
-import { cx } from '@/lib/cx'
+import { Button, buttonClasses } from '@/components/ui/button'
+import { Switch } from '@/components/ui/choice'
+import { toast } from '@/components/ui/toast'
+import { feedbackQuery } from '@/lib/api/queries'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { densityGrids, densityOptions, densityParam } from '../items/density'
-import { FacetFilter } from '../items/facet-filter'
-import { sortOccasions } from '../items/options'
+import { densityGrids } from '../items/density'
 import { useClosetData } from '../items/use-closet-data'
+import { useStylistContext } from '../stylist/stylist-context'
+import { IdeaCard } from './idea-card'
+import type { IdeaContext } from './idea-prompt'
+import { ideaTitle, ideasCollagePrompt } from './idea-prompt'
+import { copyPrompt } from './image-prompt'
 import { OutfitCard } from './outfit-card'
-import type { OutfitSort, OutfitsSearch } from './outfit-utils'
-import { filterOutfits, outfitFacetCounts } from './outfit-utils'
+import type { OutfitIdeasSearch } from './outfit-utils'
+import { TagPicker } from './tag-picker'
+import { useLookFeedback } from './use-look-feedback'
 
-const sortOptions: Option<OutfitSort>[] = [
-  { value: 'recent', label: 'Recently created' },
-  { value: 'rating', label: 'Highest rated' },
-  { value: 'most-worn', label: 'Most worn' },
-  { value: 'least-worn', label: 'Least worn' },
-]
+type IdeaRun = {
+  key: string
+  looks: OutfitIdea[]
+  context: IdeaContext
+  tags: string[]
+  hidden: string[]
+}
 
-function clean(search: OutfitsSearch): OutfitsSearch {
+const VISIBLE = 6
+
+const runKey = (tags: readonly string[], wishlist: boolean, seed: number) =>
+  JSON.stringify([tags, wishlist, seed])
+
+function clean(search: OutfitIdeasSearch): OutfitIdeasSearch {
   return {
-    q: search.q || undefined,
-    brand: search.brand?.length ? search.brand : undefined,
-    occasion: search.occasion?.length ? search.occasion : undefined,
-    sort: search.sort && search.sort !== 'recent' ? search.sort : undefined,
-    density: search.density,
+    tags: search.tags?.length ? search.tags : undefined,
+    go: search.go || undefined,
+    seed: search.seed,
+    wishlist: search.wishlist || undefined,
   }
 }
 
 export function OutfitsPage() {
   const data = useClosetData()
+  const ctx = useStylistContext(data)
+  const { data: feedback } = useSuspenseQuery(feedbackQuery)
   const search = useSearch({ from: '/outfits/' })
   const navigate = useNavigate({ from: '/outfits/' })
-  const update = (patch: Partial<OutfitsSearch>) =>
+  const [run, setRun] = useState<IdeaRun>()
+  const selected = useMemo(() => search.tags ?? [], [search.tags])
+  const includeWishlist = search.wishlist ?? false
+  const seed = search.seed ?? 1
+  const { record, remove } = useLookFeedback(selected)
+
+  const update = (patch: Partial<OutfitIdeasSearch>) =>
     void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })
 
-  const density = search.density ?? 'default'
-  const visible = useMemo(() => filterOutfits(data.outfits, search, data), [data, search])
-  const brandCounts = useMemo(
-    () => outfitFacetCounts(data.outfits, search, data, 'brand'),
-    [data, search],
-  )
-  const occasionCounts = useMemo(
-    () => outfitFacetCounts(data.outfits, search, data, 'occasion'),
-    [data, search],
+  const allTags = useMemo(() => ideaTags(ctx, includeWishlist), [ctx, includeWishlist])
+  const selectedTags = useMemo(() => {
+    const byId = new Map(allTags.map((tag) => [tag.id, tag]))
+    return selected.flatMap((id) => byId.get(id) ?? [])
+  }, [allTags, selected])
+  const exploration = useMemo(
+    () => exploreIdeas(ctx, { tags: selected, today: ctx.today, includeWishlist, feedback, seed }),
+    [ctx, selected, includeWishlist, feedback, seed],
   )
 
-  const selectedBrands = search.brand ?? []
-  const brandOptions = data.brands
-    .filter((brand) => brandCounts.has(brand.id) || selectedBrands.includes(brand.id))
-    .map((brand) => ({ value: brand.id, label: brand.name, count: brandCounts.get(brand.id) ?? 0 }))
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
-  const selectedOccasions = search.occasion ?? []
-  const occasionOptions = sortOccasions(data.occasions)
-    .filter(
-      (occasion) => occasionCounts.has(occasion.id) || selectedOccasions.includes(occasion.id),
-    )
-    .map((occasion) => ({
-      value: occasion.id,
-      label: occasion.name,
-      count: occasionCounts.get(occasion.id) ?? 0,
-    }))
+  const snapshot = (found: IdeaExploration, runSeed: number): IdeaRun => ({
+    key: runKey(selected, includeWishlist, runSeed),
+    looks: found.looks,
+    context: {
+      request: found.request,
+      season: found.season,
+      title: ideaTitle(selectedTags, found.request),
+    },
+    tags: selected,
+    hidden: [],
+  })
+  const shown = search.go
+    ? run?.key === runKey(selected, includeWishlist, seed)
+      ? run
+      : snapshot(exploration, seed)
+    : undefined
+  const visible = shown
+    ? shown.looks.filter((look) => !shown.hidden.includes(look.key)).slice(0, VISIBLE)
+    : []
 
-  const filtering =
-    Boolean(search.q) || Boolean(search.occasion?.length) || Boolean(search.brand?.length)
-  const summary = filtering
-    ? `${visible.length} of ${plural(data.outfits.length, 'outfit')}`
-    : plural(data.outfits.length, 'outfit')
+  const changeTags = (tags: string[]) => update({ tags, go: undefined, seed: undefined })
+  const generate = () => {
+    setRun(snapshot(exploration, seed))
+    update({ go: true })
+  }
+  const moreIdeas = () => {
+    const nextSeed = Math.floor(Math.random() * 2 ** 31) + 1
+    const fresh = exploreIdeas(ctx, {
+      tags: selected,
+      today: ctx.today,
+      includeWishlist,
+      feedback,
+      seed: nextSeed,
+    })
+    setRun(snapshot(fresh, nextSeed))
+    update({ seed: nextSeed, go: true })
+  }
+  const skip = (idea: OutfitIdea) => {
+    if (!shown) return
+    setRun({ ...shown, hidden: [...shown.hidden, idea.key] })
+    const pending = record('skipped', idea)
+    pending.catch(() => undefined)
+    toast.undoable({
+      tone: 'success',
+      title: 'Skipped',
+      description: 'This look won’t be suggested again.',
+      onUndo: () => {
+        setRun(
+          (current) =>
+            current && { ...current, hidden: current.hidden.filter((key) => key !== idea.key) },
+        )
+        remove(pending)
+      },
+    })
+  }
+
+  const counts = { saved: 0, skipped: 0, worn: 0 }
+  for (const entry of feedback) counts[entry.verdict]++
+  const taste =
+    feedback.length > 0
+      ? `your taste so far: ${counts.saved} saved, ${counts.skipped} skipped, ${counts.worn} worn`
+      : 'save, wear or skip looks to teach it your taste'
+  const saved = [...data.outfits].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 
   return (
     <Page
@@ -81,90 +141,109 @@ export function OutfitsPage() {
       width="full"
       actions={
         !readOnly && (
-          <Link to="/outfits/new" className={buttonClasses('primary', 'sm')}>
-            New outfit
+          <Link to="/outfits/new" className={buttonClasses('secondary', 'sm')}>
+            Build your own
           </Link>
         )
       }
     >
-      {data.outfits.length === 0 ? (
-        <EmptyState
-          icon={Layers}
-          title="No outfits yet"
-          description="Put pieces from your closet or wishlist together and save the looks you like."
-          action={
-            !readOnly && (
-              <Link to="/outfits/new" className={buttonClasses('primary')}>
-                Build an outfit
-              </Link>
-            )
-          }
+      <div className="mb-6 flex items-center gap-6">
+        <p className="text-xs text-fg-muted">
+          Pick what the look is for; each pick suggests the next ·{' '}
+          {plural(exploration.available, 'piece')} to style from · {taste}
+        </p>
+        <div className="ml-auto">
+          <Switch
+            label="Include wishlist"
+            checked={includeWishlist}
+            onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
+          />
+        </div>
+      </div>
+
+      <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10 border-b border-line pb-8">
+        <TagPicker
+          tags={allTags}
+          selected={selectedTags}
+          next={exploration.next}
+          onAdd={(id) => changeTags(addIdeaTag(selected, id))}
+          onRemove={(id) => changeTags(selected.filter((other) => other !== id))}
+          onClear={() => changeTags([])}
         />
-      ) : (
-        <>
-          <div className="mb-6">
-            <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-              <p className="text-xs text-fg-muted">{summary}</p>
-              <SegmentedControl
-                aria-label="Cards per row"
-                options={densityOptions}
-                value={density}
-                onValueChange={(next) => update({ density: densityParam(next) })}
-              />
-              <div className="ml-auto flex items-center gap-2">
-                <div className="w-80">
-                  <Input
-                    icon={Search}
-                    value={search.q ?? ''}
-                    onValueChange={(q) => update({ q })}
-                    placeholder="Search names, tags, pieces…"
-                    aria-label="Search outfits"
-                  />
-                </div>
-                <FacetFilter
-                  label="Brand"
-                  options={brandOptions}
-                  value={selectedBrands}
-                  onValueChange={(brand) => update({ brand })}
-                />
-                <FacetFilter
-                  label="Occasion"
-                  options={occasionOptions}
-                  value={selectedOccasions}
-                  onValueChange={(occasion) => update({ occasion })}
-                />
-                <div className="w-48">
-                  <Select
-                    options={sortOptions}
-                    value={search.sort ?? 'recent'}
-                    onValueChange={(sort) => update({ sort: sort ?? undefined })}
-                  />
-                </div>
+        <Button variant="primary" size="lg" icon={Sparkles} onClick={generate}>
+          Generate outfits
+        </Button>
+      </section>
+
+      {shown && (
+        <section className="mt-10 flex flex-col gap-6">
+          <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">
+            <h2 className="label-caps">
+              {visible.length > 0
+                ? `${plural(visible.length, 'look')} for ${shown.context.title} · ${shown.context.season}`
+                : shown.context.title}
+            </h2>
+            {visible.length > 0 && (
+              <div className="flex items-center gap-2">
+                <Button size="sm" icon={Shuffle} onClick={moreIdeas}>
+                  More ideas
+                </Button>
+                <Button
+                  size="sm"
+                  icon={WandSparkles}
+                  onClick={() =>
+                    void copyPrompt(
+                      ideasCollagePrompt(visible, shown.context, data),
+                      'Collage prompt copied',
+                      'Paste it into ChatGPT to picture these looks in one image.',
+                    )
+                  }
+                >
+                  Copy collage prompt
+                </Button>
               </div>
-            </div>
-          </div>
+            )}
+          </header>
           {visible.length === 0 ? (
             <EmptyState
               icon={SearchX}
-              title="No outfits match"
-              action={
-                <button
-                  type="button"
-                  className={buttonClasses('secondary')}
-                  onClick={() => update({ q: undefined, occasion: undefined, brand: undefined })}
-                >
-                  Clear filters
-                </button>
+              title="Nothing in your closet fits all of these"
+              description={
+                exploration.missing.length > 0
+                  ? `No ${listNouns(exploration.missing)} for ${exploration.season}. Include the wishlist or pick another season.`
+                  : 'Remove a pick, or include the wishlist.'
               }
             />
           ) : (
-            <div className={cx('grid', densityGrids[density])}>
-              {visible.map((outfit) => (
-                <OutfitCard key={outfit.id} outfit={outfit} data={data} />
+            <div className="grid grid-cols-3 gap-x-8 gap-y-12">
+              {visible.map((idea, index) => (
+                <IdeaCard
+                  key={idea.key}
+                  idea={idea}
+                  index={index}
+                  data={data}
+                  context={shown.context}
+                  tags={shown.tags}
+                  onSkip={() => skip(idea)}
+                />
               ))}
             </div>
           )}
-        </>
+        </section>
+      )}
+
+      {saved.length > 0 && (
+        <section className="mt-16 flex flex-col gap-6">
+          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <h2 className="label-caps">Saved outfits</h2>
+            <span className="text-xs text-fg-muted">{plural(saved.length, 'outfit')}</span>
+          </header>
+          <div className={`grid ${densityGrids.default}`}>
+            {saved.map((outfit) => (
+              <OutfitCard key={outfit.id} outfit={outfit} data={data} />
+            ))}
+          </div>
+        </section>
       )}
     </Page>
   )

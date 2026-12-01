@@ -1,0 +1,168 @@
+import { Link } from '@tanstack/react-router'
+import { Bookmark, Check, Shirt, WandSparkles, X } from 'lucide-react'
+import { useState } from 'react'
+import type { OutfitIdea } from '#shared/outfit-ideas.ts'
+import type { Feedback, Item } from '#shared/schema.ts'
+import { Button, IconButton, buttonClasses } from '@/components/ui/button'
+import { toast } from '@/components/ui/toast'
+import { useSaveOutfit } from '@/lib/api/queries'
+import { cx } from '@/lib/cx'
+import { readOnly } from '@/lib/read-only'
+import type { ClosetData } from '../items/use-closet-data'
+import { useWearToday } from '../wear-log/use-wear-today'
+import type { IdeaContext } from './idea-prompt'
+import { ideaPrompt } from './idea-prompt'
+import { copyPrompt } from './image-prompt'
+import { OutfitCollage } from './outfit-card'
+import { outfitItems } from './outfit-utils'
+import { useLookFeedback } from './use-look-feedback'
+
+const highlightParameters = new Set([
+  'silhouette',
+  'proportion',
+  'fit',
+  'fabric',
+  'colour',
+  'neckline',
+  'footwear',
+  'aesthetic',
+  'history',
+])
+
+type IdeaCardProps = {
+  idea: OutfitIdea
+  index: number
+  data: ClosetData
+  context: IdeaContext
+  tags: readonly string[]
+  onSkip: () => void
+}
+
+export function IdeaCard({ idea, index, data, context, tags, onSkip }: IdeaCardProps) {
+  const saveOutfit = useSaveOutfit()
+  const wearToday = useWearToday()
+  const { record, remove } = useLookFeedback(tags)
+  const [savedId, setSavedId] = useState(idea.outfitId)
+  const [worn, setWorn] = useState(false)
+  const items = outfitItems({ itemIds: idea.itemIds }, data)
+  const isAccessory = (item: Item) =>
+    data.lookups.categories.get(item.categoryId)?.group === 'accessories'
+  const highlights = idea.reasons
+    .filter((reason) => reason.score > 0.05 && highlightParameters.has(reason.parameter))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+  const name = context.title
+  const occasion = data.occasions.find(
+    (entry) => entry.name.toLowerCase() === context.request.occasion.saveAs,
+  )
+
+  const save = () =>
+    saveOutfit.mutate(
+      {
+        input: {
+          name,
+          itemIds: idea.itemIds,
+          occasionIds: occasion ? [occasion.id] : [],
+          tags: ['generated'],
+        },
+      },
+      {
+        onSuccess: (outfit) => {
+          setSavedId(outfit.id)
+          record('saved', idea, outfit.id).catch(() => undefined)
+          toast.success(`Saved “${name}” to your outfits`)
+        },
+      },
+    )
+
+  const wear = () => {
+    let pending: Promise<Feedback> | undefined
+    wearToday(name, idea.itemIds, savedId, {
+      onLogged: () => {
+        setWorn(true)
+        pending = record('worn', idea, savedId)
+      },
+      onUndone: () => {
+        setWorn(false)
+        if (pending) remove(pending)
+      },
+    })
+  }
+
+  return (
+    <article className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="label-caps">Look {index + 1}</span>
+        <IconButton
+          icon={WandSparkles}
+          size="sm"
+          label={`Copy an image prompt for look ${index + 1}`}
+          title="Copy an image prompt for ChatGPT"
+          onClick={() =>
+            void copyPrompt(
+              ideaPrompt(idea, context, data),
+              'Image prompt copied',
+              'Paste it into ChatGPT to picture this look.',
+            )
+          }
+        />
+      </div>
+      <OutfitCollage items={items.filter((item) => !isAccessory(item))} className="aspect-square" />
+      <ul className="flex flex-col">
+        {items.map((item) => (
+          <li key={item.id} className="min-w-0">
+            <Link
+              to="/items/$itemId"
+              params={{ itemId: item.id }}
+              className={cx(
+                'block truncate text-[11px] leading-[18px] hover:underline',
+                item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
+              )}
+            >
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {highlights.length > 0 && (
+        <ul className="flex flex-col gap-1 border-t border-line pt-3">
+          {highlights.map((reason) => (
+            <li key={reason.parameter} className="text-xs leading-5 text-fg-muted">
+              {reason.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!readOnly && (
+        <div className="mt-auto flex items-center gap-2 pt-1">
+          {savedId ? (
+            <Link
+              to="/outfits/$outfitId"
+              params={{ outfitId: savedId }}
+              className={buttonClasses('secondary', 'sm')}
+            >
+              <Check size={13} />
+              Saved
+            </Link>
+          ) : (
+            <Button size="sm" icon={Bookmark} disabled={saveOutfit.isPending} onClick={save}>
+              Save
+            </Button>
+          )}
+          <Button
+            size="sm"
+            icon={worn ? Check : Shirt}
+            disabled={idea.onWishlist || worn}
+            title={idea.onWishlist ? 'Some pieces are still on the wishlist' : undefined}
+            onClick={wear}
+          >
+            {worn ? 'Worn today' : 'Wear today'}
+          </Button>
+          <Button size="sm" variant="ghost" icon={X} className="ml-auto" onClick={onSkip}>
+            Skip
+          </Button>
+        </div>
+      )}
+    </article>
+  )
+}

@@ -207,6 +207,10 @@ type Day = {
   date: string
   index: number
   type: DayType
+  /** "Date night", "Office": shown in reasons. */
+  label: string
+  /** "a date night", "the office". */
+  phrase: string
   style: DayStyle
   season: Season
   /** The neighbouring season, near a change. */
@@ -232,6 +236,17 @@ type Env = {
   savedExact: Map<string, Outfit>
 }
 
+/** Ids of the named occasions (any case) and their children. */
+function occasionIdsFor(ctx: StylistContext, names: readonly string[]) {
+  const byName = new Map(ctx.occasions.map((occasion) => [occasion.name.toLowerCase(), occasion]))
+  const ids = new Set<string>()
+  for (const name of names) {
+    const occasion = byName.get(name.toLowerCase())
+    if (occasion) for (const id of relatedOccasions(occasion.id, ctx.occasions)) ids.add(id)
+  }
+  return ids
+}
+
 function buildEnv(ctx: StylistContext, options: PlanOptions): Env {
   const lastWorn = new Map<string, string>()
   for (const log of ctx.wearLogs) {
@@ -248,15 +263,7 @@ function buildEnv(ctx: StylistContext, options: PlanOptions): Env {
   // A bulk import isn't a wave of new purchases; only a handful of recent additions count.
   const newArrivals = new Set(recent.length <= 8 ? recent.map((item) => item.id) : [])
 
-  const byName = new Map(ctx.occasions.map((occasion) => [occasion.name.toLowerCase(), occasion]))
-  const idsFor = (names: readonly string[]) => {
-    const ids = new Set<string>()
-    for (const name of names) {
-      const occasion = byName.get(name)
-      if (occasion) for (const id of relatedOccasions(occasion.id, ctx.occasions)) ids.add(id)
-    }
-    return ids
-  }
+  const idsFor = (names: readonly string[]) => occasionIdsFor(ctx, names)
   const dayOccasions = {
     everyday: idsFor(DAY_STYLES.everyday.occasions),
     street: idsFor(DAY_STYLES.street.occasions),
@@ -747,9 +754,9 @@ function scoreFormality(look: Look, day: Day, add: Add) {
     add(
       'formality',
       -0.6 * (Math.abs(gap) - 0.5),
-      `A notch ${gap > 0 ? 'too dressy' : 'too casual'} for ${DAY_PHRASES[day.type]}`,
+      `A notch ${gap > 0 ? 'too dressy' : 'too casual'} for ${day.phrase}`,
     )
-  else add('formality', 0.2, `The right dress level for ${DAY_PHRASES[day.type]}`)
+  else add('formality', 0.2, `The right dress level for ${day.phrase}`)
 }
 
 function scoreOccasion(look: Look, day: Day, env: Env, add: Add) {
@@ -772,7 +779,7 @@ function scoreOccasion(look: Look, day: Day, env: Env, add: Add) {
       'occasion',
       share * 0.8 - (tagged.length - matching.length) * 0.1,
       matching.length === 0
-        ? `None of the pieces are tagged for a ${DAY_TYPE_LABELS[day.type].toLowerCase()}`
+        ? `None of the pieces are tagged for ${day.phrase}`
         : `${matching.length === tagged.length ? 'Every tagged piece suits' : `${matching.length} of ${tagged.length} tagged pieces suit`} ${list(names)}`,
     )
   }
@@ -795,7 +802,7 @@ function scoreOccasion(look: Look, day: Day, env: Env, add: Add) {
     (mean - 0.45) * 1.4,
     leaders.length > 0
       ? `${cap(list(leaders))} set the ${day.style.mood} mood`
-      : `Quiet for a ${DAY_TYPE_LABELS[day.type].toLowerCase()}`,
+      : `Quiet for ${day.phrase}`,
   )
 }
 
@@ -1036,16 +1043,25 @@ type DayOptions = {
   accessories: { profile: GarmentProfile; score: number }[]
 }
 
+/** Extra rules for one-off searches (the outfit generator); the weekly plan uses none. */
+type SearchHooks = {
+  /** Added to a piece's quick score, to pull wanted pieces into the candidate pools. */
+  boost?: (profile: GarmentProfile) => number
+  /** Extra reasons for a whole look; undefined drops the look. */
+  judge?: (look: Look) => readonly LookReason[] | undefined
+}
+
 function rankDay(
   day: Day,
   env: Env,
   rand: () => number,
   exclude: ReadonlySet<string> = new Set(),
+  hooks: SearchHooks = {},
 ): DayOptions {
   const pool = env.ctx.items
     .map((item) => env.profileOf(item))
     .filter((p) => eligible(p, day, env))
-    .map((p) => ({ p, score: pieceScore(p, day, env, rand) }))
+    .map((p) => ({ p, score: pieceScore(p, day, env, rand) + (hooks.boost?.(p) ?? 0) }))
     .sort((a, b) => b.score - a.score)
   // Skip excluded pieces, unless that would leave the slot empty.
   const bySlot = (slot: GarmentProfile['slot']) => {
@@ -1083,16 +1099,24 @@ function rankDay(
     .slice(0, OPEN_SHIRTS)
     .map((entry) => entry.p)
   const ranked: Scored[] = []
+  const consider = (look: Look) => {
+    const extra = hooks.judge ? hooks.judge(look) : []
+    if (!extra) return
+    const scored = scoreLook(look, day, env, rand() * 0.6)
+    for (const note of extra) {
+      scored.notes.push(note)
+      scored.score += note.score
+    }
+    ranked.push(scored)
+  }
   for (const bottom of bottoms.slice(0, BOTTOMS).map((entry) => entry.p)) {
     for (const shoe of shoes.slice(0, SHOES).map((entry) => entry.p)) {
       for (const top of topPicks) {
-        for (const layer of layers) {
-          ranked.push(scoreLook({ layer, top, bottom, shoes: shoe }, day, env, rand() * 0.6))
-        }
+        for (const layer of layers) consider({ layer, top, bottom, shoes: shoe })
         if (top.noun !== 'tee') continue
         for (const shirt of openShirts) {
           if (shirt.item.id === top.item.id) continue
-          ranked.push(scoreLook({ layer: shirt, top, bottom, shoes: shoe }, day, env, rand() * 0.6))
+          consider({ layer: shirt, top, bottom, shoes: shoe })
         }
       }
     }
@@ -1414,6 +1438,8 @@ export function planWeek(ctx: StylistContext, options: PlanOptions): WeekPlan {
       date,
       index,
       type,
+      label: DAY_TYPE_LABELS[type],
+      phrase: DAY_PHRASES[type],
       style: DAY_STYLES[type],
       season: weatherSeason ?? seasonOf(date),
       blend: weatherSeason ? undefined : blendSeason(date),
@@ -1481,4 +1507,104 @@ export function planWeek(ctx: StylistContext, options: PlanOptions): WeekPlan {
     available: new Set(dayOptions.flatMap((option) => option.pool)).size,
     gaps: weekGaps(planned, dayOptions, relaxed, env),
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// One-off searches: the outfit generator (outfit-ideas.ts) asks for looks for one occasion
+
+export type LookPieces = Look
+
+export type LookSearch = {
+  /** YYYY-MM-DD: sets the season and which wears count as recent. */
+  date: string
+  type: DayType
+  /** Overrides for occasions beyond the four day types ("Office", "Beach"). */
+  label?: string
+  phrase?: string
+  formality?: number
+  occasions?: readonly string[]
+  season?: Season
+  weather?: Weather
+  includeWishlist?: boolean
+  seed: number
+  boost?: SearchHooks['boost']
+  judge?: SearchHooks['judge']
+}
+
+export type FoundLook = PlannedLook & { pieces: LookPieces }
+
+export type LookSearchResult = {
+  /** Best first; each look is a different combination. */
+  looks: FoundLook[]
+  /** Pieces that could go into a look. */
+  available: number
+  missing: CategoryGroup[]
+  season: Season
+  evening: boolean
+  /** Caps and sunglasses that suit the day, best first. */
+  accessories: string[]
+}
+
+export function searchLooks(ctx: StylistContext, search: LookSearch, limit = 60): LookSearchResult {
+  const env = buildEnv(ctx, {
+    weekStart: search.date,
+    includeWishlist: search.includeWishlist,
+    weather: search.weather,
+  })
+  const base = DAY_STYLES[search.type]
+  if (search.occasions) env.dayOccasions[search.type] = occasionIdsFor(ctx, search.occasions)
+  const weatherSeason = search.weather ? WEATHER_SEASONS[search.weather] : undefined
+  const day: Day = {
+    date: search.date,
+    index: 0,
+    type: search.type,
+    label: search.label ?? DAY_TYPE_LABELS[search.type],
+    phrase: search.phrase ?? DAY_PHRASES[search.type],
+    style: { ...base, formality: search.formality ?? base.formality },
+    season: search.season ?? weatherSeason ?? seasonOf(search.date),
+    blend: search.season || weatherSeason ? undefined : blendSeason(search.date),
+  }
+  const option = rankDay(day, env, random(search.seed), new Set(), {
+    boost: search.boost,
+    judge: search.judge,
+  })
+  const looks: FoundLook[] = []
+  const seen = new Set<string>()
+  for (const scored of option.ranked) {
+    if (looks.length >= limit) break
+    const pieces = corePieces(scored.look)
+    const itemIds = pieces.map((p) => p.item.id)
+    const key = [...itemIds].sort().join(',')
+    if (seen.has(key)) continue
+    seen.add(key)
+    looks.push({
+      key,
+      itemIds,
+      score: Math.round(scored.score * 100) / 100,
+      reasons: summarise(scored.notes),
+      relaxed: [],
+      outfitId: env.savedExact.get(key)?.id,
+      pieces: scored.look,
+    })
+  }
+  return {
+    looks,
+    available: option.pool.length,
+    missing: option.missing,
+    season: day.season,
+    evening: day.style.evening,
+    accessories: option.accessories
+      .filter((entry) => search.type === 'street' || entry.profile.noun === 'sunglasses')
+      .map((entry) => entry.profile.item.id),
+  }
+}
+
+/** 0..1: how well a look's pieces suit a kind of day (its mood and dress level). */
+export function dayFit(look: LookPieces, type: DayType, formality?: number) {
+  const style = DAY_STYLES[type]
+  const pieces = corePieces(look)
+  const vibe = pieces.reduce((sum, p) => sum + style.vibe(p), 0) / pieces.length
+  const dress = pieces.reduce((sum, p) => sum + p.formality, 0) / pieces.length
+  const gap = Math.abs(dress - (formality ?? style.formality))
+  return Math.max(0, Math.min(1, 0.6 * vibe + 0.4 * (1 - gap / 2)))
 }

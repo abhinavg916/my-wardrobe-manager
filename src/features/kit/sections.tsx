@@ -10,12 +10,13 @@ import {
   SunIcon,
   UndoIcon,
 } from 'lucide-animated'
-import { Camera, Ellipsis, Heart, Pencil, Sparkles, Trash2 } from 'lucide-react'
+import { Camera, Ellipsis, Heart, Pencil, Plus, Sparkles, Trash2, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button, IconButton } from '@/components/ui/button'
 import {
   Checkbox,
+  Chip,
   ChipGroup,
   SegmentedControl,
   Separator,
@@ -299,6 +300,12 @@ export function ControlsSection() {
         value={weather}
         onValueChange={setWeather}
       />
+      <Row>
+        <Chip icon={<Plus size={12} />}>Linen</Chip>
+        <Chip pressed icon={<X size={12} />}>
+          Date night
+        </Chip>
+      </Row>
       <Row>
         <RatingInput value={rating} onValueChange={setRating} aria-label="Rating" />
         <Stars value={rating ?? undefined} />

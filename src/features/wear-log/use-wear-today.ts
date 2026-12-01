@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { toLocalIsoDate } from '#shared/dates.ts'
-import type { WearLogInput } from '#shared/schema.ts'
+import type { WearLog, WearLogInput } from '#shared/schema.ts'
 import { toast } from '@/components/ui/toast'
 import { api, errorMessage } from '@/lib/api/client'
 import { queryKeys, useSaveWearLog } from '@/lib/api/queries'
@@ -11,7 +11,8 @@ export function useLogWear() {
   const queryClient = useQueryClient()
   const saveWearLog = useSaveWearLog()
 
-  const undo = (id: string) => {
+  const undo = (id: string, onUndone?: () => void) => {
+    onUndone?.()
     pendingDeletes.add(id)
     api
       .delete(`/wear-logs/${id}`)
@@ -25,12 +26,17 @@ export function useLogWear() {
       })
   }
 
-  const logWear = (label: string, input: WearLogInput, onLogged?: () => void) =>
+  const logWear = (
+    label: string,
+    input: WearLogInput,
+    onLogged?: (log: WearLog) => void,
+    onUndone?: () => void,
+  ) =>
     saveWearLog.mutate(
       { input },
       {
         onSuccess: (log) => {
-          onLogged?.()
+          onLogged?.(log)
           toast.undoable({
             tone: 'success',
             title:
@@ -38,7 +44,7 @@ export function useLogWear() {
                 ? 'Logged for today'
                 : `Logged for ${formatDate(log.date)}`,
             description: label,
-            onUndo: () => undo(log.id),
+            onUndo: () => undo(log.id, onUndone),
           })
         },
       },
@@ -47,8 +53,10 @@ export function useLogWear() {
   return { logWear, isPending: saveWearLog.isPending }
 }
 
+type WearHooks = { onLogged?: (log: WearLog) => void; onUndone?: () => void }
+
 export function useWearToday() {
   const { logWear } = useLogWear()
-  return (label: string, itemIds: string[], outfitId?: string) =>
-    logWear(label, { date: toLocalIsoDate(), itemIds, outfitId })
+  return (label: string, itemIds: string[], outfitId?: string, hooks: WearHooks = {}) =>
+    logWear(label, { date: toLocalIsoDate(), itemIds, outfitId }, hooks.onLogged, hooks.onUndone)
 }
