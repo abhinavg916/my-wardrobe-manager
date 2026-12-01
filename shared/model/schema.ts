@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 13
+export const SCHEMA_VERSION = 14
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -536,7 +536,6 @@ export const ProfileSchema = z.strictObject({
   garmentFit: GarmentFitSchema.prefault({}),
   /** What clothes that fit will measure once the target body is reached. */
   targetGarmentFit: GarmentFitSchema.prefault({}),
-  shape: BodyShapeSchema.optional(),
   sizes: ClothingSizesSchema.prefault({}),
   targetSizes: ClothingSizesSchema.prefault({}),
   goals: z.array(ProfileGoalSchema).transform(uniq).default([]),

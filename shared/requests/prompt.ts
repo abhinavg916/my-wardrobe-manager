@@ -30,6 +30,7 @@ import type {
 } from '../model/schema.ts'
 import { COLOR_FAMILIES, ItemRequestInputSchema, SEASONS } from '../model/schema.ts'
 import { proportions } from '../profile/proportions.ts'
+import { bodyShape, shapeLabels } from '../profile/shape.ts'
 import { feetAndInches, shoeLabel, sizeFor, waistLabel } from '../profile/sizes.ts'
 import { STYLE_BRIEF } from '../wardrobe/style-brief.ts'
 
@@ -147,6 +148,8 @@ function physiqueLines(profile: Profile | undefined): string[] {
   const now = describeBody(profile.body)
   const goal = describeBody(profile.goalBody)
   const ratios = proportions(profile.body)
+  const shapeNow = bodyShape(profile.body)
+  const shapeTarget = bodyShape({ ...profile.body, ...profile.goalBody })
   const lines = [
     now && `- Now${profile.measuredAt ? ` (measured ${profile.measuredAt})` : ''}: ${now}.`,
     describeComposition(profile.composition) &&
@@ -155,7 +158,8 @@ function physiqueLines(profile: Profile | undefined): string[] {
       `- Clothes that fit him well measure: ${describeFit(profile.garmentFit)}. Compare against size charts where the page has one.`,
     describeFit(profile.targetGarmentFit) &&
       `- At his target body those clothes will measure: ${describeFit(profile.targetGarmentFit)}.`,
-    profile.shape && `- Body shape: ${profile.shape.replace('-', ' ')}.`,
+    shapeNow &&
+      `- Body shape: ${shapeLabels[shapeNow].toLowerCase()} now${shapeTarget && shapeTarget !== shapeNow ? `, ${shapeLabels[shapeTarget].toLowerCase()} at the target` : ''}.`,
     ratios.length > 0 &&
       `- Proportions now: ${list(ratios.map((ratio) => `${ratio.label.toLowerCase()} ${ratio.value} (balanced: ${ratio.ideal})`))}.`,
     describeSizes(profile.sizes) && `- Wears now: ${describeSizes(profile.sizes)}.`,

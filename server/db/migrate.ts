@@ -96,6 +96,13 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v13: optional pelvis waist, relaxed arm and forearm measurements and a body composition
   // record (a smart-scale report); nothing to change.
   12: (db) => db,
+  // v14: the body shape is worked out from the measurements (shared/profile/shape.ts), so the
+  // stored one goes.
+  13: (db) => {
+    if (!isRecord(db.profile)) return db
+    const { shape: _shape, ...profile } = db.profile
+    return { ...db, profile }
+  },
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
