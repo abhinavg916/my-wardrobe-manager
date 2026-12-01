@@ -28,20 +28,20 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 
 ## Item fields
 
-| Field                        | Convention                                                                                                                |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `name`                       | Short: colour + garment, plus the fit when it disambiguates ("Black regular jeans")                                       |
-| `productName`                | The retailer's product name in title case                                                                                 |
-| `articleNo`                  | Zara `model/quality/colour` (`0774/360/802`); Uniqlo `product-colour` (`455365-09`); PUMA `style-colourway` (`403701-01`) |
-| `link`                       | Product page (Uniqlo with `?colorDisplayCode=`), never an order link                                                      |
-| `colors`                     | First is the main colour; hex picked from the photo                                                                       |
-| `materials`, `notes`         | From the composition label; notes summarise fabric and construction                                                       |
-| `price`                      | The retailer's listed price (sale prices aren't tracked)                                                                  |
-| `purchasedAt`                | Month and year only, when known                                                                                           |
-| `size`                       | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                 |
-| `seasons`                    | Every season the fabric suits (see below)                                                                                 |
-| `attributes` for the stylist | `Neckline`, `Rise`, `Leg`, `Length`, `Weight`, `Stripes` or `Formality` (1–5) when the derived value is wrong             |
-| `attributes["Photo note"]`   | Only when the photos are a stand-in                                                                                       |
+| Field                        | Convention                                                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                       | Short: colour + garment, plus the fit when it disambiguates ("Black regular jeans")                                                 |
+| `productName`                | The retailer's product name in title case                                                                                           |
+| `articleNo`                  | Zara `model/quality/colour` (`0774/360/802`); Uniqlo `product-colour` (`455365-09`); PUMA `style-colourway` (`403701-01`)           |
+| `link`                       | Product page (Uniqlo with `?colorDisplayCode=`), never an order link                                                                |
+| `colors`                     | First is the main colour; hex picked from the photo                                                                                 |
+| `materials`, `notes`         | From the composition label; notes summarise fabric and construction                                                                 |
+| `price`                      | The retailer's listed price (sale prices aren't tracked)                                                                            |
+| `purchasedAt`                | Month and year only, when known                                                                                                     |
+| `size`                       | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                           |
+| `seasons`                    | Every season the fabric suits (see below)                                                                                           |
+| `attributes` for the stylist | `Neckline`, `Rise`, `Leg`, `Length`, `Weight`, `Stripes`, `Formality` (1–5) or `Fabric` (a textile) when the derived value is wrong |
+| `attributes["Photo note"]`   | Only when the photos are a stand-in                                                                                                 |
 
 ## Seasons
 

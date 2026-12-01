@@ -13,8 +13,8 @@
 - Filters live in URL search params, validated by `closetSearchSchema`
   (`features/items/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
-  parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`, `material[]`,
-  `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
+  parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`,
+  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
   (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
@@ -22,8 +22,30 @@
 - Items without photos show their colours as bands (`ItemVisual`; pass `showNoPhotoMark={false}`
   for small thumbnails and collages).
 - Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles,
-  wear history, "Goes well with" (`pairsWellWith`). Marking a wishlist item as bought sets
-  `purchasedAt` to the current month.
+  wear history, "Goes well with" (`pairsWellWith`), and the derived fabric ("Oxford cloth · pure
+  cotton") with the cloths it pairs with from the fabric map. Marking a wishlist item as bought
+  sets `purchasedAt` to the current month.
+
+## Fabrics
+
+- `shared/fabrics.ts` holds the fabric taxonomy: `FIBRES` (cotton, linen, wool, viscose,
+  polyester, elastane…), `BLENDS` (pure, natural blend, natural with stretch, natural–synthetic,
+  viscose-type, synthetic, leather or suede) and `TEXTILES`, how the cloth is made (poplin,
+  Oxford, linen, seersucker, textured weave, viscose, satin, flannel, twill, denim, corduroy, wool
+  suiting, canvas, nylon shell, leather, suede, jersey, piqué, rib, waffle, fine / chunky / open
+  knit, fleece, dry-fit). Each textile has traits (weight, structure, cling, sheen, texture,
+  breathability, climate, dress level) and what it does on the owner's build worn on top or below.
+- `fabricOf(item, category)` reads the textile and fibre shares off the materials, product name,
+  notes ("59% linen, 41% cotton"), tags and category; nothing is stored. Fibres it had to assume
+  show as "likely cotton". A `Fabric` attribute pins the textile.
+- The fabric map pairs textiles as a stylist would for the owner (classic, good, fine, clash,
+  avoid, each with a one-line reason): `fabricPairing` (top over bottoms), `layerPairing` (a
+  layer over a top) and `fabricPartners` (the item page's list). Unlisted pairs are judged on
+  dress level, climate and shine.
+- The weekly planner scores the fabric parameter from the map (the pairing, the layer over the
+  top, each cloth's effect on the build, texture up top rather than below, one shiny piece at
+  most); breathability and warmth for the season count under the season parameter.
+  `pairsWellWith` adds the map's score too.
 
 ## Outfits and wear log
 
@@ -65,7 +87,8 @@
   banded hem, fabric weight, breathability, warmth, texture, top length, rise, leg shape and
   length, waistband, stripe direction, dress level 1–5, street / resort / evening mood, colour
   lightness and tone) from the category, fit, sleeve, materials, product name, notes and tags.
-  Attributes override a wrong guess (see catalog-curation.md).
+  Attributes override a wrong guess (see catalog-curation.md). Each profile carries the piece's
+  fabric (see Fabrics).
 - `shared/seasons.ts`: the Indian season of a date; within a week of a change the neighbouring
   season's pieces still count (with a small penalty).
 - `shared/week-plan.ts` → `planWeek(ctx, { weekStart, includeWishlist, seed, weather })`:
@@ -88,7 +111,8 @@
     and says so ("Repeats the white linen trousers…"). Shortages become "This week" gaps with
     the wishlist pieces that would fill them.
 - `pairsWellWith(ctx, itemId)` (item detail): complementary slots, scored on saved/worn pairs,
-  accents, patterns, shoe–trouser pairing, dress level, shared occasions and shared seasons.
+  accents, patterns, shoe–trouser pairing, the fabric map, dress level, shared occasions and
+  shared seasons.
 - `findGaps(ctx)`: wishlist pieces that complete saved outfits, slots with nothing owned, seasons
   without an owned top, bottoms or shoes, and occasions missing a slot (sportswear and the like
   don't count).

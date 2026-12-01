@@ -55,3 +55,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     shoulders, cleaner chest, narrower waist, longer legs, relaxed and comfortable); silhouette
     and proportion details are derived from existing fields rather than stored, so there's no
     schema change. Body measurements stay out of the repository because it's public.
+22. **A fabric taxonomy and a stylist's fabric map** (2026-12-01). Fibres, blends and textiles
+    (Oxford, denim, jersey, dry-fit…) are a fixed list in `shared/fabrics.ts` rather than a
+    managed list, because the pairing map encodes stylist rules per textile. The textile is
+    derived from existing fields (no schema change) and can be pinned with a `Fabric` attribute.
+    The map decides which cloths go together on top and below for the owner's build, and feeds
+    the weekly planner, "Goes well with", the item page and a closet filter.
