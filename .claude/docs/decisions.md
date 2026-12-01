@@ -153,3 +153,6 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     the shape now and at the target over picking one, so it's derived from the girths (schema
     v14 drops the stored field), and the sizes moved into Clothes that fit so each measurement
     sits next to the size it buys.
+42. **Goals first, as a reminder; one Body table** (2026-12-02). The owner wanted the target at
+    the top in plain words rather than goal chips (schema v15 drops them; research prompts read
+    the text), and the body measurements and scale composition in one table.

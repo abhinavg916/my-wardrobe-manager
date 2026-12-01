@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **14**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **15**.
 
 ## db.json
 
@@ -55,7 +55,7 @@ requests, profile }`.
   garmentFit and targetGarmentFit (inches measured on clothes that fit well now, and what they
   will measure at the target body: chestIn, shoulderIn, lengthIn, sleeveIn, waistIn, waistMaxIn,
   hipIn), sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
-  footCm), goals, goalNotes?, goalBody (the target measurements, also set by the sliders),
+  footCm), goalNotes? (the target as a reminder, in the owner's words), goalBody (the target measurements, also set by the sliders),
   updatedAt?.
 
 ## Referential rules (server/db/integrity.ts + routes)
@@ -94,3 +94,4 @@ which is committed for history; the app never reads the archive.
 | 12      | Profile `targetGarmentFit` (optional)                  |
 | 13      | Pelvis waist, arm detail, `composition` (optional)     |
 | 14      | Profile `shape` dropped (worked out from measurements) |
+| 15      | Profile `goals` chips dropped (goalNotes says it)      |
