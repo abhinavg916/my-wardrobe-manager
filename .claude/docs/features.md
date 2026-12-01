@@ -257,8 +257,8 @@ part.
 ## My profile
 
 - `/profile` (the last tab): **Body** as a table of Now, Target and Change (height, weight, body
-  fat, shoulders, chest, waist, hips, neck, thigh, inseam; inches, kg and %; height also in feet
-  and inches; height and inseam have no target) with the month it was measured and the body
+  fat, shoulders, chest, waist, hips, neck, thigh, inseam; height in cm with feet and inches beside
+  it, girths in inches, kg and %; height and inseam have no target) with the month it was measured and the body
   shape; **Clothes that fit** (chest, shoulder, length, sleeve, waist range and hip measured on
   garments that fit well); **Sizes** now and to target (tops, trouser waist in inches with the EU
   size, inseam, shoes UK, foot length cm); **Goals** (chips plus notes). Saved with Save and

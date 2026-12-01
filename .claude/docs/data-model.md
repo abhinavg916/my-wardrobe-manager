@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **9**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **10**.
 
 ## db.json
 
@@ -46,7 +46,7 @@ requests, profile }`.
   suggestions (name, productName?, brand?, retailer?, link?, articleNo?, price?, categoryId?,
   colors, materials, fit?, sleeve?, pattern?, tier?, seasons, why?, imageIds, verdict?
   (added|skipped), itemId?). Ids inside a request are history, never blocking deletes.
-- **Profile** (one): body in inches as the owner measures (heightIn, weightKg, bodyFatPct,
+- **Profile** (one): body as the owner measures it, height in cm and the rest in inches (heightCm, weightKg, bodyFatPct,
   shoulderIn, chestIn, waistIn, hipsIn, neckIn, thighIn, inseamIn), measuredAt? (YYYY-MM),
   garmentFit (inches measured on clothes that fit well: chestIn, shoulderIn, lengthIn, sleeveIn,
   waistIn, waistMaxIn, hipIn), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
@@ -84,3 +84,4 @@ which is committed for history; the app never reads the archive.
 | 7       | `requests` collection (item research)                  |
 | 8       | `profile` (body stats, sizes, goals)                   |
 | 9       | Profile measurements in inches; `garmentFit`, `footCm` |
+| 10      | Profile height back in cm (`heightCm`)                 |
