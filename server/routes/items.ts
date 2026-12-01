@@ -65,7 +65,9 @@ export function itemRoutes(store: Store) {
 
       /**
        * Hard delete, only for items nothing refers to. Anything in an outfit or a wear log has to
-       * be retired instead (PATCH status "retired"), so history stays intact.
+       * be retired instead (PATCH status "retired"), so history stays intact. Feedback on looks
+       * doesn't block a delete: looks with the piece in them are dropped from it, since there's
+       * nothing left to learn from a piece that's gone.
        */
       .delete('/:id', async (c) => {
         const id = c.req.param('id')
@@ -81,6 +83,7 @@ export function itemRoutes(store: Store) {
               { code: 'item_in_use' },
             )
           }
+          db.feedback = db.feedback.filter((entry) => !entry.itemIds.includes(id))
           return db.items.splice(index, 1)[0]!
         })
         await deleteUnreferencedImages(store.imagesDir, deleted.imageIds, store.data)

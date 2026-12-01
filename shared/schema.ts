@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 4
+export const SCHEMA_VERSION = 5
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -297,6 +297,29 @@ export type TripLook = z.output<typeof TripLookSchema>
 export type Trip = z.output<typeof TripSchema>
 
 // ---------------------------------------------------------------------------------------------
+// Feedback: what the owner did with a suggested look (saved it, skipped it or wore it). It's the
+// raw material for learning their taste (see product/learning-suggestions.md), so each entry also
+// keeps the generator's tags and the stylist's per-parameter scores at the time.
+
+export const FEEDBACK_VERDICTS = ['saved', 'skipped', 'worn'] as const
+export const FeedbackVerdictSchema = z.enum(FEEDBACK_VERDICTS)
+export type FeedbackVerdict = z.infer<typeof FeedbackVerdictSchema>
+
+export const FeedbackInputSchema = z.strictObject({
+  verdict: FeedbackVerdictSchema,
+  itemIds: idList.pipe(z.array(IdSchema).min(1, 'Pick at least one item')),
+  tags: tagList.default([]), // e.g. "occasion:date", "fabric:linen"
+  scores: z.record(z.string().trim().min(1).max(40), z.number()).default({}),
+  outfitId: optionalId, // the outfit a saved look became; cleared when that outfit is deleted
+})
+export const FeedbackSchema = FeedbackInputSchema.extend({
+  id: IdSchema,
+  createdAt: IsoDateTimeSchema,
+})
+export type FeedbackInput = z.input<typeof FeedbackInputSchema>
+export type Feedback = z.output<typeof FeedbackSchema>
+
+// ---------------------------------------------------------------------------------------------
 // The whole db.json file
 
 export const DbSchema = z.strictObject({
@@ -308,6 +331,7 @@ export const DbSchema = z.strictObject({
   outfits: z.array(OutfitSchema).default([]),
   wearLogs: z.array(WearLogSchema).default([]),
   trips: z.array(TripSchema).default([]),
+  feedback: z.array(FeedbackSchema).default([]),
 })
 export type Db = z.output<typeof DbSchema>
 export type CollectionName = Exclude<keyof Db, 'schemaVersion'>

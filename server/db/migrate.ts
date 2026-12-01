@@ -34,6 +34,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
         )
       : db.items,
   }),
+  // v5: feedback on suggested looks (saved, skipped, worn) joins the file.
+  4: (db) => ({ ...db, feedback: Array.isArray(db.feedback) ? db.feedback : [] }),
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

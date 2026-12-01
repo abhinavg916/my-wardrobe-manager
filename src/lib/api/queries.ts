@@ -5,6 +5,8 @@ import type {
   BrandInput,
   Category,
   CategoryInput,
+  Feedback,
+  FeedbackInput,
   Item,
   ItemInput,
   Occasion,
@@ -25,6 +27,7 @@ export const queryKeys = {
   outfits: ['outfits'] as const,
   wearLogs: ['wear-logs'] as const,
   trips: ['trips'] as const,
+  feedback: ['feedback'] as const,
 }
 
 export const itemsQuery = queryOptions({
@@ -60,6 +63,11 @@ export const wearLogsQuery = queryOptions({
 export const tripsQuery = queryOptions({
   queryKey: queryKeys.trips,
   queryFn: () => api.get<Trip[]>('/trips'),
+})
+
+export const feedbackQuery = queryOptions({
+  queryKey: queryKeys.feedback,
+  queryFn: () => api.get<Feedback[]>('/feedback'),
 })
 
 export const closetQueries = [
@@ -129,3 +137,17 @@ export const useSaveCategory = () =>
 export const useSaveOccasion = () =>
   useSaveEntity<OccasionInput, Occasion>('/occasions', queryKeys.occasions)
 export const useSaveBrand = () => useSaveEntity<BrandInput, Brand>('/brands', queryKeys.brands)
+export const useSaveFeedback = () =>
+  useSaveEntity<FeedbackInput, Feedback>('/feedback', queryKeys.feedback)
+
+export function useDeleteFeedback() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => api.delete(`/feedback/${id}`),
+    onSuccess: (_, id) => {
+      queryClient.setQueryData<Feedback[]>(queryKeys.feedback, (list) =>
+        list?.filter((entry) => entry.id !== id),
+      )
+    },
+  })
+}

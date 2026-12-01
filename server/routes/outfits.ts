@@ -31,7 +31,8 @@ export function outfitRoutes(store: Store) {
 
       /**
        * Wear logs keep their own item list, so deleting an outfit keeps history intact: logs that
-       * pointed at it just lose the link. Trip looks keep their slot without an outfit.
+       * pointed at it just lose the link. Trip looks keep their slot without an outfit, and
+       * feedback keeps its pieces and verdict.
        */
       .delete('/:id', async (c) => {
         const id = c.req.param('id')
@@ -42,6 +43,9 @@ export function outfitRoutes(store: Store) {
           }
           for (const look of db.trips.flatMap((trip) => trip.days.flatMap((day) => day.looks))) {
             if (look.outfitId === id) delete look.outfitId
+          }
+          for (const entry of db.feedback) {
+            if (entry.outfitId === id) delete entry.outfitId
           }
         })
         return c.body(null, 204)

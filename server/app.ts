@@ -4,6 +4,7 @@ import type { Store } from './db/store.ts'
 import { errorHandler } from './http.ts'
 import { brandRoutes } from './routes/brands.ts'
 import { categoryRoutes } from './routes/categories.ts'
+import { feedbackRoutes } from './routes/feedback.ts'
 import { imageFileRoutes, imageUploadRoutes } from './routes/images.ts'
 import { itemRoutes } from './routes/items.ts'
 import { occasionRoutes } from './routes/occasions.ts'
@@ -22,6 +23,7 @@ export function createApp(store: Store) {
     .route('/api/outfits', outfitRoutes(store))
     .route('/api/wear-logs', wearLogRoutes(store))
     .route('/api/trips', tripRoutes(store))
+    .route('/api/feedback', feedbackRoutes(store))
     .route('/api/images', imageUploadRoutes(store))
     .route('/images', imageFileRoutes(store))
 }

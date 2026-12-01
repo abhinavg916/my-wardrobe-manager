@@ -67,5 +67,6 @@ export function createSeedDb(): Db {
     outfits: [],
     wearLogs: [],
     trips: [],
+    feedback: [],
   }
 }
