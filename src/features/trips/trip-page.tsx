@@ -91,7 +91,7 @@ function TripView({
         <>
           <span className="mr-4 flex items-baseline gap-3">
             <span className="label-caps text-fg-muted">Trip score</span>
-            <ScoreBadge score={scores.trip} label="Trip score" size="lg" />
+            <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
           </span>
           <SegmentedControl
             aria-label="Days per row"
@@ -173,6 +173,7 @@ function DayCard({ tripId, day, data, density, score }: DayCardProps) {
             <ScoreBadge
               score={score}
               label="Day score"
+              subject={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
               className="relative z-10 tracking-normal normal-case"
             />
           )}

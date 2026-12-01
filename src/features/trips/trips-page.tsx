@@ -58,7 +58,7 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
           {plural(count, 'day')} · {plural(tripLooks(trip).length, 'look')}
         </p>
         <div className="relative z-10 mt-auto w-fit pt-4">
-          <ScoreBadge score={scores.trip} label="Trip score" size="lg" />
+          <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
         </div>
       </div>
       <div className="grid grid-cols-6 gap-2">

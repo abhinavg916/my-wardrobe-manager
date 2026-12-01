@@ -91,7 +91,12 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
           {dayScore && (
             <span className="mr-4 flex items-baseline gap-3">
               <span className="label-caps text-fg-muted">Day score</span>
-              <ScoreBadge score={dayScore} label="Day score" size="lg" />
+              <ScoreBadge
+                score={dayScore}
+                label="Day score"
+                subject={`${trip.name} · ${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
+                size="lg"
+              />
             </span>
           )}
           <IconButton
@@ -163,7 +168,15 @@ function DayLook({ trip, row, look, data, score }: DayLookProps) {
           {look.label}
         </span>
         <span className="ml-auto" />
-        {score && <ScoreBadge score={score} label="Look score" />}
+        {score && (
+          <ScoreBadge
+            score={score}
+            label="Look score"
+            subject={[row.label !== look.label ? row.label : undefined, look.label]
+              .filter(Boolean)
+              .join(' · ')}
+          />
+        )}
         {outfit && (
           <IconButton
             icon={WandSparkles}

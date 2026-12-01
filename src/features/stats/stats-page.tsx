@@ -116,7 +116,8 @@ export function StatsPage() {
               value={
                 <ScoreBadge
                   score={score}
-                  label={includeWishlist ? 'Wardrobe score with the wishlist' : 'Wardrobe score'}
+                  label="Wardrobe score"
+                  subject={includeWishlist ? 'Owned pieces and the wishlist' : 'Owned pieces'}
                   size="lg"
                   className="text-[28px] leading-9"
                 />
