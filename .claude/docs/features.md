@@ -26,7 +26,7 @@ focus (queries go stale after 30 s).
   each route's `beforeLoad`): every change is saved, and arriving at the page with no filters set
   restores the saved ones. Clearing filters on the page doesn't bring them back. The closet and
   the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
-  trip page keeps its cards per row.
+  trip page and a brand page keep their cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
 - Items without photos show one "No photo" placeholder (a hanger outline, `ItemVisual`), never
@@ -127,7 +127,9 @@ focus (queries go stale after 30 s).
 - `/brands` (the last tab): just the brand cards (no toolbar, search, segment filter or New
   brand button), most pieces first, each with `knownFor` chips, piece thumbnails, owned / wishlist
   counts and spend; edit and delete from the card's menu (`BrandDialog`). New brands are created
-  from the item form. Brands used by any item can't be deleted.
+  from the item form. Brands used by any item can't be deleted. Clicking a card opens
+  `/brands/$brandId`: every piece of the brand in a grid, owned first and then the wishlist (each
+  in category order), with the shared cards-per-row switch (`?density=`) and the website link.
 
 ## Weekly planner (logic only, not on screen)
 
