@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "categories": [
     {
       "name": "T-shirts",
@@ -10855,6 +10855,20 @@
       "fatControlKg": -10,
       "muscleControlKg": 0
     },
+    "goalComposition": {
+      "bmrKcal": 1839,
+      "muscleMassKg": 64.6,
+      "muscleMassPct": 80.8,
+      "skeletalMusclePct": 55,
+      "proteinPct": 19.5,
+      "boneMassPct": 3,
+      "hydrationPct": 61,
+      "subcutaneousFatPct": 13.3,
+      "visceralFat": 6,
+      "metabolicAgeYears": 24,
+      "leanMassKg": 68,
+      "mineralKg": 1
+    },
     "garmentFit": {
       "chestIn": 42,
       "shoulderIn": 17,
@@ -10894,6 +10908,6 @@
       "thighIn": 23,
       "calfIn": 15.5
     },
-    "updatedAt": "2026-12-01T21:43:21.457Z"
+    "updatedAt": "2026-12-01T21:48:25.935Z"
   }
 }
