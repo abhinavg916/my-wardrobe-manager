@@ -40,7 +40,7 @@ function BrandCard({
   const wishlist = total?.wishlist ?? 0
 
   return (
-    <article className="flex flex-col gap-4 border border-line p-6 transition-colors hover:border-line-strong">
+    <article className="group relative flex flex-col gap-4 border border-line p-6 transition-colors hover:border-fg">
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[15px] font-medium tracking-[0.18em] uppercase">
@@ -51,7 +51,7 @@ function BrandCard({
               href={brand.website}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline"
+              className="relative z-10 mt-1 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline"
             >
               {hostOf(brand.website)}
               <ExternalLink size={11} />
@@ -59,35 +59,39 @@ function BrandCard({
           )}
         </div>
         {!readOnly && (
-          <Menu>
-            <MenuTrigger render={<IconButton icon={Ellipsis} label={`${brand.name} actions`} />} />
-            <MenuContent>
-              <MenuItem icon={Pencil} onClick={onEdit}>
-                Edit
-              </MenuItem>
-              <MenuSeparator />
-              {used > 0 ? (
-                <MenuItem icon={Trash2} disabled>
-                  Used by {plural(used, 'piece')}
+          <div className="relative z-10">
+            <Menu>
+              <MenuTrigger
+                render={<IconButton icon={Ellipsis} label={`${brand.name} actions`} />}
+              />
+              <MenuContent>
+                <MenuItem icon={Pencil} onClick={onEdit}>
+                  Edit
                 </MenuItem>
-              ) : (
-                <MenuItem
-                  icon={Trash2}
-                  tone="danger"
-                  onClick={() =>
-                    undoableDelete({
-                      id: brand.id,
-                      path: `/brands/${brand.id}`,
-                      title: `Deleted “${brand.name}”`,
-                      invalidate: [queryKeys.brands],
-                    })
-                  }
-                >
-                  Delete
-                </MenuItem>
-              )}
-            </MenuContent>
-          </Menu>
+                <MenuSeparator />
+                {used > 0 ? (
+                  <MenuItem icon={Trash2} disabled>
+                    Used by {plural(used, 'piece')}
+                  </MenuItem>
+                ) : (
+                  <MenuItem
+                    icon={Trash2}
+                    tone="danger"
+                    onClick={() =>
+                      undoableDelete({
+                        id: brand.id,
+                        path: `/brands/${brand.id}`,
+                        title: `Deleted “${brand.name}”`,
+                        invalidate: [queryKeys.brands],
+                      })
+                    }
+                  >
+                    Delete
+                  </MenuItem>
+                )}
+              </MenuContent>
+            </Menu>
+          </div>
         )}
       </header>
 
@@ -112,40 +116,26 @@ function BrandCard({
       {pieces.length > 0 && (
         <div className="grid grid-cols-6 gap-1.5">
           {pieces.slice(0, MAX_THUMBS).map((item) => (
-            <Link
-              key={item.id}
-              to="/items/$itemId"
-              params={{ itemId: item.id }}
-              title={item.name}
-              className="outline-offset-1 hover:outline-1 hover:outline-fg"
-            >
-              <ItemVisual item={item} className="aspect-[2/3]" />
-            </Link>
+            <ItemVisual key={item.id} item={item} className="aspect-[2/3]" />
           ))}
         </div>
       )}
 
       <footer className="mt-auto flex items-center gap-4 border-t border-line pt-4 text-xs">
-        {owned > 0 && (
-          <Link to="/" search={{ brand: [brand.id] }} className="hover:underline">
-            {owned} owned
-          </Link>
-        )}
-        {wishlist > 0 && (
-          <Link
-            to="/"
-            search={{ status: 'wishlist', brand: [brand.id] }}
-            className="hover:underline"
-          >
-            {wishlist} on the wishlist
-          </Link>
-        )}
+        {owned > 0 && <span>{owned} owned</span>}
+        {wishlist > 0 && <span>{wishlist} on the wishlist</span>}
         {total && total.spent > 0 && (
           <span className="ml-auto text-fg-muted tabular-nums">
             {formatPrice(total.spent)} spent
           </span>
         )}
       </footer>
+      <Link
+        to="/brands/$brandId"
+        params={{ brandId: brand.id }}
+        aria-label={`All ${brand.name} pieces`}
+        className="absolute inset-0 outline-offset-4"
+      />
     </article>
   )
 }
