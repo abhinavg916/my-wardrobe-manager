@@ -14,6 +14,8 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 
 - Read product pages like a browser (headless Chrome): Zara exposes `window.zara.viewPayload`,
   Myntra `window.__myx`. Don't call retailers' private APIs with made-up headers.
+- Amazon hides out-of-stock listings from search, even with "include out of stock". Read the
+  brand's Amazon store product lists instead (they stop at 500 per list, alphabetically).
 - Uniqlo photos come from the public image CDN by product and colour code
   (`ingoods_{colour}_{product}_3x4.jpg`).
 - **Check shades in the photos.** Retailer colour names and hex codes are unreliable (Zara has
@@ -29,19 +31,19 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 
 ## Item fields
 
-| Field                        | Convention                                                                                                                          |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `name`                       | Short: colour + garment, plus the fit when it disambiguates ("Black regular jeans")                                                 |
-| `productName`                | The retailer's product name in title case                                                                                           |
-| `articleNo`                  | Zara `model/quality/colour` (`0774/360/802`); Uniqlo `product-colour` (`455365-09`); PUMA `style-colourway` (`403701-01`)           |
-| `link`                       | Product page (Uniqlo with `?colorDisplayCode=`), never an order link                                                                |
-| `colors`                     | First is the main colour; hex picked from the photo                                                                                 |
-| `materials`, `notes`         | From the composition label; notes summarise fabric and construction                                                                 |
-| `price`                      | The retailer's listed price (sale prices aren't tracked)                                                                            |
-| `purchasedAt`                | Month and year only, when known                                                                                                     |
-| `size`                       | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                           |
-| `seasons`                    | Every season the fabric suits (see below)                                                                                           |
-| `attributes` for the stylist | `Neckline`, `Rise`, `Leg`, `Length`, `Weight`, `Stripes`, `Formality` (1–5) or `Fabric` (a textile) when the derived value is wrong |
+| Field                        | Convention                                                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                       | Short: colour + garment, plus the fit when it disambiguates ("Black regular jeans")                                                                   |
+| `productName`                | The retailer's product name in title case                                                                                                             |
+| `articleNo`                  | Zara `model/quality/colour` (`0774/360/802`); Uniqlo `product-colour` (`455365-09`); PUMA `style-colourway` (`403701-01`); Deployed model (`D-552BT`) |
+| `link`                       | Product page (Uniqlo with `?colorDisplayCode=`), never an order link                                                                                  |
+| `colors`                     | First is the main colour; hex picked from the photo                                                                                                   |
+| `materials`, `notes`         | From the composition label; notes summarise fabric and construction                                                                                   |
+| `price`                      | The retailer's listed price (sale prices aren't tracked)                                                                                              |
+| `purchasedAt`                | Month and year only, when known                                                                                                                       |
+| `size`                       | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                                             |
+| `seasons`                    | Every season the fabric suits (see below)                                                                                                             |
+| `attributes` for the stylist | `Neckline`, `Rise`, `Leg`, `Length`, `Weight`, `Stripes`, `Formality` (1–5) or `Fabric` (a textile) when the derived value is wrong                   |
 
 ## Seasons
 
@@ -85,3 +87,9 @@ entry.
   Zara's black shirts are relaxed fits right now, so none made the cut.
 - **Uniqlo Supima Cotton Crew Neck tee** (`455365`) as the layering base: white 00, black 09,
   navy 69, grey 04, beige 31, grey-green 07.
+- **Deployed** (formerly Aero Armour; deployed.store) armed-forces graphic tees: 32 owned. Nine
+  are matched to their listings (Amazon, or the brand's own shop for Para Troopers Special Edition):
+  Signature LuxeSoft cotton, 180 GSM, regular fit, with the front and back shots. The rest have no
+  listing to be found and show the "No photo" placeholder. Unsure: Panther (only a navy photo),
+  EME (only a polo), No More Withdrawals and 10 Para SF (only full sleeve), Balidan (two
+  candidates on the brand shop) and NSG (a ₹999 Tencel tee on the brand shop).
