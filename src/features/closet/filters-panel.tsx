@@ -152,7 +152,9 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
 
   return (
     <Sheet>
-      <SheetTrigger render={<Button animatedIcon={SlidersHorizontalIcon} className="group" />}>
+      <SheetTrigger
+        render={<Button variant="ghost" animatedIcon={SlidersHorizontalIcon} className="group" />}
+      >
         Filters
         {count > 0 && (
           <span className="grid min-w-5 place-items-center bg-fg px-1 text-[10px] leading-5 text-canvas group-hover:bg-canvas group-hover:text-fg">

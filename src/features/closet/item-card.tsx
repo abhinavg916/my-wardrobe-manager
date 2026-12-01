@@ -15,13 +15,13 @@ import type { ClosetData } from '@/common/closet-data'
 
 function wearLine(item: Item, data: ClosetData) {
   if (item.status === 'wishlist') {
-    if (item.price === undefined) return 'No price yet'
+    if (item.price === undefined) return undefined
     return item.quantity > 1
       ? `${formatPrice(item.price)} × ${item.quantity}`
       : formatPrice(item.price)
   }
   const stats = wearStatsFor(data.wearIndex, item.id)
-  if (stats.count === 0) return 'Not worn yet'
+  if (stats.count === 0) return undefined
   const perWear = costPerWear(item, stats.count)
   const parts = [`Worn ${stats.count}×`, stats.lastWorn && formatRelativeDay(stats.lastWorn)]
   if (perWear !== undefined) parts.push(`${formatPrice(perWear)}/wear`)
@@ -39,7 +39,7 @@ type ItemCardProps = {
 
 export function ItemCard({ item, data, actions, onEdit, onWear, compact = false }: ItemCardProps) {
   const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
-  const category = data.lookups.categories.get(item.categoryId)?.name
+  const wear = wearLine(item, data)
   const badge = item.status === 'active' || item.status === 'wishlist' ? undefined : item.status
 
   return (
@@ -59,13 +59,10 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
           </h3>
           <ColorDots colors={item.colors} />
         </div>
-        {!compact && (
-          <>
-            <p className="truncate text-[11px] leading-4 text-fg-muted">
-              {[brand, category].filter(Boolean).join(' · ')}
-            </p>
-            <p className="truncate text-[11px] leading-4">{wearLine(item, data)}</p>
-          </>
+        {!compact && (brand || wear) && (
+          <p className="truncate text-[11px] leading-4 text-fg-muted">
+            {[brand, wear].filter(Boolean).join(' · ')}
+          </p>
         )}
       </div>
       <Link

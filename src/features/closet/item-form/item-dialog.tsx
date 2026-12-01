@@ -121,7 +121,7 @@ function SleeveField({ control, data }: { control: Control<ItemInput>; data: Clo
       name="sleeve"
       control={control}
       render={({ field, fieldState }) => (
-        <Field label="Sleeve" optional {...fieldStateProps(fieldState)}>
+        <Field label="Sleeve" {...fieldStateProps(fieldState)}>
           <ChoiceChips
             aria-label="Sleeve"
             options={sleeveOptions}
@@ -226,7 +226,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
             name="brandId"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Brand" optional {...fieldStateProps(fieldState)}>
+              <Field label="Brand" {...fieldStateProps(fieldState)}>
                 <Combobox
                   options={brandOptions(data)}
                   value={field.value ?? null}
@@ -266,7 +266,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
             name="size"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Size" optional {...fieldStateProps(fieldState)}>
+              <Field label="Size" {...fieldStateProps(fieldState)}>
                 <Input
                   ref={field.ref}
                   value={field.value ?? ''}
@@ -294,7 +294,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="pattern"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Pattern" optional {...fieldStateProps(fieldState)}>
+            <Field label="Pattern" {...fieldStateProps(fieldState)}>
               <ChoiceChips
                 aria-label="Pattern"
                 options={patternOptions}
@@ -308,7 +308,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="fit"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Fit" optional {...fieldStateProps(fieldState)}>
+            <Field label="Fit" {...fieldStateProps(fieldState)}>
               <ChoiceChips
                 aria-label="Fit"
                 options={fitOptions}
@@ -323,7 +323,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="materials"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Materials" optional {...fieldStateProps(fieldState)}>
+            <Field label="Materials" {...fieldStateProps(fieldState)}>
               <MultiCombobox
                 options={materialOptions(data.items)}
                 value={field.value ?? []}
@@ -343,7 +343,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="occasionIds"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Occasions" optional {...fieldStateProps(fieldState)}>
+            <Field label="Occasions" {...fieldStateProps(fieldState)}>
               <MultiCombobox
                 options={occasionOptions(data)}
                 value={field.value ?? []}
@@ -359,7 +359,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="weather"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Weather" optional {...fieldStateProps(fieldState)}>
+            <Field label="Weather" {...fieldStateProps(fieldState)}>
               <ChipGroup
                 aria-label="Weather"
                 options={weatherOptions}
@@ -375,7 +375,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           render={({ field, fieldState }) => (
             <Field
               label="Seasons"
-              optional
+
               description={seasonMonths}
               {...fieldStateProps(fieldState)}
             >
@@ -392,7 +392,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="tier"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Tier" optional {...fieldStateProps(fieldState)}>
+            <Field label="Tier" {...fieldStateProps(fieldState)}>
               <ChoiceChips
                 aria-label="Tier"
                 options={tierOptions}
@@ -406,7 +406,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="tags"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Tags" optional {...fieldStateProps(fieldState)}>
+            <Field label="Tags" {...fieldStateProps(fieldState)}>
               <MultiCombobox
                 options={tagOptions(data.items)}
                 value={field.value ?? []}
@@ -427,7 +427,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
             name="price"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Price per piece" optional {...fieldStateProps(fieldState)}>
+              <Field label="Price per piece" {...fieldStateProps(fieldState)}>
                 <NumberField
                   value={field.value ?? null}
                   onValueChange={(next) => field.onChange(next ?? undefined)}
@@ -484,7 +484,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
             name="articleNo"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Article no." optional {...fieldStateProps(fieldState)}>
+              <Field label="Article no." {...fieldStateProps(fieldState)}>
                 <Input
                   ref={field.ref}
                   value={field.value ?? ''}
@@ -499,7 +499,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="productName"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Product name" optional {...fieldStateProps(fieldState)}>
+            <Field label="Product name" {...fieldStateProps(fieldState)}>
               <Input
                 ref={field.ref}
                 value={field.value ?? ''}
@@ -514,7 +514,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="link"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Link" optional {...fieldStateProps(fieldState)}>
+            <Field label="Link" {...fieldStateProps(fieldState)}>
               <Input
                 type="url"
                 ref={field.ref}
@@ -533,7 +533,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="pairsWith"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Pairs with" optional {...fieldStateProps(fieldState)}>
+            <Field label="Pairs with" {...fieldStateProps(fieldState)}>
               <Textarea
                 ref={field.ref}
                 value={field.value ?? ''}
@@ -549,7 +549,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           name="notes"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+            <Field label="Notes" {...fieldStateProps(fieldState)}>
               <Textarea
                 ref={field.ref}
                 value={field.value ?? ''}
@@ -565,7 +565,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           render={({ field }) => (
             <Field
               label="More details"
-              optional
+
               description="Anything else you want to keep, like fabric weight or care."
             >
               <AttributesField value={field.value ?? {}} onChange={field.onChange} />

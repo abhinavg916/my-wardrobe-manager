@@ -122,7 +122,7 @@ export function FormDemo() {
           name="brandId"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Brand" optional {...fieldStateProps(fieldState)}>
+            <Field label="Brand" {...fieldStateProps(fieldState)}>
               <Combobox
                 options={brands}
                 value={field.value}
@@ -143,7 +143,7 @@ export function FormDemo() {
           name="price"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Price" optional {...fieldStateProps(fieldState)}>
+            <Field label="Price" {...fieldStateProps(fieldState)}>
               <NumberField
                 value={field.value}
                 onValueChange={field.onChange}
@@ -195,7 +195,7 @@ export function FormDemo() {
         name="fit"
         control={control}
         render={({ field, fieldState }) => (
-          <Field label="Fit" optional {...fieldStateProps(fieldState)}>
+          <Field label="Fit" {...fieldStateProps(fieldState)}>
             <ChoiceChips
               aria-label="Fit"
               options={fitOptions}
@@ -212,7 +212,7 @@ export function FormDemo() {
         render={({ field, fieldState }) => (
           <Field
             label="Tags"
-            optional
+
             description="Pick or type new ones"
             {...fieldStateProps(fieldState)}
           >
@@ -233,7 +233,7 @@ export function FormDemo() {
         name="notes"
         control={control}
         render={({ field, fieldState }) => (
-          <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+          <Field label="Notes" {...fieldStateProps(fieldState)}>
             <Textarea
               ref={field.ref}
               name={field.name}

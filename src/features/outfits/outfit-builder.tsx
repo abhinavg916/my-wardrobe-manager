@@ -133,11 +133,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             <ul className="flex flex-col divide-y divide-line border-y border-line">
               {selectedItems.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 py-2">
-                  <ItemVisual
-                    item={item}
-                    showNoPhotoMark={false}
-                    className="aspect-[2/3] w-9 shrink-0"
-                  />
+                  <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0" />
                   <span className="min-w-0 flex-1 truncate text-[11px] tracking-[0.06em] uppercase">
                     {item.name}
                   </span>
@@ -158,7 +154,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             name="name"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Name" optional {...fieldStateProps(fieldState)}>
+              <Field label="Name" {...fieldStateProps(fieldState)}>
                 <Input
                   ref={field.ref}
                   value={field.value ?? ''}
@@ -173,7 +169,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             name="occasionIds"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Occasions" optional {...fieldStateProps(fieldState)}>
+              <Field label="Occasions" {...fieldStateProps(fieldState)}>
                 <MultiCombobox
                   options={occasionOptions(data)}
                   value={field.value ?? []}
@@ -189,7 +185,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             name="tags"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Tags" optional {...fieldStateProps(fieldState)}>
+              <Field label="Tags" {...fieldStateProps(fieldState)}>
                 <MultiCombobox
                   options={tagOptions}
                   value={field.value ?? []}
@@ -206,7 +202,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             name="rating"
             control={control}
             render={({ field }) => (
-              <Field label="Rating" optional>
+              <Field label="Rating">
                 <RatingInput
                   value={field.value ?? null}
                   onValueChange={(next) => field.onChange(next ?? undefined)}
@@ -218,7 +214,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             name="notes"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+              <Field label="Notes" {...fieldStateProps(fieldState)}>
                 <Textarea
                   ref={field.ref}
                   value={field.value ?? ''}

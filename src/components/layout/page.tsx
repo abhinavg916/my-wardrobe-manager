@@ -33,8 +33,8 @@ export function Page({
     return (
       <>
         {actions && <TopBarActions>{actions}</TopBarActions>}
-        <main className={cx(container, 'pt-5 pb-16')}>
-          {subtitle && <p className="mb-5 text-xs text-fg-muted">{subtitle}</p>}
+        <main className={cx(container, 'pt-8 pb-24')}>
+          {subtitle && <p className="mb-8 text-xs text-fg-muted">{subtitle}</p>}
           {children}
         </main>
       </>
@@ -54,7 +54,7 @@ export function Page({
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </div>
       </header>
-      <main className={cx(container, 'pt-6 pb-16')}>{children}</main>
+      <main className={cx(container, 'pt-10 pb-24')}>{children}</main>
     </>
   )
 }

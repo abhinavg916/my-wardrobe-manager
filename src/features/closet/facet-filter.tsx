@@ -20,7 +20,7 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant={value.length > 0 ? 'primary' : 'secondary'}>
+          <Button variant="ghost">
             {value.length > 0 ? `${label} · ${value.length}` : label}
             <ChevronDown size={14} />
           </Button>

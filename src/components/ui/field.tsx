@@ -21,7 +21,6 @@ type FieldProps = {
   dirty?: boolean
   name?: string
   disabled?: boolean
-  optional?: boolean
   children: ReactNode
   className?: string
 }
@@ -35,7 +34,6 @@ export function Field({
   dirty,
   name,
   disabled,
-  optional,
   children,
   className,
 }: FieldProps) {
@@ -48,12 +46,7 @@ export function Field({
       disabled={disabled}
       className={cx('flex min-w-0 flex-col gap-1.5', className)}
     >
-      {label && (
-        <BaseField.Label className={labelClass}>
-          {label}
-          {optional && <span className="ml-2 text-fg-subtle">Optional</span>}
-        </BaseField.Label>
-      )}
+      {label && <BaseField.Label className={labelClass}>{label}</BaseField.Label>}
       {children}
       {description && !error && (
         <BaseField.Description className="text-xs text-fg-muted">

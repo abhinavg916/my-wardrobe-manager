@@ -10,7 +10,19 @@ import {
   SunIcon,
   UndoIcon,
 } from 'lucide-animated'
-import { Camera, Ellipsis, Heart, Pencil, Plus, Sparkles, Trash2, X } from 'lucide-react'
+import {
+  Camera,
+  Ellipsis,
+  Grid2x2,
+  Grid3x3,
+  Heart,
+  Pencil,
+  Plus,
+  Sparkles,
+  Square,
+  Trash2,
+  X,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button, IconButton } from '@/components/ui/button'
@@ -30,6 +42,7 @@ import { Badge, Card, Skeleton, Spinner } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RatingInput, Stars } from '@/components/ui/rating'
+import { Select } from '@/components/ui/select'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { toast } from '@/components/ui/toast'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -271,6 +284,17 @@ const viewOptions = [
   { value: 'list', label: 'List' },
 ] as const
 
+const sizeOptions = [
+  { value: 'small', label: 'Small', icon: <Grid3x3 size={14} /> },
+  { value: 'medium', label: 'Medium', icon: <Grid2x2 size={14} /> },
+  { value: 'large', label: 'Large', icon: <Square size={14} /> },
+] as const
+
+const sortOptions = [
+  { value: 'recent', label: 'Recently added' },
+  { value: 'worn', label: 'Most worn' },
+]
+
 const weatherOptions = [
   { value: 'hot', label: 'Hot', icon: <SunIcon size={15} className="flex" /> },
   { value: 'mild', label: 'Mild', icon: <CloudSunIcon size={15} className="flex" /> },
@@ -280,6 +304,8 @@ const weatherOptions = [
 
 export function ControlsSection() {
   const [view, setView] = useState<'grid' | 'list'>('grid')
+  const [size, setSize] = useState<'small' | 'medium' | 'large'>('medium')
+  const [sort, setSort] = useState<string | null>('recent')
   const [showRetired, setShowRetired] = useState(false)
   const [weather, setWeather] = useState<string[]>(['hot'])
   const [rating, setRating] = useState<number | null>(4)
@@ -292,7 +318,17 @@ export function ControlsSection() {
           value={view}
           onValueChange={setView}
         />
+        <SegmentedControl
+          aria-label="Size"
+          iconOnly
+          options={sizeOptions}
+          value={size}
+          onValueChange={setSize}
+        />
         <Checkbox label="Show retired" checked={showRetired} onCheckedChange={setShowRetired} />
+        <div className="w-44">
+          <Select quiet options={sortOptions} value={sort} onValueChange={setSort} />
+        </div>
       </Row>
       <ChipGroup
         aria-label="Weather"

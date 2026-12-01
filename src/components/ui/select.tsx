@@ -17,6 +17,7 @@ type SelectProps<V extends string> = {
   inputRef?: Ref<HTMLInputElement>
   onBlur?: () => void
   disabled?: boolean
+  quiet?: boolean
   className?: string
 }
 
@@ -51,6 +52,7 @@ export function Select<V extends string>({
   inputRef,
   onBlur,
   disabled,
+  quiet = false,
   className,
 }: SelectProps<V>) {
   const items: SelectItem<V>[] = clearable
@@ -88,8 +90,12 @@ export function Select<V extends string>({
       <BaseSelect.Trigger
         onBlur={onBlur}
         className={cx(
-          controlBaseClass,
-          'flex h-10 cursor-default items-center justify-between gap-2 px-3.5 text-left select-none data-popup-open:border-accent',
+          quiet
+            ? 'label-caps flex h-10 w-full cursor-default items-center justify-end gap-2 px-3 text-left text-fg transition-colors outline-none select-none hover:text-fg-muted'
+            : cx(
+                controlBaseClass,
+                'flex h-10 cursor-default items-center justify-between gap-2 px-3.5 text-left select-none data-popup-open:border-accent',
+              ),
           className,
         )}
       >

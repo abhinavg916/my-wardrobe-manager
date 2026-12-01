@@ -14,7 +14,7 @@ import { costPerWear, isOwned, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
-import { Badge, Card } from '@/components/ui/display'
+import { Badge } from '@/components/ui/display'
 import { cx } from '@/lib/cx'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
@@ -28,7 +28,6 @@ import { ItemDialog } from './item-form/item-dialog'
 import { ItemVisual } from '@/common/item-visual'
 import {
   fitLabels,
-  groupLabels,
   patternLabels,
   sleeveLabels,
   statusLabels,
@@ -77,11 +76,11 @@ function Gallery({ item }: { item: Item }) {
 
 function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <Card className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1">
       <span className="label-caps text-fg-muted">{label}</span>
       <span className="text-2xl font-light tabular-nums">{value}</span>
       {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
-    </Card>
+    </div>
   )
 }
 
@@ -89,17 +88,18 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
   if (item.status === 'wishlist') {
     const total = item.price !== undefined ? item.price * item.quantity : undefined
     return (
-      <div className="grid grid-cols-3 gap-3">
-        <Stat
-          label="Price"
-          value={item.price !== undefined ? formatPrice(item.price) : '—'}
-          hint="per piece"
-        />
-        <Stat
-          label="Quantity"
-          value={item.quantity}
-          hint={total !== undefined ? `${formatPrice(total)} in all` : undefined}
-        />
+      <div className="grid grid-cols-3 gap-8">
+        {item.price !== undefined && (
+          <Stat
+            label="Price"
+            value={formatPrice(item.price)}
+            hint={
+              item.quantity > 1 && total !== undefined
+                ? `× ${item.quantity}, ${formatPrice(total)} in all`
+                : undefined
+            }
+          />
+        )}
         <Stat
           label="On wishlist since"
           value={formatRelativeDay(item.createdAt.slice(0, 10))}
@@ -110,8 +110,16 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
   }
   const stats = wearStatsFor(data.wearIndex, item.id)
   const perWear = costPerWear(item, stats.count)
+  if (stats.count === 0) {
+    return (
+      <p className="text-sm text-fg-muted">
+        Not worn yet
+        {item.price !== undefined && ` · ${formatPrice(item.price * item.quantity)}`}
+      </p>
+    )
+  }
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-3 gap-8">
       <Stat
         label="Worn"
         value={stats.count === 0 ? 'Not yet' : `${stats.count}×`}
@@ -169,26 +177,13 @@ function nouns(textiles: readonly Textile[]) {
     : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
 }
 
-function FabricMatches({ partners }: { partners: FabricPartners }) {
-  const lines = [
-    { key: 'classic', prefix: 'Best with', textiles: partners.classic, muted: false },
-    { key: 'good', prefix: 'Also', textiles: partners.good, muted: true },
-    { key: 'avoid', prefix: 'Not with', textiles: partners.avoid, muted: true },
-  ].filter((line) => line.textiles.length > 0)
-  return (
-    <div className="flex flex-col gap-1">
-      {lines.map((line) => (
-        <span key={line.key} className={line.muted ? 'text-fg-muted' : undefined}>
-          {line.prefix} {nouns(line.textiles)}
-        </span>
-      ))}
-    </div>
-  )
+function bestFabrics(partners: FabricPartners) {
+  const best = partners.classic.length > 0 ? partners.classic : partners.good
+  return best.length > 0 ? nouns(best.slice(0, 4)) : undefined
 }
 
 function Details({ item, data }: { item: Item; data: ClosetData }) {
   const category = data.lookups.categories.get(item.categoryId)
-  const brand = item.brandId ? data.lookups.brands.get(item.brandId) : undefined
   const occasions = item.occasionIds.flatMap((id) => {
     const occasion = data.lookups.occasions.get(id)
     return occasion ? [occasionLabel(occasion, data.lookups)] : []
@@ -198,40 +193,19 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
     if (value !== undefined && value !== null && value !== false) rows.push([label, value])
   }
 
-  add('Category', category && `${category.name} · ${groupLabels[category.group]}`)
-  add(
-    'Brand',
-    brand &&
-      (brand.website ? (
-        <a
-          href={brand.website}
-          target="_blank"
-          rel="noreferrer"
-          className="underline decoration-1 underline-offset-4 hover:no-underline"
-        >
-          {brand.name}
-        </a>
-      ) : (
-        brand.name
-      )),
-  )
   add('Product', item.productName)
   add('Article no.', item.articleNo)
   add('Size', item.size)
   add('Fit', item.fit && fitLabels[item.fit])
   add('Sleeve', item.sleeve && sleeveLabels[item.sleeve])
-  add('Pattern', item.pattern && patternLabels[item.pattern])
-  add('Materials', item.materials.length > 0 && <Chips values={item.materials} />)
+  add('Pattern', item.pattern && item.pattern !== 'solid' && patternLabels[item.pattern])
   const fabric = fabricOf(item, category)
   const role = category && partnerRoles[category.group]
   const partners = fabric && role ? fabricPartners(fabric.textile, role) : undefined
   add('Fabric', fabric && describeFabric(fabric))
-  add(
-    'Fabric pairs',
-    partners && partners.classic.length + partners.good.length + partners.avoid.length > 0 && (
-      <FabricMatches partners={partners} />
-    ),
-  )
+  if (!fabric?.known)
+    add('Materials', item.materials.length > 0 && <Chips values={item.materials} />)
+  add('Pairs best with', partners && bestFabrics(partners))
   add('Occasions', occasions.length > 0 && <Chips values={occasions} />)
   add(
     'Weather',
@@ -242,11 +216,6 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
     item.seasons.length > 0 && <Chips values={item.seasons.map((s) => seasonLabels[s])} />,
   )
   add('Tags', item.tags.length > 0 && <Chips values={item.tags} />)
-  add(
-    'Price',
-    item.price !== undefined &&
-      `${formatPrice(item.price)}${item.quantity > 1 ? ` × ${item.quantity}` : ''}`,
-  )
   add('Bought', item.purchasedAt && formatMonth(item.purchasedAt))
   add(
     'Link',
@@ -263,7 +232,6 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
     ),
   )
   for (const [label, value] of Object.entries(item.attributes)) add(label, value || '—')
-  add('Added', formatDate(item.createdAt.slice(0, 10)))
 
   return (
     <dl className="divide-y divide-line">
@@ -301,37 +269,36 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
     .filter((log) => log.itemIds.includes(item.id))
     .sort((a, b) => b.date.localeCompare(a.date))
   const today = toLocalIsoDate()
-  if (logs.length === 0) {
-    return (
-      <p className="text-sm text-fg-subtle">
-        {item.status === 'wishlist' ? 'You can log wears once you own it.' : 'Not worn yet.'}
-      </p>
-    )
-  }
+  if (logs.length === 0) return null
   return (
-    <ul className="divide-y divide-line border border-line bg-surface">
-      {logs.map((log) => {
-        const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
-        return (
-          <li key={log.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
-            <span>{formatDate(log.date)}</span>
-            <span className="flex min-w-0 items-center gap-2 text-fg-muted">
-              {outfit && (
-                <Link
-                  to="/outfits/$outfitId"
-                  params={{ outfitId: outfit.id }}
-                  className="truncate text-fg hover:underline"
-                >
-                  {outfitTitle(outfit)}
-                </Link>
-              )}
-              {outfit && <span aria-hidden>·</span>}
-              <span className="shrink-0">{formatRelativeDay(log.date, today)}</span>
-            </span>
-          </li>
-        )
-      })}
-    </ul>
+    <Section title="Wear history">
+      <ul className="divide-y divide-line border border-line bg-surface">
+        {logs.map((log) => {
+          const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
+          return (
+            <li
+              key={log.id}
+              className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
+            >
+              <span>{formatDate(log.date)}</span>
+              <span className="flex min-w-0 items-center gap-2 text-fg-muted">
+                {outfit && (
+                  <Link
+                    to="/outfits/$outfitId"
+                    params={{ outfitId: outfit.id }}
+                    className="truncate text-fg hover:underline"
+                  >
+                    {outfitTitle(outfit)}
+                  </Link>
+                )}
+                {outfit && <span aria-hidden>·</span>}
+                <span className="shrink-0">{formatRelativeDay(log.date, today)}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
   )
 }
 
@@ -340,9 +307,9 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
   const pairs = useMemo(() => pairsWellWith(ctx, item.id), [ctx, item.id])
   if (pairs.length === 0) return null
   return (
-    <Section title="Goes well with" aside="Stylist picks">
+    <Section title="Goes well with">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
-        {pairs.map(({ item: other, reason }) => (
+        {pairs.map(({ item: other }) => (
           <Link
             key={other.id}
             to="/items/$itemId"
@@ -363,7 +330,6 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
             <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
               {other.name}
             </span>
-            <span className="line-clamp-2 text-[11px] leading-4 text-fg-muted">{reason}</span>
           </Link>
         ))}
       </div>
@@ -434,7 +400,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
         <div className="sticky top-32">
           <Gallery item={item} />
         </div>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-12">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
             {item.tier && <Badge tone="accent">{tierLabels[item.tier]}</Badge>}
@@ -445,11 +411,6 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
               >
                 <Swatch color={color} size={16} />
                 {colorLabel(color)}
-                {color.hex && (
-                  <span className="font-mono text-[10px] text-fg-subtle uppercase">
-                    {color.hex}
-                  </span>
-                )}
               </span>
             ))}
           </div>
@@ -457,18 +418,18 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
           <Stats item={item} data={data} />
 
           {(item.pairsWith || item.notes) && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-8">
               {item.pairsWith && (
-                <Card className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1.5">
                   <span className="label-caps text-fg-muted">Pairs with</span>
                   <p className="text-sm whitespace-pre-line">{item.pairsWith}</p>
-                </Card>
+                </div>
               )}
               {item.notes && (
-                <Card className={cx('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
+                <div className={cx('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
                   <span className="label-caps text-fg-muted">Notes</span>
                   <p className="text-sm whitespace-pre-line">{item.notes}</p>
-                </Card>
+                </div>
               )}
             </div>
           )}
@@ -493,9 +454,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
               )
             }
           >
-            {outfits.length === 0 ? (
-              <p className="text-sm text-fg-subtle">Not in any outfit yet.</p>
-            ) : (
+            {outfits.length === 0 ? null : (
               <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
                 {outfits.map((outfit) => (
                   <Link
@@ -519,9 +478,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
 
           {item.status !== 'retired' && <GoesWellWith item={item} data={data} />}
 
-          <Section title="Wear history">
-            <WearHistory item={item} data={data} />
-          </Section>
+          <WearHistory item={item} data={data} />
         </div>
       </div>
 

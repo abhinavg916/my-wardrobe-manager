@@ -139,7 +139,6 @@ export function LookDetail({ day, data, today }: LookDetailProps) {
             >
               <ItemVisual
                 item={item}
-                showNoPhotoMark={false}
                 className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
               />
               <span

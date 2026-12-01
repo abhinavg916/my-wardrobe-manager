@@ -48,7 +48,7 @@ export function GapsList({ gaps, data }: { gaps: readonly Gap[]; data: ClosetDat
                   title={item.name}
                   className="w-8 outline-offset-1 hover:outline-1 hover:outline-fg"
                 >
-                  <ItemVisual item={item} showNoPhotoMark={false} className="aspect-[2/3]" />
+                  <ItemVisual item={item} className="aspect-[2/3]" />
                 </Link>
               ))}
               {fillers.length > MAX_THUMBS && (

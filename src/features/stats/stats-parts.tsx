@@ -156,11 +156,7 @@ export function ItemRankList({
               params={{ itemId: item.id }}
               className="group flex items-center gap-3 py-2.5"
             >
-              <ItemVisual
-                item={item}
-                showNoPhotoMark={false}
-                className="aspect-[2/3] w-9 shrink-0"
-              />
+              <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
                   {item.name}

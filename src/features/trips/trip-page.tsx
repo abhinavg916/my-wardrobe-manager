@@ -70,6 +70,7 @@ export function TripPage({ tripId }: { tripId: string }) {
         <>
           <SegmentedControl
             aria-label="Days per row"
+            iconOnly
             options={densityOptions}
             value={density}
             onValueChange={(next) =>

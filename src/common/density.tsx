@@ -13,9 +13,9 @@ export const densityOptions: Option<Density>[] = [
 ]
 
 export const densityGrids: Record<Density, string> = {
-  compact: 'grid-cols-8 gap-x-3 gap-y-5',
-  default: 'grid-cols-6 gap-x-4 gap-y-8',
-  comfortable: 'grid-cols-4 gap-x-6 gap-y-10',
+  compact: 'grid-cols-8 gap-x-4 gap-y-8',
+  default: 'grid-cols-6 gap-x-6 gap-y-12',
+  comfortable: 'grid-cols-4 gap-x-8 gap-y-14',
 }
 
 export const densityParam = (density: Density) => (density === 'default' ? undefined : density)

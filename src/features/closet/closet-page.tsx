@@ -180,17 +180,18 @@ export function ClosetPage() {
       }
     >
       {!emptyScope && (
-        <div className="mb-6 flex flex-col gap-3">
+        <div className="mb-10 flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <p className="text-xs text-fg-muted">{summary}</p>
-            <div className="ml-auto flex items-center gap-2">
-              <div className="w-80">
+            <div className="ml-auto flex items-center gap-1">
+              <div className="mr-3 w-72">
                 <Input
                   ref={searchRef}
                   icon={Search}
                   value={search.q ?? ''}
                   onValueChange={(q) => update({ q: q || undefined })}
-                  placeholder="Search name, brand, colour, notes…  ( / )"
+                  placeholder="Search"
+                  title="Search name, brand, colour or notes ( / )"
                   aria-label="Search items"
                 />
               </div>
@@ -221,6 +222,7 @@ export function ClosetPage() {
               />
               <div className="w-44">
                 <Select
+                  quiet
                   options={sortOptions}
                   value={search.sort ?? 'recent'}
                   onValueChange={(sort) =>
@@ -239,6 +241,7 @@ export function ClosetPage() {
             />
             <SegmentedControl
               aria-label="Cards per row"
+              iconOnly
               options={densityOptions}
               value={density}
               onValueChange={(next) => update({ density: densityParam(next) })}

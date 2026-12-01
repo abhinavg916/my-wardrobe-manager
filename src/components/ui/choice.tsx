@@ -52,6 +52,7 @@ type SegmentedControlProps<V extends string> = {
   value: V
   onValueChange: (value: V) => void
   fullWidth?: boolean
+  iconOnly?: boolean
   'aria-label'?: string
 }
 
@@ -60,6 +61,7 @@ export function SegmentedControl<V extends string>({
   value,
   onValueChange,
   fullWidth = false,
+  iconOnly = false,
   'aria-label': ariaLabel,
 }: SegmentedControlProps<V>) {
   return (
@@ -76,12 +78,15 @@ export function SegmentedControl<V extends string>({
         <BaseToggle
           key={option.value}
           value={option.value}
+          aria-label={iconOnly ? option.label : undefined}
+          title={iconOnly ? option.label : undefined}
           className={cx(
             'label-caps -mb-px inline-flex h-10 items-center justify-center gap-1.5 border-b border-transparent whitespace-nowrap text-fg-subtle transition-colors hover:text-fg data-pressed:border-fg data-pressed:text-fg',
             fullWidth && 'flex-1',
+            iconOnly && 'min-w-6',
           )}
         >
-          <OptionLabel option={option} />
+          {iconOnly ? option.icon : <OptionLabel option={option} />}
         </BaseToggle>
       ))}
     </BaseToggleGroup>

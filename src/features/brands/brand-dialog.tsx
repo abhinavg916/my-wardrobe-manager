@@ -77,7 +77,7 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
             name="website"
             control={control}
             render={({ field, fieldState }) => (
-              <Field label="Website" optional {...fieldStateProps(fieldState)}>
+              <Field label="Website" {...fieldStateProps(fieldState)}>
                 <Input
                   ref={field.ref}
                   type="url"
@@ -151,7 +151,7 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
           name="notes"
           control={control}
           render={({ field, fieldState }) => (
-            <Field label="Notes" optional {...fieldStateProps(fieldState)}>
+            <Field label="Notes" {...fieldStateProps(fieldState)}>
               <Textarea
                 ref={field.ref}
                 value={field.value ?? ''}
