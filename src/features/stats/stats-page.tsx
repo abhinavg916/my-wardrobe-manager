@@ -1,304 +1,284 @@
-import { Link } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useMemo } from 'react'
+import * as z from 'zod'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import type { CategoryGroup } from '#shared/model/schema.ts'
 import { CATEGORY_GROUPS } from '#shared/model/schema.ts'
-import {
-  costPerWearRanking,
-  countByCategory,
-  countByMainColor,
-  daysLoggedByWeek,
-  isOwned,
-  notWornSince,
-  sortItems,
-  totalsByBrand,
-  wardrobeSummary,
-  wearStatsFor,
-} from '#shared/stats/wear-stats.ts'
+import { isOwned, notWornSince, sortItems, wearStatsFor } from '#shared/stats/wear-stats.ts'
+import type { DressLevel } from '#shared/wardrobe/balance.ts'
+import { wardrobeBalance } from '#shared/wardrobe/balance.ts'
 import { Page } from '@/components/layout/page'
-import { formatPrice, formatRelativeDay, plural } from '@/lib/format'
-import { readOnly } from '@/lib/read-only'
+import { Switch } from '@/components/ui/choice'
+import { formatRelativeDay, plural } from '@/lib/format'
 import { Swatch } from '@/common/colors'
 import { ItemVisual } from '@/common/item-visual'
-import { colorFamilyLabels, groupLabels } from '@/common/labels'
+import {
+  colorFamilyLabels,
+  fitLabels,
+  groupLabels,
+  patternLabels,
+  seasonLabels,
+} from '@/common/labels'
 import { useClosetData } from '@/common/closet-data'
-import type { BarRow } from './stats-parts'
-import { BarList, ItemRankList, Panel, Quiet, StatTile, WeeklyChart } from './stats-parts'
+import { Link } from '@tanstack/react-router'
+import { BarList, ItemRankList, Panel, StatTile } from './stats-parts'
+
+export const statsSearchSchema = z.object({
+  wishlist: z.boolean().optional().catch(undefined),
+})
 
 const IDLE_DAYS = 90
 const TOP = 5
+const LIMIT = 8
+
+const dressLevelLabels: Record<DressLevel, string> = {
+  active: 'Active & lounge',
+  casual: 'Casual',
+  smart: 'Smart casual',
+  dressy: 'Dressy',
+}
+
+const figureGroups: { group: CategoryGroup; label: string }[] = [
+  { group: 'tops', label: 'Tops' },
+  { group: 'bottoms', label: 'Bottoms' },
+  { group: 'footwear', label: 'Footwear' },
+  { group: 'outerwear', label: 'Layers' },
+]
 
 export function StatsPage() {
   const data = useClosetData()
+  const search = useSearch({ from: '/stats' })
+  const navigate = useNavigate({ from: '/stats' })
+  const includeWishlist = search.wishlist ?? false
   const today = toLocalIsoDate()
 
-  const stats = useMemo(() => {
+  const scope = useMemo(
+    () =>
+      data.items.filter((item) => isOwned(item) || (includeWishlist && item.status === 'wishlist')),
+    [data.items, includeWishlist],
+  )
+  const balance = useMemo(
+    () => wardrobeBalance(scope, data.categories, data.occasions),
+    [scope, data.categories, data.occasions],
+  )
+  const wear = useMemo(() => {
     const owned = data.items.filter(isOwned)
     const worn = owned.filter((item) => wearStatsFor(data.wearIndex, item.id).count > 0)
-    const ranking = costPerWearRanking(owned, data.wearIndex)
-    const categoryCounts = countByCategory(data.items, data.categories)
-    const groups = CATEGORY_GROUPS.map((group) => ({
-      group,
-      rows: categoryCounts.filter((entry) => entry.category.group === group && entry.count > 0),
-    })).filter((entry) => entry.rows.length > 0)
     return {
-      owned,
-      summary: wardrobeSummary(data.items, data.wearLogs, data.wearIndex, today),
-      weeks: daysLoggedByWeek(data.wearLogs, today),
+      logged: data.wearLogs.length > 0,
       mostWorn: sortItems(worn, data.wearIndex, 'most-worn').slice(0, TOP),
       leastWorn: sortItems(
         owned.filter((item) => item.status !== 'stored'),
         data.wearIndex,
         'least-worn',
       ).slice(0, TOP),
-      bestValue: ranking.slice(0, TOP),
-      worstValue: ranking.slice(TOP).reverse().slice(0, TOP),
       idle: notWornSince(owned, data.wearIndex, today, IDLE_DAYS),
-      groups,
-      colors: countByMainColor(data.items),
-      brands: totalsByBrand(data.items),
     }
-  }, [data, today])
+  }, [data.items, data.wearIndex, data.wearLogs.length, today])
 
-  const { summary } = stats
-  const maxCategory = Math.max(1, ...stats.groups.flatMap((g) => g.rows.map((row) => row.count)))
-  const colorRows: BarRow[] = stats.colors.map(({ family, count }) => ({
-    key: family,
-    label: colorFamilyLabels[family],
-    leading: <Swatch color={{ family }} size={12} />,
-    value: count,
-  }))
-  const unpriced = stats.owned.filter((item) => item.price === undefined).length
-  const brandRows: BarRow[] = stats.brands
-    .filter((total) => total.spent > 0)
-    .map((total) => ({
-      key: total.brandId ?? 'none',
-      label: total.brandId
-        ? (data.lookups.brands.get(total.brandId)?.name ?? 'Unknown')
-        : 'No brand',
-      value: total.spent,
-      display: formatPrice(total.spent),
-    }))
+  const groupCount = (group: CategoryGroup) =>
+    balance.groups.find((entry) => entry.key === group)?.count ?? 0
+  const categoryGroups = CATEGORY_GROUPS.map((group) => ({
+    group,
+    rows: balance.categories.filter((entry) => entry.key.group === group),
+  })).filter((entry) => entry.rows.length > 0)
+  const maxCategory = Math.max(1, ...balance.categories.map((entry) => entry.count))
+  const fitted = balance.fits.reduce((sum, entry) => sum + entry.count, 0)
 
   return (
     <Page
       bare
       title="Stats"
       toolbar={
-        <div className="grid grid-cols-4 gap-8">
-          <StatTile
-            label="Owned"
-            value={plural(summary.owned, 'piece')}
-            hint={`${summary.wishlist} on the wishlist`}
-          />
-          <StatTile
-            label="Spent"
-            value={formatPrice(summary.spent)}
-            hint={
-              summary.wishlistCost > 0
-                ? `${formatPrice(summary.wishlistCost)} more on the wishlist`
-                : 'on pieces you own'
+        <div className="flex items-end justify-between gap-8">
+          <div className="grid grid-cols-5 gap-10">
+            <StatTile label="Pieces" value={balance.pieces} />
+            {figureGroups.map(({ group, label }) => (
+              <StatTile key={group} label={label} value={groupCount(group)} />
+            ))}
+          </div>
+          <Switch
+            label="Include wishlist"
+            checked={includeWishlist}
+            onCheckedChange={(wishlist) =>
+              void navigate({ search: { wishlist: wishlist || undefined }, replace: true })
             }
           />
-          {summary.daysLogged > 0 && (
-            <>
-              <StatTile
-                label="Days logged"
-                value={summary.daysLogged}
-                hint={`${summary.daysLoggedThisMonth} this month`}
-              />
-              <StatTile
-                label="Avg cost per wear"
-                value={
-                  summary.averageCostPerWear !== undefined
-                    ? formatPrice(summary.averageCostPerWear)
-                    : '—'
-                }
-                hint={
-                  summary.neverWorn > 0
-                    ? `${plural(summary.neverWorn, 'piece')} never worn`
-                    : 'across worn pieces with a price'
-                }
-              />
-            </>
-          )}
         </div>
       }
     >
-      <div className="flex flex-col gap-20">
-        {summary.daysLogged === 0 ? (
-          <Quiet>
-            Wear stats appear here once you log what you wear.
-            {!readOnly && (
-              <>
-                {' '}
-                <Link to="/log" className="text-fg underline underline-offset-4">
-                  Log a wear
-                </Link>
-              </>
-            )}
-          </Quiet>
-        ) : (
-          <>
-            <Panel title="Days logged per week" aside="Last 12 weeks">
-              <WeeklyChart weeks={stats.weeks} />
-            </Panel>
-            <div className="grid grid-cols-3 gap-10">
-              <Panel title="Most worn">
-                {stats.mostWorn.length === 0 ? (
-                  <Quiet>Log a few wears to see your favourites.</Quiet>
-                ) : (
-                  <ItemRankList
-                    data={data}
-                    entries={stats.mostWorn.map((item) => {
-                      const wear = wearStatsFor(data.wearIndex, item.id)
-                      return {
-                        item,
-                        value: `${wear.count}×`,
-                        hint: wear.lastWorn
-                          ? `Last ${formatRelativeDay(wear.lastWorn)}`
-                          : undefined,
-                      }
-                    })}
-                  />
-                )}
-              </Panel>
-              <Panel title="Least worn">
-                {stats.leastWorn.length === 0 ? (
-                  <Quiet>No owned pieces yet.</Quiet>
-                ) : (
-                  <ItemRankList
-                    data={data}
-                    entries={stats.leastWorn.map((item) => {
-                      const wear = wearStatsFor(data.wearIndex, item.id)
-                      return {
-                        item,
-                        value: wear.count === 0 ? 'Never' : `${wear.count}×`,
-                        hint: wear.lastWorn
-                          ? `Last ${formatRelativeDay(wear.lastWorn)}`
-                          : undefined,
-                      }
-                    })}
-                  />
-                )}
-              </Panel>
-              <Panel title="Best value" aside="Cost per wear">
-                {stats.bestValue.length === 0 ? (
-                  <Quiet>Pieces with a price show up here once you&apos;ve worn them.</Quiet>
-                ) : (
-                  <ItemRankList
-                    data={data}
-                    entries={stats.bestValue.map(({ item, wears, costPerWear }) => ({
-                      item,
-                      value: formatPrice(costPerWear),
-                      hint: plural(wears, 'wear'),
-                    }))}
-                  />
-                )}
-              </Panel>
-            </div>
+      <div className="grid grid-cols-3 gap-x-12 gap-y-16">
+        <Panel title="Colours" aside={`${Math.round(balance.neutralShare * 100)}% neutral clothes`}>
+          <BarList
+            limit={LIMIT}
+            rows={balance.colours.map(({ key, count }) => ({
+              key,
+              label: colorFamilyLabels[key],
+              leading: <Swatch color={{ family: key }} size={12} />,
+              value: count,
+            }))}
+          />
+        </Panel>
 
-            {stats.worstValue.length > 0 && (
-              <Panel title="Highest cost per wear" aside="Wear these more">
-                <div className="grid grid-cols-5 gap-4">
-                  {stats.worstValue.map(({ item, wears, costPerWear }) => (
-                    <Link
-                      key={item.id}
-                      to="/items/$itemId"
-                      params={{ itemId: item.id }}
-                      className="group flex flex-col gap-2"
+        <Panel title="Seasons">
+          <table className="w-full text-[13px] tabular-nums">
+            <thead>
+              <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
+                <th className="pb-2 text-left font-normal" />
+                <th className="pb-2 text-right font-normal">Tops</th>
+                <th className="pb-2 text-right font-normal">Bottoms</th>
+                <th className="pb-2 text-right font-normal">Shoes</th>
+                <th className="pb-2 text-right font-normal">Layers</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {balance.seasons.map((row) => (
+                <tr key={row.season}>
+                  <td className="py-2">{seasonLabels[row.season]}</td>
+                  {[row.tops, row.bottoms, row.shoes, row.layers].map((count, index) => (
+                    <td
+                      key={index}
+                      className={count === 0 ? 'py-2 text-right text-fg-subtle' : 'py-2 text-right'}
                     >
-                      <ItemVisual item={item} className="aspect-[2/3]" />
-                      <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
-                        {item.name}
-                      </span>
-                      <span className="text-[11px] text-fg-muted">
-                        {formatPrice(costPerWear)} · {plural(wears, 'wear')}
-                      </span>
-                    </Link>
+                      {count}
+                    </td>
                   ))}
-                </div>
-              </Panel>
-            )}
-            <Panel
-              title={`Not worn in ${IDLE_DAYS}+ days`}
-              aside={stats.idle.length > 0 ? plural(stats.idle.length, 'piece') : undefined}
-            >
-              {stats.idle.length === 0 ? (
-                <Quiet>
-                  Everything in rotation has been worn (or bought) in the last {IDLE_DAYS} days.
-                </Quiet>
-              ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-4 gap-y-6">
-                  {stats.idle.map(({ item, lastWorn, idleDays }) => (
-                    <Link
-                      key={item.id}
-                      to="/items/$itemId"
-                      params={{ itemId: item.id }}
-                      className="group flex flex-col gap-2"
-                    >
-                      <ItemVisual item={item} className="aspect-[2/3]" />
-                      <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
-                        {item.name}
-                      </span>
-                      <span className="text-[11px] text-fg-muted">
-                        {lastWorn ? `${idleDays} days since worn` : `Never worn · ${idleDays} days`}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </Panel>
-          </>
-        )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
 
-        <div className="grid grid-cols-3 gap-10">
-          <Panel title="Main colours">
-            {colorRows.length === 0 ? (
-              <Quiet>No owned pieces yet.</Quiet>
-            ) : (
-              <BarList rows={colorRows} />
-            )}
-          </Panel>
-          <Panel title="Pieces by category">
-            {stats.groups.length === 0 ? (
-              <Quiet>No owned pieces yet.</Quiet>
-            ) : (
-              <div className="flex flex-col gap-6">
-                {stats.groups.map(({ group, rows }) => (
-                  <div key={group} className="flex flex-col gap-2.5">
-                    <h3 className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
-                      {groupLabels[group satisfies CategoryGroup]} ·{' '}
-                      {rows.reduce((sum, row) => sum + row.count, 0)}
-                    </h3>
-                    <BarList
-                      max={maxCategory}
-                      rows={rows.map(({ category, count }) => ({
-                        key: category.id,
-                        label: category.name,
-                        value: count,
-                      }))}
-                    />
-                  </div>
-                ))}
+        <Panel title="Dress level">
+          <BarList
+            rows={balance.dressLevels.map(({ key, count }) => ({
+              key,
+              label: dressLevelLabels[key],
+              value: count,
+            }))}
+          />
+        </Panel>
+
+        <Panel title="Types">
+          <div className="flex flex-col gap-6">
+            {categoryGroups.map(({ group, rows }) => (
+              <div key={group} className="flex flex-col gap-2.5">
+                <h3 className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
+                  {groupLabels[group]} · {rows.reduce((sum, row) => sum + row.count, 0)}
+                </h3>
+                <BarList
+                  max={maxCategory}
+                  rows={rows.map(({ key, count }) => ({
+                    key: key.id,
+                    label: key.name,
+                    value: count,
+                  }))}
+                />
               </div>
-            )}
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="Brands">
+          <BarList
+            limit={LIMIT}
+            rows={balance.brands.map(({ key, count }) => ({
+              key: key ?? 'none',
+              label: key ? (data.lookups.brands.get(key)?.name ?? 'Unknown') : 'No brand',
+              value: count,
+            }))}
+          />
+        </Panel>
+
+        <Panel title="Fabrics">
+          <BarList
+            limit={LIMIT}
+            rows={balance.textiles.map(({ key, count }) => ({
+              key,
+              label: TEXTILE_TRAITS[key].label,
+              value: count,
+            }))}
+          />
+        </Panel>
+
+        <Panel title="Occasions">
+          <BarList
+            limit={LIMIT}
+            rows={balance.occasions.map(({ key, count }) => ({
+              key: key.id,
+              label: key.name,
+              value: count,
+            }))}
+          />
+        </Panel>
+
+        <Panel title="Patterns">
+          <BarList
+            rows={balance.patterns.map(({ key, count }) => ({
+              key,
+              label: patternLabels[key],
+              value: count,
+            }))}
+          />
+        </Panel>
+
+        {fitted > 0 && (
+          <Panel title="Fits" aside={`Set on ${plural(fitted, 'piece')}`}>
+            <BarList
+              rows={balance.fits.map(({ key, count }) => ({
+                key,
+                label: fitLabels[key],
+                value: count,
+              }))}
+            />
           </Panel>
-          <Panel title="Spend by brand">
-            {brandRows.length === 0 ? (
-              <Quiet>Add prices to your pieces to see where the money goes.</Quiet>
-            ) : (
-              <BarList rows={brandRows} />
-            )}
-            {unpriced > 0 && brandRows.length > 0 && (
-              <p className="text-xs text-fg-subtle">
-                {plural(unpriced, 'owned piece')} without a price {unpriced === 1 ? 'is' : 'are'}{' '}
-                left out.
-              </p>
-            )}
+        )}
+      </div>
+
+      {wear.logged && (
+        <div className="mt-20 grid grid-cols-3 gap-x-12 gap-y-16">
+          <Panel title="Most worn">
+            <ItemRankList
+              data={data}
+              entries={wear.mostWorn.map((item) => {
+                const stats = wearStatsFor(data.wearIndex, item.id)
+                return {
+                  item,
+                  value: `${stats.count}×`,
+                  hint: stats.lastWorn ? `Last ${formatRelativeDay(stats.lastWorn)}` : undefined,
+                }
+              })}
+            />
+          </Panel>
+          <Panel title="Least worn">
+            <ItemRankList
+              data={data}
+              entries={wear.leastWorn.map((item) => {
+                const stats = wearStatsFor(data.wearIndex, item.id)
+                return { item, value: stats.count === 0 ? 'Never' : `${stats.count}×` }
+              })}
+            />
+          </Panel>
+          <Panel
+            title={`Not worn in ${IDLE_DAYS}+ days`}
+            aside={wear.idle.length > 0 ? plural(wear.idle.length, 'piece') : undefined}
+          >
+            <div className="grid grid-cols-4 gap-3">
+              {wear.idle.slice(0, 8).map(({ item }) => (
+                <Link
+                  key={item.id}
+                  to="/items/$itemId"
+                  params={{ itemId: item.id }}
+                  title={item.name}
+                >
+                  <ItemVisual item={item} className="aspect-[2/3]" />
+                </Link>
+              ))}
+            </div>
           </Panel>
         </div>
-      </div>
+      )}
     </Page>
   )
 }
