@@ -110,3 +110,6 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     tees for graphic tees, other colourways of the same product) misled at a glance, so an item
     without photos of its own colourway shows a single "No photo" placeholder. The "Photo note"
     attribute is no longer used.
+33. **Score breakdowns in a modal** (2026-12-01). The owner preferred clicking a score to hovering
+    it: the number is a dialog trigger, and the breakdown opens in a modal that closes on an
+    outside click, Escape or the X. The tooltip panel built for it was removed.

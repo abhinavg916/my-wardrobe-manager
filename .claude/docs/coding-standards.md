@@ -76,7 +76,7 @@ whether it earns its place, when it should appear and how much of it.
 
 - Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
   `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
-  panel), `Menu`, `Popover`, `Tooltip` (`panel` for rich content such as a score breakdown), `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
+  panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
   (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
   optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl` (`iconOnly`
   shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,

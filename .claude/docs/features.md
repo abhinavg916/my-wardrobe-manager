@@ -165,7 +165,8 @@ The weekly planner below lives in `shared/stylist/` and is kept for later; no sc
 
 Scores out of 10 in `shared/scores/`, each a weighted average of fixed parameters (0..1 each)
 with a one-line note. Only the number shows (`ScoreBadge` in `common/score-badge.tsx`, e.g.
-`7.3/10`); hovering or focusing it opens the breakdown, heaviest parameters first, and leaves out
+`7.3/10`); clicking it opens the breakdown in a modal (closed by clicking outside, Escape or
+the X), heaviest parameters first, two columns when there are more than ten, leaving out
 parameters with nothing to judge yet. Weights are fixed in code; the outfit star rating plays no
 part.
 
