@@ -79,19 +79,6 @@ export function DayCard({ day, data, selected, today, onSelect }: DayCardProps) 
           No {listNouns(day.missing)} for {day.season}
         </span>
       )}
-      <span className="flex flex-col">
-        {items.map((item) => (
-          <span
-            key={item.id}
-            className={cx(
-              'truncate text-[11px] leading-[18px]',
-              item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
-            )}
-          >
-            {item.name}
-          </span>
-        ))}
-      </span>
     </button>
   )
 }

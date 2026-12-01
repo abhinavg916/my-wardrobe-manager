@@ -2,28 +2,26 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react'
 import { useMemo } from 'react'
 import { addDays, startOfWeek } from '#shared/calendar/dates.ts'
-import type { Weather } from '#shared/model/schema.ts'
 import { WEATHERS } from '#shared/model/schema.ts'
 import { findGaps } from '#shared/stylist/gaps.ts'
 import { planWeek } from '#shared/stylist/week-plan.ts'
 import { Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
-import { ChoiceChips, Switch } from '@/components/ui/choice'
-import { capitalize, formatDateRange, plural } from '@/lib/format'
+import { Switch } from '@/components/ui/choice'
+import { Select } from '@/components/ui/select'
+import { formatDateRange, plural } from '@/lib/format'
 import { weatherLabels } from '@/common/labels'
 import { useClosetData } from '@/common/closet-data'
-import { weatherIcons } from '@/common/weather-icons'
 import { DayCard } from './day-card'
 import { GapsList } from './gaps-list'
 import { LookDetail } from './look-detail'
 import type { StylistSearch } from './search'
 import { useStylistContext } from '@/common/stylist-context'
 
-const weatherOptions = WEATHERS.map((weather) => ({
-  value: weather,
-  label: weatherLabels[weather],
-  icon: weatherIcons[weather],
-}))
+const weatherOptions = [
+  { value: 'any' as const, label: 'Any weather' },
+  ...WEATHERS.map((weather) => ({ value: weather, label: `${weatherLabels[weather]} weather` })),
+]
 
 export function StylistPage() {
   const data = useClosetData()
@@ -70,12 +68,10 @@ export function StylistPage() {
         ? ctx.today
         : weekStart
   const selected = plan.days.find((day) => day.date === selectedDate)
-  const seasons = [...new Set(plan.days.map((day) => day.season))].map(capitalize)
   const empty = plan.days.filter((day) => !day.look).length
   const summary = [
     formatDateRange(weekStart, addDays(weekStart, 6)),
-    search.weather ? `${weatherLabels[search.weather]} weather` : seasons.join(' into '),
-    `planned from ${plural(plan.available, 'piece')}${includeWishlist ? ', wishlist included' : ' you own'}`,
+    `${plural(plan.available, 'piece')}${includeWishlist ? ' with the wishlist' : ''}`,
   ].join(' · ')
 
   return (
@@ -92,7 +88,7 @@ export function StylistPage() {
         </Button>
       }
     >
-      <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <p className="text-xs text-fg-muted">{summary}</p>
         <div className="ml-auto flex items-center gap-6">
           <div className="flex items-center gap-1">
@@ -114,12 +110,16 @@ export function StylistPage() {
               onClick={() => update({ week: addDays(weekStart, 7), day: undefined })}
             />
           </div>
-          <ChoiceChips
-            aria-label="Weather"
-            options={weatherOptions}
-            value={search.weather ?? null}
-            onValueChange={(weather: Weather | null) => update({ weather: weather ?? undefined })}
-          />
+          <div className="w-40">
+            <Select
+              quiet
+              options={weatherOptions}
+              value={search.weather ?? 'any'}
+              onValueChange={(weather) =>
+                update({ weather: weather === 'any' || !weather ? undefined : weather })
+              }
+            />
+          </div>
           <Switch
             label="Include wishlist"
             checked={includeWishlist}
@@ -129,7 +129,7 @@ export function StylistPage() {
       </div>
 
       {empty > 0 && !includeWishlist && (
-        <div className="mb-6 flex items-center justify-between gap-6 border border-line px-4 py-3">
+        <div className="mb-10 flex items-center justify-between gap-6 border border-line px-4 py-3">
           <p className="text-xs text-fg-muted">
             The pieces you own can’t dress {plural(empty, 'day')} this week.
           </p>
@@ -161,10 +161,9 @@ export function StylistPage() {
         />
       )}
 
-      <section className="mt-16 flex flex-col gap-4">
+      <section className="mt-24 flex flex-col gap-4">
         <header className="flex items-baseline justify-between border-b border-fg pb-2">
           <h2 className="label-caps">Wardrobe gaps</h2>
-          <span className="text-xs text-fg-muted">What would make the week work harder</span>
         </header>
         <GapsList gaps={gaps} data={data} />
       </section>

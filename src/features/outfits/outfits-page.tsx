@@ -91,6 +91,15 @@ export function OutfitsPage() {
   const visible = shown
     ? shown.looks.filter((look) => !shown.hidden.includes(look.key)).slice(0, VISIBLE)
     : []
+  const sharedReasons = new Set(
+    visible.length > 1
+      ? (visible[0]?.reasons ?? [])
+          .map((reason) => reason.text)
+          .filter((text) =>
+            visible.every((look) => look.reasons.some((reason) => reason.text === text)),
+          )
+      : [],
+  )
 
   const changeTags = (tags: string[]) => update({ tags, go: undefined, seed: undefined })
   const generate = () => {
@@ -130,10 +139,13 @@ export function OutfitsPage() {
 
   const counts = { saved: 0, skipped: 0, worn: 0 }
   for (const entry of feedback) counts[entry.verdict]++
-  const taste =
-    feedback.length > 0
-      ? `your taste so far: ${counts.saved} saved, ${counts.skipped} skipped, ${counts.worn} worn`
-      : 'save, wear or skip looks to teach it your taste'
+  const summary = [
+    plural(exploration.available, 'piece'),
+    feedback.length > 0 &&
+      `${counts.saved} saved · ${counts.worn} worn · ${counts.skipped} skipped`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
   const saved = [...data.outfits].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 
   return (
@@ -148,11 +160,8 @@ export function OutfitsPage() {
         )
       }
     >
-      <div className="mb-6 flex items-center gap-6">
-        <p className="text-xs text-fg-muted">
-          Pick what the look is for; each pick suggests the next ·{' '}
-          {plural(exploration.available, 'piece')} to style from · {taste}
-        </p>
+      <div className="mb-10 flex items-center gap-6">
+        <p className="text-xs text-fg-muted">{summary}</p>
         <div className="ml-auto">
           <Switch
             label="Include wishlist"
@@ -162,7 +171,7 @@ export function OutfitsPage() {
         </div>
       </div>
 
-      <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10 border-b border-line pb-8">
+      <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10 border-b border-line pb-12">
         <TagPicker
           tags={allTags}
           selected={selectedTags}
@@ -177,7 +186,7 @@ export function OutfitsPage() {
       </section>
 
       {shown && (
-        <section className="mt-10 flex flex-col gap-6">
+        <section className="mt-16 flex flex-col gap-8">
           <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">
             <h2 className="label-caps">
               {visible.length > 0
@@ -216,7 +225,7 @@ export function OutfitsPage() {
               }
             />
           ) : (
-            <div className="grid grid-cols-3 gap-x-8 gap-y-12">
+            <div className="grid grid-cols-3 gap-x-10 gap-y-16">
               {visible.map((idea, index) => (
                 <IdeaCard
                   key={idea.key}
@@ -225,6 +234,7 @@ export function OutfitsPage() {
                   data={data}
                   context={shown.context}
                   tags={shown.tags}
+                  sharedReasons={sharedReasons}
                   onSkip={() => skip(idea)}
                 />
               ))}
@@ -234,7 +244,7 @@ export function OutfitsPage() {
       )}
 
       {saved.length > 0 && (
-        <section className="mt-16 flex flex-col gap-6">
+        <section className="mt-24 flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-fg pb-2">
             <h2 className="label-caps">Saved outfits</h2>
             <span className="text-xs text-fg-muted">{plural(saved.length, 'outfit')}</span>

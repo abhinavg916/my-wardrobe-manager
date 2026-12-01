@@ -35,10 +35,19 @@ type IdeaCardProps = {
   data: ClosetData
   context: IdeaContext
   tags: readonly string[]
+  sharedReasons: ReadonlySet<string>
   onSkip: () => void
 }
 
-export function IdeaCard({ idea, index, data, context, tags, onSkip }: IdeaCardProps) {
+export function IdeaCard({
+  idea,
+  index,
+  data,
+  context,
+  tags,
+  sharedReasons,
+  onSkip,
+}: IdeaCardProps) {
   const saveOutfit = useSaveOutfit()
   const wearToday = useWearToday()
   const { record, remove } = useLookFeedback(tags)
@@ -47,10 +56,11 @@ export function IdeaCard({ idea, index, data, context, tags, onSkip }: IdeaCardP
   const items = outfitItems({ itemIds: idea.itemIds }, data)
   const isAccessory = (item: Item) =>
     data.lookups.categories.get(item.categoryId)?.group === 'accessories'
-  const highlights = idea.reasons
+  const strongest = idea.reasons
     .filter((reason) => reason.score > 0.05 && highlightParameters.has(reason.parameter))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
+  const distinctive = strongest.filter((reason) => !sharedReasons.has(reason.text))
+  const highlights = (distinctive.length > 0 ? distinctive : strongest).slice(0, 2)
   const name = context.title
   const occasion = data.occasions.find(
     (entry) => entry.name.toLowerCase() === context.request.occasion.saveAs,
