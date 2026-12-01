@@ -29,9 +29,11 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
                         fabrics/ (taxonomy, read-fabric, fabric-map), stylist/ (context,
                         garment, day types, candidates, scoring, look search, week plan,
                         shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore),
-                        wardrobe/ (essential gaps, balance), scores/ (look, trip day, trip and
+                        wardrobe/ (essential gaps, balance, style brief), requests/ (prompt,
+                        research result), profile/ (sizes, proportions), scores/ (look, trip day, trip and
                         wardrobe scores out of 10)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
+                        research/ (runner: item requests via headless Claude Code),
                         export-static.ts (read-only snapshot)
 src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
@@ -66,9 +68,12 @@ product/                Future feature stories in Markdown (README.md lists them
 ## API
 
 REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`,
-`feedback`
+`feedback`, `requests`
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
-GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Every body is validated
+GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Requests also have `POST /:id/retry`, `PATCH
+/:id/suggestions/:sid` (`{ verdict: 'skipped' | null }`) and `POST /:id/suggestions/:sid/add` (creates
+the wishlist item, and its brand when new, in one write). `GET` / `PUT /api/profile` read and
+replace the single profile. Every body is validated
 with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 `{ error, code?, issues?[{ path, message }] }`. `POST /api/images` takes a multipart `file` field
 and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
@@ -78,7 +83,7 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 
 - **The window never scrolls.** The shell (`components/layout/app-shell.tsx`) is exactly the
   viewport's height (`h-dvh`, body `overflow: hidden`): the top navigation bar (`h-12`) holds the
-  tabs Stylist, Brands, Closet, Wishlist, Trips and Stats (Settings is reached by its address;
+  tabs Stylist, Brands, Closet, Wishlist, Trips, Stats and My profile (Settings is reached by its address;
   there is no sidebar), and each page fills the rest.
 - `Page` stacks three parts: the header, a locked `toolbar` slot for the page's second section
   (summary line, search and filters, tabs, overview figures), and the content, which is the only
@@ -115,3 +120,15 @@ computer. It is public and only ever contains what's committed.
   (Pages can't route deep links), and Log/Settings leave the nav.
 - `.github/workflows/pages.yml` rebuilds and deploys on every push to `main`. To take the copy
   down, turn Pages off in the repo settings and delete the workflow.
+
+## Item research (Claude Code, headless)
+
+`server/research/runner.ts` researches queued item requests one at a time: it runs `claude -p
+<prompt>` in an empty temp directory with only WebSearch and WebFetch (`--restricted`,
+`--permission-prompts none`, `--json-schema` for the result), using the Claude Code login on
+this laptop. It downloads the photos Claude names through `saveImage`, falling back to the
+product page's own preview photo (og:image) when Claude names none, and stores the suggestions
+for review. A request interrupted by a restart is queued again; a run is stopped after 25
+minutes. The prompt is built from the closet, wishlist and profile when the request is made
+(`shared/requests/prompt.ts`) and stored with it. Item requests aren't exported to the read-only
+copy; the profile is.

@@ -19,6 +19,8 @@ Optimize for simplicity and a fast, polished UI over scalability.
 - **Stack is decided.** Don't substitute libraries; ask before adding any dependency.
 - **Data lives in git:** `data/` (db.json + images) is committed. The repo is **public**, so never
   commit secrets or anything the owner wouldn't publish.
+- **The profile is public too:** body stats, shape, sizes and goals (My profile) live in db.json
+  and are committed, by the owner's choice (2026-12-02, decision 37).
 - **Money and dates:** prices in ₹ (INR); purchases keep only the month and year.
 - **Curation style:** "core essentials" from Zara (jeans, shirts, overshirts) and Uniqlo Supima
   crew-neck tees as layering bases; see catalog-curation.md.

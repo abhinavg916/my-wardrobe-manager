@@ -1,10 +1,11 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **6**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **8**.
 
 ## db.json
 
-- Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips, feedback }`.
+- Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips, feedback,
+requests, profile }`.
 - The owner hand-edits it. The schemas are strict (unknown keys are errors, to catch typos), and
   lists and defaults fill in when left out. **Stop the server before hand-editing.**
 - Ids come from `crypto.randomUUID()` (image ids too, because they become file names).
@@ -39,6 +40,15 @@
   tags (the generator's tag ids, e.g. `occasion:date`), scores (the stylist's total per
   parameter), outfitId? (the outfit a saved look became), createdAt. The raw material for
   learning the owner's taste.
+- **ItemRequest**: text, filters (categoryId?, occasionIds, seasons, colors, textiles, fits,
+  patterns, sleeve?, tiers, brandIds, budget?, pairsWith, retailers, count), prompt (as sent),
+  status (queued|researching|ready|failed), startedAt?, finishedAt?, error?, summary?, costUsd?,
+  suggestions (name, productName?, brand?, retailer?, link?, articleNo?, price?, categoryId?,
+  colors, materials, fit?, sleeve?, pattern?, tier?, seasons, why?, imageIds, verdict?
+  (added|skipped), itemId?). Ids inside a request are history, never blocking deletes.
+- **Profile** (one): body (heightCm, weightKg, bodyFatPct, shoulderCm, chestCm, waistCm, hipsCm,
+  neckCm, thighCm, inseamCm), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk),
+  goals, goalNotes?, goalBody (the slider physique), updatedAt?.
 
 ## Referential rules (server/db/integrity.ts + routes)
 
@@ -68,3 +78,5 @@ which is committed for history; the app never reads the archive.
 | 4       | `items[].seasons` (empty until filled in)              |
 | 5       | `feedback` collection                                  |
 | 6       | `trips[].climate` (optional; no data change)           |
+| 7       | `requests` collection (item research)                  |
+| 8       | `profile` (body stats, sizes, goals)                   |

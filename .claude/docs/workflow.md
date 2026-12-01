@@ -11,7 +11,10 @@
 | `npm run format`      | Prettier (`format:check` to verify)                                   |
 | `npm run build:pages` | Read-only static copy in `dist-pages/` (see architecture.md)          |
 
-Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy reads it too).
+Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy reads it too),
+`CLAUDE_BIN` (default `claude`), `RESEARCH_MODEL` (optional model alias for item research) and
+`RESEARCH=off` (never start research; use it for throwaway copies of the data). Item research
+needs Claude Code installed and logged in on this laptop.
 
 ## Every change
 

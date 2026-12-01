@@ -82,7 +82,7 @@ whether it earns its place, when it should appear and how much of it.
   shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,
   deselectable), `Chip` (a single chip button, optionally `pressed`), `Select` (`quiet`: a
   borderless text trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
-  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable). Options (`Option`) can carry a
+  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups. See them all at `/kit`, and keep
   that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and

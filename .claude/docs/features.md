@@ -99,7 +99,7 @@ focus (queries go stale after 30 s).
   recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
   read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why). Aims
-  only, never measurements. Keep the tips in step with `stylist/scoring.ts` and `stylist/shoes.ts`.
+  only (the numbers live on My profile). Keep the tips in step with `stylist/scoring.ts` and `stylist/shoes.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and
@@ -160,8 +160,7 @@ The weekly planner below lives in `shared/stylist/` and is kept for later; no sc
     parameters (silhouette, proportion, fit, fabric, colour, pattern, neckline, footwear, dress
     level, occasion, season, pieces, brand, aesthetic, rotation, history), each with signed
     scores and one-line reasons. The rules encode the owner's styling brief (build the shoulder
-    line, clean chest, skim the waist, lengthen the leg, relaxed resort feel); body measurements
-    are never stored.
+    line, clean chest, skim the waist, lengthen the leg, relaxed resort feel).
   - The week is assembled greedily (weekend first and calendar order; the better week wins) with
     variety rules: a top once a week, bottoms twice and never on neighbouring days, shoes three
     times, a layer three times, every look at least two pieces different. When the closet is too
@@ -236,6 +235,39 @@ part.
   day from `data/archive/db.backup-v4.json`, one per look, day by day. There's no trip editor yet: trips are
   created and changed through `/api/trips`. Pieces in prompts are listed as category, brand,
   product name, article number, colour, fit and fabric (from the fabric map).
+
+## Request item (wishlist research by Claude)
+
+- The Wishlist's top bar has **Request item** (and **Requests** once there are some, with what's
+  researching or waiting for review). The form takes a sentence plus tags: piece, budget per
+  piece, occasions, fabric, season, colour, and under More details brands to try, pieces it must
+  go with, fit, pattern, sleeve, quality tier, where to shop and how many options (3–8). It
+  previews the exact prompt, which also carries the owner's profile.
+- On submit the server builds the prompt (`shared/requests/prompt.ts`: tagged sections for the
+  request, the wearer and styling aims, the physique and goals from My profile, what's already
+  owned, sourcing rules and the answer's shape) and queues it; Claude Code researches it headless
+  (see architecture.md). It usually takes 2–10 minutes; the pages poll every 5 s meanwhile.
+- `/requests` lists them (status, tags, progress); `/requests/$requestId` shows Claude's summary
+  and the suggestions (photo, name, brand, price, why, retailer link) with **Add to wishlist**
+  (creates the item with its photos, category, colours, materials, fit, seasons, the request's
+  occasions, the owner's size for that kind of piece and the brand, added when new) and **Skip**.
+  **Find more** researches again past the earlier suggestions; added ones stay. Products whose
+  pages wouldn't open are marked "Unverified:" in their why.
+
+## My profile
+
+- `/profile` (the last tab): body now (height, weight, body fat, shoulders, chest, waist, hips,
+  neck, thigh, inseam; body shape), sizes now and to target (tops, trouser waist in inches with
+  the EU size, inseam, shoes UK), goals (chips plus notes), saved with Save. It's committed with
+  the rest of the data, by the owner's choice.
+- **Goal physique**: two SVG figures, Now and Goal (`features/profile/body-figure.tsx`, drawn to
+  scale from the measurements, typical values filling gaps), the Goal shaped with sliders
+  (shoulders, chest, waist, hips, thigh, body fat, weight). Proportions now vs goal (BMI, waist to
+  height, chest to waist, shoulder to waist, leg to height; `shared/profile/proportions.ts`), the
+  sizes the goal would wear (`shared/profile/sizes.ts`) with Use as target sizes, and **Add
+  outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes (their
+  colours, fits, sleeves and lengths).
+- Item research uses the profile (sizes for the suggestions, physique and goals in the prompt).
 
 ## Seed data
 

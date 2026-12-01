@@ -123,3 +123,15 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     look for a combination that scores at least 0.5 higher. Those are shown as proposals with one
     click to apply (and Undo) rather than applied silently, because trip looks are hand-picked and
     their notes name pieces.
+36. **Request item: research by headless Claude Code** (2026-12-02). The owner wanted to describe
+    a piece in words and tags and get researched suggestions to review into the wishlist. Of the
+    options (Claude Code on request, headless Claude Code started by the server, the Anthropic
+    API), they chose the server starting `claude -p` on their laptop: no API key or new
+    dependency, results arrive on their own. The agent only gets web search and fetch, the
+    answer is schema-checked, photos are downloaded by the server, and nothing is added to the
+    wishlist without the owner's approval.
+37. **The profile is committed** (2026-12-02). The owner asked for a My profile tab with body
+    stats, shape, sizes and goals, and decided it should live in db.json and the public
+    repository like the rest of the data. This replaces the earlier rule that measurements stay
+    out of the repository (decisions 21 and 34). A slider-shaped goal figure with an outfit
+    overlay shows the proportions; research prompts carry the profile.
