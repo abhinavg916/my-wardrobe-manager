@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 13,
   "categories": [
     {
       "name": "T-shirts",
@@ -10817,15 +10817,44 @@
   "requests": [],
   "profile": {
     "body": {
-      "heightCm": 179,
-      "weightKg": 80,
-      "bodyFatPct": 21,
+      "heightCm": 179.5,
+      "weightKg": 81.45,
+      "bodyFatPct": 25.4,
       "shoulderIn": 17,
-      "chestIn": 39,
-      "waistIn": 34,
-      "hipsIn": 38.5
+      "chestIn": 38.7,
+      "waistIn": 37.5,
+      "lowWaistIn": 34.5,
+      "hipsIn": 38.5,
+      "neckIn": 15,
+      "armIn": 14.5,
+      "armRelaxedIn": 13,
+      "forearmIn": 11.4,
+      "forearmRelaxedIn": 11,
+      "thighIn": 22.5,
+      "calfIn": 14.5
     },
     "measuredAt": "2026-07",
+    "composition": {
+      "ageYears": 27,
+      "bmrKcal": 1682,
+      "muscleMassKg": 57.67,
+      "muscleMassPct": 70.8,
+      "skeletalMusclePct": 48.1,
+      "proteinPct": 17.1,
+      "boneMassPct": 3,
+      "hydrationPct": 53.8,
+      "subcutaneousFatPct": 22.5,
+      "visceralFat": 9,
+      "metabolicAgeYears": 27,
+      "leanMassKg": 60.7,
+      "obesityDegreePct": 20,
+      "mineralKg": 1,
+      "bestVisualWeightKg": 69.3,
+      "standardWeightKg": 71.8,
+      "weightControlKg": -10,
+      "fatControlKg": -10,
+      "muscleControlKg": 0
+    },
     "garmentFit": {
       "chestIn": 42,
       "shoulderIn": 17,
@@ -10834,6 +10863,15 @@
       "waistIn": 32,
       "waistMaxIn": 34,
       "hipIn": 42
+    },
+    "targetGarmentFit": {
+      "chestIn": 45.25,
+      "shoulderIn": 18,
+      "lengthIn": 29,
+      "sleeveIn": 25,
+      "waistIn": 30,
+      "waistMaxIn": 32,
+      "hipIn": 41.5
     },
     "shape": "rectangle",
     "sizes": {
@@ -10855,12 +10893,13 @@
       "shouldersAroundIn": 50.5,
       "chestIn": 42,
       "waistIn": 31.5,
+      "lowWaistIn": 32.5,
       "hipsIn": 38,
       "neckIn": 15.5,
       "armIn": 15.5,
       "thighIn": 23,
       "calfIn": 15.5
     },
-    "updatedAt": "2026-12-01T21:19:10.145Z"
+    "updatedAt": "2026-12-01T21:29:12.494Z"
   }
 }
