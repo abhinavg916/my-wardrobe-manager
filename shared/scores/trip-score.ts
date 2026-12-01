@@ -25,8 +25,13 @@ export type TripLookInput = {
   key: string
   /** YYYY-MM-DD. */
   date: string
-  /** Look label, row label, dress code and notes, for the occasion and activity. */
+  /** Look label, row label and dress code, for the occasion and activity. */
   text: string
+  /**
+   * What the day holds when it's this look's alone (the row's places): only used to keep
+   * proposed looks fit for every activity (trip-upgrades.ts), never for the scores.
+   */
+  places?: string
   /** The outfit's pieces; absent when the look has no outfit yet. */
   itemIds?: readonly string[]
 }
@@ -37,21 +42,26 @@ export type TripScores = {
   looks: Map<string, Score>
 }
 
-type Activity = 'water' | 'rugged' | 'venue'
+export type Activity = 'water' | 'rugged' | 'venue'
 
-function activityOf(text: string): Activity | undefined {
-  if (/\b(casino|club|dinner|fine dining|wedding|event|nye|new year|part(y|ies))/.test(text))
-    return 'venue'
-  if (/\b(trek|hik(e|ing)|waterfall|dudhsagar|adventure|fort\b|explor)/.test(text)) return 'rugged'
-  if (/\b(kayak|swim|snorkel|water sport|beach|sea\b|boat|cruise)/.test(text)) return 'water'
-  return undefined
-}
+const ACTIVITY_WORDS: readonly [Activity, RegExp][] = [
+  ['venue', /\b(casino|club|dinner|fine dining|wedding|event|nye|new year|part(y|ies))/],
+  ['rugged', /\b(trek|hik(e|ing)|waterfall|dudhsagar|adventure|fort\b|explor|rocky)/],
+  ['water', /\b(kayak|swim|snorkel|water sport|water exposure|beach|sea\b|boat|cruise)/],
+]
+
+/** Every activity the words mention. */
+export const activitiesOf = (text: string): Activity[] =>
+  ACTIVITY_WORDS.flatMap(([activity, words]) => (words.test(text) ? [activity] : []))
+
+/** The activity that sets the look (venue before trail before water). */
+export const activityOf = (text: string): Activity | undefined => activitiesOf(text)[0]
 
 const quickDry = (p: GarmentProfile) =>
   p.fabric?.textile === 'performance' || p.specialist === 'swim' || p.specialist === 'sport'
 
 /** 0..1: whether a look suits what the day holds. */
-function activityFit(pieces: readonly GarmentProfile[], activity: Activity): number {
+export function activityFit(pieces: readonly GarmentProfile[], activity: Activity): number {
   const top = pieces.find((p) => p.slot === 'top')
   const bottom = pieces.find((p) => p.slot === 'bottom')
   const shoes = pieces.find((p) => p.slot === 'shoes')

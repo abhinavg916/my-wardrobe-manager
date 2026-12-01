@@ -32,13 +32,14 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 
 ## scores/
 
-| File                | What's in it                                                                  |
-| ------------------- | ----------------------------------------------------------------------------- |
-| `score.ts`          | `Score` and `ScorePart`, `combine` (weighted average of the parts, ×10, caps) |
-| `pieces.ts`         | Per-piece measures: quality (tier and fibres), breathability, care            |
-| `look-score.ts`     | One look: eight of the stylist's parameters, quality and personal taste       |
-| `trip-score.ts`     | Trip days (looks, activity fit, flow, owned) and the whole trip               |
-| `wardrobe-score.ts` | The wardrobe as a whole: nineteen parameters, owned or with the wishlist      |
+| File                | What's in it                                                                     |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `score.ts`          | `Score` and `ScorePart`, `combine` (weighted average of the parts, ×10, caps)    |
+| `pieces.ts`         | Per-piece measures: quality (tier and fibres), breathability, care               |
+| `look-score.ts`     | One look: eight of the stylist's parameters, quality and personal taste          |
+| `trip-score.ts`     | Trip days (looks, activity fit, flow, owned) and the whole trip                  |
+| `trip-upgrades.ts`  | Better looks for a trip: the best combination per look when it beats the current |
+| `wardrobe-score.ts` | The wardrobe as a whole: nineteen parameters, owned or with the wishlist         |
 
 Imports flow one way: `model` → `calendar`, `stats` → `fabrics` → `stylist` → `outfit-ideas` →
 `wardrobe` → `scores`.
