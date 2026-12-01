@@ -6,6 +6,7 @@ import type { IdeaExploration, OutfitIdea } from '#shared/outfit-ideas/explore.t
 import { exploreIdeas } from '#shared/outfit-ideas/explore.ts'
 import { addIdeaTag, ideaTags } from '#shared/outfit-ideas/tags.ts'
 import { listNouns } from '#shared/stylist/gaps.ts'
+import { wardrobeGaps } from '#shared/wardrobe/gaps.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
 import { Switch } from '@/components/ui/choice'
@@ -20,10 +21,11 @@ import { IdeaCard } from './generator/idea-card'
 import type { IdeaContext } from './generator/idea-prompt'
 import { ideaTitle, ideasCollagePrompt } from './generator/idea-prompt'
 import { copyPrompt } from '@/common/image-prompt'
-import { OutfitCard } from './outfit-card'
+import { OutfitCard } from '@/common/outfit-card'
 import type { OutfitIdeasSearch } from './generator/search'
 import { TagPicker } from './generator/tag-picker'
 import { useLookFeedback } from './generator/use-look-feedback'
+import { GapsList } from './gaps-list'
 
 type IdeaRun = {
   key: string
@@ -47,12 +49,12 @@ function clean(search: OutfitIdeasSearch): OutfitIdeasSearch {
   }
 }
 
-export function OutfitsPage() {
+export function StylistPage() {
   const data = useClosetData()
   const ctx = useStylistContext(data)
   const { data: feedback } = useSuspenseQuery(feedbackQuery)
-  const search = useSearch({ from: '/outfits/' })
-  const navigate = useNavigate({ from: '/outfits/' })
+  const search = useSearch({ from: '/stylist' })
+  const navigate = useNavigate({ from: '/stylist' })
   const [run, setRun] = useState<IdeaRun>()
   const selected = useMemo(() => search.tags ?? [], [search.tags])
   const includeWishlist = search.wishlist ?? false
@@ -147,6 +149,10 @@ export function OutfitsPage() {
     .filter(Boolean)
     .join(' · ')
   const saved = [...data.outfits].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const gaps = useMemo(
+    () => wardrobeGaps(data.items, data.categories),
+    [data.items, data.categories],
+  )
 
   return (
     <Page
@@ -245,6 +251,16 @@ export function OutfitsPage() {
           )}
         </section>
       )}
+
+      <section className="mt-24 flex flex-col gap-6">
+        <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <h2 className="label-caps">Wardrobe gaps</h2>
+          <span className="text-xs text-fg-muted">
+            Essentials missing from your closet and wishlist
+          </span>
+        </header>
+        <GapsList gaps={gaps} data={data} />
+      </section>
 
       {saved.length > 0 && (
         <section className="mt-24 flex flex-col gap-6">

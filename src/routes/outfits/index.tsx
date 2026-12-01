@@ -1,17 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
-import { loadClosetData } from '@/common/closet-data'
-import { outfitIdeasSearchSchema } from '@/features/outfits/generator/search'
-import { OutfitsPage } from '@/features/outfits/outfits-page'
-import { feedbackQuery } from '@/lib/api/queries'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { outfitIdeasSearchSchema } from '@/features/stylist/generator/search'
 
 export const Route = createFileRoute('/outfits/')({
   validateSearch: outfitIdeasSearchSchema,
-  loader: ({ context }) =>
-    Promise.all([
-      loadClosetData(context.queryClient),
-      context.queryClient.ensureQueryData(feedbackQuery),
-    ]),
-  pendingComponent: ClosetSkeleton,
-  component: OutfitsPage,
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: '/stylist', search, replace: true })
+  },
 })

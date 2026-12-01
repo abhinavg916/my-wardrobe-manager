@@ -2,9 +2,9 @@ import { Link } from '@tanstack/react-router'
 import type { Outfit } from '#shared/model/schema.ts'
 import { Stars } from '@/components/ui/rating'
 import { plural } from '@/lib/format'
-import type { ClosetData } from '@/common/closet-data'
-import { OutfitCollage } from '@/common/outfit-collage'
-import { outfitItems, outfitOccasions, outfitStatusLine, outfitTitle } from '@/common/outfit-items'
+import type { ClosetData } from './closet-data'
+import { OutfitCollage } from './outfit-collage'
+import { outfitItems, outfitOccasions, outfitStatusLine, outfitTitle } from './outfit-items'
 
 export function OutfitCard({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
   const items = outfitItems(outfit, data)

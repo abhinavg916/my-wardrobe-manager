@@ -63,7 +63,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
 
   const goBack = () => {
     if (canGoBack) router.history.back()
-    else void navigate({ to: '/outfits' })
+    else void navigate({ to: '/stylist' })
   }
 
   const submit = handleSubmit((input) =>
@@ -96,7 +96,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
               Cancel
             </Link>
           ) : (
-            <Link to="/outfits" className={buttonClasses('ghost')}>
+            <Link to="/stylist" className={buttonClasses('ghost')}>
               Cancel
             </Link>
           )}

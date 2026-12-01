@@ -51,7 +51,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
 
   const goBack = () => {
     if (canGoBack) router.history.back()
-    else void navigate({ to: '/outfits' })
+    else void navigate({ to: '/stylist' })
   }
 
   const duplicate = () => {
@@ -74,7 +74,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
       title: `Deleted “${title}”`,
       description: history.length > 0 ? 'Your wear history keeps the pieces.' : undefined,
       invalidate: [queryKeys.outfits, queryKeys.wearLogs, queryKeys.trips],
-      onRemoved: () => void navigate({ to: '/outfits' }),
+      onRemoved: () => void navigate({ to: '/stylist' }),
     })
 
   return (
@@ -247,7 +247,7 @@ export function OutfitDetailPage({ outfitId }: { outfitId: string }) {
           title="This outfit doesn't exist"
           description="It may have been deleted."
           action={
-            <Link to="/outfits" className={buttonClasses('secondary')}>
+            <Link to="/stylist" className={buttonClasses('secondary')}>
               All outfits
             </Link>
           }

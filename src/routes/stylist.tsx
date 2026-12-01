@@ -1,12 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
 import { loadClosetData } from '@/common/closet-data'
-import { stylistSearchSchema } from '@/features/stylist/search'
+import { outfitIdeasSearchSchema } from '@/features/stylist/generator/search'
 import { StylistPage } from '@/features/stylist/stylist-page'
+import { feedbackQuery } from '@/lib/api/queries'
 
 export const Route = createFileRoute('/stylist')({
-  validateSearch: stylistSearchSchema,
-  loader: ({ context }) => loadClosetData(context.queryClient),
+  validateSearch: outfitIdeasSearchSchema,
+  loader: ({ context }) =>
+    Promise.all([
+      loadClosetData(context.queryClient),
+      context.queryClient.ensureQueryData(feedbackQuery),
+    ]),
   pendingComponent: ClosetSkeleton,
   component: StylistPage,
 })

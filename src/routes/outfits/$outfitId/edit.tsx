@@ -22,7 +22,7 @@ function EditOutfitRoute() {
           icon={SearchX}
           title="This outfit doesn't exist"
           action={
-            <Link to="/outfits" className={buttonClasses('secondary')}>
+            <Link to="/stylist" className={buttonClasses('secondary')}>
               All outfits
             </Link>
           }

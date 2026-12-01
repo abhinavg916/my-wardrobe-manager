@@ -1,10 +1,8 @@
 import { linkOptions } from '@tanstack/react-router'
 import {
   BookmarkIcon,
-  CalendarCheckIcon,
   ChartColumnIncreasingIcon,
   HeartIcon,
-  LayersIcon,
   LayoutGridIcon,
   MapPinIcon,
   SettingsIcon,
@@ -40,14 +38,8 @@ const allDestinations = linkOptions([
     to: '/stylist',
     label: 'Stylist',
     icon: SparklesIcon,
-    isActive: underPath('/stylist'),
-    section: 'primary',
-  },
-  {
-    to: '/outfits',
-    label: 'Outfits',
-    icon: LayersIcon,
-    isActive: underPath('/outfits'),
+    isActive: (location: NavLocation) =>
+      underPath('/stylist')(location) || underPath('/outfits')(location),
     section: 'primary',
   },
   {
@@ -55,13 +47,6 @@ const allDestinations = linkOptions([
     label: 'Trips',
     icon: MapPinIcon,
     isActive: underPath('/trips'),
-    section: 'primary',
-  },
-  {
-    to: '/log',
-    label: 'Log',
-    icon: CalendarCheckIcon,
-    isActive: underPath('/log'),
     section: 'primary',
   },
   {
@@ -87,7 +72,7 @@ const allDestinations = linkOptions([
   },
 ])
 
-const editingOnly = new Set<string>(['/log', '/settings'])
+const editingOnly = new Set<string>(['/settings'])
 
 export const destinations = readOnly
   ? allDestinations.filter((destination) => !editingOnly.has(destination.to))
