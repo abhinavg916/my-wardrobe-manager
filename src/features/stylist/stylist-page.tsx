@@ -14,14 +14,12 @@ import { toast } from '@/components/ui/toast'
 import { feedbackQuery } from '@/lib/api/queries'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { densityGrids } from '@/common/density'
 import { useClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { IdeaCard } from './generator/idea-card'
 import type { IdeaContext } from './generator/idea-prompt'
 import { ideaTitle, ideasCollagePrompt } from './generator/idea-prompt'
 import { copyPrompt } from '@/common/image-prompt'
-import { OutfitCard } from '@/common/outfit-card'
 import type { OutfitIdeasSearch } from './generator/search'
 import { TagPicker } from './generator/tag-picker'
 import { useLookFeedback } from './generator/use-look-feedback'
@@ -148,7 +146,6 @@ export function StylistPage() {
   ]
     .filter(Boolean)
     .join(' · ')
-  const saved = [...data.outfits].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const gaps = useMemo(
     () => wardrobeGaps(data.items, data.categories),
     [data.items, data.categories],
@@ -261,20 +258,6 @@ export function StylistPage() {
         </header>
         <GapsList gaps={gaps} data={data} />
       </section>
-
-      {saved.length > 0 && (
-        <section className="mt-24 flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
-            <h2 className="label-caps">Saved outfits</h2>
-            <span className="text-xs text-fg-muted">{plural(saved.length, 'outfit')}</span>
-          </header>
-          <div className={`grid ${densityGrids.default}`}>
-            {saved.map((outfit) => (
-              <OutfitCard key={outfit.id} outfit={outfit} data={data} />
-            ))}
-          </div>
-        </section>
-      )}
     </Page>
   )
 }

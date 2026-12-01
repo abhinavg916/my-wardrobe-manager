@@ -36,7 +36,7 @@ src/components/ui/      Thin wrappers around Base UI. The ONLY place that import
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, item-picker, options, outfit-items,
-                        outfit-collage, outfit-card, image-prompt, use-wear-today, stylist-context
+                        outfit-collage, image-prompt, use-wear-today, stylist-context
 src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.

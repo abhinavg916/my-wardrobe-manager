@@ -53,7 +53,7 @@
   most); breathability and warmth for the season count under the season parameter.
   `pairsWellWith` adds the map's score too.
 
-## Stylist: outfit generator, wardrobe gaps, saved outfits
+## Stylist: outfit generator and wardrobe gaps
 
 - `/stylist` is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
   `/outfits` address redirects here). The owner picks tags: an occasion (Everyday, Street, Date
@@ -87,7 +87,8 @@
   quantities (a week of underwear and socks). Five show at first; "Add to wishlist" files the
   suggested piece in the right category. Care and laundry pieces live in the Accessories
   categories "Garment care" and "Laundry & cleaning".
-- **Saved outfits** are listed last. `/outfits/new` (`?item=` preselects a piece) and
+- Saved outfits aren't listed on the Stylist page; they're reached from their trip looks, the
+  item page and a generated look's Saved link. `/outfits/new` (`?item=` preselects a piece) and
   `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
   sticky form on the right; outfits can mix owned and wishlist pieces. `/outfits/$outfitId`
   shows pieces, rating, occasions, tags, notes and wear history, with Wear today, Edit, Duplicate
