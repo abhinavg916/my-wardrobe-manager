@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "categories": [
     {
       "name": "T-shirts",
@@ -10817,7 +10817,7 @@
   "requests": [],
   "profile": {
     "body": {
-      "heightIn": 70.5,
+      "heightCm": 179,
       "weightKg": 80,
       "bodyFatPct": 21,
       "shoulderIn": 17,
@@ -10848,7 +10848,14 @@
       "more-muscle"
     ],
     "goalNotes": "Athletic, V-shaped torso. Today: medium build, rectangle (skinny-fat) with some softness around the midsection; the shoulder-to-waist line is still fairly straight and muscle definition is moderate to low.",
-    "goalBody": {},
-    "updatedAt": "2026-12-01T21:07:26.361Z"
+    "goalBody": {
+      "weightKg": 78,
+      "bodyFatPct": 15,
+      "shoulderIn": 18,
+      "chestIn": 41,
+      "waistIn": 31.5,
+      "hipsIn": 38
+    },
+    "updatedAt": "2026-12-01T21:12:14.876Z"
   }
 }
