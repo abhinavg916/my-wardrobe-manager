@@ -140,3 +140,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     way (schemas v9 and v10) and keeps two tables from their July 2026 sizing: the body, and the
     clothes that fit. Target measurements sit beside the current ones.
     Sizes for a target body follow the ease and trouser offset those two tables show.
+39. **Golden-aesthetic proportions and a recomposition target** (2026-12-02). The owner set the
+    rules (shoulder to waist ~1.6 : 1 by girth, chest to waist 1.3–1.4, waist 43–45 % of height,
+    thigh to waist 0.70–0.75, arm = calf = neck) and a target of 80 kg at 15 % body fat, so the
+    profile gained shoulder girth, upper arm and calf (schema v11), the proportions check those
+    rules, and the target measurements meet all of them. Top sizes go to the nearest chart size.

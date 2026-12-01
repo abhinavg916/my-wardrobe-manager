@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **10**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **11**.
 
 ## db.json
 
@@ -47,7 +47,8 @@ requests, profile }`.
   colors, materials, fit?, sleeve?, pattern?, tier?, seasons, why?, imageIds, verdict?
   (added|skipped), itemId?). Ids inside a request are history, never blocking deletes.
 - **Profile** (one): body as the owner measures it, height in cm and the rest in inches (heightCm, weightKg, bodyFatPct,
-  shoulderIn, chestIn, waistIn, hipsIn, neckIn, thighIn, inseamIn), measuredAt? (YYYY-MM),
+  shoulderIn (width), shouldersAroundIn (girth), chestIn, waistIn, hipsIn, neckIn, armIn, thighIn,
+  calfIn, inseamIn), measuredAt? (YYYY-MM),
   garmentFit (inches measured on clothes that fit well: chestIn, shoulderIn, lengthIn, sleeveIn,
   waistIn, waistMaxIn, hipIn), shape?, sizes and targetSizes (top, waistIn, inseamIn, shoeUk,
   footCm), goals, goalNotes?, goalBody (the target measurements, also set by the sliders),
@@ -85,3 +86,4 @@ which is committed for history; the app never reads the archive.
 | 8       | `profile` (body stats, sizes, goals)                   |
 | 9       | Profile measurements in inches; `garmentFit`, `footCm` |
 | 10      | Profile height back in cm (`heightCm`)                 |
+| 11      | Profile shoulder girth, upper arm, calf (optional)     |

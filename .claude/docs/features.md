@@ -257,7 +257,7 @@ part.
 ## My profile
 
 - `/profile` (the last tab): **Body** as a table of Now, Target and Change (height, weight, body
-  fat, shoulders, chest, waist, hips, neck, thigh, inseam; height in cm with feet and inches beside
+  fat, shoulder width and girth, chest, waist, hips, neck, upper arm, thigh, calf, inseam; height in cm with feet and inches beside
   it, girths in inches, kg and %; height and inseam have no target) with the month it was measured and the body
   shape; **Clothes that fit** (chest, shoulder, length, sleeve, waist range and hip measured on
   garments that fit well); **Sizes** now and to target (tops, trouser waist in inches with the EU
@@ -266,8 +266,12 @@ part.
 - **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
   scale from the measurements, typical values filling gaps), the Target shaped with sliders that
   edit the same Target column
-  (shoulders, chest, waist, hips, thigh, body fat, weight). Proportions now vs goal (BMI, waist to
-  height, chest to waist, shoulder to waist, leg to height; `shared/profile/proportions.ts`), the
+  (shoulder width and girth, chest, waist, hips, neck, upper arm, thigh, calf, body fat, weight).
+  Proportions now vs target follow the owner's golden-aesthetic rules
+  (`shared/profile/proportions.ts`): shoulder to waist ~1.6 (girths; by width when the shoulder
+  girth isn't measured), chest to waist 1.3–1.4, waist 43–45 % of height, thigh to waist
+  0.70–0.75, arm = calf = neck, plus BMI and leg to height; every rule either column has gets a
+  row), the
   sizes the goal would wear (`shared/profile/sizes.ts`) with Use as target sizes, and **Add
   outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes (their
   colours, fits, sleeves and lengths).
