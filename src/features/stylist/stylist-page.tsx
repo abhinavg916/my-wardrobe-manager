@@ -26,6 +26,7 @@ import { TagPicker } from './generator/tag-picker'
 import { useLookFeedback } from './generator/use-look-feedback'
 import { GapsList } from './gaps-list'
 import { SavedOutfitCard } from './saved-outfit-card'
+import { StyleBrief } from './style-brief'
 
 type IdeaRun = {
   key: string
@@ -276,6 +277,14 @@ export function StylistPage() {
             </div>
           </section>
         )}
+
+        <section className="flex flex-col gap-6">
+          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <h2 className="label-caps">Dressing your build</h2>
+            <span className="text-xs text-fg-muted">What every look is scored on</span>
+          </header>
+          <StyleBrief />
+        </section>
 
         <section className="flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-fg pb-2">

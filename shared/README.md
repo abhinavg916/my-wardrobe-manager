@@ -12,7 +12,7 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `fabrics/`      | `taxonomy.ts` (fibres, blends, textiles), `read-fabric.ts` (a piece's fabric), `fabric-map.ts`   |
 | `stylist/`      | The styling engine (see below)                                                                   |
 | `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)       |
-| `wardrobe/`     | `gaps.ts` (missing essentials, must / should / could), `balance.ts` (colours, types, seasons…)   |
+| `wardrobe/`     | `gaps.ts` (missing essentials), `balance.ts` (colours, types…), `style-brief.ts` (build tips)    |
 | `scores/`       | Scores out of 10 with their breakdown: look, trip day, trip and wardrobe (see below)             |
 
 ## stylist/
