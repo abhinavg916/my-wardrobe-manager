@@ -9,10 +9,13 @@ import { imageFileRoutes, imageUploadRoutes } from './routes/images.ts'
 import { itemRoutes } from './routes/items.ts'
 import { occasionRoutes } from './routes/occasions.ts'
 import { outfitRoutes } from './routes/outfits.ts'
+import { profileRoutes } from './routes/profile.ts'
+import { requestRoutes } from './routes/requests.ts'
+import type { ResearchRunner } from './research/runner.ts'
 import { tripRoutes } from './routes/trips.ts'
 import { wearLogRoutes } from './routes/wear-logs.ts'
 
-export function createApp(store: Store) {
+export function createApp(store: Store, runner: ResearchRunner) {
   return new Hono()
     .onError(errorHandler)
     .notFound((c) => c.json({ error: 'Not found', code: 'not_found' } satisfies ApiErrorBody, 404))
@@ -24,6 +27,8 @@ export function createApp(store: Store) {
     .route('/api/wear-logs', wearLogRoutes(store))
     .route('/api/trips', tripRoutes(store))
     .route('/api/feedback', feedbackRoutes(store))
+    .route('/api/requests', requestRoutes(store, runner))
+    .route('/api/profile', profileRoutes(store))
     .route('/api/images', imageUploadRoutes(store))
     .route('/images', imageFileRoutes(store))
 }

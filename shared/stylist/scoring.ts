@@ -13,8 +13,8 @@
  *   - lengthen the leg (straight or regular legs, mid or high rise, trousers and shoes in one
  *     tone),
  * while staying comfortable for the season and relaxed rather than formal (resort, not office).
- * Measurements are deliberately not stored anywhere: the repository is public, so only these
- * rules live here. The fabric parameter reads the fabric map (fabrics/fabric-map.ts).
+ * The owner's measurements live in their profile (db.json, My profile); the scoring itself works
+ * from these rules. The fabric parameter reads the fabric map (fabrics/fabric-map.ts).
  */
 import { daysBetween } from '../calendar/dates.ts'
 import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'

@@ -4,7 +4,7 @@
  * plain words: keep them in step when either changes. The cloth lists are read off the fabric
  * map's body effects, so they follow it automatically.
  *
- * Aims only, never measurements: the repository and its Pages copy are public.
+ * Aims only: the owner's measurements and goals live in their profile (My profile).
  */
 import type { Textile } from '../fabrics/taxonomy.ts'
 import { TEXTILES, TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'

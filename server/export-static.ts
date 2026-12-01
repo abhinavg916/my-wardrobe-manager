@@ -31,7 +31,8 @@ if (issues.length > 0) {
   process.exit(1)
 }
 
-// Same paths as the API's GET routes: /api/items → api/items.json.
+// Same paths as the API's GET routes: /api/items → api/items.json. Item requests stay out: the
+// copy is browse-only, and requesting needs the local server.
 const collections = {
   categories: db.categories,
   occasions: db.occasions,
@@ -41,6 +42,7 @@ const collections = {
   'wear-logs': db.wearLogs,
   trips: db.trips,
   feedback: db.feedback,
+  profile: db.profile,
 }
 await mkdir(join(outDir, 'api'), { recursive: true })
 for (const [name, rows] of Object.entries(collections)) {

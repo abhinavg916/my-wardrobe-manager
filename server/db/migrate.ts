@@ -39,6 +39,14 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v6: trips[].climate (hot, mild, cold or rainy) is optional, so existing trips stay as
   // they are; the bump only stops an older app from reading a file that uses it.
   5: (db) => db,
+  // v7: item requests (researched by Claude Code, reviewed into the wishlist) join the file.
+  6: (db) => ({ ...db, requests: Array.isArray(db.requests) ? db.requests : [] }),
+  // v8: the owner's profile (body stats, shape, sizes, goals) joins the file, starting from the
+  // sizes the catalog guide already used.
+  7: (db) => ({
+    ...db,
+    profile: isRecord(db.profile) ? db.profile : { sizes: { top: 'L', waistIn: 32, shoeUk: 10 } },
+  }),
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

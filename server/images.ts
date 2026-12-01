@@ -55,13 +55,23 @@ export async function deleteImageFiles(imagesDir: string, ids: Iterable<string>)
   await Promise.all(files.map((file) => rm(file, { force: true })))
 }
 
-/** Deletes the files for `ids` that no item references any more. */
+/** Every image a stored record points at: item photos and request suggestions' photos. */
+export function referencedImageIds(db: Db): Set<string> {
+  return new Set([
+    ...db.items.flatMap((item) => item.imageIds),
+    ...db.requests.flatMap((request) =>
+      request.suggestions.flatMap((suggestion) => suggestion.imageIds),
+    ),
+  ])
+}
+
+/** Deletes the files for `ids` that nothing references any more. */
 export async function deleteUnreferencedImages(
   imagesDir: string,
   ids: Iterable<string>,
   db: Db,
 ): Promise<void> {
-  const referenced = new Set(db.items.flatMap((item) => item.imageIds))
+  const referenced = referencedImageIds(db)
   await deleteImageFiles(
     imagesDir,
     [...ids].filter((id) => !referenced.has(id)),
@@ -69,7 +79,7 @@ export async function deleteUnreferencedImages(
 }
 
 /**
- * Removes image files no item references, e.g. a photo uploaded in a dialog that was then
+ * Removes image files nothing references, e.g. a photo uploaded in a dialog that was then
  * cancelled. Only touches files older than `minAgeMs`, so a photo uploaded just before a dev
  * server restart (but not yet saved on an item) survives.
  */
@@ -78,7 +88,7 @@ export async function cleanupOrphanImages(
   db: Db,
   minAgeMs = 24 * 60 * 60 * 1000,
 ): Promise<number> {
-  const referenced = new Set(db.items.flatMap((item) => item.imageIds))
+  const referenced = referencedImageIds(db)
   const cutoff = Date.now() - minAgeMs
   let removed = 0
   for (const file of await readdir(imagesDir)) {

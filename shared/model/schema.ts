@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 6
+export const SCHEMA_VERSION = 8
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -322,6 +322,168 @@ export type FeedbackInput = z.input<typeof FeedbackInputSchema>
 export type Feedback = z.output<typeof FeedbackSchema>
 
 // ---------------------------------------------------------------------------------------------
+// Item requests: the owner describes a piece in their own words plus tags ("a navy linen shirt
+// for Goa evenings"); the server turns it into a prompt, Claude Code researches it headless
+// (server/research/) and the suggestions wait for review. Approved ones become wishlist items.
+// Ids inside a request (categories, brands, occasions, items) are history, not references: the
+// app tolerates ones that no longer exist, so deleting those is never blocked by a request.
+
+export const REQUEST_STATUSES = ['queued', 'researching', 'ready', 'failed'] as const
+export const RequestStatusSchema = z.enum(REQUEST_STATUSES)
+export type RequestStatus = z.infer<typeof RequestStatusSchema>
+
+export const REQUEST_RETAILERS = ['brand', 'myntra', 'amazon', 'flipkart', 'ajio'] as const
+export const RequestRetailerSchema = z.enum(REQUEST_RETAILERS)
+export type RequestRetailer = z.infer<typeof RequestRetailerSchema>
+
+export const RequestFiltersSchema = z.strictObject({
+  categoryId: optionalId,
+  occasionIds: idList.default([]),
+  seasons: z.array(SeasonSchema).transform(uniq).default([]),
+  colors: z.array(ColorFamilySchema).transform(uniq).default([]),
+  /** Textile ids from shared/fabrics/taxonomy.ts ("linen", "oxford"). */
+  textiles: z.array(z.string().trim().min(1).max(40)).max(30).transform(uniq).default([]),
+  fits: z.array(FitSchema).transform(uniq).default([]),
+  patterns: z.array(PatternSchema).transform(uniq).default([]),
+  sleeve: SleeveSchema.optional(),
+  tiers: z.array(TierSchema).transform(uniq).default([]),
+  brandIds: idList.default([]),
+  /** Most the owner wants to pay per piece, in ₹. */
+  budget: z.number().nonnegative().max(100_000_000).optional(),
+  /** Owned or wishlist pieces the new one should go with. */
+  pairsWith: idList.default([]),
+  retailers: z.array(RequestRetailerSchema).transform(uniq).default([]),
+  /** How many options to come back with. */
+  count: z.int().min(1).max(8).default(4),
+})
+export type RequestFiltersInput = z.input<typeof RequestFiltersSchema>
+export type RequestFilters = z.output<typeof RequestFiltersSchema>
+
+export const ItemRequestInputSchema = z.strictObject({
+  text: z.string().trim().min(3, 'Say what you are looking for').max(600),
+  filters: RequestFiltersSchema.prefault({}),
+})
+export type ItemRequestInput = z.input<typeof ItemRequestInputSchema>
+
+export const SUGGESTION_VERDICTS = ['added', 'skipped'] as const
+export const SuggestionVerdictSchema = z.enum(SUGGESTION_VERDICTS)
+export type SuggestionVerdict = z.infer<typeof SuggestionVerdictSchema>
+
+export const RequestSuggestionSchema = z.strictObject({
+  id: IdSchema,
+  name: name(120),
+  productName: optionalText(200),
+  /** The brand as the retailer names it; matched to (or added as) a Brand on approval. */
+  brand: optionalText(80),
+  retailer: optionalText(80),
+  link: optionalUrl,
+  articleNo: optionalText(100),
+  /** Listed price in ₹. */
+  price: z.number().nonnegative().max(100_000_000).optional(),
+  categoryId: optionalId,
+  colors: z.array(ColorSchema).max(10).default([]),
+  materials: tagList.default([]),
+  fit: FitSchema.optional(),
+  sleeve: SleeveSchema.optional(),
+  pattern: PatternSchema.optional(),
+  tier: TierSchema.optional(),
+  seasons: z.array(SeasonSchema).transform(uniq).default([]),
+  /** Why it answers the request, in a sentence or two. */
+  why: optionalText(1000),
+  imageIds: z.array(ImageIdSchema).max(10).transform(uniq).default([]),
+  verdict: SuggestionVerdictSchema.optional(),
+  /** The wishlist item it became. */
+  itemId: optionalId,
+})
+export type RequestSuggestion = z.output<typeof RequestSuggestionSchema>
+
+export const ItemRequestSchema = ItemRequestInputSchema.extend({
+  id: IdSchema,
+  createdAt: IsoDateTimeSchema,
+  /** Exactly what was sent to Claude. */
+  prompt: z.string().max(40_000),
+  status: RequestStatusSchema,
+  startedAt: IsoDateTimeSchema.optional(),
+  finishedAt: IsoDateTimeSchema.optional(),
+  error: optionalText(2000),
+  /** Claude's own summary of what it found. */
+  summary: optionalText(2000),
+  costUsd: z.number().nonnegative().optional(),
+  suggestions: z.array(RequestSuggestionSchema).max(30).default([]),
+})
+export type ItemRequest = z.output<typeof ItemRequestSchema>
+
+// ---------------------------------------------------------------------------------------------
+// Profile: the owner's body stats, body shape, clothing sizes now and to aim for, goals and the
+// physique they're working towards (the My profile tab). One per file. The owner chose to keep
+// it in the repository with the rest of the data (decision 36), so it is public too.
+
+export const BODY_SHAPES = [
+  'rectangle',
+  'inverted-triangle',
+  'triangle',
+  'oval',
+  'trapezoid',
+] as const
+export const BodyShapeSchema = z.enum(BODY_SHAPES)
+export type BodyShape = z.infer<typeof BodyShapeSchema>
+
+export const TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'] as const
+export const TopSizeSchema = z.enum(TOP_SIZES)
+export type TopSize = z.infer<typeof TopSizeSchema>
+
+export const PROFILE_GOALS = [
+  'broader-shoulders',
+  'fuller-chest',
+  'slimmer-waist',
+  'longer-legs',
+  'leaner',
+  'more-muscle',
+] as const
+export const ProfileGoalSchema = z.enum(PROFILE_GOALS)
+export type ProfileGoal = z.infer<typeof ProfileGoalSchema>
+
+const measure = (max: number) => z.number().positive().max(max).optional()
+
+/** Body measurements in cm (girths all the way round; shoulders across the back). */
+export const BodyStatsSchema = z.strictObject({
+  heightCm: measure(260),
+  weightKg: measure(350),
+  bodyFatPct: z.number().min(2).max(70).optional(),
+  shoulderCm: measure(90),
+  chestCm: measure(200),
+  waistCm: measure(200),
+  hipsCm: measure(200),
+  neckCm: measure(70),
+  thighCm: measure(100),
+  inseamCm: measure(120),
+})
+export type BodyStats = z.output<typeof BodyStatsSchema>
+
+export const ClothingSizesSchema = z.strictObject({
+  top: TopSizeSchema.optional(),
+  /** Trouser waist in inches (UK); EU is 10 more. */
+  waistIn: z.int().min(20).max(60).optional(),
+  inseamIn: z.int().min(20).max(45).optional(),
+  shoeUk: z.number().min(3).max(16).optional(),
+})
+export type ClothingSizes = z.output<typeof ClothingSizesSchema>
+
+export const ProfileSchema = z.strictObject({
+  body: BodyStatsSchema.prefault({}),
+  shape: BodyShapeSchema.optional(),
+  sizes: ClothingSizesSchema.prefault({}),
+  targetSizes: ClothingSizesSchema.prefault({}),
+  goals: z.array(ProfileGoalSchema).transform(uniq).default([]),
+  goalNotes: optionalText(2000),
+  /** The physique being worked towards, set with the sliders on My profile. */
+  goalBody: BodyStatsSchema.prefault({}),
+  updatedAt: IsoDateTimeSchema.optional(),
+})
+export type ProfileInput = z.input<typeof ProfileSchema>
+export type Profile = z.output<typeof ProfileSchema>
+
+// ---------------------------------------------------------------------------------------------
 // The whole db.json file
 
 export const DbSchema = z.strictObject({
@@ -334,6 +496,8 @@ export const DbSchema = z.strictObject({
   wearLogs: z.array(WearLogSchema).default([]),
   trips: z.array(TripSchema).default([]),
   feedback: z.array(FeedbackSchema).default([]),
+  requests: z.array(ItemRequestSchema).default([]),
+  profile: ProfileSchema.prefault({}),
 })
 export type Db = z.output<typeof DbSchema>
 export type CollectionName = Exclude<keyof Db, 'schemaVersion'>

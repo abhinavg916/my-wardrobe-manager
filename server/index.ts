@@ -3,6 +3,7 @@ import { serve } from '@hono/node-server'
 import { createApp } from './app.ts'
 import { DbFileError, openStore } from './db/store.ts'
 import { cleanupOrphanImages } from './images.ts'
+import { createResearchRunner } from './research/runner.ts'
 
 const dataDir = resolve(process.env.DATA_DIR ?? 'data')
 const port = Number(process.env.PORT ?? 3001)
@@ -29,6 +30,15 @@ if (migratedFrom !== undefined) {
 const orphans = await cleanupOrphanImages(store.imagesDir, store.data)
 if (orphans > 0) console.log(`Removed ${orphans} unused image file(s)`)
 
-serve({ fetch: createApp(store).fetch, hostname, port }, (info) => {
+const runner = createResearchRunner(store)
+// Stop a running research with the server (a dev restart queues it again on the next start).
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => {
+    runner.stop()
+    process.exit(0)
+  })
+}
+
+serve({ fetch: createApp(store, runner).fetch, hostname, port }, (info) => {
   console.log(`API on http://${hostname}:${info.port} (data: ${dataDir})`)
 })
