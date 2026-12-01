@@ -19,6 +19,8 @@ type Measures = Required<
     | 'hipsIn'
     | 'neckIn'
     | 'thighIn'
+    | 'armIn'
+    | 'calfIn'
     | 'inseamIn'
     | 'bodyFatPct'
   >
@@ -32,6 +34,8 @@ export const TYPICAL_BODY: Measures = {
   hipsIn: 38.5,
   neckIn: 15.5,
   thighIn: 22,
+  armIn: 13,
+  calfIn: 14.5,
   inseamIn: 31,
   bodyFatPct: 18,
 }
@@ -44,6 +48,8 @@ export const withTypical = (body: BodyStats): Measures => ({
   hipsIn: body.hipsIn ?? TYPICAL_BODY.hipsIn,
   neckIn: body.neckIn ?? TYPICAL_BODY.neckIn,
   thighIn: body.thighIn ?? TYPICAL_BODY.thighIn,
+  armIn: body.armIn ?? (body.chestIn ? body.chestIn * 0.33 : TYPICAL_BODY.armIn),
+  calfIn: body.calfIn ?? (body.thighIn ? body.thighIn * 0.66 : TYPICAL_BODY.calfIn),
   inseamIn: body.inseamIn ?? TYPICAL_BODY.inseamIn,
   bodyFatPct: body.bodyFatPct ?? TYPICAL_BODY.bodyFatPct,
 })
@@ -96,9 +102,9 @@ function geometry(measures: Measures) {
   const hips = half(measures.hipsIn / 3)
   const thigh = half(measures.thighIn / Math.PI)
   const knee = thigh * 0.62
-  const calf = thigh * 0.68
+  const calf = Math.min(thigh * 0.95, half(measures.calfIn / Math.PI))
   const ankle = thigh * 0.36
-  const upperArm = half((measures.chestIn * 0.33) / Math.PI) * softness
+  const upperArm = half(measures.armIn / Math.PI) * softness
   const wrist = upperArm * 0.55
 
   const crotchY = GROUND - measures.inseamIn * CM_PER_INCH * SCALE

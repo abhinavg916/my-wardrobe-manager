@@ -28,11 +28,15 @@ const SLIDERS: readonly {
   step: number
   unit: string
 }[] = [
-  { key: 'shoulderIn', label: 'Shoulders', min: 14, max: 24, step: 0.25, unit: 'in' },
+  { key: 'shoulderIn', label: 'Shoulder width', min: 14, max: 24, step: 0.25, unit: 'in' },
+  { key: 'shouldersAroundIn', label: 'Shoulders around', min: 38, max: 60, step: 0.5, unit: 'in' },
   { key: 'chestIn', label: 'Chest', min: 32, max: 54, step: 0.5, unit: 'in' },
   { key: 'waistIn', label: 'Waist', min: 26, max: 48, step: 0.5, unit: 'in' },
   { key: 'hipsIn', label: 'Hips', min: 32, max: 50, step: 0.5, unit: 'in' },
+  { key: 'neckIn', label: 'Neck', min: 12, max: 20, step: 0.25, unit: 'in' },
+  { key: 'armIn', label: 'Upper arm', min: 10, max: 20, step: 0.25, unit: 'in' },
   { key: 'thighIn', label: 'Thigh', min: 17, max: 30, step: 0.25, unit: 'in' },
+  { key: 'calfIn', label: 'Calf', min: 11, max: 20, step: 0.25, unit: 'in' },
   { key: 'bodyFatPct', label: 'Body fat', min: 6, max: 40, step: 0.5, unit: '%' },
   { key: 'weightKg', label: 'Weight', min: 50, max: 130, step: 0.5, unit: 'kg' },
 ]
@@ -71,7 +75,12 @@ export function GoalVisualizer({
   const sizes = useWatch({ control, name: 'sizes' })
   const garmentFit = useWatch({ control, name: 'garmentFit' })
   const goal: BodyStats = { ...body, ...goalOnly }
-  const fallback: Required<BodyStats> = { ...withTypical(body), weightKg: body.weightKg ?? 75 }
+  const typical = withTypical(body)
+  const fallback: Required<BodyStats> = {
+    ...typical,
+    weightKg: body.weightKg ?? 75,
+    shouldersAroundIn: body.shouldersAroundIn ?? Math.round(typical.chestIn * 1.18 * 2) / 2,
+  }
   const [dressed, setDressed] = useState(false)
   const [picked, setPicked] = useState<Partial<Record<Slot, string>>>({})
 
@@ -114,8 +123,26 @@ export function GoalVisualizer({
     setDressed(true)
   }
 
-  const now = proportions(body)
-  const then = new Map(proportions(goal).map((entry) => [entry.key, entry]))
+  const nowList = proportions(body)
+  const targetList = proportions(goal)
+  const nowByKey = new Map(nowList.map((entry) => [entry.key, entry]))
+  const targetByKey = new Map(targetList.map((entry) => [entry.key, entry]))
+  const rows = [...new Set([...targetList, ...nowList].map((entry) => entry.key))].flatMap(
+    (key) => {
+      const entry = targetByKey.get(key) ?? nowByKey.get(key)
+      return entry
+        ? [
+            {
+              key,
+              label: entry.label,
+              ideal: entry.ideal,
+              now: nowByKey.get(key),
+              target: targetByKey.get(key),
+            },
+          ]
+        : []
+    },
+  )
   const goalSizes = sizesForBody(goal, sizes ?? {}, body, garmentFit ?? {})
 
   return (
@@ -135,7 +162,7 @@ export function GoalVisualizer({
           ))}
         </div>
 
-        {now.length > 0 && (
+        {rows.length > 0 && (
           <table className="w-full text-[13px] tabular-nums">
             <thead>
               <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
@@ -146,23 +173,25 @@ export function GoalVisualizer({
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {now.map((entry) => {
-                const target = then.get(entry.key)
-                return (
-                  <tr key={entry.key}>
-                    <td className="py-2">{entry.label}</td>
-                    <td className={cx('py-2 text-right', !entry.good && 'text-fg-muted')}>
-                      {entry.value}
-                    </td>
-                    <td
-                      className={cx('py-2 text-right', target && !target.good && 'text-fg-muted')}
-                    >
-                      {target?.value ?? '—'}
-                    </td>
-                    <td className="py-2 text-right text-fg-muted">{entry.ideal}</td>
-                  </tr>
-                )
-              })}
+              {rows.map((row) => (
+                <tr key={row.key}>
+                  <td className="py-2">{row.label}</td>
+                  <td
+                    className={cx('py-2 text-right', row.now && !row.now.good && 'text-fg-muted')}
+                  >
+                    {row.now?.value ?? '—'}
+                  </td>
+                  <td
+                    className={cx(
+                      'py-2 text-right',
+                      row.target && !row.target.good && 'text-fg-muted',
+                    )}
+                  >
+                    {row.target?.value ?? '—'}
+                  </td>
+                  <td className="py-2 text-right text-fg-muted">{row.ideal}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         )}

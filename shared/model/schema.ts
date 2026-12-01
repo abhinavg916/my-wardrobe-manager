@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 10
+export const SCHEMA_VERSION = 11
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -453,12 +453,18 @@ export const BodyStatsSchema = z.strictObject({
   heightCm: measure(260),
   weightKg: measure(350),
   bodyFatPct: z.number().min(2).max(70).optional(),
+  /** Shoulder width across the back, seam to seam. */
   shoulderIn: measure(36),
+  /** Around the shoulders at the widest point of the deltoids (the classic V-taper girth). */
+  shouldersAroundIn: measure(90),
   chestIn: measure(80),
   waistIn: measure(80),
   hipsIn: measure(80),
   neckIn: measure(28),
+  /** Upper arm at its widest. */
+  armIn: measure(30),
   thighIn: measure(40),
+  calfIn: measure(30),
   inseamIn: measure(48),
 })
 export type BodyStats = z.output<typeof BodyStatsSchema>

@@ -40,12 +40,15 @@ const BODY_ROWS: readonly {
   { key: 'heightCm', label: 'Height', unit: 'cm', step: 0.5, fixed: true },
   { key: 'weightKg', label: 'Weight', unit: 'kg', step: 0.5 },
   { key: 'bodyFatPct', label: 'Body fat', unit: '%', step: 0.5 },
-  { key: 'shoulderIn', label: 'Shoulders', unit: 'in', step: 0.25 },
+  { key: 'shoulderIn', label: 'Shoulder width', unit: 'in', step: 0.25 },
+  { key: 'shouldersAroundIn', label: 'Shoulders around', unit: 'in', step: 0.25 },
   { key: 'chestIn', label: 'Chest', unit: 'in', step: 0.25 },
   { key: 'waistIn', label: 'Waist', unit: 'in', step: 0.25 },
   { key: 'hipsIn', label: 'Hips', unit: 'in', step: 0.25 },
   { key: 'neckIn', label: 'Neck', unit: 'in', step: 0.25 },
+  { key: 'armIn', label: 'Upper arm', unit: 'in', step: 0.25 },
   { key: 'thighIn', label: 'Thigh', unit: 'in', step: 0.25 },
+  { key: 'calfIn', label: 'Calf', unit: 'in', step: 0.25 },
   { key: 'inseamIn', label: 'Inseam', unit: 'in', step: 0.25, fixed: true },
 ]
 
@@ -171,7 +174,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           const now = body?.[row.key]
           return (
             <tr key={row.key}>
-              <td className="w-40 py-2.5 pr-4">
+              <td className="w-48 py-2.5 pr-4">
                 {row.label} <span className="text-fg-muted">({row.unit})</span>
               </td>
               <td className="py-2.5 pr-6">

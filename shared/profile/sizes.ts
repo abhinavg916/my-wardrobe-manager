@@ -3,8 +3,8 @@
  *
  * Tops go by the garment's chest (across both sides), which is the body chest plus the ease the
  * owner likes: the gap between their body chest and the chest of shirts that fit them (3 in when
- * not known). Common Indian / EU charts put a regular-fit M at a 40 in garment chest, L at 42, XL
- * at 44. Trouser waists move with the body waist from the size worn now (a 34 in waist wearing
+ * not known), matched to the nearest size on common Indian / EU charts (a regular-fit M is cut for
+ * a 40 in garment chest, L 42, XL 44). Trouser waists move with the body waist from the size worn now (a 34 in waist wearing
  * 32 in trousers keeps that offset); EU waist sizes are 10 above UK (32 → 42).
  */
 import type {
@@ -17,19 +17,22 @@ import type {
 
 const DEFAULT_EASE = 3
 
-/** Smallest garment chest (in) for each top size. */
-const TOP_BANDS: readonly [TopSize, number][] = [
-  ['3XL', 47],
-  ['XXL', 45],
-  ['XL', 43],
-  ['L', 41],
-  ['M', 39],
-  ['S', 37],
-  ['XS', 0],
+/** The garment chest (in) each top size is cut for on common charts. */
+const TOP_CHESTS: readonly [TopSize, number][] = [
+  ['XS', 36],
+  ['S', 38],
+  ['M', 40],
+  ['L', 42],
+  ['XL', 44],
+  ['XXL', 46],
+  ['3XL', 48],
 ]
 
+/** The nearest size for a garment chest; halfway between two goes to the smaller one. */
 export const topSizeForGarmentChest = (chestIn: number): TopSize =>
-  TOP_BANDS.find(([, from]) => chestIn >= from)?.[0] ?? 'XS'
+  TOP_CHESTS.reduce((best, entry) =>
+    Math.abs(entry[1] - chestIn) < Math.abs(best[1] - chestIn) ? entry : best,
+  )[0]
 
 /** The ease the owner wears: garment chest minus body chest. */
 export const chestEase = (now: BodyStats, fit: GarmentFit) =>

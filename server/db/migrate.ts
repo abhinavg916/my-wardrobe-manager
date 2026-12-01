@@ -88,6 +88,9 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
       },
     }
   },
+  // v11: optional shoulder girth, upper arm and calf for the golden proportions; nothing to
+  // change, the bump only stops an older app from reading a file that uses them.
+  10: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

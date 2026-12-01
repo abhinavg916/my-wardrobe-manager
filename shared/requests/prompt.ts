@@ -83,12 +83,15 @@ const MEASURES: readonly [keyof BodyStats, string, string][] = [
   ['heightCm', 'height', 'cm'],
   ['weightKg', 'weight', 'kg'],
   ['bodyFatPct', 'body fat', '%'],
-  ['shoulderIn', 'shoulders (across the back)', 'in'],
+  ['shoulderIn', 'shoulder width (across the back)', 'in'],
+  ['shouldersAroundIn', 'shoulders around', 'in'],
   ['chestIn', 'chest', 'in'],
   ['waistIn', 'waist', 'in'],
   ['hipsIn', 'hips', 'in'],
   ['neckIn', 'neck', 'in'],
+  ['armIn', 'upper arm', 'in'],
   ['thighIn', 'thigh', 'in'],
+  ['calfIn', 'calf', 'in'],
   ['inseamIn', 'inseam', 'in'],
 ]
 

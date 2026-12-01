@@ -1,51 +1,48 @@
 /**
- * Proportions a stylist and a coach look at, from body measurements (height in cm, the rest in
- * inches; ratios don't mind the unit). Each figure comes with the
- * range that reads as balanced, so the My profile tab can say where the body sits now and where
- * the goal would put it.
+ * The owner's golden-aesthetic proportion rules, from body measurements (height in cm, the rest
+ * in inches; ratios don't mind the unit). Each figure carries the range the rule aims for, so the
+ * My profile tab can say where the body sits now and where the target would put it.
  *
- * - BMI: weight / height², 18.5–25 is the usual healthy band (it ignores muscle).
- * - Waist to height: under 0.5 is the common health marker.
- * - Chest to waist: 1.2 or more reads athletic; the V-taper the brief dresses for.
- * - Shoulder to waist: shoulder width across the back against the waist's front width (about a
- *   third of its girth, as the figure on My profile draws it); 1.6 or more reads as a clear V.
- * - Leg to height: inseam / height, around 0.45 for most men; higher reads long-legged.
+ * - Shoulder to waist ~1.6 : 1, the V-taper: shoulder girth (around the deltoids) to waist girth.
+ *   Without a shoulder girth it falls back to shoulder width across the back against the waist's
+ *   front width (about a third of its girth), which reads on the same scale.
+ * - Chest to waist ~1.3–1.4 : 1.
+ * - Waist ~43–45 % of height.
+ * - Thigh to waist ~0.70–0.75.
+ * - Arms = calves = neck, the symmetry rule: how far the largest of the three is above the
+ *   smallest (1.00 is perfectly even).
+ * - BMI, 18.5–25, as a health check (it ignores muscle); leg to height, inseam / height.
  */
 import type { BodyStats } from '../model/schema.ts'
 
 export type Proportion = {
-  key: 'bmi' | 'waistHeight' | 'chestWaist' | 'shoulderWaist' | 'legHeight'
+  key:
+    'shoulderWaist' | 'chestWaist' | 'waistHeight' | 'thighWaist' | 'symmetry' | 'bmi' | 'legHeight'
   label: string
   value: number
-  /** Where it reads as balanced. */
+  /** The range the rule aims for. */
   ideal: string
   good: boolean
 }
 
 const round = (value: number, places = 2) => Math.round(value * 10 ** places) / 10 ** places
+const within = (value: number, low: number, high: number) => value >= low && value <= high
 
 export function proportions(body: BodyStats): Proportion[] {
   const list: Proportion[] = []
-  const { heightCm, weightKg, chestIn, waistIn, shoulderIn, inseamIn } = body
+  const { heightCm, weightKg, chestIn, waistIn, shoulderIn, shouldersAroundIn, inseamIn } = body
   const heightIn = heightCm ? heightCm / 2.54 : undefined
-  if (heightCm && weightKg) {
-    const bmi = weightKg / (heightCm / 100) ** 2
+
+  if (waistIn && (shouldersAroundIn || shoulderIn)) {
+    const ratio = shouldersAroundIn
+      ? shouldersAroundIn / waistIn
+      : (shoulderIn ?? 0) / (waistIn / 3)
     list.push({
-      key: 'bmi',
-      label: 'BMI',
-      value: round(bmi, 1),
-      ideal: '18.5–25',
-      good: bmi >= 18.5 && bmi < 25,
-    })
-  }
-  if (heightIn && waistIn) {
-    const ratio = waistIn / heightIn
-    list.push({
-      key: 'waistHeight',
-      label: 'Waist to height',
+      key: 'shoulderWaist',
+      label: shouldersAroundIn ? 'Shoulder to waist' : 'Shoulder to waist (by width)',
       value: round(ratio),
-      ideal: 'under 0.50',
-      good: ratio < 0.5,
+      ideal: 'about 1.60',
+      good: within(ratio, 1.55, 1.7),
     })
   }
   if (chestIn && waistIn) {
@@ -54,18 +51,49 @@ export function proportions(body: BodyStats): Proportion[] {
       key: 'chestWaist',
       label: 'Chest to waist',
       value: round(ratio),
-      ideal: '1.20 or more',
-      good: ratio >= 1.2,
+      ideal: '1.30–1.40',
+      good: within(ratio, 1.28, 1.42),
     })
   }
-  if (shoulderIn && waistIn) {
-    const ratio = shoulderIn / (waistIn / 3)
+  if (heightIn && waistIn) {
+    const ratio = waistIn / heightIn
     list.push({
-      key: 'shoulderWaist',
-      label: 'Shoulder to waist',
+      key: 'waistHeight',
+      label: 'Waist to height',
+      value: round(ratio, 3),
+      ideal: '0.43–0.45',
+      good: within(ratio, 0.42, 0.455),
+    })
+  }
+  if (body.thighIn && waistIn) {
+    const ratio = body.thighIn / waistIn
+    list.push({
+      key: 'thighWaist',
+      label: 'Thigh to waist',
       value: round(ratio),
-      ideal: '1.60 or more',
-      good: ratio >= 1.6,
+      ideal: '0.70–0.75',
+      good: within(ratio, 0.69, 0.76),
+    })
+  }
+  const trio = [body.armIn, body.calfIn, body.neckIn].filter((value) => value !== undefined)
+  if (trio.length >= 2) {
+    const ratio = Math.max(...trio) / Math.min(...trio)
+    list.push({
+      key: 'symmetry',
+      label: trio.length === 3 ? 'Arm = calf = neck' : 'Arm, calf, neck (so far)',
+      value: round(ratio),
+      ideal: '1.00 (even)',
+      good: ratio <= 1.05,
+    })
+  }
+  if (heightCm && weightKg) {
+    const bmi = weightKg / (heightCm / 100) ** 2
+    list.push({
+      key: 'bmi',
+      label: 'BMI',
+      value: round(bmi, 1),
+      ideal: '18.5–25',
+      good: bmi >= 18.5 && bmi < 25,
     })
   }
   if (heightIn && inseamIn) {
