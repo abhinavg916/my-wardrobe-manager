@@ -92,3 +92,6 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     (including innerwear, garment care and laundry), judged on the closet plus the wishlist and
     ranked must / should / could (`shared/wardrobe/gaps.ts`). Stats show wardrobe balance and no
     prices (`shared/wardrobe/balance.ts`). Everything clickable shows the pointer cursor.
+29. **Brands first, Settings off the nav** (2026-12-01). The nav is Brands, Closet, Wishlist,
+    Stylist, Trips and Stats, in one row; Brands uses a stamp icon. Settings left the nav but the
+    page still works at `/settings` for managing categories and occasions.

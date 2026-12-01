@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
-import { Bookmark, Ellipsis, ExternalLink, Pencil, Search, SearchX, Trash2 } from 'lucide-react'
+import { Ellipsis, ExternalLink, Pencil, Search, SearchX, Stamp, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import * as z from 'zod'
 import type { Brand } from '#shared/model/schema.ts'
@@ -257,7 +257,7 @@ export function BrandsPage() {
     >
       {data.brands.length === 0 ? (
         <EmptyState
-          icon={Bookmark}
+          icon={Stamp}
           title="No brands yet"
           description="Add the brands you buy from and what each one does best."
         />

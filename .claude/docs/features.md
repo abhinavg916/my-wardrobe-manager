@@ -105,11 +105,12 @@
   dress level (active and lounge, casual, smart casual, dressy), types by group, brands, fabrics,
   occasions, patterns and fits; long lists show eight with "All". Once wears are logged, most
   worn, least worn and not worn in 90+ days follow (`shared/stats/wear-stats.ts`).
-- `/settings` (`?tab=occasions`): categories per group and occasions (parents with children),
+- `/settings` (`?tab=occasions`; not in the nav, open it by its address): categories per group
+  and occasions (parents with children),
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
-- `/brands` (`?q=`, `?segment[]=`): brand cards with `knownFor` chips, piece thumbnails, owned /
+- `/brands` (the first tab; `?q=`, `?segment[]=`): brand cards with `knownFor` chips, piece thumbnails, owned /
   wishlist counts and spend; add/edit via `BrandDialog`. Brands used by any item can't be
   deleted.
 

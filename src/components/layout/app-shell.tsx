@@ -8,7 +8,7 @@ import type { Destination, NavLocation } from './navigation'
 import { destinations } from './navigation'
 
 function NavLink({ destination, location }: { destination: Destination; location: NavLocation }) {
-  const { label, icon: AnimatedIcon, isActive, section: _section, ...link } = destination
+  const { label, icon: AnimatedIcon, isActive, ...link } = destination
   const { iconRef, start, stop } = useIconHover()
   return (
     <Link
@@ -38,12 +38,6 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
     pathname: routerLocation.pathname,
     search: routerLocation.search,
   }
-  const section = (name: Destination['section']) =>
-    destinations
-      .filter((destination) => destination.section === name)
-      .map((destination) => (
-        <NavLink key={destination.label} destination={destination} location={location} />
-      ))
 
   return (
     <header className="z-20 shrink-0 border-b border-line bg-canvas">
@@ -56,9 +50,10 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
             </span>
           )}
         </Link>
-        <nav className="flex flex-1 items-center justify-between" aria-label="Main">
-          <div className="flex items-center">{section('primary')}</div>
-          <div className="flex items-center">{section('secondary')}</div>
+        <nav className="flex flex-1 items-center" aria-label="Main">
+          {destinations.map((destination) => (
+            <NavLink key={destination.label} destination={destination} location={location} />
+          ))}
         </nav>
         <div ref={actionsRef} className="flex items-center gap-2 empty:hidden" />
       </div>
