@@ -36,6 +36,9 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   }),
   // v5: feedback on suggested looks (saved, skipped, worn) joins the file.
   4: (db) => ({ ...db, feedback: Array.isArray(db.feedback) ? db.feedback : [] }),
+  // v6: trips[].climate (hot, mild, cold or rainy) is optional, so existing trips stay as
+  // they are; the bump only stops an older app from reading a file that uses it.
+  5: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -285,6 +285,8 @@ export const TripInputSchema = z.strictObject({
   name: name(100),
   destination: optionalText(100),
   notes: optionalText(5000),
+  // The weather to dress for; overrides the calendar season (Goa in December is hot).
+  climate: WeatherSchema.optional(),
   days: z.array(TripDaySchema).max(60).default([]),
 })
 export const TripSchema = TripInputSchema.extend({
