@@ -8,11 +8,13 @@ import { CATEGORY_GROUPS } from '#shared/model/schema.ts'
 import { isOwned, notWornSince, sortItems, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import type { DressLevel } from '#shared/wardrobe/balance.ts'
 import { wardrobeBalance } from '#shared/wardrobe/balance.ts'
+import { wardrobeScore } from '#shared/scores/wardrobe-score.ts'
 import { Page } from '@/components/layout/page'
 import { Switch } from '@/components/ui/choice'
 import { formatRelativeDay, plural } from '@/lib/format'
 import { Swatch } from '@/common/colors'
 import { ItemVisual } from '@/common/item-visual'
+import { formatScore, ScoreBadge } from '@/common/score-badge'
 import {
   colorFamilyLabels,
   fitLabels,
@@ -62,6 +64,22 @@ export function StatsPage() {
     () => wardrobeBalance(scope, data.categories, data.occasions),
     [scope, data.categories, data.occasions],
   )
+  const scores = useMemo(() => {
+    const scoreOf = (withWishlist: boolean) =>
+      wardrobeScore({
+        items: data.items.filter(
+          (item) => isOwned(item) || (withWishlist && item.status === 'wishlist'),
+        ),
+        categories: data.categories,
+        occasions: data.occasions,
+        brands: data.brands,
+        wearLogs: data.wearLogs,
+        today,
+      })
+    return { owned: scoreOf(false), withWishlist: scoreOf(true) }
+  }, [data.items, data.categories, data.occasions, data.brands, data.wearLogs, today])
+  const score = includeWishlist ? scores.withWishlist : scores.owned
+  const otherScore = includeWishlist ? scores.owned : scores.withWishlist
   const wear = useMemo(() => {
     const owned = data.items.filter(isOwned)
     const worn = owned.filter((item) => wearStatsFor(data.wearIndex, item.id).count > 0)
@@ -92,7 +110,19 @@ export function StatsPage() {
       title="Stats"
       toolbar={
         <div className="flex items-end justify-between gap-8">
-          <div className="grid grid-cols-5 gap-10">
+          <div className="flex gap-12">
+            <StatTile
+              label="Score"
+              value={
+                <ScoreBadge
+                  score={score}
+                  label={includeWishlist ? 'Wardrobe score with the wishlist' : 'Wardrobe score'}
+                  size="lg"
+                  className="text-[28px] leading-9"
+                />
+              }
+              hint={`${formatScore(otherScore.value)} ${includeWishlist ? 'owned only' : 'with wishlist'}`}
+            />
             <StatTile label="Pieces" value={balance.pieces} />
             {figureGroups.map(({ group, label }) => (
               <StatTile key={group} label={label} value={groupCount(group)} />

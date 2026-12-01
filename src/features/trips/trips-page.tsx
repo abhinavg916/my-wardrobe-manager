@@ -9,7 +9,9 @@ import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
+import { ScoreBadge } from '@/common/score-badge'
 import { tripDates, tripLooks, tripOutfits } from './trip-utils'
+import { useTripScores } from './use-trip-scores'
 
 const PREVIEW_LOOKS = 6
 
@@ -42,6 +44,7 @@ export function TripsPage() {
 function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
   const { start, end, count } = tripDates(trip)
   const outfits = tripOutfits(trip, data)
+  const scores = useTripScores(trip, data)
   return (
     <article className="group relative grid grid-cols-[15rem_minmax(0,1fr)] gap-8 border border-line p-6 transition-colors hover:border-fg">
       <div className="flex flex-col gap-2">
@@ -54,6 +57,9 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
         <p className="text-xs text-fg-muted">
           {plural(count, 'day')} · {plural(tripLooks(trip).length, 'look')}
         </p>
+        <div className="relative z-10 mt-auto w-fit pt-4">
+          <ScoreBadge score={scores.trip} label="Trip score" size="lg" />
+        </div>
       </div>
       <div className="grid grid-cols-6 gap-2">
         {outfits.slice(0, PREVIEW_LOOKS).map((outfit) => (

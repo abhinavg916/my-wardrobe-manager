@@ -4,7 +4,7 @@ import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
 import { loadClosetData } from '@/common/closet-data'
 import { TripPage } from '@/features/trips/trip-page'
 import { tripSearchSchema } from '@/features/trips/trip-utils'
-import { tripsQuery } from '@/lib/api/queries'
+import { feedbackQuery, tripsQuery } from '@/lib/api/queries'
 import { rememberSearch } from '@/lib/remembered-search'
 
 const rememberView = rememberSearch<z.infer<typeof tripSearchSchema>>({
@@ -23,6 +23,7 @@ export const Route = createFileRoute('/trips/$tripId/')({
     Promise.all([
       loadClosetData(context.queryClient),
       context.queryClient.ensureQueryData(tripsQuery),
+      context.queryClient.ensureQueryData(feedbackQuery),
     ]),
   pendingComponent: ClosetSkeleton,
   component: TripRoute,

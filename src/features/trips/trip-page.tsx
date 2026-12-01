@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { ArrowLeft, MapPin, WandSparkles } from 'lucide-react'
-import type { Item } from '#shared/model/schema.ts'
+import type { Item, Trip } from '#shared/model/schema.ts'
+import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
@@ -15,9 +17,11 @@ import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
+import { ScoreBadge } from '@/common/score-badge'
 import { tripPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDates, tripDays, tripLooks } from './trip-utils'
+import { useTripScores } from './use-trip-scores'
 
 export function TripPage({ tripId }: { tripId: string }) {
   const data = useClosetData()
@@ -51,7 +55,24 @@ export function TripPage({ tripId }: { tripId: string }) {
     )
   }
 
+  return <TripView trip={trip} data={data} density={density} back={back} />
+}
+
+function TripView({
+  trip,
+  data,
+  density,
+  back,
+}: {
+  trip: Trip
+  data: ClosetData
+  density: Density
+  back: ReactNode
+}) {
+  const navigate = useNavigate()
+  const scores = useTripScores(trip, data)
   const { start, end, count } = tripDates(trip)
+  const tripId = trip.id
 
   return (
     <Page
@@ -68,6 +89,10 @@ export function TripPage({ tripId }: { tripId: string }) {
       leading={back}
       actions={
         <>
+          <span className="mr-4 flex items-baseline gap-3">
+            <span className="label-caps text-fg-muted">Trip score</span>
+            <ScoreBadge score={scores.trip} label="Trip score" size="lg" />
+          </span>
           <SegmentedControl
             aria-label="Days per row"
             iconOnly
@@ -99,7 +124,14 @@ export function TripPage({ tripId }: { tripId: string }) {
     >
       <div className={cx('grid', densityGrids[density])}>
         {tripDays(trip).map((day) => (
-          <DayCard key={day.date} tripId={tripId} day={day} data={data} density={density} />
+          <DayCard
+            key={day.date}
+            tripId={tripId}
+            day={day}
+            data={data}
+            density={density}
+            score={scores.day(day.date)}
+          />
         ))}
       </div>
     </Page>
@@ -115,16 +147,18 @@ function dayCover(day: TripDate, data: ClosetData): Item[] {
   return outfits.flatMap((outfit) => outfitItems(outfit, data).slice(0, 1))
 }
 
-type DayCardProps = { tripId: string; day: TripDate; data: ClosetData; density: Density }
+type DayCardProps = {
+  tripId: string
+  day: TripDate
+  data: ClosetData
+  density: Density
+  score: Score | undefined
+}
 
-function DayCard({ tripId, day, data, density }: DayCardProps) {
+function DayCard({ tripId, day, data, density, score }: DayCardProps) {
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
   return (
-    <Link
-      to="/trips/$tripId/$date"
-      params={{ tripId, date: day.date }}
-      className="group flex flex-col gap-2 outline-offset-4"
-    >
+    <article className="group relative flex flex-col gap-2">
       <OutfitCollage
         items={dayCover(day, data)}
         className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
@@ -133,7 +167,16 @@ function DayCard({ tripId, day, data, density }: DayCardProps) {
         <span className="truncate">
           {formatWeekday(day.date)} {formatShortDate(day.date)}
         </span>
-        <span className="shrink-0 text-fg-muted">{plural(day.looks.length, 'look')}</span>
+        <span className="flex shrink-0 items-baseline gap-3">
+          <span className="text-fg-muted">{plural(day.looks.length, 'look')}</span>
+          {score && (
+            <ScoreBadge
+              score={score}
+              label="Day score"
+              className="relative z-10 tracking-normal normal-case"
+            />
+          )}
+        </span>
       </p>
       {density !== 'compact' && dressCodes.length > 0 && (
         <p className="-mt-1.5 truncate text-[11px] text-fg-muted">{dressCodes.join(' / ')}</p>
@@ -143,6 +186,12 @@ function DayCard({ tripId, day, data, density }: DayCardProps) {
           {day.looks.map(({ look }) => look.label).join(' · ')}
         </p>
       )}
-    </Link>
+      <Link
+        to="/trips/$tripId/$date"
+        params={{ tripId, date: day.date }}
+        aria-label={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
+        className="absolute inset-0 outline-offset-4"
+      />
+    </article>
   )
 }

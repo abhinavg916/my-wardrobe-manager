@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, ChevronLeft, ChevronRight, MapPin, WandSparkles } from 'lucide-react'
 import type { Trip, TripDay, TripLook } from '#shared/model/schema.ts'
+import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
@@ -12,11 +14,13 @@ import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
+import { ScoreBadge } from '@/common/score-badge'
 import { dayPrompt, lookPrompt } from './look-prompt'
+import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDays } from './trip-utils'
+import { useTripScores } from './use-trip-scores'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
-  const data = useClosetData()
   const navigate = useNavigate()
   const { data: trips } = useSuspenseQuery(tripsQuery)
   const trip = trips.find((entry) => entry.id === tripId)
@@ -52,8 +56,25 @@ export function TripDayPage({ tripId, date }: { tripId: string; date: string }) 
     )
   }
 
-  const previous = days[index - 1]
-  const next = days[index + 1]
+  return (
+    <DayView trip={trip} day={day} previous={days[index - 1]} next={days[index + 1]} back={back} />
+  )
+}
+
+type DayViewProps = {
+  trip: Trip
+  day: TripDate
+  previous: TripDate | undefined
+  next: TripDate | undefined
+  back: ReactNode
+}
+
+function DayView({ trip, day, previous, next, back }: DayViewProps) {
+  const data = useClosetData()
+  const navigate = useNavigate()
+  const scores = useTripScores(trip, data)
+  const dayScore = scores.day(day.date)
+  const tripId = trip.id
   const go = (target: string) =>
     void navigate({ to: '/trips/$tripId/$date', params: { tripId, date: target } })
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
@@ -67,6 +88,12 @@ export function TripDayPage({ tripId, date }: { tripId: string; date: string }) 
       leading={back}
       actions={
         <>
+          {dayScore && (
+            <span className="mr-4 flex items-baseline gap-3">
+              <span className="label-caps text-fg-muted">Day score</span>
+              <ScoreBadge score={dayScore} label="Day score" size="lg" />
+            </span>
+          )}
           <IconButton
             icon={ChevronLeft}
             variant="secondary"
@@ -109,6 +136,7 @@ export function TripDayPage({ tripId, date }: { tripId: string; date: string }) 
             row={row}
             look={look}
             data={data}
+            score={scores.look(look)}
           />
         ))}
       </div>
@@ -116,18 +144,26 @@ export function TripDayPage({ tripId, date }: { tripId: string; date: string }) 
   )
 }
 
-type DayLookProps = { trip: Trip; row: TripDay; look: TripLook; data: ClosetData }
+type DayLookProps = {
+  trip: Trip
+  row: TripDay
+  look: TripLook
+  data: ClosetData
+  score: Score | undefined
+}
 
-function DayLook({ trip, row, look, data }: DayLookProps) {
+function DayLook({ trip, row, look, data, score }: DayLookProps) {
   const outfit = lookOutfit(look.outfitId, data)
   const items = outfit ? outfitItems(outfit, data) : []
   return (
     <article className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center gap-3">
         <span className="label-caps">
           {row.label && row.label !== look.label ? `${row.label} · ` : ''}
           {look.label}
         </span>
+        <span className="ml-auto" />
+        {score && <ScoreBadge score={score} label="Look score" />}
         {outfit && (
           <IconButton
             icon={WandSparkles}
