@@ -30,6 +30,7 @@ import { StyleBrief } from './style-brief'
 
 type IdeaRun = {
   key: string
+  catalogue: string
   looks: OutfitIdea[]
   context: IdeaContext
   tags: string[]
@@ -76,8 +77,17 @@ export function StylistPage() {
     [ctx, selected, includeWishlist, feedback, seed],
   )
 
+  const catalogue = useMemo(
+    () =>
+      [
+        ...data.items.map((item) => `${item.id}@${item.updatedAt}`),
+        ...data.categories.map((category) => `${category.id}:${category.name}:${category.group}`),
+      ].join('|'),
+    [data.items, data.categories],
+  )
   const snapshot = (found: IdeaExploration, runSeed: number): IdeaRun => ({
     key: runKey(selected, includeWishlist, runSeed),
+    catalogue,
     looks: found.looks,
     context: {
       request: found.request,
@@ -87,8 +97,11 @@ export function StylistPage() {
     tags: selected,
     hidden: [],
   })
+  if (search.go && run !== undefined && run.catalogue !== catalogue) {
+    setRun(snapshot(exploration, seed))
+  }
   const shown = search.go
-    ? run?.key === runKey(selected, includeWishlist, seed)
+    ? run?.key === runKey(selected, includeWishlist, seed) && run.catalogue === catalogue
       ? run
       : snapshot(exploration, seed)
     : undefined
