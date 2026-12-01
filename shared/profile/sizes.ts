@@ -1,44 +1,77 @@
 /**
- * Clothing sizes from body measurements, and sizes as words for prompts and new items.
+ * Clothing sizes from body measurements (inches), and sizes as words for prompts and new items.
  *
- * Tops follow the chest girth on common Indian / EU men's size charts (Zara, Uniqlo, H&M sit
- * within a few cm of these bands); trouser waist and inseam are the body measurement in inches,
- * with EU waist sizes 10 above UK (32 → 42).
+ * Tops go by the garment's chest (across both sides), which is the body chest plus the ease the
+ * owner likes: the gap between their body chest and the chest of shirts that fit them (3 in when
+ * not known). Common Indian / EU charts put a regular-fit M at a 40 in garment chest, L at 42, XL
+ * at 44. Trouser waists move with the body waist from the size worn now (a 34 in waist wearing
+ * 32 in trousers keeps that offset); EU waist sizes are 10 above UK (32 → 42).
  */
-import type { BodyStats, CategoryGroup, ClothingSizes, TopSize } from '../model/schema.ts'
+import type {
+  BodyStats,
+  CategoryGroup,
+  ClothingSizes,
+  GarmentFit,
+  TopSize,
+} from '../model/schema.ts'
 
-/** Smallest chest girth (cm) for each top size. */
+const DEFAULT_EASE = 3
+
+/** Smallest garment chest (in) for each top size. */
 const TOP_BANDS: readonly [TopSize, number][] = [
-  ['3XL', 128],
-  ['XXL', 120],
-  ['XL', 112],
-  ['L', 104],
-  ['M', 96],
-  ['S', 88],
+  ['3XL', 47],
+  ['XXL', 45],
+  ['XL', 43],
+  ['L', 41],
+  ['M', 39],
+  ['S', 37],
   ['XS', 0],
 ]
 
-export const topSizeForChest = (chestCm: number): TopSize =>
-  TOP_BANDS.find(([, from]) => chestCm >= from)?.[0] ?? 'XS'
+export const topSizeForGarmentChest = (chestIn: number): TopSize =>
+  TOP_BANDS.find(([, from]) => chestIn >= from)?.[0] ?? 'XS'
 
-export const inches = (cm: number) => Math.round(cm / 2.54)
+/** The ease the owner wears: garment chest minus body chest. */
+export const chestEase = (now: BodyStats, fit: GarmentFit) =>
+  now.chestIn && fit.chestIn ? fit.chestIn - now.chestIn : DEFAULT_EASE
 
-/** The sizes a body would wear; the shoe size can't be read off the body, so it's kept. */
-export function sizesForBody(body: BodyStats, keep: ClothingSizes = {}): ClothingSizes {
+/** The sizes a body would wear, keeping the owner's ease and trouser offset. */
+export function sizesForBody(
+  body: BodyStats,
+  worn: ClothingSizes,
+  now: BodyStats,
+  fit: GarmentFit,
+): ClothingSizes {
+  const waistOffset = worn.waistIn && now.waistIn ? worn.waistIn - now.waistIn : 0
   return {
-    top: body.chestCm ? topSizeForChest(body.chestCm) : keep.top,
-    waistIn: body.waistCm ? inches(body.waistCm) : keep.waistIn,
-    inseamIn: body.inseamCm ? inches(body.inseamCm) : keep.inseamIn,
-    shoeUk: keep.shoeUk,
+    top: body.chestIn ? topSizeForGarmentChest(body.chestIn + chestEase(now, fit)) : worn.top,
+    waistIn: body.waistIn ? Math.round(body.waistIn + waistOffset) : worn.waistIn,
+    inseamIn: body.inseamIn ? Math.round(body.inseamIn) : worn.inseamIn,
+    shoeUk: worn.shoeUk,
+    footCm: worn.footCm,
   }
 }
 
 export const waistLabel = (waistIn: number) => `EU ${waistIn + 10} (UK ${waistIn})`
 
+export const shoeLabel = (sizes: ClothingSizes) =>
+  [sizes.shoeUk && `UK ${sizes.shoeUk}`, sizes.footCm && `${sizes.footCm} cm foot`]
+    .filter(Boolean)
+    .join(', ') || undefined
+
 /** The size to buy for a category group, in the words a size chart uses. */
 export function sizeFor(group: CategoryGroup, sizes: ClothingSizes): string | undefined {
   if (group === 'tops' || group === 'outerwear' || group === 'innerwear') return sizes.top
   if (group === 'bottoms') return sizes.waistIn ? waistLabel(sizes.waistIn) : undefined
-  if (group === 'footwear') return sizes.shoeUk ? `UK ${sizes.shoeUk}` : undefined
+  if (group === 'footwear') return shoeLabel(sizes)
   return undefined
+}
+
+/** Height in feet and inches: 70.5 → 5′10½″. */
+export function feetAndInches(heightIn: number): string {
+  const feet = Math.floor(heightIn / 12)
+  const inches = heightIn - feet * 12
+  const whole = Math.floor(inches)
+  const half = inches - whole >= 0.5 ? '½' : ''
+  return `${feet}′${whole}${half}″`
 }

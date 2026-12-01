@@ -69,6 +69,6 @@ export function createSeedDb(): Db {
     trips: [],
     feedback: [],
     requests: [],
-    profile: { body: {}, sizes: {}, targetSizes: {}, goals: [], goalBody: {} },
+    profile: { body: {}, garmentFit: {}, sizes: {}, targetSizes: {}, goals: [], goalBody: {} },
   }
 }

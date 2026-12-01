@@ -2,11 +2,18 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Save } from 'lucide-react'
 import type { ReactNode } from 'react'
+import type { Control } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import type * as z from 'zod'
-import type { BodyShape, BodyStats, ProfileGoal, TopSize } from '#shared/model/schema.ts'
+import type {
+  BodyShape,
+  BodyStats,
+  GarmentFit,
+  ProfileGoal,
+  TopSize,
+} from '#shared/model/schema.ts'
 import { BODY_SHAPES, PROFILE_GOALS, ProfileSchema, TOP_SIZES } from '#shared/model/schema.ts'
-import { waistLabel } from '#shared/profile/sizes.ts'
+import { feetAndInches, waistLabel } from '#shared/profile/sizes.ts'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
@@ -17,23 +24,48 @@ import { toast } from '@/components/ui/toast'
 import { profileQuery, useSaveProfile } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
 import { useClosetData } from '@/common/closet-data'
+import { purchaseMonthOptions } from '@/common/options'
 import { GoalVisualizer } from './goal-visualizer'
 
 type ProfileValues = z.input<typeof ProfileSchema>
 type ProfileOutput = z.output<typeof ProfileSchema>
 
-const MEASURES: readonly { key: keyof BodyStats; label: string; step: number }[] = [
-  { key: 'heightCm', label: 'Height (cm)', step: 0.5 },
-  { key: 'weightKg', label: 'Weight (kg)', step: 0.5 },
-  { key: 'bodyFatPct', label: 'Body fat (%)', step: 0.5 },
-  { key: 'shoulderCm', label: 'Shoulders (cm)', step: 0.5 },
-  { key: 'chestCm', label: 'Chest (cm)', step: 0.5 },
-  { key: 'waistCm', label: 'Waist (cm)', step: 0.5 },
-  { key: 'hipsCm', label: 'Hips (cm)', step: 0.5 },
-  { key: 'neckCm', label: 'Neck (cm)', step: 0.5 },
-  { key: 'thighCm', label: 'Thigh (cm)', step: 0.5 },
-  { key: 'inseamCm', label: 'Inseam (cm)', step: 0.5 },
+const BODY_ROWS: readonly {
+  key: keyof BodyStats
+  label: string
+  unit: string
+  step: number
+  fixed?: boolean
+}[] = [
+  { key: 'heightIn', label: 'Height', unit: 'in', step: 0.5, fixed: true },
+  { key: 'weightKg', label: 'Weight', unit: 'kg', step: 0.5 },
+  { key: 'bodyFatPct', label: 'Body fat', unit: '%', step: 0.5 },
+  { key: 'shoulderIn', label: 'Shoulders', unit: 'in', step: 0.25 },
+  { key: 'chestIn', label: 'Chest', unit: 'in', step: 0.25 },
+  { key: 'waistIn', label: 'Waist', unit: 'in', step: 0.25 },
+  { key: 'hipsIn', label: 'Hips', unit: 'in', step: 0.25 },
+  { key: 'neckIn', label: 'Neck', unit: 'in', step: 0.25 },
+  { key: 'thighIn', label: 'Thigh', unit: 'in', step: 0.25 },
+  { key: 'inseamIn', label: 'Inseam', unit: 'in', step: 0.25, fixed: true },
 ]
+
+const FIT_FIELDS: readonly { key: keyof GarmentFit; label: string }[] = [
+  { key: 'chestIn', label: 'Chest' },
+  { key: 'shoulderIn', label: 'Shoulder' },
+  { key: 'lengthIn', label: 'Length' },
+  { key: 'sleeveIn', label: 'Sleeve' },
+  { key: 'waistIn', label: 'Waist' },
+  { key: 'waistMaxIn', label: 'Waist, up to' },
+  { key: 'hipIn', label: 'Hip' },
+]
+
+const SIZE_ROWS = [
+  { key: 'top', label: 'Tops' },
+  { key: 'waistIn', label: 'Trouser waist (in)' },
+  { key: 'inseamIn', label: 'Inseam (in)' },
+  { key: 'shoeUk', label: 'Shoes (UK)' },
+  { key: 'footCm', label: 'Foot length (cm)' },
+] as const
 
 const shapeLabels: Record<BodyShape, string> = {
   rectangle: 'Rectangle',
@@ -60,6 +92,8 @@ const goalLabels: Record<ProfileGoal, string> = {
   'more-muscle': 'More muscle',
 }
 
+const headCell = 'pb-2 text-left text-[10px] font-normal tracking-[0.14em] text-fg-muted uppercase'
+
 function Section({
   title,
   aside,
@@ -71,21 +105,100 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex items-baseline justify-between border-b border-fg pb-2">
+      <header className="flex items-end justify-between gap-6 border-b border-fg pb-2">
         <h2 className="label-caps">{title}</h2>
-        {aside && <span className="text-xs text-fg-muted">{aside}</span>}
+        {aside && <div className="text-xs text-fg-muted">{aside}</div>}
       </header>
       {children}
     </section>
   )
 }
 
-const sizeRows = [
-  { key: 'top', label: 'Tops' },
-  { key: 'waistIn', label: 'Trouser waist (in)' },
-  { key: 'inseamIn', label: 'Inseam (in)' },
-  { key: 'shoeUk', label: 'Shoes (UK)' },
-] as const
+function Measure({
+  control,
+  name,
+  step,
+}: {
+  control: Control<ProfileValues>
+  name: `body.${keyof BodyStats}` | `goalBody.${keyof BodyStats}` | `garmentFit.${keyof GarmentFit}`
+  step: number
+}) {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field }) => (
+        <NumberField
+          value={field.value ?? null}
+          onValueChange={(next) => field.onChange(next ?? undefined)}
+          onBlur={field.onBlur}
+          min={0}
+          step={step}
+          disabled={readOnly}
+          className="w-32"
+        />
+      )}
+    />
+  )
+}
+
+function Change({ now, target, unit }: { now?: number; target?: number; unit: string }) {
+  if (now === undefined || target === undefined || now === target) return null
+  const difference = Math.round((target - now) * 100) / 100
+  return (
+    <span className="text-xs text-fg-muted tabular-nums">
+      {difference > 0 ? '+' : '−'}
+      {Math.abs(difference)} {unit}
+    </span>
+  )
+}
+
+function BodyTable({ control }: { control: Control<ProfileValues> }) {
+  const body = useWatch({ control, name: 'body' })
+  const goal = useWatch({ control, name: 'goalBody' })
+  return (
+    <table className="w-full max-w-4xl text-sm">
+      <thead>
+        <tr>
+          <th className={headCell} />
+          <th className={headCell}>Now</th>
+          <th className={headCell}>Target</th>
+          <th className={headCell}>Change</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-line">
+        {BODY_ROWS.map((row) => {
+          const now = body?.[row.key]
+          return (
+            <tr key={row.key}>
+              <td className="w-40 py-2.5 pr-4">
+                {row.label} <span className="text-fg-muted">({row.unit})</span>
+              </td>
+              <td className="py-2.5 pr-6">
+                <div className="flex items-center gap-3">
+                  <Measure control={control} name={`body.${row.key}`} step={row.step} />
+                  {row.key === 'heightIn' && now !== undefined && (
+                    <span className="text-xs text-fg-muted">{feetAndInches(now)}</span>
+                  )}
+                </div>
+              </td>
+              <td className="py-2.5 pr-6">
+                {row.fixed ? (
+                  <span className="text-xs text-fg-subtle">Stays as is</span>
+                ) : (
+                  <Measure control={control} name={`goalBody.${row.key}`} step={row.step} />
+                )}
+              </td>
+              <td className="py-2.5">
+                {!row.fixed && <Change now={now} target={goal?.[row.key]} unit={row.unit} />}
+              </td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
+  )
+}
 
 export function ProfilePage() {
   const data = useClosetData()
@@ -132,33 +245,31 @@ export function ProfilePage() {
         onSubmit={(event) => void submit(event)}
         className="flex flex-col gap-16"
       >
-        <Section title="Body now">
-          <div className="grid grid-cols-5 gap-x-5 gap-y-4">
-            {MEASURES.map((measure) => (
-              <Controller
-                key={measure.key}
-                name={`body.${measure.key}`}
-                control={control}
-                render={({ field, fieldState }) => (
-                  <Field
-                    label={measure.label}
-                    error={fieldState.error?.message}
-                    invalid={fieldState.invalid}
-                  >
-                    <NumberField
-                      ref={field.ref}
+        <Section
+          title="Body"
+          aside={
+            <Controller
+              name="measuredAt"
+              control={control}
+              render={({ field }) => (
+                <div className="flex items-center gap-3">
+                  <span>Measured</span>
+                  <div className="w-40">
+                    <Select
+                      options={purchaseMonthOptions(field.value)}
                       value={field.value ?? null}
                       onValueChange={(next) => field.onChange(next ?? undefined)}
-                      onBlur={field.onBlur}
-                      min={0}
-                      step={measure.step}
+                      placeholder="Month"
+                      clearable
                       disabled={readOnly}
                     />
-                  </Field>
-                )}
-              />
-            ))}
-          </div>
+                  </div>
+                </div>
+              )}
+            />
+          }
+        >
+          <BodyTable control={control} />
           <Controller
             name="shape"
             control={control}
@@ -175,21 +286,31 @@ export function ProfilePage() {
           />
         </Section>
 
+        <Section title="Clothes that fit" aside="Measured on garments that fit well now, in inches">
+          <div className="grid grid-cols-7 gap-x-5 gap-y-4">
+            {FIT_FIELDS.map((entry) => (
+              <Field key={entry.key} label={entry.label}>
+                <Measure control={control} name={`garmentFit.${entry.key}`} step={0.25} />
+              </Field>
+            ))}
+          </div>
+        </Section>
+
         <Section title="Sizes" aside="What fits now, and what to aim for">
           <table className="w-full max-w-3xl text-sm">
             <thead>
-              <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
-                <th className="pb-2 text-left font-normal" />
-                <th className="pb-2 text-left font-normal">Now</th>
-                <th className="pb-2 text-left font-normal">Target</th>
+              <tr>
+                <th className={headCell} />
+                <th className={headCell}>Now</th>
+                <th className={headCell}>Target</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {sizeRows.map((row) => (
+              {SIZE_ROWS.map((row) => (
                 <tr key={row.key}>
-                  <td className="w-48 py-3 pr-4">{row.label}</td>
+                  <td className="w-48 py-2.5 pr-4">{row.label}</td>
                   {(['sizes', 'targetSizes'] as const).map((which) => (
-                    <td key={which} className="py-3 pr-6">
+                    <td key={which} className="py-2.5 pr-6">
                       <Controller
                         name={`${which}.${row.key}`}
                         control={control}
@@ -212,7 +333,7 @@ export function ProfilePage() {
                                 onValueChange={(next) => field.onChange(next ?? undefined)}
                                 onBlur={field.onBlur}
                                 min={0}
-                                step={row.key === 'shoeUk' ? 0.5 : 1}
+                                step={row.key === 'shoeUk' || row.key === 'footCm' ? 0.5 : 1}
                                 disabled={readOnly}
                                 className="w-32"
                               />
@@ -271,7 +392,7 @@ export function ProfilePage() {
 
         <Section
           title="Goal physique"
-          aside="Shape it with the sliders; put clothes on to see the proportions"
+          aside="Shape the target with the sliders; put clothes on to see the proportions"
         >
           <GoalVisualizer control={control} setValue={setValue} data={data} />
         </Section>

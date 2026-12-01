@@ -28,11 +28,11 @@ const SLIDERS: readonly {
   step: number
   unit: string
 }[] = [
-  { key: 'shoulderCm', label: 'Shoulders', min: 36, max: 62, step: 0.5, unit: 'cm' },
-  { key: 'chestCm', label: 'Chest', min: 80, max: 140, step: 1, unit: 'cm' },
-  { key: 'waistCm', label: 'Waist', min: 64, max: 130, step: 1, unit: 'cm' },
-  { key: 'hipsCm', label: 'Hips', min: 80, max: 130, step: 1, unit: 'cm' },
-  { key: 'thighCm', label: 'Thigh', min: 42, max: 75, step: 0.5, unit: 'cm' },
+  { key: 'shoulderIn', label: 'Shoulders', min: 14, max: 24, step: 0.25, unit: 'in' },
+  { key: 'chestIn', label: 'Chest', min: 32, max: 54, step: 0.5, unit: 'in' },
+  { key: 'waistIn', label: 'Waist', min: 26, max: 48, step: 0.5, unit: 'in' },
+  { key: 'hipsIn', label: 'Hips', min: 32, max: 50, step: 0.5, unit: 'in' },
+  { key: 'thighIn', label: 'Thigh', min: 17, max: 30, step: 0.25, unit: 'in' },
   { key: 'bodyFatPct', label: 'Body fat', min: 6, max: 40, step: 0.5, unit: '%' },
   { key: 'weightKg', label: 'Weight', min: 50, max: 130, step: 0.5, unit: 'kg' },
 ]
@@ -69,6 +69,7 @@ export function GoalVisualizer({
   const body = defined(useWatch({ control, name: 'body' }))
   const goalOnly = defined(useWatch({ control, name: 'goalBody' }))
   const sizes = useWatch({ control, name: 'sizes' })
+  const garmentFit = useWatch({ control, name: 'garmentFit' })
   const goal: BodyStats = { ...body, ...goalOnly }
   const fallback: Required<BodyStats> = { ...withTypical(body), weightKg: body.weightKg ?? 75 }
   const [dressed, setDressed] = useState(false)
@@ -115,7 +116,7 @@ export function GoalVisualizer({
 
   const now = proportions(body)
   const then = new Map(proportions(goal).map((entry) => [entry.key, entry]))
-  const goalSizes = sizesForBody(goal, sizes)
+  const goalSizes = sizesForBody(goal, sizes ?? {}, body, garmentFit ?? {})
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_20rem] gap-12">
@@ -123,7 +124,7 @@ export function GoalVisualizer({
         <div className="grid grid-cols-2 gap-6">
           {[
             { label: 'Now', figure: body },
-            { label: 'Goal', figure: goal },
+            { label: 'Target', figure: goal },
           ].map(({ label, figure }) => (
             <figure key={label} className="flex flex-col items-center gap-3">
               <div className="h-[30rem] w-full border border-line bg-surface">
@@ -140,7 +141,7 @@ export function GoalVisualizer({
               <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
                 <th className="pb-2 text-left font-normal">Proportion</th>
                 <th className="pb-2 text-right font-normal">Now</th>
-                <th className="pb-2 text-right font-normal">Goal</th>
+                <th className="pb-2 text-right font-normal">Target</th>
                 <th className="pb-2 text-right font-normal">Balanced</th>
               </tr>
             </thead>
@@ -169,7 +170,7 @@ export function GoalVisualizer({
 
       <div className="flex flex-col gap-6">
         <div className="flex items-baseline justify-between">
-          <span className="label-caps">Shape your goal</span>
+          <span className="label-caps">Shape your target</span>
           {!readOnly && (
             <Button
               size="sm"
@@ -201,7 +202,7 @@ export function GoalVisualizer({
         ))}
 
         <div className="flex flex-col gap-2 border-t border-line pt-5">
-          <span className="label-caps text-fg-muted">Sizes at your goal</span>
+          <span className="label-caps text-fg-muted">Sizes at your target</span>
           <p className="text-sm">{describeSizes(goalSizes) || 'Add your chest and waist'}</p>
           {!readOnly && describeSizes(goalSizes) && (
             <Button
@@ -215,6 +216,7 @@ export function GoalVisualizer({
                     waistIn: goalSizes.waistIn,
                     inseamIn: goalSizes.inseamIn,
                     shoeUk: sizes?.shoeUk,
+                    footCm: sizes?.footCm,
                   },
                   { shouldDirty: true },
                 )

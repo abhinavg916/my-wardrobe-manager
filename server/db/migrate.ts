@@ -47,6 +47,30 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
     ...db,
     profile: isRecord(db.profile) ? db.profile : { sizes: { top: 'L', waistIn: 32, shoeUk: 10 } },
   }),
+  // v9: profile measurements are kept in inches, as the owner takes them (cm → in, to ½ in).
+  8: (db) => {
+    if (!isRecord(db.profile)) return db
+    const toInches = (body: unknown) => {
+      if (!isRecord(body)) return body
+      const converted: Record<string, unknown> = {}
+      for (const [key, value] of Object.entries(body)) {
+        if (key.endsWith('Cm') && typeof value === 'number') {
+          converted[`${key.slice(0, -2)}In`] = Math.round((value / 2.54) * 2) / 2
+        } else {
+          converted[key] = value
+        }
+      }
+      return converted
+    }
+    return {
+      ...db,
+      profile: {
+        ...db.profile,
+        body: toInches(db.profile.body),
+        goalBody: toInches(db.profile.goalBody),
+      },
+    }
+  },
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

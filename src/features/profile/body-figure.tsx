@@ -12,41 +12,43 @@ export type FigureOutfit = {
 type Measures = Required<
   Pick<
     BodyStats,
-    | 'heightCm'
-    | 'shoulderCm'
-    | 'chestCm'
-    | 'waistCm'
-    | 'hipsCm'
-    | 'neckCm'
-    | 'thighCm'
-    | 'inseamCm'
+    | 'heightIn'
+    | 'shoulderIn'
+    | 'chestIn'
+    | 'waistIn'
+    | 'hipsIn'
+    | 'neckIn'
+    | 'thighIn'
+    | 'inseamIn'
     | 'bodyFatPct'
   >
 >
 
 export const TYPICAL_BODY: Measures = {
-  heightCm: 175,
-  shoulderCm: 46,
-  chestCm: 100,
-  waistCm: 86,
-  hipsCm: 98,
-  neckCm: 39,
-  thighCm: 56,
-  inseamCm: 79,
+  heightIn: 69,
+  shoulderIn: 18,
+  chestIn: 39,
+  waistIn: 34,
+  hipsIn: 38.5,
+  neckIn: 15.5,
+  thighIn: 22,
+  inseamIn: 31,
   bodyFatPct: 18,
 }
 
 export const withTypical = (body: BodyStats): Measures => ({
-  heightCm: body.heightCm ?? TYPICAL_BODY.heightCm,
-  shoulderCm: body.shoulderCm ?? TYPICAL_BODY.shoulderCm,
-  chestCm: body.chestCm ?? TYPICAL_BODY.chestCm,
-  waistCm: body.waistCm ?? TYPICAL_BODY.waistCm,
-  hipsCm: body.hipsCm ?? TYPICAL_BODY.hipsCm,
-  neckCm: body.neckCm ?? TYPICAL_BODY.neckCm,
-  thighCm: body.thighCm ?? TYPICAL_BODY.thighCm,
-  inseamCm: body.inseamCm ?? TYPICAL_BODY.inseamCm,
+  heightIn: body.heightIn ?? TYPICAL_BODY.heightIn,
+  shoulderIn: body.shoulderIn ?? TYPICAL_BODY.shoulderIn,
+  chestIn: body.chestIn ?? TYPICAL_BODY.chestIn,
+  waistIn: body.waistIn ?? TYPICAL_BODY.waistIn,
+  hipsIn: body.hipsIn ?? TYPICAL_BODY.hipsIn,
+  neckIn: body.neckIn ?? TYPICAL_BODY.neckIn,
+  thighIn: body.thighIn ?? TYPICAL_BODY.thighIn,
+  inseamIn: body.inseamIn ?? TYPICAL_BODY.inseamIn,
   bodyFatPct: body.bodyFatPct ?? TYPICAL_BODY.bodyFatPct,
 })
+
+const CM_PER_INCH = 2.54
 
 type Point = readonly [number, number]
 
@@ -79,27 +81,27 @@ const mirror = (points: readonly Point[]): Point[] =>
   [...points].reverse().map(([x, y]) => [2 * CX - x, y] as const)
 
 function geometry(measures: Measures) {
-  const height = measures.heightCm * SCALE
+  const height = measures.heightIn * CM_PER_INCH * SCALE
   const top = GROUND - height
   const y = (fraction: number) => top + fraction * height
-  const half = (cm: number) => (cm * SCALE) / 2
+  const half = (inches: number) => (inches * CM_PER_INCH * SCALE) / 2
   const softness = 1 + (measures.bodyFatPct - 15) / 120
 
   const headRy = height * 0.0625
   const headRx = headRy * 0.76
-  const neck = half(measures.neckCm / Math.PI)
-  const shoulder = half(measures.shoulderCm)
-  const chest = half(measures.chestCm / 2.9)
-  const waist = half(measures.waistCm / 3)
-  const hips = half(measures.hipsCm / 3)
-  const thigh = half(measures.thighCm / Math.PI)
+  const neck = half(measures.neckIn / Math.PI)
+  const shoulder = half(measures.shoulderIn)
+  const chest = half(measures.chestIn / 2.9)
+  const waist = half(measures.waistIn / 3)
+  const hips = half(measures.hipsIn / 3)
+  const thigh = half(measures.thighIn / Math.PI)
   const knee = thigh * 0.62
   const calf = thigh * 0.68
   const ankle = thigh * 0.36
-  const upperArm = half((measures.chestCm * 0.33) / Math.PI) * softness
+  const upperArm = half((measures.chestIn * 0.33) / Math.PI) * softness
   const wrist = upperArm * 0.55
 
-  const crotchY = GROUND - measures.inseamCm * SCALE
+  const crotchY = GROUND - measures.inseamIn * CM_PER_INCH * SCALE
   const ankleY = y(0.955)
   const levels = {
     neck: y(0.155),

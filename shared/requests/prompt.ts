@@ -18,6 +18,7 @@ import type {
   BodyStats,
   Brand,
   Category,
+  GarmentFit,
   Item,
   ItemRequestInput,
   Occasion,
@@ -29,7 +30,7 @@ import type {
 } from '../model/schema.ts'
 import { COLOR_FAMILIES, ItemRequestInputSchema, SEASONS } from '../model/schema.ts'
 import { proportions } from '../profile/proportions.ts'
-import { sizeFor, waistLabel } from '../profile/sizes.ts'
+import { feetAndInches, shoeLabel, sizeFor, waistLabel } from '../profile/sizes.ts'
 import { STYLE_BRIEF } from '../wardrobe/style-brief.ts'
 
 export type PromptContext = {
@@ -79,29 +80,45 @@ const GOAL_WORDS: Record<ProfileGoal, string> = {
 }
 
 const MEASURES: readonly [keyof BodyStats, string, string][] = [
-  ['heightCm', 'height', 'cm'],
+  ['heightIn', 'height', 'in'],
   ['weightKg', 'weight', 'kg'],
   ['bodyFatPct', 'body fat', '%'],
-  ['shoulderCm', 'shoulders (across the back)', 'cm'],
-  ['chestCm', 'chest', 'cm'],
-  ['waistCm', 'waist', 'cm'],
-  ['hipsCm', 'hips', 'cm'],
-  ['neckCm', 'neck', 'cm'],
-  ['thighCm', 'thigh', 'cm'],
-  ['inseamCm', 'inseam', 'cm'],
+  ['shoulderIn', 'shoulders (across the back)', 'in'],
+  ['chestIn', 'chest', 'in'],
+  ['waistIn', 'waist', 'in'],
+  ['hipsIn', 'hips', 'in'],
+  ['neckIn', 'neck', 'in'],
+  ['thighIn', 'thigh', 'in'],
+  ['inseamIn', 'inseam', 'in'],
 ]
 
 const describeBody = (body: BodyStats) =>
-  MEASURES.flatMap(([key, label, unit]) =>
-    body[key] === undefined ? [] : [`${label} ${body[key]}${unit === '%' ? '%' : ` ${unit}`}`],
-  ).join(', ')
+  MEASURES.flatMap(([key, label, unit]) => {
+    const value = body[key]
+    if (value === undefined) return []
+    if (key === 'heightIn') return [`height ${value} in (${feetAndInches(value)})`]
+    return [`${label} ${value}${unit === '%' ? '%' : ` ${unit}`}`]
+  }).join(', ')
+
+const describeFit = (fit: GarmentFit) =>
+  [
+    fit.chestIn && `chest ${fit.chestIn} in`,
+    fit.shoulderIn && `shoulder ${fit.shoulderIn} in`,
+    fit.lengthIn && `length ${fit.lengthIn} in`,
+    fit.sleeveIn && `sleeve ${fit.sleeveIn} in`,
+    fit.waistIn &&
+      `waist ${fit.waistIn}${fit.waistMaxIn && fit.waistMaxIn !== fit.waistIn ? `–${fit.waistMaxIn}` : ''} in`,
+    fit.hipIn && `hip ${fit.hipIn} in`,
+  ]
+    .filter(Boolean)
+    .join(', ')
 
 const describeSizes = (sizes: Profile['sizes']) =>
   [
     sizes.top && `tops ${sizes.top}`,
     sizes.waistIn && `trousers ${waistLabel(sizes.waistIn)}`,
     sizes.inseamIn && `inseam ${sizes.inseamIn} in`,
-    sizes.shoeUk && `shoes UK ${sizes.shoeUk}`,
+    shoeLabel(sizes) && `shoes ${shoeLabel(sizes)}`,
   ]
     .filter(Boolean)
     .join(', ')
@@ -113,7 +130,9 @@ function physiqueLines(profile: Profile | undefined): string[] {
   const goal = describeBody(profile.goalBody)
   const ratios = proportions(profile.body)
   const lines = [
-    now && `- Now: ${now}.`,
+    now && `- Now${profile.measuredAt ? ` (measured ${profile.measuredAt})` : ''}: ${now}.`,
+    describeFit(profile.garmentFit) &&
+      `- Clothes that fit him well measure: ${describeFit(profile.garmentFit)}. Compare against size charts where the page has one.`,
     profile.shape && `- Body shape: ${profile.shape.replace('-', ' ')}.`,
     ratios.length > 0 &&
       `- Proportions now: ${list(ratios.map((ratio) => `${ratio.label.toLowerCase()} ${ratio.value} (balanced: ${ratio.ideal})`))}.`,

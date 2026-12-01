@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 8
+export const SCHEMA_VERSION = 9
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -445,20 +445,33 @@ export type ProfileGoal = z.infer<typeof ProfileGoalSchema>
 
 const measure = (max: number) => z.number().positive().max(max).optional()
 
-/** Body measurements in cm (girths all the way round; shoulders across the back). */
+/** Body measurements, in inches as the owner takes them (girths all the way round; shoulders across the back). */
 export const BodyStatsSchema = z.strictObject({
-  heightCm: measure(260),
+  heightIn: measure(100),
   weightKg: measure(350),
   bodyFatPct: z.number().min(2).max(70).optional(),
-  shoulderCm: measure(90),
-  chestCm: measure(200),
-  waistCm: measure(200),
-  hipsCm: measure(200),
-  neckCm: measure(70),
-  thighCm: measure(100),
-  inseamCm: measure(120),
+  shoulderIn: measure(36),
+  chestIn: measure(80),
+  waistIn: measure(80),
+  hipsIn: measure(80),
+  neckIn: measure(28),
+  thighIn: measure(40),
+  inseamIn: measure(48),
 })
 export type BodyStats = z.output<typeof BodyStatsSchema>
+
+/** Measurements of clothes that fit well now, in inches (chest and hip across both sides). */
+export const GarmentFitSchema = z.strictObject({
+  chestIn: measure(80),
+  shoulderIn: measure(36),
+  lengthIn: measure(60),
+  sleeveIn: measure(45),
+  waistIn: measure(80),
+  /** The upper end when two trouser waists fit ("32/34"). */
+  waistMaxIn: measure(80),
+  hipIn: measure(80),
+})
+export type GarmentFit = z.output<typeof GarmentFitSchema>
 
 export const ClothingSizesSchema = z.strictObject({
   top: TopSizeSchema.optional(),
@@ -466,11 +479,16 @@ export const ClothingSizesSchema = z.strictObject({
   waistIn: z.int().min(20).max(60).optional(),
   inseamIn: z.int().min(20).max(45).optional(),
   shoeUk: z.number().min(3).max(16).optional(),
+  /** Foot length in cm, for brands that size shoes by it. */
+  footCm: z.number().min(15).max(40).optional(),
 })
 export type ClothingSizes = z.output<typeof ClothingSizesSchema>
 
 export const ProfileSchema = z.strictObject({
   body: BodyStatsSchema.prefault({}),
+  /** When the body was last measured, YYYY-MM. */
+  measuredAt: IsoMonthSchema.optional(),
+  garmentFit: GarmentFitSchema.prefault({}),
   shape: BodyShapeSchema.optional(),
   sizes: ClothingSizesSchema.prefault({}),
   targetSizes: ClothingSizesSchema.prefault({}),
