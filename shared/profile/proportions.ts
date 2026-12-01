@@ -1,6 +1,6 @@
 /**
- * Proportions a stylist and a coach look at, from body measurements (inches; ratios don't mind
- * the unit). Each figure comes with the
+ * Proportions a stylist and a coach look at, from body measurements (height in cm, the rest in
+ * inches; ratios don't mind the unit). Each figure comes with the
  * range that reads as balanced, so the My profile tab can say where the body sits now and where
  * the goal would put it.
  *
@@ -26,9 +26,10 @@ const round = (value: number, places = 2) => Math.round(value * 10 ** places) / 
 
 export function proportions(body: BodyStats): Proportion[] {
   const list: Proportion[] = []
-  const { heightIn, weightKg, chestIn, waistIn, shoulderIn, inseamIn } = body
-  if (heightIn && weightKg) {
-    const bmi = weightKg / (heightIn * 0.0254) ** 2
+  const { heightCm, weightKg, chestIn, waistIn, shoulderIn, inseamIn } = body
+  const heightIn = heightCm ? heightCm / 2.54 : undefined
+  if (heightCm && weightKg) {
+    const bmi = weightKg / (heightCm / 100) ** 2
     list.push({
       key: 'bmi',
       label: 'BMI',

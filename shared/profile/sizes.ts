@@ -67,8 +67,9 @@ export function sizeFor(group: CategoryGroup, sizes: ClothingSizes): string | un
   return undefined
 }
 
-/** Height in feet and inches: 70.5 → 5′10½″. */
-export function feetAndInches(heightIn: number): string {
+/** Height in feet and inches: 179 cm → 5′10½″. */
+export function feetAndInches(heightCm: number): string {
+  const heightIn = Math.round((heightCm / 2.54) * 2) / 2
   const feet = Math.floor(heightIn / 12)
   const inches = heightIn - feet * 12
   const whole = Math.floor(inches)

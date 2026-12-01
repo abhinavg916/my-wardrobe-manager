@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 9
+export const SCHEMA_VERSION = 10
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -445,9 +445,12 @@ export type ProfileGoal = z.infer<typeof ProfileGoalSchema>
 
 const measure = (max: number) => z.number().positive().max(max).optional()
 
-/** Body measurements, in inches as the owner takes them (girths all the way round; shoulders across the back). */
+/**
+ * Body measurements as the owner takes them: height in cm, girths and lengths in inches (girths
+ * all the way round; shoulders across the back).
+ */
 export const BodyStatsSchema = z.strictObject({
-  heightIn: measure(100),
+  heightCm: measure(260),
   weightKg: measure(350),
   bodyFatPct: z.number().min(2).max(70).optional(),
   shoulderIn: measure(36),

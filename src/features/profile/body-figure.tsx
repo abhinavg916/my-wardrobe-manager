@@ -12,7 +12,7 @@ export type FigureOutfit = {
 type Measures = Required<
   Pick<
     BodyStats,
-    | 'heightIn'
+    | 'heightCm'
     | 'shoulderIn'
     | 'chestIn'
     | 'waistIn'
@@ -25,7 +25,7 @@ type Measures = Required<
 >
 
 export const TYPICAL_BODY: Measures = {
-  heightIn: 69,
+  heightCm: 175,
   shoulderIn: 18,
   chestIn: 39,
   waistIn: 34,
@@ -37,7 +37,7 @@ export const TYPICAL_BODY: Measures = {
 }
 
 export const withTypical = (body: BodyStats): Measures => ({
-  heightIn: body.heightIn ?? TYPICAL_BODY.heightIn,
+  heightCm: body.heightCm ?? TYPICAL_BODY.heightCm,
   shoulderIn: body.shoulderIn ?? TYPICAL_BODY.shoulderIn,
   chestIn: body.chestIn ?? TYPICAL_BODY.chestIn,
   waistIn: body.waistIn ?? TYPICAL_BODY.waistIn,
@@ -81,7 +81,7 @@ const mirror = (points: readonly Point[]): Point[] =>
   [...points].reverse().map(([x, y]) => [2 * CX - x, y] as const)
 
 function geometry(measures: Measures) {
-  const height = measures.heightIn * CM_PER_INCH * SCALE
+  const height = measures.heightCm * SCALE
   const top = GROUND - height
   const y = (fraction: number) => top + fraction * height
   const half = (inches: number) => (inches * CM_PER_INCH * SCALE) / 2

@@ -37,7 +37,7 @@ const BODY_ROWS: readonly {
   step: number
   fixed?: boolean
 }[] = [
-  { key: 'heightIn', label: 'Height', unit: 'in', step: 0.5, fixed: true },
+  { key: 'heightCm', label: 'Height', unit: 'cm', step: 0.5, fixed: true },
   { key: 'weightKg', label: 'Weight', unit: 'kg', step: 0.5 },
   { key: 'bodyFatPct', label: 'Body fat', unit: '%', step: 0.5 },
   { key: 'shoulderIn', label: 'Shoulders', unit: 'in', step: 0.25 },
@@ -177,7 +177,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
               <td className="py-2.5 pr-6">
                 <div className="flex items-center gap-3">
                   <Measure control={control} name={`body.${row.key}`} step={row.step} />
-                  {row.key === 'heightIn' && now !== undefined && (
+                  {row.key === 'heightCm' && now !== undefined && (
                     <span className="text-xs text-fg-muted">{feetAndInches(now)}</span>
                   )}
                 </div>

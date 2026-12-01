@@ -80,7 +80,7 @@ const GOAL_WORDS: Record<ProfileGoal, string> = {
 }
 
 const MEASURES: readonly [keyof BodyStats, string, string][] = [
-  ['heightIn', 'height', 'in'],
+  ['heightCm', 'height', 'cm'],
   ['weightKg', 'weight', 'kg'],
   ['bodyFatPct', 'body fat', '%'],
   ['shoulderIn', 'shoulders (across the back)', 'in'],
@@ -96,7 +96,7 @@ const describeBody = (body: BodyStats) =>
   MEASURES.flatMap(([key, label, unit]) => {
     const value = body[key]
     if (value === undefined) return []
-    if (key === 'heightIn') return [`height ${value} in (${feetAndInches(value)})`]
+    if (key === 'heightCm') return [`height ${value} cm (${feetAndInches(value)})`]
     return [`${label} ${value}${unit === '%' ? '%' : ` ${unit}`}`]
   }).join(', ')
 

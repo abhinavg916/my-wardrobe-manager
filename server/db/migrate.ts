@@ -71,6 +71,23 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
       },
     }
   },
+  // v10: height goes back to cm (the owner thinks of height in cm, girths in inches).
+  9: (db) => {
+    if (!isRecord(db.profile)) return db
+    const heightToCm = (body: unknown) => {
+      if (!isRecord(body) || typeof body.heightIn !== 'number') return body
+      const { heightIn, ...rest } = body
+      return { ...rest, heightCm: Math.round(heightIn * 2.54 * 2) / 2 }
+    }
+    return {
+      ...db,
+      profile: {
+        ...db.profile,
+        body: heightToCm(db.profile.body),
+        goalBody: heightToCm(db.profile.goalBody),
+      },
+    }
+  },
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
