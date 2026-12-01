@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import type * as z from 'zod'
 import { BrandsPage, brandsSearchSchema } from '@/features/brands/brands-page'
-import { ClosetSkeleton } from '@/features/items/closet-skeleton'
-import { loadClosetData } from '@/features/items/use-closet-data'
+import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
+import { loadClosetData } from '@/common/closet-data'
 import { rememberSearch } from '@/lib/remembered-search'
 
 const rememberFilters = rememberSearch<z.infer<typeof brandsSearchSchema>>({

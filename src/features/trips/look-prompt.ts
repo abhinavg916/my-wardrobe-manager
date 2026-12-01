@@ -1,9 +1,9 @@
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import { formatDate, formatDateRange, formatWeekday } from '@/lib/format'
-import type { ClosetData } from '../items/use-closet-data'
-import type { CollagePanel } from '../outfits/image-prompt'
-import { collagePrompt, photoPrompt } from '../outfits/image-prompt'
-import { outfitItems } from '../outfits/outfit-utils'
+import type { ClosetData } from '@/common/closet-data'
+import type { CollagePanel } from '@/common/image-prompt'
+import { collagePrompt, photoPrompt } from '@/common/image-prompt'
+import { outfitItems } from '@/common/outfit-items'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDates } from './trip-utils'
 

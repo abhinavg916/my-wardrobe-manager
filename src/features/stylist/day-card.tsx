@@ -5,9 +5,9 @@ import { DAY_TYPE_LABELS } from '#shared/stylist/day-types.ts'
 import { listNouns } from '#shared/stylist/gaps.ts'
 import { cx } from '@/lib/cx'
 import { formatShortDate, formatWeekday } from '@/lib/format'
-import type { ClosetData } from '../items/use-closet-data'
-import { OutfitCollage } from '../outfits/outfit-card'
-import { outfitItems } from '../outfits/outfit-utils'
+import type { ClosetData } from '@/common/closet-data'
+import { OutfitCollage } from '@/common/outfit-collage'
+import { outfitItems } from '@/common/outfit-items'
 
 export function lookItems(day: PlannedDay, data: ClosetData): Item[] {
   return day.look ? outfitItems({ itemIds: day.look.itemIds }, data) : []

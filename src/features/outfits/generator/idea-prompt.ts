@@ -2,9 +2,9 @@ import type { OutfitIdea } from '#shared/outfit-ideas/explore.ts'
 import type { IdeaRequest, IdeaTag } from '#shared/outfit-ideas/tags.ts'
 import { IDEA_MOODS } from '#shared/outfit-ideas/tags.ts'
 import type { Season } from '#shared/model/schema.ts'
-import type { ClosetData } from '../items/use-closet-data'
-import { collagePrompt, photoPrompt } from './image-prompt'
-import { outfitItems } from './outfit-utils'
+import type { ClosetData } from '@/common/closet-data'
+import { collagePrompt, photoPrompt } from '@/common/image-prompt'
+import { outfitItems } from '@/common/outfit-items'
 
 export type IdeaContext = { request: IdeaRequest; season: Season; title: string }
 

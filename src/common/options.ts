@@ -2,9 +2,9 @@ import type { Item, Occasion } from '#shared/model/schema.ts'
 import { toLocalIsoMonth } from '#shared/calendar/dates.ts'
 import type { Option } from '@/components/ui/option'
 import { commonMaterials, groupLabels } from './labels'
-import type { ClosetLookups } from './search'
-import { occasionLabel } from './search'
-import type { ClosetData } from './use-closet-data'
+import type { ClosetLookups } from './closet-lookups'
+import { occasionLabel } from './closet-lookups'
+import type { ClosetData } from './closet-data'
 
 export function categoryOptions(data: Pick<ClosetData, 'categories'>): Option[] {
   return data.categories.map((category) => ({

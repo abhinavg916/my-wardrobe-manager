@@ -16,7 +16,7 @@ import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/compo
 import { toast } from '@/components/ui/toast'
 import { queryKeys, usePatchItem } from '@/lib/api/queries'
 import { useUndoableDelete } from '@/lib/undoable-delete'
-import type { ClosetData } from './use-closet-data'
+import type { ClosetData } from '@/common/closet-data'
 
 const statusMessages: Record<ItemStatus, (name: string) => string> = {
   wishlist: (name) => `“${name}” moved to your wishlist`,

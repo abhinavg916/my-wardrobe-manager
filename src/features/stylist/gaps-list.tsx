@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { Gap, GapKind } from '#shared/stylist/gaps.ts'
-import { ItemVisual } from '../items/item-visual'
-import type { ClosetData } from '../items/use-closet-data'
+import { ItemVisual } from '@/common/item-visual'
+import type { ClosetData } from '@/common/closet-data'
 
 const kindLabels: Record<GapKind, string> = {
   week: 'This week',

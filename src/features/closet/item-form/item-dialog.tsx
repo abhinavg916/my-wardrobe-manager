@@ -43,7 +43,7 @@ import {
   seasonLabels,
   seasonMonths,
   weatherLabels,
-} from '../labels'
+} from '@/common/labels'
 import {
   brandOptions,
   categoryOptions,
@@ -51,8 +51,8 @@ import {
   occasionOptions,
   purchaseMonthOptions,
   tagOptions,
-} from '../options'
-import type { ClosetData } from '../use-closet-data'
+} from '@/common/options'
+import type { ClosetData } from '@/common/closet-data'
 import { AttributesField } from './attributes-field'
 import { ColorsField } from './colors-field'
 import { PhotoField } from './photo-field'

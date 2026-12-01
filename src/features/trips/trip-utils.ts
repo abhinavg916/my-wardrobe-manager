@@ -1,7 +1,7 @@
 import * as z from 'zod'
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
-import { DensityParamSchema } from '../items/density'
-import type { ClosetData } from '../items/use-closet-data'
+import { DensityParamSchema } from '@/common/density'
+import type { ClosetData } from '@/common/closet-data'
 
 export const tripSearchSchema = z.object({ density: DensityParamSchema })
 

@@ -9,8 +9,8 @@ import type { Option } from '@/components/ui/option'
 import { cx } from '@/lib/cx'
 import { ItemVisual } from './item-visual'
 import { groupLabels } from './labels'
-import { matchesQuery } from './search'
-import type { ClosetData } from './use-closet-data'
+import { matchesQuery } from './closet-lookups'
+import type { ClosetData } from './closet-data'
 
 type Scope = 'all' | 'owned' | 'wishlist'
 

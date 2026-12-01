@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button'
 import { ChipGroup, SegmentedControl, Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { Swatch } from './colors'
+import { Swatch } from '@/common/colors'
 import {
   colorFamilyLabels,
   fitLabels,
@@ -24,12 +24,13 @@ import {
   patternLabels,
   tierLabels,
   weatherLabels,
-} from './labels'
-import { sortOccasions, usedValues } from './options'
+} from '@/common/labels'
+import { sortOccasions, usedValues } from '@/common/options'
 import type { ActiveFilter, ClosetSearch, ListFilterKey } from './search'
-import { activeFilters, countFilters, inScope, occasionLabel } from './search'
-import type { ClosetData } from './use-closet-data'
-import { weatherIcons } from './weather-icons'
+import { activeFilters, countFilters, inScope } from './search'
+import { occasionLabel } from '@/common/closet-lookups'
+import type { ClosetData } from '@/common/closet-data'
+import { weatherIcons } from '@/common/weather-icons'
 
 type StatusChoice = 'owned' | Exclude<ItemStatus, 'wishlist'>
 

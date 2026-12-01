@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/field'
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cx } from '@/lib/cx'
-import { colorLabel, familyHex, Swatch } from '../colors'
-import { colorFamilyLabels } from '../labels'
+import { colorLabel, familyHex, Swatch } from '@/common/colors'
+import { colorFamilyLabels } from '@/common/labels'
 
 function FamilyGrid({
   selected,

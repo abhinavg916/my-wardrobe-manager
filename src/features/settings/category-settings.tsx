@@ -14,8 +14,8 @@ import { queryKeys, useSaveCategory } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
 import { plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
-import { groupLabels, toOptions } from '../items/labels'
-import type { ClosetData } from '../items/use-closet-data'
+import { groupLabels, toOptions } from '@/common/labels'
+import type { ClosetData } from '@/common/closet-data'
 import { moveWithin, SettingsRow } from './settings-row'
 
 type Editing = { category?: Category; group: CategoryGroup }

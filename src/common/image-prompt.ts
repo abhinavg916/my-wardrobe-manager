@@ -2,8 +2,8 @@ import { blendName, fabricOf } from '#shared/fabrics/read-fabric.ts'
 import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import type { Item } from '#shared/model/schema.ts'
 import { toast } from '@/components/ui/toast'
-import { colorFamilyLabels, fitLabels } from '../items/labels'
-import type { ClosetData } from '../items/use-closet-data'
+import { colorFamilyLabels, fitLabels } from './labels'
+import type { ClosetData } from './closet-data'
 
 function fabricWords(item: Item, data: ClosetData) {
   const fabric = fabricOf(item, data.lookups.categories.get(item.categoryId))

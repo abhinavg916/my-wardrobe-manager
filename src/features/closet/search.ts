@@ -2,7 +2,7 @@ import * as z from 'zod'
 import type { Textile } from '#shared/fabrics/taxonomy.ts'
 import { fabricOf } from '#shared/fabrics/read-fabric.ts'
 import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
-import type { Brand, Category, Item, Occasion } from '#shared/model/schema.ts'
+import type { Category, Item } from '#shared/model/schema.ts'
 import {
   CategoryGroupSchema,
   ColorFamilySchema,
@@ -14,17 +14,18 @@ import {
   WeatherSchema,
 } from '#shared/model/schema.ts'
 import { isOwned, ITEM_SORTS } from '#shared/stats/wear-stats.ts'
-import { colorLabel } from './colors'
-import { DensityParamSchema } from './density'
+import type { ClosetLookups } from '@/common/closet-lookups'
+import { matchesQuery, occasionLabel } from '@/common/closet-lookups'
+import { colorLabel } from '@/common/colors'
+import { DensityParamSchema } from '@/common/density'
 import {
-  colorFamilyLabels,
   fitLabels,
   groupLabels,
   patternLabels,
   seasonLabels,
   tierLabels,
   weatherLabels,
-} from './labels'
+} from '@/common/labels'
 
 const list = <T extends z.ZodType>(schema: T) => z.array(schema).optional().catch(undefined)
 
@@ -75,56 +76,6 @@ export const listFilterKeys = [
 ] as const
 
 export type ListFilterKey = (typeof listFilterKeys)[number]
-
-export type ClosetLookups = {
-  categories: ReadonlyMap<string, Category>
-  brands: ReadonlyMap<string, Brand>
-  occasions: ReadonlyMap<string, Occasion>
-}
-
-export function buildLookups(
-  categories: readonly Category[],
-  brands: readonly Brand[],
-  occasions: readonly Occasion[],
-): ClosetLookups {
-  return {
-    categories: new Map(categories.map((category) => [category.id, category])),
-    brands: new Map(brands.map((brand) => [brand.id, brand])),
-    occasions: new Map(occasions.map((occasion) => [occasion.id, occasion])),
-  }
-}
-
-export function occasionLabel(occasion: Occasion, lookups: ClosetLookups) {
-  const parent = occasion.parentId ? lookups.occasions.get(occasion.parentId) : undefined
-  return parent ? `${parent.name} › ${occasion.name}` : occasion.name
-}
-
-function searchText(item: Item, lookups: ClosetLookups) {
-  return [
-    item.name,
-    item.productName,
-    item.articleNo,
-    item.size,
-    item.notes,
-    item.pairsWith,
-    item.brandId && lookups.brands.get(item.brandId)?.name,
-    lookups.categories.get(item.categoryId)?.name,
-    ...item.colors.flatMap((color) => [color.name, colorFamilyLabels[color.family]]),
-    ...item.tags,
-    ...item.materials,
-    ...Object.entries(item.attributes).flat(),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-}
-
-export function matchesQuery(item: Item, q: string | undefined, lookups: ClosetLookups) {
-  const tokens = (q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
-  if (tokens.length === 0) return true
-  const text = searchText(item, lookups)
-  return tokens.every((token) => text.includes(token))
-}
 
 function expandOccasions(selected: readonly string[], lookups: ClosetLookups) {
   const ids = new Set(selected)

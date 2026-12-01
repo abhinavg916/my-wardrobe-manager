@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import * as z from 'zod'
-import { ClosetSkeleton } from '@/features/items/closet-skeleton'
-import { loadClosetData } from '@/features/items/use-closet-data'
+import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
+import { loadClosetData } from '@/common/closet-data'
 import { OutfitBuilder } from '@/features/outfits/outfit-builder'
 
 export const Route = createFileRoute('/outfits/new')({

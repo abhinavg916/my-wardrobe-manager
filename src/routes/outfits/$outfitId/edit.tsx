@@ -2,8 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { SearchX } from 'lucide-react'
 import { EmptyState, Page } from '@/components/layout/page'
 import { buttonClasses } from '@/components/ui/button'
-import { ClosetSkeleton } from '@/features/items/closet-skeleton'
-import { loadClosetData, useClosetData } from '@/features/items/use-closet-data'
+import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
+import { loadClosetData, useClosetData } from '@/common/closet-data'
 import { OutfitBuilder } from '@/features/outfits/outfit-builder'
 
 export const Route = createFileRoute('/outfits/$outfitId/edit')({

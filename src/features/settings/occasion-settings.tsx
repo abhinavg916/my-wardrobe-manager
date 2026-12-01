@@ -14,7 +14,7 @@ import { queryKeys, useSaveOccasion } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
 import { plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
-import type { ClosetData } from '../items/use-closet-data'
+import type { ClosetData } from '@/common/closet-data'
 import { moveWithin, SettingsRow } from './settings-row'
 
 type Editing = { occasion?: Occasion; parentId?: string }

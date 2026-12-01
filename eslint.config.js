@@ -10,6 +10,17 @@ const noServerImports = {
   message: 'Browser code must not import server code. Put shared logic in shared/.',
 }
 
+const noBaseUiImports = {
+  group: ['@base-ui/react', '@base-ui/react/*'],
+  message: 'Feature code uses the wrappers in @/components/ui, never Base UI directly.',
+}
+
+// Pages in src/features/ don't import each other: what several of them need lives in src/common/.
+const noCrossFeatureImports = {
+  group: ['../*/*', '../../*/*', '@/features/*'],
+  message: 'Import shared pieces from @/common (or move them there), never from another feature.',
+}
+
 // Frontend code has no comments at all (project rule). Inline eslint-disable directives are
 // switched off for those files too, so the rule can't be silenced.
 const local = {
@@ -64,12 +75,30 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
+          patterns: [noBaseUiImports, noServerImports],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/features/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [noBaseUiImports, noServerImports, noCrossFeatureImports] },
+      ],
+    },
+  },
+  {
+    files: ['src/common/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
           patterns: [
-            {
-              group: ['@base-ui/react', '@base-ui/react/*'],
-              message: 'Feature code uses the wrappers in @/components/ui, never Base UI directly.',
-            },
+            noBaseUiImports,
             noServerImports,
+            { group: ['@/features/*'], message: 'src/common/ must not depend on a feature.' },
           ],
         },
       ],

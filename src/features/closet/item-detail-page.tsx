@@ -18,14 +18,14 @@ import { Badge, Card } from '@/components/ui/display'
 import { cx } from '@/lib/cx'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { OutfitCollage } from '../outfits/outfit-card'
-import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
-import { useStylistContext } from '../stylist/stylist-context'
-import { useWearToday } from '../wear-log/use-wear-today'
-import { colorLabel, Swatch } from './colors'
+import { OutfitCollage } from '@/common/outfit-collage'
+import { outfitItems, outfitTitle } from '@/common/outfit-items'
+import { useStylistContext } from '@/common/stylist-context'
+import { useWearToday } from '@/common/use-wear-today'
+import { colorLabel, Swatch } from '@/common/colors'
 import { ItemMenu, useItemActions } from './item-actions'
 import { ItemDialog } from './item-form/item-dialog'
-import { ItemVisual } from './item-visual'
+import { ItemVisual } from '@/common/item-visual'
 import {
   fitLabels,
   groupLabels,
@@ -36,10 +36,10 @@ import {
   tierLabels,
   seasonLabels,
   weatherLabels,
-} from './labels'
-import { occasionLabel } from './search'
-import type { ClosetData } from './use-closet-data'
-import { useClosetData } from './use-closet-data'
+} from '@/common/labels'
+import { occasionLabel } from '@/common/closet-lookups'
+import type { ClosetData } from '@/common/closet-data'
+import { useClosetData } from '@/common/closet-data'
 
 function Gallery({ item }: { item: Item }) {
   const [selected, setSelected] = useState(0)

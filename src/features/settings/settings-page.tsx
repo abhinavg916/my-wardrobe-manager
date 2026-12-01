@@ -2,7 +2,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 import * as z from 'zod'
 import { Page } from '@/components/layout/page'
 import { Tab, Tabs, TabsList, TabsPanel } from '@/components/ui/choice'
-import { useClosetData } from '../items/use-closet-data'
+import { useClosetData } from '@/common/closet-data'
 import { CategorySettings } from './category-settings'
 import { OccasionSettings } from './occasion-settings'
 

@@ -15,9 +15,9 @@ import { queryKeys } from '@/lib/api/queries'
 import { formatPrice, plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
 import { readOnly } from '@/lib/read-only'
-import { ItemVisual } from '../items/item-visual'
-import type { ClosetData } from '../items/use-closet-data'
-import { useClosetData } from '../items/use-closet-data'
+import { ItemVisual } from '@/common/item-visual'
+import type { ClosetData } from '@/common/closet-data'
+import { useClosetData } from '@/common/closet-data'
 import { BrandDialog } from './brand-dialog'
 
 export const brandsSearchSchema = z.object({

@@ -1,8 +1,8 @@
-import * as z from 'zod'
 import type { CategoryGroup, Item, Outfit, WearLog } from '#shared/model/schema.ts'
-import type { ClosetLookups } from '../items/search'
-import { occasionLabel } from '../items/search'
-import type { ClosetData } from '../items/use-closet-data'
+import type { ClosetLookups } from './closet-lookups'
+import { occasionLabel } from './closet-lookups'
+import { formatRelativeDay, plural } from '@/lib/format'
+import type { ClosetData } from './closet-data'
 
 const outfitOrder: CategoryGroup[] = [
   'outerwear',
@@ -47,14 +47,12 @@ export function outfitOccasions(outfit: Pick<Outfit, 'occasionIds'>, lookups: Cl
   })
 }
 
-export const outfitIdeasSearchSchema = z.object({
-  tags: z
-    .array(z.string().regex(/^[a-z]+:[a-z0-9-]+$/))
-    .optional()
-    .catch(undefined),
-  go: z.boolean().optional().catch(undefined),
-  seed: z.int().min(1).optional().catch(undefined),
-  wishlist: z.boolean().optional().catch(undefined),
-})
-
-export type OutfitIdeasSearch = z.infer<typeof outfitIdeasSearchSchema>
+export function outfitStatusLine(outfit: Outfit, items: readonly Item[], data: ClosetData) {
+  const wear = outfitWear(outfit.id, data.wearLogs)
+  if (wear.count > 0 && wear.lastWorn) {
+    return `Worn ${wear.count}× · ${formatRelativeDay(wear.lastWorn)}`
+  }
+  const onWishlist = items.filter((item) => item.status === 'wishlist').length
+  if (onWishlist > 0) return `${plural(onWishlist, 'piece')} still on the wishlist`
+  return 'Not worn yet'
+}

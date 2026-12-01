@@ -6,12 +6,12 @@ import { IconButton } from '@/components/ui/button'
 import { Badge } from '@/components/ui/display'
 import { formatPrice, formatRelativeDay } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { ColorDots } from './colors'
+import { ColorDots } from '@/common/colors'
 import type { ItemActions } from './item-actions'
 import { ItemMenu } from './item-actions'
-import { ItemVisual } from './item-visual'
-import { statusLabels, statusTones } from './labels'
-import type { ClosetData } from './use-closet-data'
+import { ItemVisual } from '@/common/item-visual'
+import { statusLabels, statusTones } from '@/common/labels'
+import type { ClosetData } from '@/common/closet-data'
 
 function wearLine(item: Item, data: ClosetData) {
   if (item.status === 'wishlist') {

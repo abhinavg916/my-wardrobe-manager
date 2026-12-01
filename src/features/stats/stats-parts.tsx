@@ -6,8 +6,8 @@ import { Card } from '@/components/ui/display'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cx } from '@/lib/cx'
 import { formatDate, formatShortDate } from '@/lib/format'
-import { ItemVisual } from '../items/item-visual'
-import type { ClosetData } from '../items/use-closet-data'
+import { ItemVisual } from '@/common/item-visual'
+import type { ClosetData } from '@/common/closet-data'
 
 export function StatTile({
   label,

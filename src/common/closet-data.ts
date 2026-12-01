@@ -11,7 +11,7 @@ import {
   wearLogsQuery,
 } from '@/lib/api/queries'
 import { usePendingDeletes } from '@/lib/pending-deletes'
-import { buildLookups } from './search'
+import { buildLookups } from './closet-lookups'
 
 function withoutPending<T extends { id: string }>(list: T[], pending: ReadonlySet<string>) {
   return pending.size ? list.filter((entry) => !pending.has(entry.id)) : list

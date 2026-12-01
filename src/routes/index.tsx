@@ -1,9 +1,9 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { ClosetPage } from '@/features/items/closet-page'
-import { ClosetSkeleton } from '@/features/items/closet-skeleton'
-import type { ClosetSearch } from '@/features/items/search'
-import { closetSearchSchema } from '@/features/items/search'
-import { loadClosetData } from '@/features/items/use-closet-data'
+import { ClosetPage } from '@/features/closet/closet-page'
+import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
+import type { ClosetSearch } from '@/features/closet/search'
+import { closetSearchSchema } from '@/features/closet/search'
+import { loadClosetData } from '@/common/closet-data'
 import { rememberSearch } from '@/lib/remembered-search'
 
 const rememberFilters = rememberSearch<ClosetSearch>({

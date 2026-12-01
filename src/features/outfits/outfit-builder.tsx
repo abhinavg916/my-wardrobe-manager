@@ -13,11 +13,11 @@ import { toast } from '@/components/ui/toast'
 import { useSaveOutfit } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
 import { plural } from '@/lib/format'
-import { ItemPicker } from '../items/item-picker'
-import { ItemVisual } from '../items/item-visual'
-import { occasionOptions } from '../items/options'
-import { useClosetData } from '../items/use-closet-data'
-import { outfitItems, outfitTitle } from './outfit-utils'
+import { ItemPicker } from '@/common/item-picker'
+import { ItemVisual } from '@/common/item-visual'
+import { occasionOptions } from '@/common/options'
+import { useClosetData } from '@/common/closet-data'
+import { outfitItems, outfitTitle } from '@/common/outfit-items'
 
 function inputOf(outfit: Outfit): OutfitInput {
   const { id: _id, createdAt: _createdAt, ...input } = outfit

@@ -11,9 +11,9 @@ import { useSaveOutfit } from '@/lib/api/queries'
 import { cx } from '@/lib/cx'
 import { capitalize, formatDate, formatWeekday } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { ItemVisual } from '../items/item-visual'
-import type { ClosetData } from '../items/use-closet-data'
-import { useWearToday } from '../wear-log/use-wear-today'
+import { ItemVisual } from '@/common/item-visual'
+import type { ClosetData } from '@/common/closet-data'
+import { useWearToday } from '@/common/use-wear-today'
 import { lookItems, wornOn } from './day-card'
 
 const parameterLabels: Record<StyleParameter, string> = {
