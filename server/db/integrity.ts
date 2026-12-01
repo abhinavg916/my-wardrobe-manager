@@ -2,7 +2,7 @@
  * Cross-reference rules Zod can't express on its own. Checked when the server starts and before
  * every write, so the data on disk is always consistent.
  */
-import type { CollectionName, Db } from '#shared/schema.ts'
+import type { CollectionName, Db } from '#shared/model/schema.ts'
 import type { Issue } from './issues.ts'
 
 export class IntegrityError extends Error {

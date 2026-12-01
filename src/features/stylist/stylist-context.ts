@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import * as z from 'zod'
-import { toLocalIsoDate } from '#shared/dates.ts'
-import { IsoDateSchema, WeatherSchema } from '#shared/schema.ts'
-import type { StylistContext } from '#shared/stylist.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import { IsoDateSchema, WeatherSchema } from '#shared/model/schema.ts'
+import type { StylistContext } from '#shared/stylist/context.ts'
 import type { ClosetData } from '../items/use-closet-data'
 
 export const stylistSearchSchema = z.object({

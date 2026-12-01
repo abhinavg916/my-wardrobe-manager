@@ -1,7 +1,8 @@
 import * as z from 'zod'
-import type { Textile } from '#shared/fabrics.ts'
-import { TEXTILE_TRAITS, TEXTILES, fabricOf } from '#shared/fabrics.ts'
-import type { Brand, Category, Item, Occasion } from '#shared/schema.ts'
+import type { Textile } from '#shared/fabrics/taxonomy.ts'
+import { fabricOf } from '#shared/fabrics/read-fabric.ts'
+import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
+import type { Brand, Category, Item, Occasion } from '#shared/model/schema.ts'
 import {
   CategoryGroupSchema,
   ColorFamilySchema,
@@ -11,8 +12,8 @@ import {
   SeasonSchema,
   TierSchema,
   WeatherSchema,
-} from '#shared/schema.ts'
-import { isOwned, ITEM_SORTS } from '#shared/stats.ts'
+} from '#shared/model/schema.ts'
+import { isOwned, ITEM_SORTS } from '#shared/stats/wear-stats.ts'
 import { colorLabel } from './colors'
 import { DensityParamSchema } from './density'
 import {

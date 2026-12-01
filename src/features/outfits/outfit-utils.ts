@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import type { CategoryGroup, Item, Outfit, WearLog } from '#shared/schema.ts'
+import type { CategoryGroup, Item, Outfit, WearLog } from '#shared/model/schema.ts'
 import type { ClosetLookups } from '../items/search'
 import { occasionLabel } from '../items/search'
 import type { ClosetData } from '../items/use-closet-data'

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import type { Gap, GapKind } from '#shared/stylist.ts'
+import type { Gap, GapKind } from '#shared/stylist/gaps.ts'
 import { ItemVisual } from '../items/item-visual'
 import type { ClosetData } from '../items/use-closet-data'
 

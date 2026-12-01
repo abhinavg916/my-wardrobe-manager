@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import type { Category, CategoryGroup, Db, Occasion } from '#shared/schema.ts'
-import { SCHEMA_VERSION } from '#shared/schema.ts'
+import type { Category, CategoryGroup, Db, Occasion } from '#shared/model/schema.ts'
+import { SCHEMA_VERSION } from '#shared/model/schema.ts'
 
 const CATEGORIES: Record<CategoryGroup, string[]> = {
   tops: ['T-shirts', 'Polos', 'Shirts', 'Sweaters & knits', 'Hoodies & sweatshirts', 'Kurtas'],

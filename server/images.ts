@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto'
 import { readdir, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
-import type { Db } from '#shared/schema.ts'
+import type { Db } from '#shared/model/schema.ts'
 
 export const FULL_SIZE = 1200
 export const THUMB_SIZE = 300

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
-import type { Feedback } from '#shared/schema.ts'
-import { FeedbackInputSchema } from '#shared/schema.ts'
+import type { Feedback } from '#shared/model/schema.ts'
+import { FeedbackInputSchema } from '#shared/model/schema.ts'
 import type { Store } from '../db/store.ts'
 import { indexOf, parseBody } from '../http.ts'
 

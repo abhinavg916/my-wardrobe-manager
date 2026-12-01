@@ -253,7 +253,7 @@ export type OutfitInputData = z.output<typeof OutfitInputSchema>
 export type Outfit = z.output<typeof OutfitSchema>
 
 // ---------------------------------------------------------------------------------------------
-// Wear log: what was worn on a day. Wear counts are derived from these (see stats.ts).
+// Wear log: what was worn on a day. Wear counts are derived from these (see stats/wear-stats.ts).
 
 export const WearLogInputSchema = z.strictObject({
   date: IsoDateSchema,

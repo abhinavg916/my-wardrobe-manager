@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
-import type { Occasion } from '#shared/schema.ts'
-import { OccasionInputSchema } from '#shared/schema.ts'
+import type { Occasion } from '#shared/model/schema.ts'
+import { OccasionInputSchema } from '#shared/model/schema.ts'
 import type { Store } from '../db/store.ts'
 import { ApiError, indexOf, parseBody, plural } from '../http.ts'
 

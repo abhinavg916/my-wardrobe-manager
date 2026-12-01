@@ -1,9 +1,17 @@
 import { SlidersHorizontalIcon } from 'lucide-animated'
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { TEXTILE_TRAITS, TEXTILES, fabricOf } from '#shared/fabrics.ts'
-import type { ColorFamily, ItemStatus } from '#shared/schema.ts'
-import { CATEGORY_GROUPS, COLOR_FAMILIES, FITS, PATTERNS, TIERS, WEATHERS } from '#shared/schema.ts'
+import { fabricOf } from '#shared/fabrics/read-fabric.ts'
+import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
+import type { ColorFamily, ItemStatus } from '#shared/model/schema.ts'
+import {
+  CATEGORY_GROUPS,
+  COLOR_FAMILIES,
+  FITS,
+  PATTERNS,
+  TIERS,
+  WEATHERS,
+} from '#shared/model/schema.ts'
 import { Button } from '@/components/ui/button'
 import { ChipGroup, SegmentedControl, Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'

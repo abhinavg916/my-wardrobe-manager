@@ -16,7 +16,7 @@ import type {
   Trip,
   WearLog,
   WearLogInput,
-} from '#shared/schema.ts'
+} from '#shared/model/schema.ts'
 import { api } from './client'
 
 export const queryKeys = {

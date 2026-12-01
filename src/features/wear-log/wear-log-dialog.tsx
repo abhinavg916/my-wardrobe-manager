@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMemo } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import type { WearLog, WearLogInput, WearLogInputData } from '#shared/schema.ts'
+import type { WearLog, WearLogInput, WearLogInputData } from '#shared/model/schema.ts'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'

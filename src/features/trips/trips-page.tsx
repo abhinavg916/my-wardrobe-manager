@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { MapPin } from 'lucide-react'
-import type { Trip } from '#shared/schema.ts'
+import type { Trip } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { tripsQuery } from '@/lib/api/queries'
 import { formatDateRange, plural } from '@/lib/format'

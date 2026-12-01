@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import type { Item, Outfit } from '#shared/schema.ts'
+import type { Item, Outfit } from '#shared/model/schema.ts'
 import { Stars } from '@/components/ui/rating'
 import { cx } from '@/lib/cx'
 import { formatRelativeDay, plural } from '@/lib/format'

@@ -1,5 +1,5 @@
-import type { Item, Occasion } from '#shared/schema.ts'
-import { toLocalIsoMonth } from '#shared/dates.ts'
+import type { Item, Occasion } from '#shared/model/schema.ts'
+import { toLocalIsoMonth } from '#shared/calendar/dates.ts'
 import type { Option } from '@/components/ui/option'
 import { commonMaterials, groupLabels } from './labels'
 import type { ClosetLookups } from './search'

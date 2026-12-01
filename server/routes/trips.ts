@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
-import type { Trip } from '#shared/schema.ts'
-import { TripInputSchema } from '#shared/schema.ts'
+import type { Trip } from '#shared/model/schema.ts'
+import { TripInputSchema } from '#shared/model/schema.ts'
 import type { Store } from '../db/store.ts'
 import { findOr404, indexOf, parseBody } from '../http.ts'
 

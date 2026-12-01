@@ -1,7 +1,7 @@
-import { toLocalIsoDate } from '#shared/dates.ts'
-import type { Outfit, WearLog } from '#shared/schema.ts'
-import { WearLogInputSchema } from '#shared/schema.ts'
-import { isOwned } from '#shared/stats.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import type { Outfit, WearLog } from '#shared/model/schema.ts'
+import { WearLogInputSchema } from '#shared/model/schema.ts'
+import { isOwned } from '#shared/stats/wear-stats.ts'
 import type { ClosetData } from '../items/use-closet-data'
 import { outfitItems, outfitTitle } from '../outfits/outfit-utils'
 

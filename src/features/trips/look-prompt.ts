@@ -1,4 +1,4 @@
-import type { Outfit, Trip, TripDay, TripLook } from '#shared/schema.ts'
+import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import { formatDate, formatDateRange, formatWeekday } from '@/lib/format'
 import type { ClosetData } from '../items/use-closet-data'
 import type { CollagePanel } from '../outfits/image-prompt'

@@ -8,8 +8,8 @@ import {
   Trash2,
   WashingMachine,
 } from 'lucide-react'
-import type { Item, ItemInput, ItemStatus } from '#shared/schema.ts'
-import { toLocalIsoMonth } from '#shared/dates.ts'
+import type { Item, ItemInput, ItemStatus } from '#shared/model/schema.ts'
+import { toLocalIsoMonth } from '#shared/calendar/dates.ts'
 import type { ButtonVariant } from '@/components/ui/button'
 import { IconButton } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'

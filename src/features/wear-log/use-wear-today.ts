@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { toLocalIsoDate } from '#shared/dates.ts'
-import type { WearLog, WearLogInput } from '#shared/schema.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import type { WearLog, WearLogInput } from '#shared/model/schema.ts'
 import { toast } from '@/components/ui/toast'
 import { api, errorMessage } from '@/lib/api/client'
 import { queryKeys, useSaveWearLog } from '@/lib/api/queries'

@@ -1,7 +1,7 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
 import { ArrowLeft, Copy, Ellipsis, Pencil, SearchX, Shirt, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { toLocalIsoDate } from '#shared/dates.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { Badge, Card } from '@/components/ui/display'
@@ -17,7 +17,7 @@ import { statusLabels, statusTones } from '../items/labels'
 import type { ClosetData } from '../items/use-closet-data'
 import { useClosetData } from '../items/use-closet-data'
 import { useWearToday } from '../wear-log/use-wear-today'
-import type { Outfit } from '#shared/schema.ts'
+import type { Outfit } from '#shared/model/schema.ts'
 import { outfitItems, outfitOccasions, outfitTitle, outfitWear } from './outfit-utils'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

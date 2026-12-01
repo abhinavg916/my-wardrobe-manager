@@ -2,7 +2,7 @@ import type { Context, ErrorHandler } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import type * as z from 'zod'
-import type { ApiErrorBody, ApiIssue } from '#shared/api.ts'
+import type { ApiErrorBody, ApiIssue } from '#shared/model/api.ts'
 import { IntegrityError } from './db/integrity.ts'
 import { formatPath } from './db/issues.ts'
 

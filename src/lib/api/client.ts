@@ -1,4 +1,4 @@
-import type { ApiErrorBody, UploadImageResponse } from '#shared/api.ts'
+import type { ApiErrorBody, UploadImageResponse } from '#shared/model/api.ts'
 import { readOnly } from '@/lib/read-only'
 
 export class ApiRequestError extends Error {

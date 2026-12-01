@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useMemo } from 'react'
-import { toLocalIsoDate } from '#shared/dates.ts'
-import type { CategoryGroup } from '#shared/schema.ts'
-import { CATEGORY_GROUPS } from '#shared/schema.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import type { CategoryGroup } from '#shared/model/schema.ts'
+import { CATEGORY_GROUPS } from '#shared/model/schema.ts'
 import {
   costPerWearRanking,
   countByCategory,
@@ -14,7 +14,7 @@ import {
   totalsByBrand,
   wardrobeSummary,
   wearStatsFor,
-} from '#shared/stats.ts'
+} from '#shared/stats/wear-stats.ts'
 import { Page } from '@/components/layout/page'
 import { formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'

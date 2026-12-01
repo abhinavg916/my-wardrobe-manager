@@ -1,6 +1,6 @@
 /** Indian seasons by calendar date, and the days around a change where two seasons blend. */
 import { addDays } from './dates.ts'
-import type { Season } from './schema.ts'
+import type { Season } from '../model/schema.ts'
 
 /** Month (January first) → season: spring Feb–Mar, summer Apr–Jun, monsoon Jul–Sep, autumn Oct–Nov, winter Dec–Jan. */
 const MONTH_SEASONS: readonly Season[] = [

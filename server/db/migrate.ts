@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION } from '#shared/schema.ts'
+import { SCHEMA_VERSION } from '#shared/model/schema.ts'
 
 type RawDb = Record<string, unknown>
 
@@ -7,7 +7,7 @@ export type Migration = (db: RawDb) => RawDb
 
 /**
  * MIGRATIONS[n] upgrades a version-n file to version n + 1. To change the schema:
- * bump SCHEMA_VERSION in shared/schema.ts and add MIGRATIONS[old].
+ * bump SCHEMA_VERSION in shared/model/schema.ts and add MIGRATIONS[old].
  */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v2: items[].purchasedAt keeps only the month and year (YYYY-MM-DD → YYYY-MM).

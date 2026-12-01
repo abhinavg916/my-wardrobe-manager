@@ -1,4 +1,4 @@
-import { daysBetween, toLocalIsoDate } from '#shared/dates.ts'
+import { daysBetween, toLocalIsoDate } from '#shared/calendar/dates.ts'
 
 const rupees = new Intl.NumberFormat('en-IN', {
   style: 'currency',

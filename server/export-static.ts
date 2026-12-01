@@ -8,7 +8,7 @@
  */
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
-import { DbSchema } from '#shared/schema.ts'
+import { DbSchema } from '#shared/model/schema.ts'
 import { findIntegrityIssues } from './db/integrity.ts'
 import { formatIssues } from './db/issues.ts'
 import { migrate } from './db/migrate.ts'

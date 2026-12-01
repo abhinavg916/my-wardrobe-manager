@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
-import type { ColorFamily, ColorInput } from '#shared/schema.ts'
-import { COLOR_FAMILIES } from '#shared/schema.ts'
+import type { ColorFamily, ColorInput } from '#shared/model/schema.ts'
+import { COLOR_FAMILIES } from '#shared/model/schema.ts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/field'
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

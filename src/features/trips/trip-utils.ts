@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import type { Outfit, Trip, TripDay, TripLook } from '#shared/schema.ts'
+import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import { DensityParamSchema } from '../items/density'
 import type { ClosetData } from '../items/use-closet-data'
 

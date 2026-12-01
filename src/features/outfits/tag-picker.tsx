@@ -1,7 +1,7 @@
 import { Plus, X } from 'lucide-react'
 import { useState } from 'react'
-import type { IdeaTag, IdeaTagKind } from '#shared/outfit-ideas.ts'
-import { IDEA_TAG_KINDS, IDEA_TAG_KIND_LABELS } from '#shared/outfit-ideas.ts'
+import type { IdeaTag, IdeaTagKind } from '#shared/outfit-ideas/tags.ts'
+import { IDEA_TAG_KINDS, IDEA_TAG_KIND_LABELS } from '#shared/outfit-ideas/tags.ts'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/choice'
 

@@ -1,5 +1,5 @@
-import type { OutfitIdea } from '#shared/outfit-ideas.ts'
-import type { Feedback, FeedbackVerdict } from '#shared/schema.ts'
+import type { OutfitIdea } from '#shared/outfit-ideas/explore.ts'
+import type { Feedback, FeedbackVerdict } from '#shared/model/schema.ts'
 import { useDeleteFeedback, useSaveFeedback } from '@/lib/api/queries'
 
 export function useLookFeedback(tags: readonly string[]) {

@@ -1,6 +1,6 @@
 import { CloudRainIcon, CloudSunIcon, SnowflakeIcon, SunIcon } from 'lucide-animated'
 import type { ReactNode } from 'react'
-import type { Weather } from '#shared/schema.ts'
+import type { Weather } from '#shared/model/schema.ts'
 
 export const weatherIcons: Record<Weather, ReactNode> = {
   hot: <SunIcon size={15} className="flex" />,

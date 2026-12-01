@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
-import type { WearLog } from '#shared/schema.ts'
-import { WearLogInputSchema } from '#shared/schema.ts'
+import type { WearLog } from '#shared/model/schema.ts'
+import { WearLogInputSchema } from '#shared/model/schema.ts'
 import type { Store } from '../db/store.ts'
 import { indexOf, parseBody } from '../http.ts'
 

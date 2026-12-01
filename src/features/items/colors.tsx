@@ -1,4 +1,4 @@
-import type { Color, ColorFamily } from '#shared/schema.ts'
+import type { Color, ColorFamily } from '#shared/model/schema.ts'
 import { cx } from '@/lib/cx'
 import { colorFamilyLabels } from './labels'
 

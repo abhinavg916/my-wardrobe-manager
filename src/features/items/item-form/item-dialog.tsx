@@ -4,7 +4,14 @@ import type { ReactNode } from 'react'
 import { useCallback, useState } from 'react'
 import type { Control } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import type { Item, ItemInput, ItemInputData, ItemStatus, Season, Weather } from '#shared/schema.ts'
+import type {
+  Item,
+  ItemInput,
+  ItemInputData,
+  ItemStatus,
+  Season,
+  Weather,
+} from '#shared/model/schema.ts'
 import {
   FITS,
   ITEM_STATUSES,
@@ -14,7 +21,7 @@ import {
   SLEEVES,
   TIERS,
   WEATHERS,
-} from '#shared/schema.ts'
+} from '#shared/model/schema.ts'
 import { Button } from '@/components/ui/button'
 import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
 import { Combobox, MultiCombobox } from '@/components/ui/combobox'

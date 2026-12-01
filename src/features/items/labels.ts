@@ -8,7 +8,7 @@ import type {
   Sleeve,
   Tier,
   Weather,
-} from '#shared/schema.ts'
+} from '#shared/model/schema.ts'
 import type { Tone } from '@/components/ui/display'
 import type { Option } from '@/components/ui/option'
 

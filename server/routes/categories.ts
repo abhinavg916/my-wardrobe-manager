@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
-import type { Category } from '#shared/schema.ts'
-import { CategoryInputSchema } from '#shared/schema.ts'
+import type { Category } from '#shared/model/schema.ts'
+import { CategoryInputSchema } from '#shared/model/schema.ts'
 import type { Store } from '../db/store.ts'
 import { ApiError, indexOf, parseBody, plural } from '../http.ts'
 

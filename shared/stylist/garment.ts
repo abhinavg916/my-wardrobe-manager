@@ -5,13 +5,15 @@
  * aren't stored. They're derived from the category, fit, sleeve, materials, product name and
  * notes, which the curation guide keeps descriptive ("Button-down collar, chest pocket",
  * "Mid-waist", "Boxy fit"). When a guess is wrong, an item attribute with the same name pins it:
- * Neckline, Rise, Leg, Length, Weight, Stripes, Formality (1–5) or Fabric (see fabrics.ts).
+ * Neckline, Rise, Leg, Length, Weight, Stripes, Formality (1–5) or Fabric (see fabrics/read-fabric.ts).
  */
-import type { FabricProfile, FabricWeight } from './fabrics.ts'
-import { TEXTILE_TRAITS, fabricOf } from './fabrics.ts'
-import type { Category, CategoryGroup, ColorFamily, Item } from './schema.ts'
+import type { FabricProfile } from '../fabrics/read-fabric.ts'
+import { fabricOf } from '../fabrics/read-fabric.ts'
+import type { FabricWeight } from '../fabrics/taxonomy.ts'
+import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'
+import type { Category, CategoryGroup, ColorFamily, Item } from '../model/schema.ts'
 
-export type { FabricWeight } from './fabrics.ts'
+export type { FabricWeight } from '../fabrics/taxonomy.ts'
 
 export type Slot = 'top' | 'layer' | 'bottom' | 'shoes' | 'accessory' | 'other'
 /** Pieces that never go into a styled everyday or evening look. */

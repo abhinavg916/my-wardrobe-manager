@@ -4,9 +4,16 @@
  *
  * Wearing an item more than once on the same day counts as one wear.
  */
-import { addDays, daysBetween, startOfWeek } from './dates.ts'
-import type { Category, CategoryGroup, ColorFamily, Item, ItemStatus, WearLog } from './schema.ts'
-import { CATEGORY_GROUPS } from './schema.ts'
+import { addDays, daysBetween, startOfWeek } from '../calendar/dates.ts'
+import type {
+  Category,
+  CategoryGroup,
+  ColorFamily,
+  Item,
+  ItemStatus,
+  WearLog,
+} from '../model/schema.ts'
+import { CATEGORY_GROUPS } from '../model/schema.ts'
 
 export type WearStats = {
   /** Number of distinct days worn. */

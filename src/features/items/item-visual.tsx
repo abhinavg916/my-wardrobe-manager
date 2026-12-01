@@ -1,5 +1,5 @@
 import { ImageOff } from 'lucide-react'
-import type { Color, Item } from '#shared/schema.ts'
+import type { Color, Item } from '#shared/model/schema.ts'
 import { imageUrl, thumbnailUrl } from '@/lib/api/client'
 import { cx } from '@/lib/cx'
 import { swatchBackground } from './colors'

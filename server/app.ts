@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import type { ApiErrorBody } from '#shared/api.ts'
+import type { ApiErrorBody } from '#shared/model/api.ts'
 import type { Store } from './db/store.ts'
 import { errorHandler } from './http.ts'
 import { brandRoutes } from './routes/brands.ts'
