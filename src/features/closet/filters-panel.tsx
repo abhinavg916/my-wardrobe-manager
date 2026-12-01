@@ -302,8 +302,9 @@ export function ActiveFilterChips({
   search,
   update,
   clearFilters,
-}: Omit<FiltersProps, 'resultCount'>) {
-  const filters = activeFilters(search, data.lookups)
+  hide = [],
+}: Omit<FiltersProps, 'resultCount'> & { hide?: readonly ActiveFilter['key'][] }) {
+  const filters = activeFilters(search, data.lookups).filter((filter) => !hide.includes(filter.key))
   if (filters.length === 0 && !search.noPhoto) return null
 
   const removeFilter = (filter: ActiveFilter) =>

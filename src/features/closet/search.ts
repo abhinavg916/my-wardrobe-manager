@@ -128,7 +128,7 @@ export function facetCounts(
   items: readonly Item[],
   search: ClosetSearch,
   lookups: ClosetLookups,
-  facet: 'group' | 'brand' | 'occasion' | 'season',
+  facet: 'group' | 'category' | 'brand' | 'occasion' | 'season',
 ): Map<string, number> {
   const rest = filterItems(items, { ...search, [facet]: undefined }, lookups)
   const counts = new Map<string, number>()
@@ -138,6 +138,8 @@ export function facetCounts(
       const group = lookups.categories.get(item.categoryId)?.group
       if (group) bump(group)
     }
+  } else if (facet === 'category') {
+    for (const item of rest) bump(item.categoryId)
   } else if (facet === 'brand') {
     for (const item of rest) if (item.brandId) bump(item.brandId)
   } else if (facet === 'season') {

@@ -9,7 +9,7 @@ import type { ItemSort } from '#shared/stats/wear-stats.ts'
 import { sortItems } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
-import { SegmentedControl } from '@/components/ui/choice'
+import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
@@ -85,7 +85,11 @@ export function ClosetPage() {
     [data.items],
   )
   const groupCounts = useMemo(
-    () => facetCounts(data.items, search, data.lookups, 'group'),
+    () => facetCounts(data.items, { ...search, category: undefined }, data.lookups, 'group'),
+    [data.items, data.lookups, search],
+  )
+  const categoryCounts = useMemo(
+    () => facetCounts(data.items, search, data.lookups, 'category'),
     [data.items, data.lookups, search],
   )
   const brandCounts = useMemo(
@@ -113,6 +117,20 @@ export function ClosetPage() {
       count: groupCounts.get(group) ?? 0,
     })),
   ]
+  const selectedCategories = search.category ?? []
+  const categoryChips = search.group
+    ? data.categories
+        .filter(
+          (category) =>
+            category.group === search.group &&
+            (categoryCounts.has(category.id) || selectedCategories.includes(category.id)),
+        )
+        .map((category) => ({
+          value: category.id,
+          label: category.name,
+          count: categoryCounts.get(category.id) ?? 0,
+        }))
+    : []
   const selectedBrands = search.brand ?? []
   const brandOptions = data.brands
     .filter((brand) => brandCounts.has(brand.id) || selectedBrands.includes(brand.id))
@@ -236,7 +254,17 @@ export function ClosetPage() {
                 aria-label="Category group"
                 options={groupOptions}
                 value={search.group ?? 'all'}
-                onValueChange={(group) => update({ group: group === 'all' ? undefined : group })}
+                onValueChange={(group) =>
+                  update({
+                    group: group === 'all' ? undefined : group,
+                    category:
+                      group === 'all'
+                        ? search.category
+                        : search.category?.filter(
+                            (id) => data.lookups.categories.get(id)?.group === group,
+                          ),
+                  })
+                }
               />
               <SegmentedControl
                 aria-label="Cards per row"
@@ -246,11 +274,20 @@ export function ClosetPage() {
                 onValueChange={(next) => update({ density: densityParam(next) })}
               />
             </div>
+            {categoryChips.length > 1 && (
+              <ChipGroup
+                aria-label="Categories"
+                options={categoryChips}
+                value={selectedCategories}
+                onValueChange={(category) => update({ category })}
+              />
+            )}
             <ActiveFilterChips
               data={data}
               search={search}
               update={update}
               clearFilters={clearFilters}
+              hide={categoryChips.length > 1 ? ['category'] : []}
             />
           </div>
         )

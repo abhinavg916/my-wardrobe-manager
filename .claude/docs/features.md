@@ -11,7 +11,9 @@ focus (queries go stale after 30 s).
   much as possible in as few clicks as possible: no page header (Add item sits in the top bar), a
   toolbar with the item summary, search, **Brand**, **Occasion** and **Season** dropdown filters
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
-  everything else, and sort; category tabs with counts and a cards-per-row switch (Compact 8, name
+  everything else, and sort; category tabs with counts (under a tab, quick filter chips for its categories, e.g.
+  Shirts, T-shirts, Polos, Hoodies under Tops, each with a live count; several can be picked) and a
+  cards-per-row switch (Compact 8, name
   and colour only; Default 6; Comfortable 4, from `common/density.tsx`); active filters as
   removable chips. Cards have hover quick actions: Wear today (active
   pieces), Mark as bought (wishlist) and the ⋯ menu.
