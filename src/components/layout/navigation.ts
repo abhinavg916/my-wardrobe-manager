@@ -28,12 +28,6 @@ export const destinations = linkOptions([
     isActive: underPath('/brands'),
   },
   {
-    to: '/trips',
-    label: 'Trips',
-    icon: MapPinIcon,
-    isActive: underPath('/trips'),
-  },
-  {
     to: '/',
     label: 'Closet',
     icon: LayoutGridIcon,
@@ -48,6 +42,12 @@ export const destinations = linkOptions([
     icon: HeartIcon,
     isActive: (location: NavLocation) =>
       location.pathname === '/' && location.search.status === 'wishlist',
+  },
+  {
+    to: '/trips',
+    label: 'Trips',
+    icon: MapPinIcon,
+    isActive: underPath('/trips'),
   },
   {
     to: '/stats',

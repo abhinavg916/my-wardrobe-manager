@@ -78,7 +78,7 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 
 - **The window never scrolls.** The shell (`components/layout/app-shell.tsx`) is exactly the
   viewport's height (`h-dvh`, body `overflow: hidden`): the top navigation bar (`h-12`) holds the
-  tabs Stylist, Brands, Trips, Closet, Wishlist and Stats (Settings is reached by its address;
+  tabs Stylist, Brands, Closet, Wishlist, Trips and Stats (Settings is reached by its address;
   there is no sidebar), and each page fills the rest.
 - `Page` stacks three parts: the header, a locked `toolbar` slot for the page's second section
   (summary line, search and filters, tabs, overview figures), and the content, which is the only
