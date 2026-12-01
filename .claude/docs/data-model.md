@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **5**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **6**.
 
 ## db.json
 
@@ -32,7 +32,8 @@
   catalog-curation.md); `weather` stays separate (the stylist scores on it).
 - **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
 - **WearLog**: date, itemIds, outfitId?.
-- **Trip**: name, destination?, notes?, days (date, label?, places?, dressCode?, vibe?, looks of
+- **Trip**: name, destination?, notes?, climate? (hot | mild | cold | rainy: the weather to dress
+  for, which overrides the calendar season in the scores; Goa in December is hot), days (date, label?, places?, dressCode?, vibe?, looks of
   `{ label, outfitId?, notes? }`), createdAt. A date can have several rows (`label` Day / Night).
 - **Feedback**: what the owner did with a generated look: verdict (saved|skipped|worn), itemIds,
   tags (the generator's tag ids, e.g. `occasion:date`), scores (the stylist's total per
@@ -66,3 +67,4 @@ which is committed for history; the app never reads the archive.
 | 3       | `trips` collection                                     |
 | 4       | `items[].seasons` (empty until filled in)              |
 | 5       | `feedback` collection                                  |
+| 6       | `trips[].climate` (optional; no data change)           |

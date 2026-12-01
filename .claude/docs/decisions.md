@@ -100,3 +100,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     chips, brand count) and its New brand button: it's a reference shelf, and brands are created
     from the item form. Outfits made with Build your own are listed on the Stylist page again,
     after the generated looks; trip outfits stay with their trip.
+31. **Scores out of 10, breakdown on hover** (2026-12-01). The owner wanted a personal rating for
+    each trip look, each trip day, the whole trip and the wardrobe (owned and with the
+    wishlist). Scores are fixed-weight averages of parameters a stylist would judge, reusing the
+    stylist's look scoring; only the number shows, the breakdown opens on hover, and the outfit
+    star rating isn't used. Trips got an optional `climate` (schema v6) because the calendar
+    season is wrong for Goa in December.

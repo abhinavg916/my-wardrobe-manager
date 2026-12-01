@@ -29,14 +29,15 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
                         fabrics/ (taxonomy, read-fabric, fabric-map), stylist/ (context,
                         garment, day types, candidates, scoring, look search, week plan,
                         shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore),
-                        wardrobe/ (essential gaps, balance)
+                        wardrobe/ (essential gaps, balance), scores/ (look, trip day, trip and
+                        wardrobe scores out of 10)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         export-static.ts (read-only snapshot)
 src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, item-picker, options, outfit-items,
-                        outfit-collage, image-prompt, use-wear-today, stylist-context
+                        outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge
 src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.

@@ -160,13 +160,45 @@ The weekly planner below lives in `shared/stylist/` and is kept for later; no sc
   wishlist pieces that complete saved outfits, slots with nothing owned, seasons without an owned
   top, bottoms or shoes, and occasions missing a slot.
 
+## Scores
+
+Scores out of 10 in `shared/scores/`, each a weighted average of fixed parameters (0..1 each)
+with a one-line note. Only the number shows (`ScoreBadge` in `common/score-badge.tsx`, e.g.
+`7.3/10`); hovering or focusing it opens the breakdown, heaviest parameters first, and leaves out
+parameters with nothing to judge yet. Weights are fixed in code; the outfit star rating plays no
+part.
+
+- **Look** (`look-score.ts`, per trip look): colour 15, silhouette and proportion 15, texture 12,
+  occasion and dress level 12, weather 10, personal taste 10 (from save / wear / skip feedback;
+  left out until there is some), fit 8, quality 7, footwear 6, pattern 5. The first eight come
+  from the stylist's own `scoreLook` (unchanged), mapped from signed totals to 0..1. The occasion
+  is read off the look's words (row label, look label, and the row's dress code when it holds
+  one look or is labelled): party / club, casino / dinner, trek / waterfall, beach / kayaking,
+  smart casual, night. A look without shoes is capped at 5, without a top or bottoms at 4.
+- **Day** (`trip-score.ts`): look quality 70, activity fit 15 (water days want shorts or
+  quick-dry cloth and sandals, trails want grip, casinos and clubs closed shoes, long trousers
+  and a collar), day-to-night flow 10 (pieces carried between the day's looks), ready to wear 5
+  (owned share). A day with no outfit is capped at 4.
+- **Trip**: look quality 25, variety 15, volume (packing: pieces per look, pairs of shoes, heavy
+  cloth) 15, mix and match 10, dress-code coverage 10, climate fit 10, ready to wear 10, care on
+  the go 5. A trip's optional `climate` overrides the calendar season everywhere in its scores.
+- **Wardrobe** (`wardrobe-score.ts`, Stats toolbar, owned or with the wishlist; the hint shows
+  the other): essentials 12 (`essentialsCoverage`, must 3 / should 2 / could 1), versatility 12,
+  flatters the build 10, balance 8, colour cohesion 8, season coverage 8, occasion coverage 8
+  (judged on the pieces, since occasion tags are sparse), quality 8, few duplicates 5 (a spare is
+  fine), in rotation 5, basics and statements 4, Indian climate 4, brand spread 3, shoes for every
+  level 3, easy care 3, comfort 3, coherent style 3, wear evenness 2, outfit variety 2. The wear
+  habits count after two weeks of logged wears. Prices never count.
+
 ## Trips
 
-- `/trips` lists trips (newest first) with look previews. `/trips/$tripId` is a quiet grid of
+- `/trips` lists trips (newest first) with look previews and the trip score. `/trips/$tripId` is a quiet grid of
   **day cards**, one per date (Day and Night rows of a date merge; `tripDays` in
   `features/trips/trip-utils.ts`), with the shared cards-per-row switch (`?density=`). A card's
   cover is the look's collage on one-look days, or one lead piece per look; the caption is the
   date and look count, plus the dress code (Default) and look names (Comfortable).
+- Scores: the trip page header shows the trip score, each day card its day score, and the day
+  page the day score plus one per look (see Scores).
 - Clicking a day opens `/trips/$tripId/$date`: places on one line, then each look with its collage
   (links to the outfit), pieces (owned in black, wishlist in grey) and note. The header has
   previous / next day buttons.
