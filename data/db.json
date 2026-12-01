@@ -10816,14 +10816,25 @@
   "feedback": [],
   "requests": [],
   "profile": {
-    "body": {},
+    "body": {
+      "heightCm": 179,
+      "weightKg": 80,
+      "bodyFatPct": 21
+    },
+    "shape": "rectangle",
     "sizes": {
       "top": "L",
       "waistIn": 32,
       "shoeUk": 10
     },
     "targetSizes": {},
-    "goals": [],
-    "goalBody": {}
+    "goals": [
+      "broader-shoulders",
+      "slimmer-waist",
+      "more-muscle"
+    ],
+    "goalNotes": "Athletic, V-shaped torso. Today: medium build, rectangle (skinny-fat) with some softness around the midsection; the shoulder-to-waist line is still fairly straight and muscle definition is moderate to low.",
+    "goalBody": {},
+    "updatedAt": "2026-12-01T21:01:57.011Z"
   }
 }
