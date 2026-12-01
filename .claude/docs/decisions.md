@@ -106,7 +106,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     stylist's look scoring; only the number shows, the breakdown opens on hover, and the outfit
     star rating isn't used. Trips got an optional `climate` (schema v6) because the calendar
     season is wrong for Goa in December.
-32. **A placeholder instead of stand-ins** (2026-12-01). Colour bands and other products' photos
-    (Uniqlo tees standing in for graphic tees) misled at a glance, so an item without its own
-    photos shows a single "No photo" placeholder. Photos of the same product in another
-    colourway or version stay, labelled with a Photo note.
+32. **A placeholder instead of stand-ins** (2026-12-01). Colour bands and stand-in photos (Uniqlo
+    tees for graphic tees, other colourways of the same product) misled at a glance, so an item
+    without photos of its own colourway shows a single "No photo" placeholder. The "Photo note"
+    attribute is no longer used.
