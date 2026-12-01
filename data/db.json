@@ -10867,7 +10867,13 @@
       "visceralFat": 6,
       "metabolicAgeYears": 24,
       "leanMassKg": 68,
-      "mineralKg": 1
+      "obesityDegreePct": 0,
+      "mineralKg": 1,
+      "bestVisualWeightKg": 69.3,
+      "standardWeightKg": 71.8,
+      "weightControlKg": -8,
+      "fatControlKg": -1,
+      "muscleControlKg": 0
     },
     "garmentFit": {
       "chestIn": 42,
@@ -10892,7 +10898,11 @@
       "waistIn": 32,
       "shoeUk": 10
     },
-    "targetSizes": {},
+    "targetSizes": {
+      "top": "XXL",
+      "waistIn": 30,
+      "shoeUk": 10
+    },
     "goalNotes": "80 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 50.5 in around, chest 42 in, navel waist 31.5 in, so shoulder to waist 1.6 : 1 and chest to waist 1.33. Arms, calves and neck even at 15.5 in. About 9 kg of fat off and 7 kg of muscle on.",
     "goalBody": {
       "weightKg": 80,
@@ -10908,6 +10918,6 @@
       "thighIn": 23,
       "calfIn": 15.5
     },
-    "updatedAt": "2026-12-01T21:48:25.935Z"
+    "updatedAt": "2026-12-01T21:55:40.364Z"
   }
 }
