@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 13,
+  "schemaVersion": 14,
   "categories": [
     {
       "name": "T-shirts",
@@ -10873,7 +10873,6 @@
       "waistMaxIn": 32,
       "hipIn": 41.5
     },
-    "shape": "rectangle",
     "sizes": {
       "top": "L",
       "waistIn": 32,
