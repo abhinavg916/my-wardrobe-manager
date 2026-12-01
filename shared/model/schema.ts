@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 14
+export const SCHEMA_VERSION = 15
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -432,17 +432,6 @@ export const TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'] as const
 export const TopSizeSchema = z.enum(TOP_SIZES)
 export type TopSize = z.infer<typeof TopSizeSchema>
 
-export const PROFILE_GOALS = [
-  'broader-shoulders',
-  'fuller-chest',
-  'slimmer-waist',
-  'longer-legs',
-  'leaner',
-  'more-muscle',
-] as const
-export const ProfileGoalSchema = z.enum(PROFILE_GOALS)
-export type ProfileGoal = z.infer<typeof ProfileGoalSchema>
-
 const measure = (max: number) => z.number().positive().max(max).optional()
 
 /**
@@ -538,7 +527,7 @@ export const ProfileSchema = z.strictObject({
   targetGarmentFit: GarmentFitSchema.prefault({}),
   sizes: ClothingSizesSchema.prefault({}),
   targetSizes: ClothingSizesSchema.prefault({}),
-  goals: z.array(ProfileGoalSchema).transform(uniq).default([]),
+  /** The goal in the owner's words: a reminder of the target. */
   goalNotes: optionalText(2000),
   /** The physique being worked towards, set with the sliders on My profile. */
   goalBody: BodyStatsSchema.prefault({}),

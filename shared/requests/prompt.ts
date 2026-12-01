@@ -23,7 +23,6 @@ import type {
   ItemRequestInput,
   Occasion,
   Profile,
-  ProfileGoal,
   RequestRetailer,
   Season,
   Tier,
@@ -70,15 +69,6 @@ const RETAILER_WORDS: Record<RequestRetailer, string> = {
 const rupees = (value: number) => `₹${Math.round(value).toLocaleString('en-IN')}`
 const list = (values: readonly string[]) => values.join(', ')
 const section = (tag: string, lines: readonly string[]) => [`<${tag}>`, ...lines, `</${tag}>`]
-
-const GOAL_WORDS: Record<ProfileGoal, string> = {
-  'broader-shoulders': 'broader-looking shoulders',
-  'fuller-chest': 'a fuller chest',
-  'slimmer-waist': 'a slimmer-looking waist',
-  'longer-legs': 'longer-looking legs',
-  leaner: 'a leaner look overall',
-  'more-muscle': 'a more muscular look',
-}
 
 const MEASURES: readonly [keyof BodyStats, string, string][] = [
   ['heightCm', 'height', 'cm'],
@@ -165,10 +155,10 @@ function physiqueLines(profile: Profile | undefined): string[] {
     describeSizes(profile.sizes) && `- Wears now: ${describeSizes(profile.sizes)}.`,
     describeSizes(profile.targetSizes) &&
       `- Sizes he is working towards: ${describeSizes(profile.targetSizes)}. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.`,
-    profile.goals.length > 0 &&
-      `- Goals: ${list(profile.goals.map((goal) => GOAL_WORDS[goal]))}. Choose cuts, cloths and colours that create that look now.`,
+
     goal && `- Goal physique: ${goal}.`,
-    profile.goalNotes && `- In his words: ${profile.goalNotes}`,
+    profile.goalNotes &&
+      `- His goal, in his words: ${profile.goalNotes} Choose cuts, cloths and colours that create that look now.`,
   ].filter((line): line is string => Boolean(line))
   return lines.length > 0 ? lines : ['Not given. Fall back on the styling aims above.']
 }

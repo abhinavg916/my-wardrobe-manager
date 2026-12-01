@@ -103,6 +103,12 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
     const { shape: _shape, ...profile } = db.profile
     return { ...db, profile }
   },
+  // v15: goals are the owner's own words (goalNotes), so the goal chips go.
+  14: (db) => {
+    if (!isRecord(db.profile)) return db
+    const { goals: _goals, ...profile } = db.profile
+    return { ...db, profile }
+  },
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

@@ -76,7 +76,6 @@ export function createSeedDb(): Db {
       targetGarmentFit: {},
       sizes: {},
       targetSizes: {},
-      goals: [],
       goalBody: {},
     },
   }

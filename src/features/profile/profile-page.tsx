@@ -12,10 +12,9 @@ import type {
   Composition,
   BodyStats,
   GarmentFit,
-  ProfileGoal,
   TopSize,
 } from '#shared/model/schema.ts'
-import { PROFILE_GOALS, ProfileSchema, TOP_SIZES } from '#shared/model/schema.ts'
+import { ProfileSchema, TOP_SIZES } from '#shared/model/schema.ts'
 import { bodyShape, shapeLabels } from '#shared/profile/shape.ts'
 import {
   feetAndInches,
@@ -25,7 +24,6 @@ import {
 } from '#shared/profile/sizes.ts'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
-import { ChipGroup } from '@/components/ui/choice'
 import { Field, Textarea } from '@/components/ui/field'
 import { NumberField } from '@/components/ui/number-field'
 import { Select } from '@/components/ui/select'
@@ -65,26 +63,31 @@ const BODY_ROWS: readonly {
   { key: 'inseamIn', label: 'Inseam', unit: 'in', step: 0.25, fixed: true },
 ]
 
-const COMPOSITION_FIELDS: readonly { key: keyof Composition; label: string; step: number }[] = [
-  { key: 'ageYears', label: 'Age (years)', step: 1 },
-  { key: 'bmrKcal', label: 'BMR (kcal/day)', step: 1 },
-  { key: 'leanMassKg', label: 'Lean body mass (kg)', step: 0.1 },
-  { key: 'muscleMassKg', label: 'Muscle mass (kg)', step: 0.1 },
-  { key: 'muscleMassPct', label: 'Muscle mass (%)', step: 0.1 },
-  { key: 'skeletalMusclePct', label: 'Skeletal muscle (%)', step: 0.1 },
-  { key: 'proteinPct', label: 'Protein (%)', step: 0.1 },
-  { key: 'boneMassPct', label: 'Bone mass (%)', step: 0.1 },
-  { key: 'hydrationPct', label: 'Body hydration (%)', step: 0.1 },
-  { key: 'subcutaneousFatPct', label: 'Subcutaneous fat (%)', step: 0.1 },
-  { key: 'visceralFat', label: 'Visceral fat (rating)', step: 0.5 },
-  { key: 'metabolicAgeYears', label: 'Metabolic age (years)', step: 1 },
-  { key: 'obesityDegreePct', label: 'Obesity degree (%)', step: 0.1 },
-  { key: 'mineralKg', label: 'Mineral salt (kg)', step: 0.1 },
-  { key: 'standardWeightKg', label: 'Standard weight (kg)', step: 0.1 },
-  { key: 'bestVisualWeightKg', label: 'Best visual weight (kg)', step: 0.1 },
-  { key: 'weightControlKg', label: 'Weight control (kg)', step: 0.1 },
-  { key: 'fatControlKg', label: 'Fat control (kg)', step: 0.1 },
-  { key: 'muscleControlKg', label: 'Muscle control (kg)', step: 0.1 },
+const COMPOSITION_FIELDS: readonly {
+  key: keyof Composition
+  label: string
+  unit: string
+  step: number
+}[] = [
+  { key: 'leanMassKg', label: 'Lean body mass', unit: 'kg', step: 0.1 },
+  { key: 'muscleMassKg', label: 'Muscle mass', unit: 'kg', step: 0.1 },
+  { key: 'muscleMassPct', label: 'Muscle mass', unit: '%', step: 0.1 },
+  { key: 'skeletalMusclePct', label: 'Skeletal muscle', unit: '%', step: 0.1 },
+  { key: 'subcutaneousFatPct', label: 'Subcutaneous fat', unit: '%', step: 0.1 },
+  { key: 'visceralFat', label: 'Visceral fat', unit: 'rating', step: 0.5 },
+  { key: 'proteinPct', label: 'Protein', unit: '%', step: 0.1 },
+  { key: 'boneMassPct', label: 'Bone mass', unit: '%', step: 0.1 },
+  { key: 'hydrationPct', label: 'Body hydration', unit: '%', step: 0.1 },
+  { key: 'mineralKg', label: 'Mineral salt', unit: 'kg', step: 0.1 },
+  { key: 'bmrKcal', label: 'BMR', unit: 'kcal/day', step: 1 },
+  { key: 'ageYears', label: 'Age', unit: 'years', step: 1 },
+  { key: 'metabolicAgeYears', label: 'Metabolic age', unit: 'years', step: 1 },
+  { key: 'obesityDegreePct', label: 'Obesity degree', unit: '%', step: 0.1 },
+  { key: 'standardWeightKg', label: 'Standard weight', unit: 'kg', step: 0.1 },
+  { key: 'bestVisualWeightKg', label: 'Best visual weight', unit: 'kg', step: 0.1 },
+  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1 },
+  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1 },
+  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1 },
 ]
 
 const CLOTHES_ROWS: readonly {
@@ -104,15 +107,6 @@ const CLOTHES_ROWS: readonly {
   { label: 'Shoes', unit: 'UK', size: 'shoeUk' },
   { label: 'Foot length', unit: 'cm', size: 'footCm' },
 ]
-
-const goalLabels: Record<ProfileGoal, string> = {
-  'broader-shoulders': 'Broader shoulders',
-  'fuller-chest': 'Fuller chest',
-  'slimmer-waist': 'Slimmer waist',
-  'longer-legs': 'Longer legs',
-  leaner: 'Leaner',
-  'more-muscle': 'More muscle',
-}
 
 const headCell = 'pb-2 text-left text-[10px] font-normal tracking-[0.14em] text-fg-muted uppercase'
 
@@ -189,8 +183,18 @@ function Change({ now, target, unit }: { now?: number; target?: number; unit: st
 function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const body = useWatch({ control, name: 'body' })
   const goal = useWatch({ control, name: 'goalBody' })
+  const composition = useWatch({ control, name: 'composition' })
+  const target = { ...body, ...goal }
+  const fatOf = (weight?: number, fat?: number) =>
+    weight && fat !== undefined ? Math.round(weight * fat) / 100 : undefined
+  const fatNow = fatOf(body?.weightKg, body?.bodyFatPct)
+  const fatTarget = fatOf(target.weightKg, target.bodyFatPct)
+  const leanTarget =
+    target.weightKg && fatTarget !== undefined
+      ? Math.round((target.weightKg - fatTarget) * 10) / 10
+      : undefined
   const shapeNow = bodyShape(body ?? {})
-  const shapeTarget = bodyShape({ ...body, ...goal })
+  const shapeTarget = bodyShape(target)
   const shapeNote = (shape: BodyShape | undefined) =>
     shape && (
       <span className="mt-1 block text-[11px] tracking-normal text-fg normal-case">
@@ -238,6 +242,50 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
               </td>
               <td className="py-2.5">
                 {!row.fixed && <Change now={now} target={goal?.[row.key]} unit={row.unit} />}
+              </td>
+            </tr>
+          )
+        })}
+        <tr>
+          <td colSpan={4} className="label-caps pt-10 pb-2 text-fg-muted">
+            Composition (smart scale)
+          </td>
+        </tr>
+        <tr>
+          <td className="py-2.5 pr-4">
+            Fat mass <span className="text-fg-muted">(kg)</span>
+          </td>
+          <td className="py-2.5 pr-6 text-sm tabular-nums">
+            {fatNow ?? '—'}{' '}
+            {fatNow !== undefined && (
+              <span className="text-xs text-fg-muted">weight × body fat</span>
+            )}
+          </td>
+          <td className="py-2.5 pr-6 text-sm tabular-nums">{fatTarget ?? '—'}</td>
+          <td className="py-2.5">
+            <Change now={fatNow} target={fatTarget} unit="kg" />
+          </td>
+        </tr>
+        {COMPOSITION_FIELDS.map((entry) => {
+          const derivedTarget = entry.key === 'leanMassKg' ? leanTarget : undefined
+          return (
+            <tr key={entry.key}>
+              <td className="py-2.5 pr-4">
+                {entry.label} <span className="text-fg-muted">({entry.unit})</span>
+              </td>
+              <td className="py-2.5 pr-6">
+                <Measure
+                  control={control}
+                  name={`composition.${entry.key}`}
+                  step={entry.step}
+                  signed={entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'}
+                />
+              </td>
+              <td className="py-2.5 pr-6 text-sm tabular-nums">{derivedTarget ?? ''}</td>
+              <td className="py-2.5">
+                {derivedTarget !== undefined && (
+                  <Change now={composition?.[entry.key]} target={derivedTarget} unit={entry.unit} />
+                )}
               </td>
             </tr>
           )
@@ -295,36 +343,6 @@ function SizeInput({
   )
 }
 
-function CompositionSection({ control }: { control: Control<ProfileValues> }) {
-  const body = useWatch({ control, name: 'body' })
-  const fatMass =
-    body?.weightKg && body.bodyFatPct
-      ? Math.round(body.weightKg * body.bodyFatPct) / 100
-      : undefined
-  return (
-    <Section
-      title="Body composition"
-      aside={
-        fatMass !== undefined ? `Fat mass ${fatMass} kg (weight × body fat)` : 'From a smart scale'
-      }
-    >
-      <div className="grid grid-cols-5 gap-x-5 gap-y-4">
-        {COMPOSITION_FIELDS.map((entry) => (
-          <Field key={entry.key} label={entry.label}>
-            <Measure
-              control={control}
-              name={`composition.${entry.key}`}
-              step={entry.step}
-              signed={entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'}
-              wide
-            />
-          </Field>
-        ))}
-      </div>
-    </Section>
-  )
-}
-
 export function ProfilePage() {
   const data = useClosetData()
   const { data: profile } = useSuspenseQuery(profileQuery)
@@ -369,6 +387,27 @@ export function ProfilePage() {
         onSubmit={(event) => void submit(event)}
         className="flex flex-col gap-16"
       >
+        <Section title="Goals">
+          <Controller
+            name="goalNotes"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field error={fieldState.error?.message} invalid={fieldState.invalid}>
+                <Textarea
+                  ref={field.ref}
+                  value={field.value ?? ''}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder="The target you're working towards, in your words…"
+                  rows={3}
+                  disabled={readOnly}
+                  className="text-base leading-7"
+                />
+              </Field>
+            )}
+          />
+        </Section>
+
         <Section
           title="Body"
           aside={
@@ -395,8 +434,6 @@ export function ProfilePage() {
         >
           <BodyTable control={control} />
         </Section>
-
-        <CompositionSection control={control} />
 
         <Section
           title="Clothes that fit"
@@ -469,42 +506,6 @@ export function ProfilePage() {
               ))}
             </tbody>
           </table>
-        </Section>
-
-        <Section title="Goals">
-          <Controller
-            name="goals"
-            control={control}
-            render={({ field }) => (
-              <ChipGroup
-                aria-label="Goals"
-                options={PROFILE_GOALS.map((value) => ({ value, label: goalLabels[value] }))}
-                value={field.value ?? []}
-                onValueChange={field.onChange}
-              />
-            )}
-          />
-          <Controller
-            name="goalNotes"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field
-                label="In your words"
-                error={fieldState.error?.message}
-                invalid={fieldState.invalid}
-              >
-                <Textarea
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="What you want your clothes to do, and what you are training for…"
-                  rows={3}
-                  disabled={readOnly}
-                />
-              </Field>
-            )}
-          />
         </Section>
 
         <Section
