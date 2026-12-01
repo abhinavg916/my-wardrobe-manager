@@ -233,27 +233,6 @@ export function GoalVisualizer({
         <div className="flex flex-col gap-2 border-t border-line pt-5">
           <span className="label-caps text-fg-muted">Sizes at your target</span>
           <p className="text-sm">{describeSizes(goalSizes) || 'Add your chest and waist'}</p>
-          {!readOnly && describeSizes(goalSizes) && (
-            <Button
-              size="sm"
-              className="w-fit"
-              onClick={() =>
-                setValue(
-                  'targetSizes',
-                  {
-                    top: goalSizes.top,
-                    waistIn: goalSizes.waistIn,
-                    inseamIn: goalSizes.inseamIn,
-                    shoeUk: sizes?.shoeUk,
-                    footCm: sizes?.footCm,
-                  },
-                  { shouldDirty: true },
-                )
-              }
-            >
-              Use as target sizes
-            </Button>
-          )}
         </div>
 
         <div className="flex flex-col gap-4 border-t border-line pt-5">

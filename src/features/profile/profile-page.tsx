@@ -2,8 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Save } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Fragment } from 'react'
-import type { Control } from 'react-hook-form'
+import { Fragment, useEffect, useRef } from 'react'
+import type { Control, UseFormSetValue } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import type * as z from 'zod'
 import type {
@@ -12,6 +12,7 @@ import type {
   Composition,
   BodyStats,
   GarmentFit,
+  Profile,
   TopSize,
 } from '#shared/model/schema.ts'
 import { ProfileSchema, TOP_SIZES } from '#shared/model/schema.ts'
@@ -88,25 +89,22 @@ const COMPOSITION_FIELDS: readonly {
     label: 'Obesity degree',
     unit: '%',
     step: 0.1,
-    fixed: 'Scale reference',
   },
   {
     key: 'standardWeightKg',
     label: 'Standard weight',
     unit: 'kg',
     step: 0.1,
-    fixed: 'Scale reference',
   },
   {
     key: 'bestVisualWeightKg',
     label: 'Best visual weight',
     unit: 'kg',
     step: 0.1,
-    fixed: 'Scale reference',
   },
-  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
-  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
-  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1, fixed: 'Scale advice' },
+  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1 },
+  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1 },
+  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1 },
 ]
 
 const CLOTHES_ROWS: readonly {
@@ -375,22 +373,65 @@ function SizeInput({
   )
 }
 
+const filled = <T extends object>(stored: T, worked: T): T => ({
+  ...worked,
+  ...Object.fromEntries(Object.entries(stored).filter(([, value]) => value !== undefined)),
+})
+
+function prefilled(profile: Profile): ProfileValues {
+  const now = profile.body
+  const target = { ...now, ...profile.goalBody }
+  const sizes = filled(profile.sizes, sizesForBody(now, profile.sizes, now, profile.garmentFit))
+  return {
+    ...profile,
+    sizes,
+    targetGarmentFit: filled(
+      profile.targetGarmentFit,
+      garmentFitForBody(target, now, profile.garmentFit),
+    ),
+    targetSizes: filled(profile.targetSizes, sizesForBody(target, sizes, now, profile.garmentFit)),
+  }
+}
+
+function useTargetClothes(
+  control: Control<ProfileValues>,
+  setValue: UseFormSetValue<ProfileValues>,
+) {
+  const body = useWatch({ control, name: 'body' })
+  const goal = useWatch({ control, name: 'goalBody' })
+  const fit = useWatch({ control, name: 'garmentFit' })
+  const sizes = useWatch({ control, name: 'sizes' })
+  const inputs = JSON.stringify([body, goal, fit, sizes])
+  const seen = useRef(inputs)
+  useEffect(() => {
+    if (seen.current === inputs) return
+    seen.current = inputs
+    const now = body ?? {}
+    const target = { ...now, ...goal }
+    setValue('targetGarmentFit', garmentFitForBody(target, now, fit ?? {}), { shouldDirty: true })
+    setValue('targetSizes', sizesForBody(target, sizes ?? {}, now, fit ?? {}), {
+      shouldDirty: true,
+    })
+  }, [inputs, body, goal, fit, sizes, setValue])
+}
+
 export function ProfilePage() {
   const data = useClosetData()
   const { data: profile } = useSuspenseQuery(profileQuery)
   const saveProfile = useSaveProfile()
-  const { control, handleSubmit, setValue, getValues, reset, formState } = useForm<
+  const { control, handleSubmit, setValue, reset, formState } = useForm<
     ProfileValues,
     unknown,
     ProfileOutput
   >({
     resolver: zodResolver(ProfileSchema),
-    defaultValues: profile,
+    defaultValues: prefilled(profile),
   })
+  useTargetClothes(control, setValue)
 
   const submit = handleSubmit(async (input) => {
     const saved = await saveProfile.mutateAsync(input)
-    reset(saved)
+    reset(prefilled(saved))
     toast.success('Profile saved')
   })
 
@@ -406,7 +447,7 @@ export function ProfilePage() {
             icon={Save}
             type="submit"
             form="profile-form"
-            disabled={!formState.isDirty || saveProfile.isPending}
+            disabled={Object.keys(formState.dirtyFields).length === 0 || saveProfile.isPending}
           >
             Save
           </Button>
@@ -467,34 +508,7 @@ export function ProfilePage() {
           <BodyTable control={control} />
         </Section>
 
-        <Section
-          title="Clothes that fit"
-          aside={
-            !readOnly && (
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  const { body, goalBody, garmentFit, sizes } = getValues()
-                  const now = body ?? {}
-                  const target = { ...now, ...goalBody }
-                  setValue('targetGarmentFit', garmentFitForBody(target, now, garmentFit ?? {}), {
-                    shouldDirty: true,
-                  })
-                  setValue(
-                    'targetSizes',
-                    sizesForBody(target, sizes ?? {}, now, garmentFit ?? {}),
-                    {
-                      shouldDirty: true,
-                    },
-                  )
-                }}
-              >
-                Fill targets from target body
-              </Button>
-            )
-          }
-        >
+        <Section title="Clothes that fit" aside="Targets fill in from the target body">
           <table className="w-full max-w-5xl table-fixed text-sm">
             <thead>
               <tr>
