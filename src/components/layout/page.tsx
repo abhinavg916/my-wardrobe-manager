@@ -8,6 +8,7 @@ type PageProps = {
   subtitle?: ReactNode
   actions?: ReactNode
   leading?: ReactNode
+  toolbar?: ReactNode
   children: ReactNode
   width?: 'default' | 'narrow' | 'full'
   bare?: boolean
@@ -19,30 +20,42 @@ const containerWidths = {
   full: 'max-w-none px-6',
 } as const
 
+const frame = 'flex min-h-0 flex-1 flex-col'
+const scroller = 'min-h-0 flex-1 overflow-x-hidden overflow-y-auto'
+
 export function Page({
   title,
   subtitle,
   actions,
   leading,
+  toolbar,
   children,
   width = 'default',
   bare = false,
 }: PageProps) {
-  const container = cx('mx-auto', containerWidths[width])
+  const container = cx('mx-auto w-full', containerWidths[width])
   if (bare) {
+    const locked = Boolean(subtitle) || Boolean(toolbar)
     return (
-      <>
+      <div className={frame}>
         {actions && <TopBarActions>{actions}</TopBarActions>}
-        <main className={cx(container, 'pt-8 pb-24')}>
-          {subtitle && <p className="mb-8 text-xs text-fg-muted">{subtitle}</p>}
-          {children}
+        {locked && (
+          <div className={cx('shrink-0', Boolean(toolbar) && 'border-b border-line')}>
+            <div className={cx(container, 'flex flex-col gap-6 pt-8 pb-6')}>
+              {subtitle && <p className="text-xs text-fg-muted">{subtitle}</p>}
+              {toolbar}
+            </div>
+          </div>
+        )}
+        <main className={scroller}>
+          <div className={cx(container, 'pt-8 pb-24')}>{children}</div>
         </main>
-      </>
+      </div>
     )
   }
   return (
-    <>
-      <header className="sticky top-12 z-10 border-b border-line bg-canvas/90 backdrop-blur-md">
+    <div className={frame}>
+      <header className="shrink-0 border-b border-line bg-canvas">
         <div className={cx(container, 'flex h-16 items-center gap-3')}>
           {leading}
           <div className="min-w-0 flex-1">
@@ -54,8 +67,15 @@ export function Page({
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </div>
       </header>
-      <main className={cx(container, 'pt-10 pb-24')}>{children}</main>
-    </>
+      {toolbar && (
+        <div className="shrink-0 border-b border-line">
+          <div className={cx(container, 'py-5')}>{toolbar}</div>
+        </div>
+      )}
+      <main className={scroller}>
+        <div className={cx(container, 'pt-10 pb-24')}>{children}</div>
+      </main>
+    </div>
   )
 }
 

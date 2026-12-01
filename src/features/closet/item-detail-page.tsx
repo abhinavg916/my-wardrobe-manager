@@ -397,7 +397,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
       }
     >
       <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-10">
-        <div className="sticky top-32">
+        <div className="sticky top-10">
           <Gallery item={item} />
         </div>
         <div className="flex flex-col gap-12">

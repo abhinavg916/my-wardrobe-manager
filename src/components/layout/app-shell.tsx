@@ -46,7 +46,7 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
       ))
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-canvas">
+    <header className="z-20 shrink-0 border-b border-line bg-canvas">
       <div className="flex h-12 items-center gap-6 px-6">
         <Link to="/" className="flex items-baseline gap-3 whitespace-nowrap">
           <span className="text-[15px] font-semibold tracking-[0.3em] uppercase">Closetmate</span>
@@ -70,9 +70,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null)
   return (
     <TopBarSlotContext.Provider value={actionsSlot}>
-      <div className="min-h-dvh min-w-[960px]">
+      <div className="flex h-dvh min-w-[960px] flex-col overflow-hidden">
         <TopBar actionsRef={setActionsSlot} />
-        <div className="min-w-0">{children}</div>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
       </div>
     </TopBarSlotContext.Provider>
   )

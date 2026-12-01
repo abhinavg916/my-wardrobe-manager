@@ -19,27 +19,33 @@ export function SettingsPage() {
   const navigate = useNavigate({ from: '/settings' })
 
   return (
-    <Page bare title="Settings">
-      <Tabs
-        value={tab}
-        onValueChange={(next: SettingsTab) =>
-          void navigate({
-            search: { tab: next === 'categories' ? undefined : next },
-            replace: true,
-          })
+    <Tabs
+      className="flex min-h-0 flex-1 flex-col"
+      value={tab}
+      onValueChange={(next: SettingsTab) =>
+        void navigate({
+          search: { tab: next === 'categories' ? undefined : next },
+          replace: true,
+        })
+      }
+    >
+      <Page
+        bare
+        title="Settings"
+        toolbar={
+          <TabsList>
+            <Tab value="categories">Categories · {data.categories.length}</Tab>
+            <Tab value="occasions">Occasions · {data.occasions.length}</Tab>
+          </TabsList>
         }
       >
-        <TabsList className="mb-8">
-          <Tab value="categories">Categories · {data.categories.length}</Tab>
-          <Tab value="occasions">Occasions · {data.occasions.length}</Tab>
-        </TabsList>
         <TabsPanel value="categories" className="pt-0">
           <CategorySettings data={data} />
         </TabsPanel>
         <TabsPanel value="occasions" className="pt-0">
           <OccasionSettings data={data} />
         </TabsPanel>
-      </Tabs>
-    </Page>
+      </Page>
+    </Tabs>
   )
 }

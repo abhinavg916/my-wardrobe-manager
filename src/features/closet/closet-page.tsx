@@ -165,6 +165,84 @@ export function ClosetPage() {
     <Page
       bare
       width="full"
+      toolbar={
+        !emptyScope && (
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="text-xs text-fg-muted">{summary}</p>
+              <div className="ml-auto flex items-center gap-1">
+                <div className="mr-3 w-72">
+                  <Input
+                    ref={searchRef}
+                    icon={Search}
+                    value={search.q ?? ''}
+                    onValueChange={(q) => update({ q: q || undefined })}
+                    placeholder="Search"
+                    title="Search name, brand, colour or notes ( / )"
+                    aria-label="Search items"
+                  />
+                </div>
+                <FacetFilter
+                  label="Brand"
+                  options={brandOptions}
+                  value={selectedBrands}
+                  onValueChange={(brand) => update({ brand })}
+                />
+                <FacetFilter
+                  label="Occasion"
+                  options={occasionOptions}
+                  value={selectedOccasions}
+                  onValueChange={(occasion) => update({ occasion })}
+                />
+                <FacetFilter
+                  label="Season"
+                  options={seasonOptions}
+                  value={selectedSeasons}
+                  onValueChange={(season) => update({ season: season.filter(isSeason) })}
+                />
+                <FiltersPanel
+                  data={data}
+                  search={search}
+                  update={update}
+                  clearFilters={clearFilters}
+                  resultCount={visible.length}
+                />
+                <div className="w-44">
+                  <Select
+                    quiet
+                    options={sortOptions}
+                    value={search.sort ?? 'recent'}
+                    onValueChange={(sort) =>
+                      update({ sort: sort === 'recent' ? undefined : (sort ?? undefined) })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="flex items-end justify-between gap-6">
+              <SegmentedControl
+                aria-label="Category group"
+                options={groupOptions}
+                value={search.group ?? 'all'}
+                onValueChange={(group) => update({ group: group === 'all' ? undefined : group })}
+              />
+              <SegmentedControl
+                aria-label="Cards per row"
+                iconOnly
+                options={densityOptions}
+                value={density}
+                onValueChange={(next) => update({ density: densityParam(next) })}
+              />
+            </div>
+            <ActiveFilterChips
+              data={data}
+              search={search}
+              update={update}
+              clearFilters={clearFilters}
+            />
+          </div>
+        )
+      }
       actions={
         !readOnly && (
           <Button
@@ -179,83 +257,6 @@ export function ClosetPage() {
         )
       }
     >
-      {!emptyScope && (
-        <div className="mb-10 flex flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <p className="text-xs text-fg-muted">{summary}</p>
-            <div className="ml-auto flex items-center gap-1">
-              <div className="mr-3 w-72">
-                <Input
-                  ref={searchRef}
-                  icon={Search}
-                  value={search.q ?? ''}
-                  onValueChange={(q) => update({ q: q || undefined })}
-                  placeholder="Search"
-                  title="Search name, brand, colour or notes ( / )"
-                  aria-label="Search items"
-                />
-              </div>
-              <FacetFilter
-                label="Brand"
-                options={brandOptions}
-                value={selectedBrands}
-                onValueChange={(brand) => update({ brand })}
-              />
-              <FacetFilter
-                label="Occasion"
-                options={occasionOptions}
-                value={selectedOccasions}
-                onValueChange={(occasion) => update({ occasion })}
-              />
-              <FacetFilter
-                label="Season"
-                options={seasonOptions}
-                value={selectedSeasons}
-                onValueChange={(season) => update({ season: season.filter(isSeason) })}
-              />
-              <FiltersPanel
-                data={data}
-                search={search}
-                update={update}
-                clearFilters={clearFilters}
-                resultCount={visible.length}
-              />
-              <div className="w-44">
-                <Select
-                  quiet
-                  options={sortOptions}
-                  value={search.sort ?? 'recent'}
-                  onValueChange={(sort) =>
-                    update({ sort: sort === 'recent' ? undefined : (sort ?? undefined) })
-                  }
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex items-end justify-between gap-6">
-            <SegmentedControl
-              aria-label="Category group"
-              options={groupOptions}
-              value={search.group ?? 'all'}
-              onValueChange={(group) => update({ group: group === 'all' ? undefined : group })}
-            />
-            <SegmentedControl
-              aria-label="Cards per row"
-              iconOnly
-              options={densityOptions}
-              value={density}
-              onValueChange={(next) => update({ density: densityParam(next) })}
-            />
-          </div>
-          <ActiveFilterChips
-            data={data}
-            search={search}
-            update={update}
-            clearFilters={clearFilters}
-          />
-        </div>
-      )}
-
       {emptyScope ? (
         isWishlist ? (
           <EmptyState

@@ -219,6 +219,29 @@ export function BrandsPage() {
       bare
       width="full"
       title="Brands"
+      toolbar={
+        data.brands.length > 0 && (
+          <div className="flex flex-col gap-5">
+            <div className="w-96">
+              <Input
+                icon={Search}
+                value={search.q ?? ''}
+                onValueChange={(q) => update({ q })}
+                placeholder="Search brands, segments, notes…"
+                aria-label="Search brands"
+              />
+            </div>
+            {segments.length > 0 && (
+              <ChipGroup
+                aria-label="Segment"
+                options={segments}
+                value={search.segment ?? []}
+                onValueChange={(segment) => update({ segment })}
+              />
+            )}
+          </div>
+        )
+      }
       subtitle={
         filtering
           ? `${visible.length} of ${plural(data.brands.length, 'brand')}`
@@ -240,24 +263,6 @@ export function BrandsPage() {
         />
       ) : (
         <>
-          <div className="mb-5 w-96">
-            <Input
-              icon={Search}
-              value={search.q ?? ''}
-              onValueChange={(q) => update({ q })}
-              placeholder="Search brands, segments, notes…"
-              aria-label="Search brands"
-            />
-          </div>
-          {segments.length > 0 && (
-            <ChipGroup
-              aria-label="Segment"
-              className="mb-8"
-              options={segments}
-              value={search.segment ?? []}
-              onValueChange={(segment) => update({ segment })}
-            />
-          )}
           {visible.length === 0 ? (
             <EmptyState
               icon={SearchX}

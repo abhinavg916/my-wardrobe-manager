@@ -152,6 +152,34 @@ export function OutfitsPage() {
     <Page
       bare
       width="full"
+      toolbar={
+        <div className="flex max-h-[45dvh] flex-col gap-6 overflow-y-auto">
+          <div className="flex items-center gap-6">
+            <p className="text-xs text-fg-muted">{summary}</p>
+            <div className="ml-auto">
+              <Switch
+                label="Include wishlist"
+                checked={includeWishlist}
+                onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
+              />
+            </div>
+          </div>
+
+          <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10">
+            <TagPicker
+              tags={allTags}
+              selected={selectedTags}
+              next={exploration.next}
+              onAdd={(id) => changeTags(addIdeaTag(selected, id))}
+              onRemove={(id) => changeTags(selected.filter((other) => other !== id))}
+              onClear={() => changeTags([])}
+            />
+            <Button variant="primary" size="lg" icon={Sparkles} onClick={generate}>
+              Generate outfits
+            </Button>
+          </section>
+        </div>
+      }
       actions={
         !readOnly && (
           <Link to="/outfits/new" className={buttonClasses('secondary', 'sm')}>
@@ -160,31 +188,6 @@ export function OutfitsPage() {
         )
       }
     >
-      <div className="mb-10 flex items-center gap-6">
-        <p className="text-xs text-fg-muted">{summary}</p>
-        <div className="ml-auto">
-          <Switch
-            label="Include wishlist"
-            checked={includeWishlist}
-            onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
-          />
-        </div>
-      </div>
-
-      <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10 border-b border-line pb-12">
-        <TagPicker
-          tags={allTags}
-          selected={selectedTags}
-          next={exploration.next}
-          onAdd={(id) => changeTags(addIdeaTag(selected, id))}
-          onRemove={(id) => changeTags(selected.filter((other) => other !== id))}
-          onClear={() => changeTags([])}
-        />
-        <Button variant="primary" size="lg" icon={Sparkles} onClick={generate}>
-          Generate outfits
-        </Button>
-      </section>
-
       {shown && (
         <section className="mt-16 flex flex-col gap-8">
           <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">

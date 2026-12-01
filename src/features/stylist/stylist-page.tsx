@@ -78,6 +78,47 @@ export function StylistPage() {
     <Page
       bare
       width="full"
+      toolbar={
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="text-xs text-fg-muted">{summary}</p>
+          <div className="ml-auto flex items-center gap-6">
+            <div className="flex items-center gap-1">
+              <IconButton
+                icon={ChevronLeft}
+                label="Previous week"
+                onClick={() => update({ week: addDays(weekStart, -7), day: undefined })}
+              />
+              <Button
+                size="sm"
+                variant={weekStart === thisWeek ? 'primary' : 'secondary'}
+                onClick={() => update({ week: undefined, day: undefined })}
+              >
+                This week
+              </Button>
+              <IconButton
+                icon={ChevronRight}
+                label="Next week"
+                onClick={() => update({ week: addDays(weekStart, 7), day: undefined })}
+              />
+            </div>
+            <div className="w-40">
+              <Select
+                quiet
+                options={weatherOptions}
+                value={search.weather ?? 'any'}
+                onValueChange={(weather) =>
+                  update({ weather: weather === 'any' || !weather ? undefined : weather })
+                }
+              />
+            </div>
+            <Switch
+              label="Include wishlist"
+              checked={includeWishlist}
+              onCheckedChange={(wishlist) => update({ wishlist })}
+            />
+          </div>
+        </div>
+      }
       actions={
         <Button
           size="sm"
@@ -88,46 +129,6 @@ export function StylistPage() {
         </Button>
       }
     >
-      <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="text-xs text-fg-muted">{summary}</p>
-        <div className="ml-auto flex items-center gap-6">
-          <div className="flex items-center gap-1">
-            <IconButton
-              icon={ChevronLeft}
-              label="Previous week"
-              onClick={() => update({ week: addDays(weekStart, -7), day: undefined })}
-            />
-            <Button
-              size="sm"
-              variant={weekStart === thisWeek ? 'primary' : 'secondary'}
-              onClick={() => update({ week: undefined, day: undefined })}
-            >
-              This week
-            </Button>
-            <IconButton
-              icon={ChevronRight}
-              label="Next week"
-              onClick={() => update({ week: addDays(weekStart, 7), day: undefined })}
-            />
-          </div>
-          <div className="w-40">
-            <Select
-              quiet
-              options={weatherOptions}
-              value={search.weather ?? 'any'}
-              onValueChange={(weather) =>
-                update({ weather: weather === 'any' || !weather ? undefined : weather })
-              }
-            />
-          </div>
-          <Switch
-            label="Include wishlist"
-            checked={includeWishlist}
-            onCheckedChange={(wishlist) => update({ wishlist })}
-          />
-        </div>
-      </div>
-
       {empty > 0 && !includeWishlist && (
         <div className="mb-10 flex items-center justify-between gap-6 border border-line px-4 py-3">
           <p className="text-xs text-fg-muted">

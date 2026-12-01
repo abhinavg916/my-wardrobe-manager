@@ -124,7 +124,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
           id="outfit-form"
           noValidate
           onSubmit={(event) => void submit(event)}
-          className="sticky top-32 flex max-h-[calc(100dvh-9rem)] flex-col gap-5 overflow-y-auto border border-line p-6"
+          className="sticky top-10 flex max-h-[calc(100dvh-14rem)] flex-col gap-5 overflow-y-auto border border-line p-6"
         >
           <h2 className="label-caps">Your outfit</h2>
           {selectedItems.length === 0 ? (

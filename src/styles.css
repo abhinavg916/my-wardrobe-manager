@@ -90,7 +90,8 @@
 
   body {
     position: relative;
-    min-height: 100dvh;
+    height: 100dvh;
+    overflow: hidden;
     background-color: var(--color-canvas);
     color: var(--color-fg);
     font-family: var(--font-sans);
@@ -100,7 +101,7 @@
 
   #root {
     isolation: isolate;
-    min-height: 100dvh;
+    height: 100dvh;
   }
 
   ::selection {

@@ -81,8 +81,10 @@ export function StatsPage() {
     }))
 
   return (
-    <Page bare title="Stats">
-      <div className="flex flex-col gap-20">
+    <Page
+      bare
+      title="Stats"
+      toolbar={
         <div className="grid grid-cols-4 gap-8">
           <StatTile
             label="Owned"
@@ -121,7 +123,9 @@ export function StatsPage() {
             </>
           )}
         </div>
-
+      }
+    >
+      <div className="flex flex-col gap-20">
         {summary.daysLogged === 0 ? (
           <Quiet>
             Wear stats appear here once you log what you wear.
