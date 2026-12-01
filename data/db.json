@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 14,
+  "schemaVersion": 15,
   "categories": [
     {
       "name": "T-shirts",
@@ -10879,12 +10879,7 @@
       "shoeUk": 10
     },
     "targetSizes": {},
-    "goals": [
-      "broader-shoulders",
-      "slimmer-waist",
-      "more-muscle"
-    ],
-    "goalNotes": "Athletic, V-shaped torso. Today: medium build, rectangle (skinny-fat) with some softness around the midsection; the shoulder-to-waist line is still fairly straight and muscle definition is moderate to low.",
+    "goalNotes": "80 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 50.5 in around, chest 42 in, navel waist 31.5 in, so shoulder to waist 1.6 : 1 and chest to waist 1.33. Arms, calves and neck even at 15.5 in. About 9 kg of fat off and 7 kg of muscle on.",
     "goalBody": {
       "weightKg": 80,
       "bodyFatPct": 15,
@@ -10899,6 +10894,6 @@
       "thighIn": 23,
       "calfIn": 15.5
     },
-    "updatedAt": "2026-12-01T21:29:12.494Z"
+    "updatedAt": "2026-12-01T21:43:21.457Z"
   }
 }
