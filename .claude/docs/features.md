@@ -271,8 +271,11 @@ part.
   (today's ease kept) and the sizes follow. Saved with Save and committed with the rest
   of the data, by the owner's choice. The proportions use the navel waist; trouser sizes and
   garment waists follow the pelvis waist.
-- **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
-  scale from the Body table, typical values filling gaps), the proportions now vs target, and
+- **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, front
+  view drawn to scale from the Body table, typical values filling gaps): deltoid width from the
+  shoulder width or girth, chest, the navel and pelvis waists (the belly shows), hips, thigh,
+  calf, relaxed upper arm and forearm; chest, ab and deltoid definition appears as body fat
+  drops below about 22 %. Then the proportions now vs target, and
   **Add outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes
   (their colours, fits, sleeves and lengths). Targets are set only in the Body table's Target
   column. Proportions follow the owner's golden-aesthetic rules (`shared/profile/proportions.ts`):

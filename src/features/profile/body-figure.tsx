@@ -9,52 +9,45 @@ export type FigureOutfit = {
   shoes?: GarmentProfile
 }
 
-type Measures = Required<
-  Pick<
-    BodyStats,
-    | 'heightCm'
-    | 'shoulderIn'
-    | 'chestIn'
-    | 'waistIn'
-    | 'hipsIn'
-    | 'neckIn'
-    | 'thighIn'
-    | 'armIn'
-    | 'calfIn'
-    | 'inseamIn'
-    | 'bodyFatPct'
-  >
->
-
-export const TYPICAL_BODY: Measures = {
-  heightCm: 175,
-  shoulderIn: 18,
-  chestIn: 39,
-  waistIn: 34,
-  hipsIn: 38.5,
-  neckIn: 15.5,
-  thighIn: 22,
-  armIn: 13,
-  calfIn: 14.5,
-  inseamIn: 31,
-  bodyFatPct: 18,
+type Measures = {
+  heightCm: number
+  shoulderIn: number
+  shouldersAroundIn?: number
+  chestIn: number
+  waistIn: number
+  lowWaistIn: number
+  hipsIn: number
+  neckIn: number
+  armIn: number
+  forearmIn: number
+  thighIn: number
+  calfIn: number
+  inseamIn: number
+  bodyFatPct: number
 }
 
-export const withTypical = (body: BodyStats): Measures => ({
-  heightCm: body.heightCm ?? TYPICAL_BODY.heightCm,
-  shoulderIn: body.shoulderIn ?? TYPICAL_BODY.shoulderIn,
-  chestIn: body.chestIn ?? TYPICAL_BODY.chestIn,
-  waistIn: body.waistIn ?? TYPICAL_BODY.waistIn,
-  hipsIn: body.hipsIn ?? TYPICAL_BODY.hipsIn,
-  neckIn: body.neckIn ?? TYPICAL_BODY.neckIn,
-  thighIn: body.thighIn ?? TYPICAL_BODY.thighIn,
-  armIn: body.armIn ?? (body.chestIn ? body.chestIn * 0.33 : TYPICAL_BODY.armIn),
-  calfIn: body.calfIn ?? (body.thighIn ? body.thighIn * 0.66 : TYPICAL_BODY.calfIn),
-  inseamIn: body.inseamIn ?? TYPICAL_BODY.inseamIn,
-  bodyFatPct: body.bodyFatPct ?? TYPICAL_BODY.bodyFatPct,
-})
-
-const CM_PER_INCH = 2.54
+export const withTypical = (body: BodyStats): Measures => {
+  const heightCm = body.heightCm ?? 175
+  const chestIn = body.chestIn ?? 39
+  const waistIn = body.waistIn ?? 34
+  const armIn = body.armRelaxedIn ?? (body.armIn ? body.armIn * 0.9 : chestIn * 0.33)
+  return {
+    heightCm,
+    shoulderIn: body.shoulderIn ?? 18,
+    shouldersAroundIn: body.shouldersAroundIn,
+    chestIn,
+    waistIn,
+    lowWaistIn: body.lowWaistIn ?? waistIn * 0.97,
+    hipsIn: body.hipsIn ?? 38.5,
+    neckIn: body.neckIn ?? 15.5,
+    armIn,
+    forearmIn: body.forearmRelaxedIn ?? body.forearmIn ?? armIn * 0.82,
+    thighIn: body.thighIn ?? 22,
+    calfIn: body.calfIn ?? 14.5,
+    inseamIn: body.inseamIn ?? (heightCm * 0.45) / 2.54,
+    bodyFatPct: body.bodyFatPct ?? 18,
+  }
+}
 
 type Point = readonly [number, number]
 
@@ -62,7 +55,11 @@ const SCALE = 2.8
 const GROUND = 650
 const CX = 150
 const WIDTH = 300
-const HEIGHT = 670
+const TOP = 100
+const HEIGHT = 570
+
+const pathOf = (points: readonly Point[]) =>
+  `M ${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')} Z`
 
 function smoothPath(points: readonly Point[]): string {
   const count = points.length
@@ -83,31 +80,37 @@ function smoothPath(points: readonly Point[]): string {
   return `${path} Z`
 }
 
-const mirror = (points: readonly Point[]): Point[] =>
-  [...points].reverse().map(([x, y]) => [2 * CX - x, y] as const)
+const flip = ([x, y]: Point): Point => [2 * CX - x, y]
+const mirror = (points: readonly Point[]): Point[] => [...points].reverse().map(flip)
+const sided = (points: readonly Point[], side: 1 | -1) => (side === 1 ? points : points.map(flip))
 
-function geometry(measures: Measures) {
-  const height = measures.heightCm * SCALE
+function geometry(m: Measures) {
+  const px = (inches: number) => inches * 2.54 * SCALE
+  const half = (inches: number) => px(inches) / 2
+  const height = m.heightCm * SCALE
   const top = GROUND - height
   const y = (fraction: number) => top + fraction * height
-  const half = (inches: number) => (inches * CM_PER_INCH * SCALE) / 2
-  const softness = 1 + (measures.bodyFatPct - 15) / 120
 
-  const headRy = height * 0.0625
-  const headRx = headRy * 0.76
-  const neck = half(measures.neckIn / Math.PI)
-  const shoulder = half(measures.shoulderIn)
-  const chest = half(measures.chestIn / 2.9)
-  const waist = half(measures.waistIn / 3)
-  const hips = half(measures.hipsIn / 3)
-  const thigh = half(measures.thighIn / Math.PI)
-  const knee = thigh * 0.62
-  const calf = Math.min(thigh * 0.95, half(measures.calfIn / Math.PI))
-  const ankle = thigh * 0.36
-  const upperArm = half(measures.armIn / Math.PI) * softness
-  const wrist = upperArm * 0.55
+  const headHeight = height * 0.13
+  const headHalf = height * 0.046
+  const neck = half(m.neckIn / Math.PI) * 1.05
+  const acromion = half(m.shoulderIn)
+  const shoulder = half(
+    Math.max(m.shoulderIn + 1.2, m.shouldersAroundIn ? m.shouldersAroundIn / 2.75 : 0),
+  )
+  const chest = half(m.chestIn / 2.9)
+  const waist = half(m.waistIn / 3)
+  const lowWaist = half(m.lowWaistIn / 3)
+  const hips = half(m.hipsIn / 2.95)
+  const thigh = half(m.thighIn / Math.PI) * 0.92
+  const knee = thigh * 0.6
+  const calf = Math.min(thigh * 0.95, half(m.calfIn / Math.PI) * 0.95)
+  const ankle = calf * 0.45
+  const upperArm = half(m.armIn / Math.PI)
+  const forearm = half(m.forearmIn / Math.PI)
+  const wrist = forearm * 0.62
 
-  const crotchY = GROUND - measures.inseamIn * CM_PER_INCH * SCALE
+  const crotchY = GROUND - px(m.inseamIn)
   const ankleY = y(0.955)
   const levels = {
     neck: y(0.155),
@@ -115,51 +118,49 @@ function geometry(measures: Measures) {
     armpit: y(0.255),
     elbow: y(0.385),
     waist: y(0.405),
+    pelvis: y(0.44),
     hip: y(0.48),
     wrist: y(0.505),
     hand: y(0.565),
     crotch: crotchY,
     knee: crotchY + (ankleY - crotchY) * 0.47,
-    calf: crotchY + (ankleY - crotchY) * 0.65,
+    calf: crotchY + (ankleY - crotchY) * 0.64,
     ankle: ankleY,
   }
-  const legX = CX + Math.max(thigh + 1, hips - thigh)
-  const wristX = Math.max(
-    CX + Math.max(hips, waist) + upperArm * 0.95,
-    CX + shoulder - upperArm * 0.4,
-  )
-  const armStart: Point = [CX + shoulder - upperArm * 0.35, levels.shoulder + height * 0.01]
-  const armEnd: Point = [wristX, levels.wrist]
-  const along = (t: number): Point => [
-    armStart[0] + (armEnd[0] - armStart[0]) * t,
-    armStart[1] + (armEnd[1] - armStart[1]) * t,
-  ]
-  const radius = (t: number) =>
-    upperArm + (wrist - upperArm) * t + (t < 0.3 ? upperArm * 0.25 * (1 - t / 0.3) : 0)
+  const legX = CX + thigh * 0.88
+
+  const armStart: Point = [CX + shoulder - upperArm * 0.95, y(0.21)]
+  const wristX = Math.max(armStart[0], CX + Math.max(hips, lowWaist) + wrist + 3)
+  const along = (at: number): number => armStart[0] + (wristX - armStart[0]) * at
+  const level = (at: number) => armStart[1] + (levels.wrist - armStart[1]) * at
+  const elbowAt = (levels.elbow - armStart[1]) / (levels.wrist - armStart[1])
   const armOuter: Point[] = [
-    [CX + shoulder - 4, levels.shoulder - 2],
-    ...[0.12, 0.38, 0.55, 0.78, 1].map((t): Point => {
-      const [x, py] = along(t)
-      return [x + radius(t), py]
-    }),
+    [CX + acromion, levels.shoulder - 1],
+    [CX + shoulder, y(0.205)],
+    [along(0.25) + upperArm, level(0.25)],
+    [along(elbowAt) + upperArm * 0.72, levels.elbow],
+    [along(elbowAt + 0.14) + forearm, level(elbowAt + 0.14)],
+    [wristX + wrist, levels.wrist],
   ]
   const armInner: Point[] = [
-    [CX + chest - 2, levels.armpit + 4],
-    ...[0.38, 0.55, 0.78, 1].map((t): Point => {
-      const [x, py] = along(t)
-      return [x - radius(t), py]
-    }),
+    [CX + chest - 3, levels.armpit + 4],
+    [along(0.32) - upperArm * 0.9, level(0.32)],
+    [along(elbowAt) - upperArm * 0.68, levels.elbow],
+    [along(elbowAt + 0.14) - forearm * 0.95, level(elbowAt + 0.14)],
+    [wristX - wrist, levels.wrist],
   ]
   return {
     height,
     top,
     y,
-    headRx,
-    headRy,
+    headHeight,
+    headHalf,
     neck,
+    acromion,
     shoulder,
     chest,
     waist,
+    lowWaist,
     hips,
     thigh,
     knee,
@@ -172,44 +173,104 @@ function geometry(measures: Measures) {
     levels,
     armOuter,
     armInner,
+    bodyFatPct: m.bodyFatPct,
   }
 }
 
 type Geometry = ReturnType<typeof geometry>
 
-function bodyOutline(g: Geometry): string {
-  const { levels, legX } = g
+function headOutline(g: Geometry): string {
+  const { top, headHeight: h, headHalf: w } = g
+  const right: Point[] = [
+    [CX + w * 0.72, top + h * 0.05],
+    [CX + w, top + h * 0.3],
+    [CX + w * 0.96, top + h * 0.56],
+    [CX + w * 0.8, top + h * 0.78],
+    [CX + w * 0.44, top + h * 0.95],
+  ]
+  return smoothPath([[CX, top], ...right, [CX, top + h], ...mirror(right)])
+}
+
+function neckOutline(g: Geometry): string {
+  const from = g.top + g.headHeight * 0.78
+  return pathOf([
+    [CX - g.neck, from],
+    [CX + g.neck, from],
+    [CX + g.neck * 1.05, g.levels.neck + 4],
+    [CX - g.neck * 1.05, g.levels.neck + 4],
+  ])
+}
+
+function torsoOutline(g: Geometry): string {
+  const { levels, height } = g
   const right: Point[] = [
     [CX + g.neck, levels.neck],
-    [CX + g.shoulder * 0.62, levels.shoulder - g.height * 0.006],
-    [CX + g.shoulder - 2, levels.shoulder + g.height * 0.012],
+    [CX + g.neck + (g.acromion - g.neck) * 0.5, levels.neck + height * 0.013],
+    [CX + g.acromion, levels.shoulder],
+    [CX + g.shoulder * 0.97, g.y(0.205)],
     [CX + g.chest, levels.armpit],
-    [CX + (g.chest + g.waist) / 2, (levels.armpit + levels.waist) / 2],
+    [CX + g.chest * 0.99, g.y(0.29)],
+    [CX + (g.chest + g.waist) / 2, g.y(0.35)],
     [CX + g.waist, levels.waist],
+    [CX + g.lowWaist, levels.pelvis],
     [CX + g.hips, levels.hip],
-    [legX + g.thigh, levels.crotch + g.height * 0.02],
-    [legX + g.knee, levels.knee],
-    [legX + g.calf, levels.calf],
-    [legX + g.ankle, levels.ankle],
-    [legX + g.ankle + 3, GROUND - 3],
-    [legX - g.ankle - 5, GROUND - 1],
-    [legX - g.ankle, levels.ankle],
-    [legX - g.calf * 0.85, levels.calf],
-    [legX - g.knee, levels.knee],
-    [legX - g.thigh, levels.crotch + g.height * 0.03],
-    [CX, levels.crotch],
+    [CX + g.hips * 0.95, levels.crotch - height * 0.01],
+    [CX, levels.crotch + 2],
   ]
   return smoothPath([...right, ...mirror(right.slice(0, -1))])
 }
 
+function legOutline(g: Geometry, side: 1 | -1): string {
+  const { levels, height, legX } = g
+  const points: Point[] = [
+    [CX + g.hips * 0.98, levels.hip],
+    [legX + g.thigh, levels.crotch + height * 0.03],
+    [legX + g.knee * 1.12, levels.knee - height * 0.035],
+    [legX + g.knee, levels.knee],
+    [legX + g.calf, levels.calf],
+    [legX + g.ankle * 1.05, levels.ankle],
+    [legX + g.ankle + 2, GROUND - 2],
+    [legX - g.ankle - 7, GROUND - 1],
+    [legX - g.ankle, levels.ankle],
+    [legX - g.calf * 0.78, levels.calf + height * 0.01],
+    [legX - g.knee * 0.95, levels.knee],
+    [legX - g.thigh * 0.9, levels.crotch + height * 0.03],
+    [CX + 1, levels.crotch + 1],
+    [CX + g.hips * 0.5, levels.hip - height * 0.01],
+  ]
+  return smoothPath(sided(points, side))
+}
+
 function armOutline(g: Geometry, side: 1 | -1): string {
   const hand: Point[] = [
-    [g.wristX + g.wrist + 1, g.y(0.54)],
-    [g.wristX, g.levels.hand],
-    [g.wristX - g.wrist, g.y(0.54)],
+    [g.wristX + g.wrist * 1.25, g.y(0.535)],
+    [g.wristX + g.wrist * 0.2, g.levels.hand],
+    [g.wristX - g.wrist * 1.1, g.y(0.535)],
   ]
-  const points = [...g.armOuter, ...hand, ...[...g.armInner].reverse()]
-  return smoothPath(side === 1 ? points : points.map(([x, py]) => [2 * CX - x, py] as const))
+  return smoothPath(sided([...g.armOuter, ...hand, ...[...g.armInner].reverse()], side))
+}
+
+function definitionLines(g: Geometry): string[] {
+  const { y, chest, waist, lowWaist } = g
+  const pec = (side: 1 | -1) =>
+    `M ${CX + side * chest * 0.78} ${y(0.275)} Q ${CX + side * chest * 0.4} ${y(0.318)} ${CX + side * 2} ${y(0.302)}`
+  const delt = (side: 1 | -1) =>
+    `M ${CX + side * (g.acromion - 2)} ${y(0.19)} Q ${CX + side * g.shoulder * 0.9} ${y(0.24)} ${CX + side * chest * 0.95} ${y(0.255)}`
+  const abs = [0.335, 0.36, 0.385].map(
+    (at) => `M ${CX - waist * 0.4} ${y(at)} Q ${CX} ${y(at) + 3} ${CX + waist * 0.4} ${y(at)}`,
+  )
+  const vee = (side: 1 | -1) =>
+    `M ${CX + side * lowWaist * 0.85} ${y(0.425)} Q ${CX + side * lowWaist * 0.62} ${y(0.455)} ${CX + side * lowWaist * 0.4} ${y(0.475)}`
+  return [
+    pec(1),
+    pec(-1),
+    delt(1),
+    delt(-1),
+    `M ${CX} ${y(0.31)} L ${CX} ${y(0.395)}`,
+    ...abs,
+    vee(1),
+    vee(-1),
+  ]
 }
 
 const EASE: Record<string, number> = {
@@ -243,10 +304,10 @@ function topPoints(g: Geometry, garment: GarmentProfile) {
     garment.neckline === 'crew' || garment.neckline === 'band' ? g.height * 0.014 : g.height * 0.055
   const right: Point[] = [
     [CX + g.neck + 3, g.levels.neck - 2],
-    [CX + g.shoulder * 0.62, g.levels.shoulder - g.height * 0.004],
-    [CX + g.shoulder + dropped, g.levels.shoulder + g.height * 0.012],
+    [CX + g.acromion * 0.8, g.levels.shoulder - g.height * 0.004],
+    [CX + g.shoulder * 0.98 + dropped, g.levels.shoulder + g.height * 0.015],
     [CX + g.chest + ease, g.levels.armpit],
-    [CX + (boxy ? widest : g.waist) + ease, g.levels.waist],
+    [CX + (boxy ? widest : Math.max(g.waist, g.chest * 0.92)) + ease, g.levels.waist],
     [CX + (boxy ? widest : Math.max(g.waist, g.hips * 0.92)) + ease, hemY],
   ]
   return { right, hemY, neckY: g.levels.neck + neckDip }
@@ -260,20 +321,20 @@ function topOutline(g: Geometry, garment: GarmentProfile): string {
 function panelOutline(g: Geometry, garment: GarmentProfile, side: 1 | -1): string {
   const { right, hemY, neckY } = topPoints(g, garment)
   const gap = g.chest * 0.32
-  const points: Point[] = [...right, [CX + gap, hemY], [CX + gap * 0.55, neckY]]
-  return smoothPath(side === 1 ? points : points.map(([x, py]) => [2 * CX - x, py] as const))
+  return smoothPath(sided([...right, [CX + gap, hemY], [CX + gap * 0.55, neckY]], side))
 }
 
 function sleeveOutline(g: Geometry, garment: GarmentProfile, side: 1 | -1): string | undefined {
   if (garment.item.sleeve === 'sleeveless') return undefined
   const ease = easeOf(garment) * 0.6
   const full = garment.item.sleeve === 'full' || garment.slot === 'layer'
-  const outerEnd = full ? g.armOuter.length : 3
-  const innerEnd = full ? g.armInner.length : 2
-  const outer = g.armOuter.slice(0, outerEnd).map(([x, py]) => [x + ease, py] as const)
-  const inner = g.armInner.slice(0, innerEnd).map(([x, py]) => [x - ease * 0.5, py] as const)
-  const points: Point[] = [...outer, ...[...inner].reverse()]
-  return smoothPath(side === 1 ? points : points.map(([x, py]) => [2 * CX - x, py] as const))
+  const outer = g.armOuter
+    .slice(0, full ? g.armOuter.length : 3)
+    .map(([x, py]): Point => [x + ease, py])
+  const inner = g.armInner
+    .slice(0, full ? g.armInner.length : 2)
+    .map(([x, py]): Point => [x - ease * 0.5, py])
+  return smoothPath(sided([...outer, ...[...inner].reverse()], side))
 }
 
 function bottomOutline(g: Geometry, garment: GarmentProfile): string {
@@ -296,9 +357,8 @@ function bottomOutline(g: Geometry, garment: GarmentProfile): string {
     : fit === 'slim'
       ? g.ankle + ease * 0.8 + 4
       : kneeHalf
-  const bandY = g.levels.waist + g.height * 0.02
   const right: Point[] = [
-    [CX + g.waist + 3, bandY],
+    [CX + g.lowWaist + 3, g.levels.pelvis],
     [CX + g.hips + ease * 0.6, g.levels.hip],
     [g.legX + g.thigh + ease, g.levels.crotch + g.height * 0.03],
     ...(shorts ? [] : ([[g.legX + kneeHalf, g.levels.knee]] as Point[])),
@@ -312,17 +372,16 @@ function bottomOutline(g: Geometry, garment: GarmentProfile): string {
 }
 
 function shoeOutline(g: Geometry, side: 1 | -1): string {
-  const x = side === 1 ? g.legX : 2 * CX - g.legX
   const width = g.ankle + 6
   const points: Point[] = [
-    [x - width, GROUND],
-    [x - width, GROUND - 7],
-    [x - g.ankle, g.levels.ankle + 6],
-    [x + g.ankle, g.levels.ankle + 6],
-    [x + width, GROUND - 7],
-    [x + width, GROUND],
+    [g.legX - width - 2, GROUND],
+    [g.legX - width, GROUND - 7],
+    [g.legX - g.ankle, g.levels.ankle + 6],
+    [g.legX + g.ankle, g.levels.ankle + 6],
+    [g.legX + width, GROUND - 7],
+    [g.legX + width, GROUND],
   ]
-  return smoothPath(points)
+  return smoothPath(sided(points, side))
 }
 
 const garmentStroke = { stroke: 'var(--color-fg)', strokeWidth: 0.8, strokeOpacity: 0.55 }
@@ -337,12 +396,27 @@ export function BodyFigure({
   label: string
 }) {
   const g = geometry(withTypical(body))
+  const shapes = [
+    headOutline(g),
+    neckOutline(g),
+    armOutline(g, 1),
+    armOutline(g, -1),
+    legOutline(g, 1),
+    legOutline(g, -1),
+    torsoOutline(g),
+  ]
+  const definition = Math.min(1, Math.max(0, (22 - g.bodyFatPct) / 9)) * 0.4
   const top = outfit?.top
   const layer = outfit?.layer
   const bottom = outfit?.bottom
   const shoes = outfit?.shoes
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={label} className="h-full w-full">
+    <svg
+      viewBox={`0 ${TOP} ${WIDTH} ${HEIGHT}`}
+      role="img"
+      aria-label={label}
+      className="h-full w-full"
+    >
       <line
         x1={20}
         x2={WIDTH - 20}
@@ -351,32 +425,54 @@ export function BodyFigure({
         stroke="var(--color-line)"
         strokeWidth={1}
       />
-      <g fill="var(--color-surface-3)" stroke="var(--color-line-strong)" strokeWidth={0.8}>
-        <ellipse cx={CX} cy={g.top + g.headRy} rx={g.headRx} ry={g.headRy} />
-        <rect
-          x={CX - g.neck}
-          y={g.top + g.headRy * 1.6}
-          width={g.neck * 2}
-          height={g.levels.neck - (g.top + g.headRy * 1.6) + 6}
-        />
-        <path d={armOutline(g, 1)} />
-        <path d={armOutline(g, -1)} />
-        <path d={bodyOutline(g)} />
+      <g fill="none" stroke="var(--color-line-strong)" strokeWidth={1.6} strokeLinejoin="round">
+        {shapes.map((d, index) => (
+          <path key={index} d={d} />
+        ))}
       </g>
+      <g fill="var(--color-surface-3)">
+        {shapes.map((d, index) => (
+          <path key={index} d={d} />
+        ))}
+      </g>
+      <g
+        fill="none"
+        stroke="var(--color-fg)"
+        strokeWidth={0.7}
+        strokeLinecap="round"
+        strokeOpacity={0.18}
+      >
+        <path
+          d={`M ${CX - g.neck} ${g.levels.neck + 6} L ${CX - g.acromion * 0.85} ${g.levels.neck + g.height * 0.012} M ${CX + g.neck} ${g.levels.neck + 6} L ${CX + g.acromion * 0.85} ${g.levels.neck + g.height * 0.012}`}
+        />
+      </g>
+      {definition > 0 && (
+        <g
+          fill="none"
+          stroke="var(--color-fg)"
+          strokeWidth={0.8}
+          strokeLinecap="round"
+          strokeOpacity={definition}
+        >
+          {definitionLines(g).map((d, index) => (
+            <path key={index} d={d} />
+          ))}
+        </g>
+      )}
       {bottom && <path d={bottomOutline(g, bottom)} fill={colourOf(bottom)} {...garmentStroke} />}
       {top && (
         <g fill={colourOf(top)} {...garmentStroke}>
           <path d={topOutline(g, top)} />
-          {[1, -1].map((side) => {
-            const sleeve = sleeveOutline(g, top, side as 1 | -1)
+          {([1, -1] as const).map((side) => {
+            const sleeve = sleeveOutline(g, top, side)
             return sleeve ? <path key={side} d={sleeve} /> : null
           })}
         </g>
       )}
       {layer && (
         <g fill={colourOf(layer)} {...garmentStroke}>
-          {[1, -1].map((side) => {
-            const sleeve = sleeveOutline(g, layer, side as 1 | -1)
+          {([1, -1] as const).map((side) => {
+            const sleeve = sleeveOutline(g, layer, side)
             return sleeve ? <path key={side} d={sleeve} /> : null
           })}
           <path d={panelOutline(g, layer, 1)} />
