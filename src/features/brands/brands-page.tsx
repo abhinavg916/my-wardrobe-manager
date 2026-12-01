@@ -1,15 +1,11 @@
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { PlusIcon } from 'lucide-animated'
-import { Ellipsis, ExternalLink, Pencil, Search, SearchX, Stamp, Trash2 } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { Ellipsis, ExternalLink, Pencil, Stamp, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import * as z from 'zod'
 import type { Brand } from '#shared/model/schema.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { totalsByBrand } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { Button, IconButton } from '@/components/ui/button'
-import { ChipGroup } from '@/components/ui/choice'
-import { Input } from '@/components/ui/field'
+import { IconButton } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { queryKeys } from '@/lib/api/queries'
 import { formatPrice, plural } from '@/lib/format'
@@ -19,12 +15,6 @@ import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { BrandDialog } from './brand-dialog'
-
-export const brandsSearchSchema = z.object({
-  q: z.string().optional().catch(undefined),
-  segment: z.array(z.string()).optional().catch(undefined),
-})
-type BrandsSearch = z.infer<typeof brandsSearchSchema>
 
 const MAX_THUMBS = 6
 
@@ -160,137 +150,43 @@ function BrandCard({
   )
 }
 
-function clean(search: BrandsSearch): BrandsSearch {
-  return {
-    q: search.q || undefined,
-    segment: search.segment?.length ? search.segment : undefined,
-  }
-}
-
 export function BrandsPage() {
   const data = useClosetData()
-  const search = useSearch({ from: '/brands' })
-  const navigate = useNavigate({ from: '/brands' })
-  const [editing, setEditing] = useState<{ brand?: Brand } | null>(null)
-
-  const update = (patch: Partial<BrandsSearch>) =>
-    void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })
+  const [editing, setEditing] = useState<Brand | null>(null)
 
   const totals = useMemo(
     () => new Map(totalsByBrand(data.items).map((total) => [total.brandId, total])),
     [data.items],
   )
 
-  const segments = useMemo(
-    () =>
-      [...new Set(data.brands.flatMap((brand) => brand.knownFor.map((s) => s.segment)))]
-        .sort((a, b) => a.localeCompare(b))
-        .map((segment) => ({ value: segment, label: segment })),
-    [data.brands],
-  )
-
-  const visible = useMemo(() => {
-    const tokens = (search.q ?? '').toLowerCase().split(/\s+/).filter(Boolean)
-    const wanted = new Set(search.segment ?? [])
+  const brands = useMemo(() => {
     const pieces = (brand: Brand) => {
       const total = totals.get(brand.id)
       return (total?.owned ?? 0) + (total?.wishlist ?? 0)
     }
-    return data.brands
-      .filter((brand) => {
-        if (wanted.size > 0 && !brand.knownFor.some((s) => wanted.has(s.segment))) return false
-        const text = [
-          brand.name,
-          brand.notes,
-          ...brand.knownFor.flatMap((s) => [s.segment, s.specialty]),
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase()
-        return tokens.every((token) => text.includes(token))
-      })
-      .sort((a, b) => pieces(b) - pieces(a) || a.name.localeCompare(b.name))
-  }, [data.brands, search, totals])
-
-  const filtering = Boolean(search.q) || Boolean(search.segment?.length)
+    return [...data.brands].sort((a, b) => pieces(b) - pieces(a) || a.name.localeCompare(b.name))
+  }, [data.brands, totals])
 
   return (
-    <Page
-      bare
-      width="full"
-      title="Brands"
-      toolbar={
-        data.brands.length > 0 && (
-          <div className="flex flex-col gap-5">
-            <div className="w-96">
-              <Input
-                icon={Search}
-                value={search.q ?? ''}
-                onValueChange={(q) => update({ q })}
-                placeholder="Search brands, segments, notes…"
-                aria-label="Search brands"
-              />
-            </div>
-            {segments.length > 0 && (
-              <ChipGroup
-                aria-label="Segment"
-                options={segments}
-                value={search.segment ?? []}
-                onValueChange={(segment) => update({ segment })}
-              />
-            )}
-          </div>
-        )
-      }
-      subtitle={
-        filtering
-          ? `${visible.length} of ${plural(data.brands.length, 'brand')}`
-          : plural(data.brands.length, 'brand')
-      }
-      actions={
-        !readOnly && (
-          <Button variant="primary" animatedIcon={PlusIcon} onClick={() => setEditing({})}>
-            New brand
-          </Button>
-        )
-      }
-    >
-      {data.brands.length === 0 ? (
-        <EmptyState
-          icon={Stamp}
-          title="No brands yet"
-          description="Add the brands you buy from and what each one does best."
-        />
+    <Page bare width="full" title="Brands">
+      {brands.length === 0 ? (
+        <EmptyState icon={Stamp} title="No brands yet" />
       ) : (
-        <>
-          {visible.length === 0 ? (
-            <EmptyState
-              icon={SearchX}
-              title="No brands match"
-              action={
-                <Button onClick={() => update({ q: undefined, segment: undefined })}>
-                  Clear filters
-                </Button>
-              }
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-5">
+          {brands.map((brand) => (
+            <BrandCard
+              key={brand.id}
+              brand={brand}
+              total={totals.get(brand.id)}
+              data={data}
+              onEdit={() => setEditing(brand)}
             />
-          ) : (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-5">
-              {visible.map((brand) => (
-                <BrandCard
-                  key={brand.id}
-                  brand={brand}
-                  total={totals.get(brand.id)}
-                  data={data}
-                  onEdit={() => setEditing({ brand })}
-                />
-              ))}
-            </div>
-          )}
-        </>
+          ))}
+        </div>
       )}
       <BrandDialog
         open={editing !== null}
-        brand={editing?.brand}
+        brand={editing ?? undefined}
         onOpenChange={(open) => {
           if (!open) setEditing(null)
         }}

@@ -11,9 +11,10 @@ import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
 import { Switch } from '@/components/ui/choice'
 import { toast } from '@/components/ui/toast'
-import { feedbackQuery } from '@/lib/api/queries'
+import { feedbackQuery, tripsQuery } from '@/lib/api/queries'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
+import { densityGrids } from '@/common/density'
 import { useClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { IdeaCard } from './generator/idea-card'
@@ -24,6 +25,7 @@ import type { OutfitIdeasSearch } from './generator/search'
 import { TagPicker } from './generator/tag-picker'
 import { useLookFeedback } from './generator/use-look-feedback'
 import { GapsList } from './gaps-list'
+import { SavedOutfitCard } from './saved-outfit-card'
 
 type IdeaRun = {
   key: string
@@ -51,6 +53,7 @@ export function StylistPage() {
   const data = useClosetData()
   const ctx = useStylistContext(data)
   const { data: feedback } = useSuspenseQuery(feedbackQuery)
+  const { data: trips } = useSuspenseQuery(tripsQuery)
   const search = useSearch({ from: '/stylist' })
   const navigate = useNavigate({ from: '/stylist' })
   const [run, setRun] = useState<IdeaRun>()
@@ -146,6 +149,16 @@ export function StylistPage() {
   ]
     .filter(Boolean)
     .join(' · ')
+  const saved = useMemo(() => {
+    const onTrips = new Set(
+      trips.flatMap((trip) =>
+        trip.days.flatMap((day) => day.looks.flatMap((look) => look.outfitId ?? [])),
+      ),
+    )
+    return data.outfits
+      .filter((outfit) => !onTrips.has(outfit.id))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  }, [data.outfits, trips])
   const gaps = useMemo(
     () => wardrobeGaps(data.items, data.categories),
     [data.items, data.categories],
@@ -191,73 +204,89 @@ export function StylistPage() {
         )
       }
     >
-      {shown && (
-        <section className="mt-16 flex flex-col gap-8">
-          <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">
-            <h2 className="label-caps">
-              {visible.length > 0
-                ? `${plural(visible.length, 'look')} for ${shown.context.title} · ${shown.context.season}`
-                : shown.context.title}
-            </h2>
-            {visible.length > 0 && (
-              <div className="flex items-center gap-2">
-                <Button size="sm" icon={Shuffle} onClick={moreIdeas}>
-                  More ideas
-                </Button>
-                <Button
-                  size="sm"
-                  icon={WandSparkles}
-                  onClick={() =>
-                    void copyPrompt(
-                      ideasCollagePrompt(visible, shown.context, data),
-                      'Collage prompt copied',
-                      'Paste it into ChatGPT to picture these looks in one image.',
-                    )
-                  }
-                >
-                  Copy collage prompt
-                </Button>
+      <div className="flex flex-col gap-14">
+        {shown && (
+          <section className="flex flex-col gap-8">
+            <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">
+              <h2 className="label-caps">
+                {visible.length > 0
+                  ? `${plural(visible.length, 'look')} for ${shown.context.title} · ${shown.context.season}`
+                  : shown.context.title}
+              </h2>
+              {visible.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <Button size="sm" icon={Shuffle} onClick={moreIdeas}>
+                    More ideas
+                  </Button>
+                  <Button
+                    size="sm"
+                    icon={WandSparkles}
+                    onClick={() =>
+                      void copyPrompt(
+                        ideasCollagePrompt(visible, shown.context, data),
+                        'Collage prompt copied',
+                        'Paste it into ChatGPT to picture these looks in one image.',
+                      )
+                    }
+                  >
+                    Copy collage prompt
+                  </Button>
+                </div>
+              )}
+            </header>
+            {visible.length === 0 ? (
+              <EmptyState
+                icon={SearchX}
+                title="Nothing in your closet fits all of these"
+                description={
+                  exploration.missing.length > 0
+                    ? `No ${listNouns(exploration.missing)} for ${exploration.season}. Include the wishlist or pick another season.`
+                    : 'Remove a pick, or include the wishlist.'
+                }
+              />
+            ) : (
+              <div className="grid grid-cols-3 gap-x-10 gap-y-16">
+                {visible.map((idea, index) => (
+                  <IdeaCard
+                    key={idea.key}
+                    idea={idea}
+                    index={index}
+                    data={data}
+                    context={shown.context}
+                    tags={shown.tags}
+                    sharedReasons={sharedReasons}
+                    onSkip={() => skip(idea)}
+                  />
+                ))}
               </div>
             )}
-          </header>
-          {visible.length === 0 ? (
-            <EmptyState
-              icon={SearchX}
-              title="Nothing in your closet fits all of these"
-              description={
-                exploration.missing.length > 0
-                  ? `No ${listNouns(exploration.missing)} for ${exploration.season}. Include the wishlist or pick another season.`
-                  : 'Remove a pick, or include the wishlist.'
-              }
-            />
-          ) : (
-            <div className="grid grid-cols-3 gap-x-10 gap-y-16">
-              {visible.map((idea, index) => (
-                <IdeaCard
-                  key={idea.key}
-                  idea={idea}
-                  index={index}
-                  data={data}
-                  context={shown.context}
-                  tags={shown.tags}
-                  sharedReasons={sharedReasons}
-                  onSkip={() => skip(idea)}
-                />
+          </section>
+        )}
+
+        {saved.length > 0 && (
+          <section className="flex flex-col gap-6">
+            <header className="flex items-baseline justify-between border-b border-fg pb-2">
+              <h2 className="label-caps">Saved outfits</h2>
+              <span className="text-xs text-fg-muted">{plural(saved.length, 'outfit')}</span>
+            </header>
+            <div className={`grid ${densityGrids.default}`}>
+              {saved.map((outfit) => (
+                <SavedOutfitCard key={outfit.id} outfit={outfit} data={data} />
               ))}
             </div>
-          )}
-        </section>
-      )}
+          </section>
+        )}
 
-      <section className="mt-24 flex flex-col gap-6">
-        <header className="flex items-baseline justify-between border-b border-fg pb-2">
-          <h2 className="label-caps">Wardrobe gaps</h2>
-          <span className="text-xs text-fg-muted">
-            Essentials missing from your closet and wishlist
-          </span>
-        </header>
-        <GapsList gaps={gaps} data={data} />
-      </section>
+        <section className="flex flex-col gap-6">
+          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <h2 className="label-caps">Wardrobe gaps</h2>
+            <span className="text-xs text-fg-muted">
+              Essentials missing from your closet and wishlist
+            </span>
+          </header>
+          <GapsList gaps={gaps} data={data} />
+        </section>
+      </div>
     </Page>
   )
 }

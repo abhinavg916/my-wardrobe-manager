@@ -53,6 +53,5 @@ export function outfitStatusLine(outfit: Outfit, items: readonly Item[], data: C
     return `Worn ${wear.count}× · ${formatRelativeDay(wear.lastWorn)}`
   }
   const onWishlist = items.filter((item) => item.status === 'wishlist').length
-  if (onWishlist > 0) return `${plural(onWishlist, 'piece')} still on the wishlist`
-  return 'Not worn yet'
+  return onWishlist > 0 ? `${plural(onWishlist, 'piece')} still on the wishlist` : undefined
 }

@@ -21,7 +21,7 @@
   each route's `beforeLoad`): every change is saved, and arriving at the page with no filters set
   restores the saved ones. Clearing filters on the page doesn't bring them back. The closet and
   the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
-  trip page keeps its cards per row, and brands keep their segment filter.
+  trip page keeps its cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
 - Items without photos show their colours as bands (`ItemVisual`). Closet cards show the name and
@@ -53,7 +53,7 @@
   most); breathability and warmth for the season count under the season parameter.
   `pairsWellWith` adds the map's score too.
 
-## Stylist: outfit generator and wardrobe gaps
+## Stylist: outfit generator, saved outfits and wardrobe gaps
 
 - `/stylist` is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
   `/outfits` address redirects here). The owner picks tags: an occasion (Everyday, Street, Date
@@ -87,8 +87,9 @@
   quantities (a week of underwear and socks). Five show at first; "Add to wishlist" files the
   suggested piece in the right category. Care and laundry pieces live in the Accessories
   categories "Garment care" and "Laundry & cleaning".
-- Saved outfits aren't listed on the Stylist page; they're reached from their trip looks, the
-  item page and a generated look's Saved link. `/outfits/new` (`?item=` preselects a piece) and
+- **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
+  a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
+  page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and
   `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
   sticky form on the right; outfits can mix owned and wishlist pieces. `/outfits/$outfitId`
   shows pieces, rating, occasions, tags, notes and wear history, with Wear today, Edit, Duplicate
@@ -110,9 +111,10 @@
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
-- `/brands` (the first tab; `?q=`, `?segment[]=`): brand cards with `knownFor` chips, piece thumbnails, owned /
-  wishlist counts and spend; add/edit via `BrandDialog`. Brands used by any item can't be
-  deleted.
+- `/brands` (the last tab): just the brand cards (no toolbar, search, segment filter or New
+  brand button), most pieces first, each with `knownFor` chips, piece thumbnails, owned / wishlist
+  counts and spend; edit and delete from the card's menu (`BrandDialog`). New brands are created
+  from the item form. Brands used by any item can't be deleted.
 
 ## Weekly planner (logic only, not on screen)
 

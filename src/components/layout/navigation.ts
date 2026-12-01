@@ -15,10 +15,17 @@ const underPath = (prefix: string) => (location: NavLocation) =>
 
 export const destinations = linkOptions([
   {
-    to: '/brands',
-    label: 'Brands',
-    icon: StampIcon,
-    isActive: underPath('/brands'),
+    to: '/stylist',
+    label: 'Stylist',
+    icon: SparklesIcon,
+    isActive: (location: NavLocation) =>
+      underPath('/stylist')(location) || underPath('/outfits')(location),
+  },
+  {
+    to: '/trips',
+    label: 'Trips',
+    icon: MapPinIcon,
+    isActive: underPath('/trips'),
   },
   {
     to: '/',
@@ -37,23 +44,16 @@ export const destinations = linkOptions([
       location.pathname === '/' && location.search.status === 'wishlist',
   },
   {
-    to: '/stylist',
-    label: 'Stylist',
-    icon: SparklesIcon,
-    isActive: (location: NavLocation) =>
-      underPath('/stylist')(location) || underPath('/outfits')(location),
-  },
-  {
-    to: '/trips',
-    label: 'Trips',
-    icon: MapPinIcon,
-    isActive: underPath('/trips'),
-  },
-  {
     to: '/stats',
     label: 'Stats',
     icon: ChartColumnIncreasingIcon,
     isActive: underPath('/stats'),
+  },
+  {
+    to: '/brands',
+    label: 'Brands',
+    icon: StampIcon,
+    isActive: underPath('/brands'),
   },
 ])
 

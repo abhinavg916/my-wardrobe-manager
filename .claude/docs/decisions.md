@@ -95,3 +95,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 29. **Brands first, Settings off the nav** (2026-12-01). The nav is Brands, Closet, Wishlist,
     Stylist, Trips and Stats, in one row; Brands uses a stamp icon. Settings left the nav but the
     page still works at `/settings` for managing categories and occasions.
+30. **Stylist first, a bare Brands page, saved outfits back** (2026-12-01). The nav is Stylist,
+    Trips, Closet, Wishlist, Stats and Brands. The Brands page lost its toolbar (search, segment
+    chips, brand count) and its New brand button: it's a reference shelf, and brands are created
+    from the item form. Outfits made with Build your own are listed on the Stylist page again,
+    after the generated looks; trip outfits stay with their trip.
