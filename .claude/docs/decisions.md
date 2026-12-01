@@ -113,3 +113,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 33. **Score breakdowns in a modal** (2026-12-01). The owner preferred clicking a score to hovering
     it: the number is a dialog trigger, and the breakdown opens in a modal that closes on an
     outside click, Escape or the X. The tooltip panel built for it was removed.
+34. **The styling brief on the Stylist page** (2026-12-01). The owner wanted the notes on their
+    build at hand as a reminder. The page shows the brief the stylist scores on (aims, what to
+    wear and skip, the cloths that work) rather than any body details: measurements stay out of
+    the public repository and its Pages copy.
