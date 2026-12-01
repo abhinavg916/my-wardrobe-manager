@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 8,
   "categories": [
     {
       "name": "T-shirts",
@@ -481,7 +481,6 @@
       "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
     },
     {
-      "id": "42aae519-d3c0-4237-b654-55e667a28a77",
       "name": "Deployed",
       "knownFor": [
         {
@@ -490,7 +489,8 @@
         }
       ],
       "website": "https://www.deployed.store",
-      "notes": "Formerly Aero Armour."
+      "notes": "Formerly Aero Armour.",
+      "id": "42aae519-d3c0-4237-b654-55e667a28a77"
     },
     {
       "name": "Fuaark",
@@ -10681,11 +10681,11 @@
   ],
   "wearLogs": [
     {
-      "id": "acc9e770-f3de-480a-97f9-5984af880954",
       "date": "2026-12-01",
       "itemIds": [
         "4ebe86b6-694d-4715-b476-99496bce13b3"
-      ]
+      ],
+      "id": "acc9e770-f3de-480a-97f9-5984af880954"
     }
   ],
   "trips": [
@@ -10813,5 +10813,17 @@
       "createdAt": "2026-11-29T09:47:13.097Z"
     }
   ],
-  "feedback": []
+  "feedback": [],
+  "requests": [],
+  "profile": {
+    "body": {},
+    "sizes": {
+      "top": "L",
+      "waistIn": 32,
+      "shoeUk": 10
+    },
+    "targetSizes": {},
+    "goals": [],
+    "goalBody": {}
+  }
 }
