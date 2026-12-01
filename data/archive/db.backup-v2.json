@@ -1,0 +1,3836 @@
+{
+  "schemaVersion": 2,
+  "categories": [
+    {
+      "name": "T-shirts",
+      "group": "tops",
+      "sortOrder": 0,
+      "id": "fa416d45-d725-491c-b0a7-b7d13dc83143"
+    },
+    {
+      "name": "Polos",
+      "group": "tops",
+      "sortOrder": 1,
+      "id": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2"
+    },
+    {
+      "name": "Shirts",
+      "group": "tops",
+      "sortOrder": 2,
+      "id": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049"
+    },
+    {
+      "name": "Sweaters & knits",
+      "group": "tops",
+      "sortOrder": 3,
+      "id": "15d7717d-7abe-457d-879a-b394eb356442"
+    },
+    {
+      "name": "Hoodies & sweatshirts",
+      "group": "tops",
+      "sortOrder": 4,
+      "id": "1a314927-5626-4c29-8771-3c237bd78892"
+    },
+    {
+      "name": "Kurtas",
+      "group": "tops",
+      "sortOrder": 5,
+      "id": "f0e91e6a-a81f-4f92-a5e6-5cfa003eba85"
+    },
+    {
+      "name": "Jeans",
+      "group": "bottoms",
+      "sortOrder": 0,
+      "id": "f9099a9f-0139-4bc5-8e8b-a795aa348f00"
+    },
+    {
+      "name": "Chinos & trousers",
+      "group": "bottoms",
+      "sortOrder": 1,
+      "id": "fc488bc0-ad41-428a-b073-3898ebd8cf27"
+    },
+    {
+      "name": "Cargos",
+      "group": "bottoms",
+      "sortOrder": 2,
+      "id": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41"
+    },
+    {
+      "name": "Joggers & track pants",
+      "group": "bottoms",
+      "sortOrder": 3,
+      "id": "7547e43c-f426-489b-bf7b-6fb868b1853e"
+    },
+    {
+      "name": "Shorts",
+      "group": "bottoms",
+      "sortOrder": 4,
+      "id": "f91bbe2a-0106-48ac-88bc-a304123e3493"
+    },
+    {
+      "name": "Pyjamas",
+      "group": "bottoms",
+      "sortOrder": 5,
+      "id": "ae9550fa-1726-460a-880e-a9f78ac38386"
+    },
+    {
+      "name": "Jackets",
+      "group": "outerwear",
+      "sortOrder": 0,
+      "id": "4abcd582-b3b4-4888-9181-19b145e3b58f"
+    },
+    {
+      "name": "Overshirts",
+      "group": "outerwear",
+      "sortOrder": 1,
+      "id": "3dd21646-e792-4e6a-a68a-84ab2d74aae8"
+    },
+    {
+      "name": "Blazers",
+      "group": "outerwear",
+      "sortOrder": 2,
+      "id": "1feecded-2dbb-46f5-bba2-b0df0e917ff7"
+    },
+    {
+      "name": "Sneakers",
+      "group": "footwear",
+      "sortOrder": 0,
+      "id": "b93a0639-63fc-437c-9b96-387efb08261a"
+    },
+    {
+      "name": "Sports shoes",
+      "group": "footwear",
+      "sortOrder": 1,
+      "id": "307aff16-3b78-4be2-9a63-b4c38876ccea"
+    },
+    {
+      "name": "Formal shoes",
+      "group": "footwear",
+      "sortOrder": 2,
+      "id": "ff51460e-956c-4e13-b02b-0e04cb574c73"
+    },
+    {
+      "name": "Loafers",
+      "group": "footwear",
+      "sortOrder": 3,
+      "id": "7401c471-2c23-48eb-ba3a-08369a3c899a"
+    },
+    {
+      "name": "Boots",
+      "group": "footwear",
+      "sortOrder": 4,
+      "id": "08b2fc7e-a036-4a0b-9148-a6303360cf04"
+    },
+    {
+      "name": "Sandals & slides",
+      "group": "footwear",
+      "sortOrder": 5,
+      "id": "96831908-9d13-4ba2-9b82-43f08bd41763"
+    },
+    {
+      "name": "Juttis",
+      "group": "footwear",
+      "sortOrder": 6,
+      "id": "0b79fe3e-7053-4895-b0b1-a8375c58204b"
+    },
+    {
+      "name": "Underwear",
+      "group": "innerwear",
+      "sortOrder": 0,
+      "id": "b506fa1f-bd34-44ba-a858-1607577a9dd3"
+    },
+    {
+      "name": "Vests",
+      "group": "innerwear",
+      "sortOrder": 1,
+      "id": "a2b7d985-b5d3-40cd-9e53-09366123785c"
+    },
+    {
+      "name": "Socks",
+      "group": "innerwear",
+      "sortOrder": 2,
+      "id": "9a4c4765-0682-4c3e-a38b-243fa6096a48"
+    },
+    {
+      "name": "Caps & hats",
+      "group": "accessories",
+      "sortOrder": 0,
+      "id": "fb8e9f79-ffe6-4ec5-8112-333cd0e0e5fc"
+    },
+    {
+      "name": "Bags",
+      "group": "accessories",
+      "sortOrder": 1,
+      "id": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90"
+    },
+    {
+      "name": "Belts",
+      "group": "accessories",
+      "sortOrder": 2,
+      "id": "9716740d-33f6-435e-8e69-65c0bc3af28e"
+    },
+    {
+      "name": "Watches",
+      "group": "accessories",
+      "sortOrder": 3,
+      "id": "9695819d-d261-413f-8729-7e3dd0d45f68"
+    },
+    {
+      "name": "Sunglasses",
+      "group": "accessories",
+      "sortOrder": 4,
+      "id": "c48d5e38-9f59-4285-84af-19451a1e8fb3"
+    }
+  ],
+  "occasions": [
+    {
+      "name": "Everyday",
+      "sortOrder": 0,
+      "id": "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d"
+    },
+    {
+      "name": "Casual",
+      "sortOrder": 1,
+      "id": "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+    },
+    {
+      "name": "Office",
+      "sortOrder": 2,
+      "id": "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+    },
+    {
+      "name": "Formal",
+      "sortOrder": 3,
+      "id": "2c69cd91-097c-4f3b-8edc-69764d493ae0"
+    },
+    {
+      "name": "Smart casual",
+      "sortOrder": 4,
+      "id": "208cabc5-ae2a-448d-b99e-37ea3f926695"
+    },
+    {
+      "name": "Date",
+      "sortOrder": 5,
+      "id": "7a4b1d97-e647-4e44-82c3-387497283ef9"
+    },
+    {
+      "name": "Party",
+      "sortOrder": 6,
+      "id": "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+    },
+    {
+      "name": "Events",
+      "sortOrder": 7,
+      "id": "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+    },
+    {
+      "name": "Ethnic",
+      "sortOrder": 8,
+      "id": "f7f37d87-7c63-4a5f-9145-2fae6c062122"
+    },
+    {
+      "name": "Travel",
+      "sortOrder": 9,
+      "id": "87b3c709-68bd-435e-9634-74c04dd24a89"
+    },
+    {
+      "name": "Beach",
+      "sortOrder": 10,
+      "id": "eb870eec-656a-4840-82a2-fb044795c833"
+    },
+    {
+      "name": "Adventure",
+      "sortOrder": 11,
+      "id": "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
+    },
+    {
+      "name": "Home",
+      "sortOrder": 12,
+      "id": "408e91d1-0b65-4a98-9744-68cb575ba0ce"
+    },
+    {
+      "name": "Sleep",
+      "sortOrder": 13,
+      "id": "3fef1eb5-527d-4c3a-b70f-fe419a0b53d6"
+    },
+    {
+      "name": "Fitness",
+      "sortOrder": 14,
+      "id": "c47bca6d-eab1-426e-af5c-a563d5a3733b"
+    },
+    {
+      "name": "Gym",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 0,
+      "id": "6e535312-9eb8-4c06-b25a-8d4d416c91ab"
+    },
+    {
+      "name": "Running",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 1,
+      "id": "1e28dd1c-3e92-4084-a6e4-1fb29883a173"
+    },
+    {
+      "name": "Walking",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 2,
+      "id": "bb5eb63a-0a0e-4631-8e2b-da249e0f84a4"
+    },
+    {
+      "name": "Football",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 3,
+      "id": "7c8fd34c-91b2-45f9-b446-576613b9dd3a"
+    },
+    {
+      "name": "Powerlifting",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 4,
+      "id": "d3da31ce-79e0-4338-847c-e1f004126498"
+    },
+    {
+      "name": "Dance",
+      "parentId": "c47bca6d-eab1-426e-af5c-a563d5a3733b",
+      "sortOrder": 5,
+      "id": "8755b38e-0338-43e1-ae56-2d869c107e68"
+    },
+    {
+      "name": "Weekend",
+      "sortOrder": 15,
+      "id": "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+    },
+    {
+      "name": "Evening out",
+      "sortOrder": 16,
+      "id": "3423bc08-0e92-4122-a814-3b658fccf64f"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Uniqlo",
+      "knownFor": [],
+      "website": "https://www.uniqlo.com/in/en/",
+      "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb"
+    },
+    {
+      "id": "70397341-7dbc-4796-b046-546717f2ef06",
+      "name": "H&M",
+      "knownFor": [
+        {
+          "segment": "Travel"
+        }
+      ],
+      "website": "https://www2.hm.com/en_in/"
+    },
+    {
+      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "name": "Zara",
+      "knownFor": [
+        {
+          "segment": "Partywear",
+          "specialty": "Night"
+        }
+      ],
+      "website": "https://www.zara.com/in/en/"
+    },
+    {
+      "name": "Massimo Dutti",
+      "knownFor": [],
+      "website": "https://www.massimodutti.com/in/",
+      "id": "135f17bf-0c55-4573-b3e5-85b7039855e6"
+    },
+    {
+      "name": "Mango",
+      "knownFor": [],
+      "website": "https://shop.mango.com/in/en",
+      "id": "d0c03045-81c0-46c9-b3ad-a62c73e78c53"
+    },
+    {
+      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "name": "Snitch",
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Officewear",
+          "specialty": "Formal"
+        },
+        {
+          "segment": "Outdoor",
+          "specialty": "Informal"
+        },
+        {
+          "segment": "Partywear",
+          "specialty": "Night"
+        },
+        {
+          "segment": "Travel"
+        }
+      ],
+      "website": "https://www.snitch.com/"
+    },
+    {
+      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
+      "name": "HRX",
+      "knownFor": [
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "name": "Asian",
+      "knownFor": [],
+      "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d"
+    },
+    {
+      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "name": "Cult",
+      "knownFor": [
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "name": "RXN",
+      "knownFor": [],
+      "id": "9023dc1d-8d63-48f4-8963-9f38b1eddab3"
+    },
+    {
+      "name": "NIVIA",
+      "knownFor": [],
+      "id": "df44e717-5149-4fee-a209-c4da0811b905"
+    },
+    {
+      "name": "Sparx",
+      "knownFor": [],
+      "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb"
+    },
+    {
+      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "name": "PUMA",
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Outdoor",
+          "specialty": "Informal"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
+      "name": "Adidas",
+      "knownFor": [
+        {
+          "segment": "Footwear",
+          "specialty": "Running"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
+      "name": "Nike",
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        },
+        {
+          "segment": "Sportswear"
+        }
+      ]
+    },
+    {
+      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
+      "name": "RedTape",
+      "knownFor": [
+        {
+          "segment": "Footwear"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "name": "White tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-00",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=00",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 2,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, all jackets",
+      "notes": "Buy 2: most-worn piece. A 185 cm model wears L.",
+      "attributes": {},
+      "imageIds": [
+        "304b1133-8cef-4a41-96af-d5223eafc6ef"
+      ],
+      "id": "63ed4e8f-2911-493e-9439-62be9253dad0",
+      "createdAt": "2026-11-28T07:38:02.327Z",
+      "updatedAt": "2026-11-29T09:20:09.211Z"
+    },
+    {
+      "name": "Navy tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-69",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=69",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All; tonal under varsity",
+      "attributes": {},
+      "imageIds": [
+        "de998325-888e-4456-8565-f1b3453e4b66"
+      ],
+      "id": "efdb1faf-8598-4258-b99a-56460cad890a",
+      "createdAt": "2026-11-28T07:38:02.333Z",
+      "updatedAt": "2026-11-29T09:20:09.223Z"
+    },
+    {
+      "name": "Grey tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-04",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=04",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Heather grey",
+          "hex": "#9a9a98"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All; tonal with anthracite chinos",
+      "attributes": {},
+      "imageIds": [
+        "5db86047-a543-4be7-b853-44bf094505d0"
+      ],
+      "id": "f8dd8ec8-251b-4328-bf04-668e18466288",
+      "createdAt": "2026-11-28T07:38:02.337Z",
+      "updatedAt": "2026-11-29T09:20:09.229Z"
+    },
+    {
+      "name": "Olive tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-07",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=07",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Olive",
+          "hex": "#5b5e3c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; all jackets except olive bomber",
+      "attributes": {
+        "Photo note": "Photo shows the closest colour Uniqlo has (muted grey-green); there is no olive."
+      },
+      "imageIds": [
+        "a62cf546-6e58-4ced-8651-ded4b856288e"
+      ],
+      "id": "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
+      "createdAt": "2026-11-28T07:38:02.340Z",
+      "updatedAt": "2026-11-29T09:20:09.232Z"
+    },
+    {
+      "name": "Stripe half-sleeve shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
+      "productName": "Regular Fit Short-sleeved Linen-blend Shirt",
+      "articleNo": "1256946005",
+      "link": "https://www2.hm.com/en_in/productpage.1256946005.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige/white stripe",
+          "hex": "#ddd0b6"
+        },
+        {
+          "family": "white",
+          "name": "White"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "resort collar"
+      ],
+      "price": 1999,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "MRP is 1,799–1,999 depending on colour. Replaces plain light beige.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "66854eaf-0c41-4895-a134-e1da803f8e54",
+      "createdAt": "2026-11-28T07:38:02.342Z",
+      "updatedAt": "2026-11-28T07:38:02.342Z"
+    },
+    {
+      "name": "Navy linen half-sleeve shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
+      "productName": "Regular Fit Short-sleeved Linen-blend Shirt",
+      "articleNo": "1256946010 (US art. no.)",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "resort collar"
+      ],
+      "price": 1999,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Replaces black (off-palette). Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
+      "createdAt": "2026-11-28T07:38:02.345Z",
+      "updatedAt": "2026-11-28T07:38:02.345Z"
+    },
+    {
+      "name": "White linen camp-collar shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Shirt (camp collar)",
+      "articleNo": "5070/904",
+      "link": "https://www.zara.com/in/en/relaxed-fit-100-linen-shirt-p05070904.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f2ec"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "camp collar"
+      ],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, including linen trousers and shorts",
+      "notes": "100% linen. The link opens the light beige; pick White.",
+      "attributes": {},
+      "imageIds": [
+        "b7fc5d0b-0af2-4995-abad-f4567a2fe2f7",
+        "64782488-a779-4da5-8f0e-e347a9206ed8",
+        "00ba41c2-c0f4-4f4f-8a01-f1422c07edd3"
+      ],
+      "id": "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+      "createdAt": "2026-11-28T07:38:02.350Z",
+      "updatedAt": "2026-11-28T09:01:04.237Z"
+    },
+    {
+      "name": "Brown/taupe linen shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Shirt (camp collar)",
+      "articleNo": "5070/904",
+      "link": "https://www.zara.com/in/en/relaxed-fit-100-linen-shirt-p05070904.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown/Taupe",
+          "hex": "#8a7360"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [
+        "camp collar"
+      ],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; best with ecru or navy linen trousers and dark jeans",
+      "notes": "100% linen. Pick Brown / Taupe on the page.",
+      "attributes": {},
+      "imageIds": [
+        "17860422-f967-46a2-b693-b908f4523ff0",
+        "96b22d3e-37bb-457c-a4b5-9ac52d4ba476",
+        "a74aa980-ff36-4480-b3e2-88ef5c3a7233"
+      ],
+      "id": "ddd9f6af-0732-426f-a07a-6e7a11341237",
+      "createdAt": "2026-11-28T07:38:02.352Z",
+      "updatedAt": "2026-11-28T09:01:05.772Z"
+    },
+    {
+      "name": "White Oxford",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Oxford Long Sleeve Shirt",
+      "articleNo": "E450259 (ID 489496)",
+      "link": "https://www.uniqlo.com/in/en/products/E450259-000/00",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f7f7f5"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L (XL if broad)",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Price not confirmed; check page.",
+      "attributes": {},
+      "imageIds": [
+        "cd2ed9b2-94c1-46d3-a9bb-79d5858a7d3e"
+      ],
+      "id": "8c1f6689-59ef-42f8-944c-e1da0599477e",
+      "createdAt": "2026-11-28T07:38:02.354Z",
+      "updatedAt": "2026-11-28T09:01:02.122Z"
+    },
+    {
+      "name": "Striped Oxford",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Oxford Striped Long Sleeve Shirt",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue/white stripe",
+          "hex": "#a9c1dd"
+        },
+        {
+          "family": "white",
+          "name": "White"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Price not confirmed. Replaces plain pale-blue Oxford. Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "18b75a1f-ea76-4c5c-a008-c155b3564b79",
+      "createdAt": "2026-11-28T07:38:02.356Z",
+      "updatedAt": "2026-11-28T07:38:02.356Z"
+    },
+    {
+      "name": "Deep blue linen-cotton shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Relaxed Fit Linen/Cotton Shirt",
+      "link": "https://www.zara.com/in/en/man-linen-l708.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Deep blue",
+          "hex": "#2b3f6b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen",
+        "cotton"
+      ],
+      "fit": "relaxed",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, all jackets",
+      "notes": "Linen-cotton blend. India product page not found; the link opens Zara India's linen collection.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "5c493f2b-8f83-49d0-887d-d87d95af3b51",
+      "createdAt": "2026-11-28T07:38:02.358Z",
+      "updatedAt": "2026-11-28T07:38:02.358Z"
+    },
+    {
+      "name": "Navy zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Quarter-Zip Knit Polo Shirt (long sleeve)",
+      "articleNo": "4696/306/422",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Dark navy",
+          "hex": "#1b2236"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit",
+        "cotton"
+      ],
+      "fit": "relaxed",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All; tonal under varsity",
+      "notes": "93% cotton. Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
+      "createdAt": "2026-11-28T07:38:02.361Z",
+      "updatedAt": "2026-11-28T07:38:02.361Z"
+    },
+    {
+      "name": "Grey zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Quarter-Zip Knit Polo Shirt (long sleeve)",
+      "articleNo": "4696/306",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey",
+          "hex": "#8c8d8f"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit"
+      ],
+      "fit": "relaxed",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "1cfb15c7-acf5-4e25-87ef-65f7c46edf94",
+      "createdAt": "2026-11-28T07:38:02.363Z",
+      "updatedAt": "2026-11-28T07:38:02.363Z"
+    },
+    {
+      "name": "Navy knit zip sweater",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "135f17bf-0c55-4573-b3e5-85b7039855e6",
+      "productName": "Cotton Blend Zip-Up Knit Polo Sweater (long sleeve)",
+      "link": "https://www.massimodutti.com/in/men/jumpers/zip-jumpers-n5182",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy (check on page)",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit",
+        "cotton"
+      ],
+      "sleeve": "full",
+      "size": "L",
+      "tier": "premium",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 7250,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; all jackets (tonal under varsity)",
+      "notes": "Premium pick. India product page not found; the link opens Massimo Dutti India's zip sweaters, where it shows at ₹7,250. Colour not confirmed.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "45146b6d-c7d3-4ef7-8027-2a835c58e3c8",
+      "createdAt": "2026-11-28T07:38:02.365Z",
+      "updatedAt": "2026-11-28T07:38:02.365Z"
+    },
+    {
+      "name": "Khaki zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "d0c03045-81c0-46c9-b3ad-a62c73e78c53",
+      "productName": "Regular Fit Zip Polo with Thermolite® (long sleeve)",
+      "articleNo": "37076730",
+      "link": "https://shop.mango.com/in/en/c/men/polos/long-sleeve/d0988655",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Khaki",
+          "hex": "#5f5f3f"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "polyester"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "zip polo",
+        "performance fabric"
+      ],
+      "price": 5499,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; all jackets except olive bomber (tonal)",
+      "notes": "Performance fabric, not a cotton knit. The link opens Mango India's long-sleeve polos.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "2112db3a-b338-4652-9faa-2b0040731ccf",
+      "createdAt": "2026-11-28T07:38:02.367Z",
+      "updatedAt": "2026-11-28T07:38:02.367Z"
+    },
+    {
+      "name": "White knit zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Zipper Knitted Polo T-Shirt (full sleeve)",
+      "articleNo": "4MST2440-02",
+      "link": "https://www.snitch.com/men-t-shirts/white-zipper-knitted-polo-t-shirt-4mst2440-02/8513748992162/buy",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit"
+      ],
+      "sleeve": "full",
+      "size": "L (XL if slim)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 1189,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, all jackets",
+      "notes": "Budget pick; MRP ₹1,399. Fit isn't stated and many Snitch zip polos are slim, so check the size chart.",
+      "attributes": {},
+      "imageIds": [
+        "006fa857-781f-4a9c-890d-19480085ed8f",
+        "27b4cb86-1f87-4151-b55b-a66c8c34416e",
+        "0212b87c-2b03-49d5-9612-2892a2e5b463"
+      ],
+      "id": "59b26e03-59dd-49a5-8848-4508b21dda20",
+      "createdAt": "2026-11-28T07:38:02.370Z",
+      "updatedAt": "2026-11-28T09:01:19.513Z"
+    },
+    {
+      "name": "Ecru half-sleeve zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Zip-Up Knit Polo Shirt (half sleeve)",
+      "articleNo": "3284/330/075",
+      "link": "https://www.zara.com/in/en/regular-fit-knit-zip-polo-shirt-p03284330.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Ecru/Beige",
+          "hex": "#e3d8c3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit",
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, all jackets",
+      "notes": "100% cotton.",
+      "attributes": {},
+      "imageIds": [
+        "de10051a-b996-4716-b5ce-3bcc5ebfb04f",
+        "65a52ed2-e475-48d4-92b7-65d3a5f60782",
+        "ff65fbbd-e9d2-47df-b798-c80de8926058"
+      ],
+      "id": "7c5c8657-af25-42c9-9e8e-72cd8295d754",
+      "createdAt": "2026-11-28T07:38:02.376Z",
+      "updatedAt": "2026-11-28T09:01:07.362Z"
+    },
+    {
+      "name": "Camel half-sleeve zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Quarter-Zip Knit Polo Shirt (half sleeve)",
+      "link": "https://www.zara.com/in/en/man-knitwear-quarter-zip-l7129.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Camel",
+          "hex": "#b8946a"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit"
+      ],
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; all jackets (tonal under camel suede)",
+      "notes": "India product page not found; the link opens Zara India's quarter-zip listing.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "9adabae6-c72a-4dde-8771-08c765d93f71",
+      "createdAt": "2026-11-28T07:38:02.378Z",
+      "updatedAt": "2026-11-28T07:38:02.378Z"
+    },
+    {
+      "name": "Brown contrast-collar zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Contrast Collar Flat Knit Zipper Polo (half sleeve)",
+      "articleNo": "4PL104-01",
+      "link": "https://www.snitch.com/men-t-shirts/regular-fit-ribbed-zipper-polo-t-shirt-4pl104-01/10329187352738/buy",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6b4a33"
+        },
+        {
+          "family": "white",
+          "name": "White collar"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "knit",
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "zip polo"
+      ],
+      "price": 1499,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, all jackets",
+      "notes": "100% cotton, with a contrasting white collar.",
+      "attributes": {},
+      "imageIds": [
+        "9e19a1b8-338f-49cf-9187-46bb899d597e",
+        "d579ada8-179e-4a9f-87f5-a2f96febc2b7",
+        "f1779bc7-7f22-4c1c-b9fe-db4ad0fbebb5"
+      ],
+      "id": "41db160b-adc2-429e-b16c-c7efffaa5c61",
+      "createdAt": "2026-11-28T07:38:02.380Z",
+      "updatedAt": "2026-11-28T09:01:20.817Z"
+    },
+    {
+      "name": "Ecru linen polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Boxy Fit 100% Linen Polo Shirt",
+      "link": "https://www.zara.com/in/en/man-shirts-l737.html",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Ecru",
+          "hex": "#e8e0cf"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "boxy",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 3950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms, including the white linen trousers",
+      "notes": "100% linen. India product page not found; the link opens Zara India's shirts listing.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
+      "createdAt": "2026-11-28T07:38:02.382Z",
+      "updatedAt": "2026-11-29T08:49:37.796Z"
+    },
+    {
+      "name": "Selvedge jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Straight Jeans Selvedge",
+      "articleNo": "E485737",
+      "link": "https://www.uniqlo.com/in/en/products/E485737-000/00",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Dark indigo (69 Navy)",
+          "hex": "#22304f"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "32",
+      "occasionIds": [
+        "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "selvedge"
+      ],
+      "price": 3490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "attributes": {},
+      "imageIds": [
+        "424da7ec-7c94-4ea4-b90f-1c96cab6d754"
+      ],
+      "id": "399d60f9-416a-4731-b2f4-65ae5e8630b2",
+      "createdAt": "2026-11-28T07:38:02.391Z",
+      "updatedAt": "2026-11-29T08:41:03.079Z"
+    },
+    {
+      "name": "Light-wash jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
+      "productName": "Original Straight Jeans",
+      "articleNo": "1314217012",
+      "link": "https://www2.hm.com/en_in/productpage.1314217012.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light wash",
+          "hex": "#a7bfd6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "32/32",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2699,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops (striped Oxford, not plain blue), all shoes",
+      "notes": "Rigid 100% cotton denim, button fly.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "0fa11b47-180b-4310-8ffd-a564978c28a3",
+      "createdAt": "2026-11-28T07:38:02.396Z",
+      "updatedAt": "2026-11-29T08:41:03.090Z"
+    },
+    {
+      "name": "Mid-blue jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "4065/431/427",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p04065431.html",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Mid-blue",
+          "hex": "#5f7fa6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "slightly loose"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "Rigid 100% cotton. Sits between the dark indigo and light-wash pairs.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
+      "createdAt": "2026-11-28T07:38:02.404Z",
+      "updatedAt": "2026-11-29T08:41:03.094Z"
+    },
+    {
+      "name": "Anthracite chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Pleated Straight-Leg Chino Trousers",
+      "articleNo": "1063/440",
+      "link": "https://www.zara.com/in/en/straight-leg-pleated-chino-trousers-p01063440.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Anthracite grey",
+          "hex": "#3d3f43"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "pleated"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Pick colour on page. Listings showed 3,950–4,350.",
+      "attributes": {
+        "Photo note": "Photo shows Zara’s current \"Grey\"; anthracite is no longer listed."
+      },
+      "imageIds": [
+        "fa8bf310-4a3c-437a-996f-34b0a86d2048",
+        "0f7c0837-6994-4f53-aed8-d730297111c5",
+        "14dd879b-47fe-430a-83b1-1ce871447991"
+      ],
+      "id": "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
+      "createdAt": "2026-11-28T07:38:02.423Z",
+      "updatedAt": "2026-11-29T08:41:03.115Z"
+    },
+    {
+      "name": "Beige chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Pleated Straight-Leg Chino Trousers",
+      "articleNo": "1063/440",
+      "link": "https://www.zara.com/in/en/straight-leg-pleated-chino-trousers-p01063440.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#cbb99b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "pleated"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All",
+      "notes": "Pick colour on page. Listings showed 3,950–4,350.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+      "createdAt": "2026-11-28T07:38:02.425Z",
+      "updatedAt": "2026-11-29T08:41:03.119Z"
+    },
+    {
+      "name": "Brown chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Relaxed Fit Pleated Chino Trousers",
+      "articleNo": "8062/311/700",
+      "link": "https://www.zara.com/in/en/relaxed-fit-pleated-chino-trousers-p08062311.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6b4a33"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "relaxed",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "pleated"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops, all shoes",
+      "notes": "100% cotton, washed effect.",
+      "attributes": {},
+      "imageIds": [
+        "30a4cc62-c258-41d7-b3b6-082c9af071d4",
+        "d2d46d0d-367a-433c-aa18-1a5fc6b24b00",
+        "c53fff3b-eff6-422e-bd63-75c37d1fa990"
+      ],
+      "id": "ea7a1809-dad1-4651-aa84-113377b82bc7",
+      "createdAt": "2026-11-28T07:38:02.427Z",
+      "updatedAt": "2026-11-29T08:41:03.122Z"
+    },
+    {
+      "name": "Dark navy linen trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Trousers",
+      "link": "https://www.zara.com/in/en/man-linen-l708.html",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Dark navy",
+          "hex": "#1e2638"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "size": "EU 42",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops (tonal with navy ones), all shoes",
+      "notes": "100% linen. The link opens Zara India's linen collection.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "bfe33450-793b-4f9f-8fae-d563fbec5b9f",
+      "createdAt": "2026-11-28T07:38:02.431Z",
+      "updatedAt": "2026-11-29T08:41:03.128Z"
+    },
+    {
+      "name": "Linen Bermuda shorts",
+      "categoryId": "f91bbe2a-0106-48ac-88bc-a304123e3493",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Bermuda Shorts",
+      "link": "https://www.zara.com/in/en/man-shirts-linen-l754.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Light beige",
+          "hex": "#d8ccb4"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "size": "EU 42",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Tees, half-sleeve shirts, linen polo; trainers",
+      "notes": "100% linen. Sandals or espadrilles would finish beach looks; there are none in the wardrobe yet.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+      "createdAt": "2026-11-28T07:38:02.433Z",
+      "updatedAt": "2026-11-29T08:41:03.131Z"
+    },
+    {
+      "name": "Camel suede jacket",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Faux Suede Jacket",
+      "articleNo": "8281/111/707",
+      "link": "https://www.zara.com/in/en/regular-fit-faux-suede-jacket-p08281111.html",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Camel",
+          "hex": "#b08a5b"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "faux suede"
+      ],
+      "fit": "regular",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 6550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All 11 tops",
+      "notes": "Pick camel on page.",
+      "attributes": {},
+      "imageIds": [
+        "3b4e62a5-c076-4f58-b207-212664d61e73",
+        "df359cfc-dd0b-4434-9169-d412f4446c17",
+        "a96e2e7c-5a07-40d5-80fd-793c4cf599c5"
+      ],
+      "id": "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
+      "createdAt": "2026-11-28T07:38:02.437Z",
+      "updatedAt": "2026-11-28T09:01:13.645Z"
+    },
+    {
+      "name": "Olive bomber",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
+      "productName": "Regular Fit Lightweight Bomber Jacket",
+      "articleNo": "1257561004",
+      "link": "https://www2.hm.com/en_in/productpage.1257561004.html",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Dark khaki green",
+          "hex": "#4f5236"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "regular",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "bomber"
+      ],
+      "price": 2499,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "10 of 11 tops (not the olive tee)",
+      "attributes": {},
+      "imageIds": [],
+      "id": "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
+      "createdAt": "2026-11-28T07:38:02.445Z",
+      "updatedAt": "2026-11-28T07:38:02.445Z"
+    },
+    {
+      "name": "Navy varsity",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Faux Suede Bomber Jacket with Patches (varsity)",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [
+        "faux suede"
+      ],
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [
+        "varsity",
+        "bomber"
+      ],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops; best with jeans and trainers",
+      "notes": "Buy last or elsewhere: loud lettered patches. Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "ca0087e1-d13a-4605-9183-80bbd64d6ae5",
+      "createdAt": "2026-11-28T07:38:02.447Z",
+      "updatedAt": "2026-11-28T07:38:02.447Z"
+    },
+    {
+      "name": "Taupe boxy overshirt",
+      "categoryId": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Boxy Fit Overshirt",
+      "link": "https://www.zara.com/in/en/man-overshirts-l3174.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown/Taupe",
+          "hex": "#7d6a58"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "boxy",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 5550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops; best worn open over tees and Oxfords",
+      "notes": "India product page not found; the link opens Zara India's overshirts listing, where it shows at ₹5,550.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
+      "createdAt": "2026-11-28T07:38:02.452Z",
+      "updatedAt": "2026-11-28T07:38:02.452Z"
+    },
+    {
+      "name": "Dark grey boxy overshirt",
+      "categoryId": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "brandId": "70397341-7dbc-4796-b046-546717f2ef06",
+      "productName": "Overshirt (boxy fit)",
+      "articleNo": "1361348 (pick Dark grey)",
+      "link": "https://www2.hm.com/en_in/productpage.1361348004.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Dark grey",
+          "hex": "#4a4b4d"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "boxy",
+      "size": "L",
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2999,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All tops; tonal with the grey tee and grey zip polo",
+      "notes": "Snap front. The link opens the khaki green; pick Dark grey.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "e25ed14b-8324-454d-973d-fa0e7d11faa0",
+      "createdAt": "2026-11-28T07:38:02.454Z",
+      "updatedAt": "2026-11-28T07:38:02.454Z"
+    },
+    {
+      "name": "Charcoal beanie",
+      "categoryId": "fb8e9f79-ffe6-4ec5-8112-333cd0e0e5fc",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "HEATTECH Ribbed Beanie",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Charcoal",
+          "hex": "#4a4d52"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "knit"
+      ],
+      "size": "One size",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "cold"
+      ],
+      "tags": [],
+      "price": 1290,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Any jacket outfit",
+      "notes": "For cooler days. Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "8a4bd182-e870-43e3-8b6a-c87fec6321ec",
+      "createdAt": "2026-11-28T07:38:02.458Z",
+      "updatedAt": "2026-11-28T07:38:02.458Z"
+    },
+    {
+      "name": "Navy cap",
+      "categoryId": "fb8e9f79-ffe6-4ec5-8112-333cd0e0e5fc",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "UV Protection Twill Cap",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy",
+          "hex": "#1f2a44"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "size": "One size",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 1990,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Tees, half-sleeves, bomber, varsity",
+      "notes": "Casual outfits only. Product page not found for India; verify before buying.",
+      "attributes": {},
+      "imageIds": [],
+      "id": "82aee236-758b-42c5-95b5-6a30de5fa455",
+      "createdAt": "2026-11-28T07:38:02.461Z",
+      "updatedAt": "2026-11-28T07:38:02.461Z"
+    },
+    {
+      "name": "Chelsea boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Leather Chelsea Boots",
+      "articleNo": "2001/829/700",
+      "link": "https://www.zara.com/in/en/leather-chelsea-boots-p12001829.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#7a5538"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "leather",
+        "suede"
+      ],
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 7550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Both jeans, all trousers",
+      "notes": "Split-suede finish. Size: your UK size.",
+      "attributes": {},
+      "imageIds": [
+        "16219adb-6bb2-4d3c-ae3a-035f868e8ff9",
+        "7dbb5582-2955-4f7d-b944-be08805c5900",
+        "a5d3b99d-d0d8-4ecb-8f30-09ee8b391d7d"
+      ],
+      "id": "4670c91e-a577-4134-b8f8-b30f95ce4bee",
+      "createdAt": "2026-11-28T07:38:02.467Z",
+      "updatedAt": "2026-11-28T09:01:14.989Z"
+    },
+    {
+      "name": "Penny loafers",
+      "categoryId": "7401c471-2c23-48eb-ba3a-08369a3c899a",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Leather Penny Loafers",
+      "articleNo": "2641/720/700",
+      "link": "https://www.zara.com/in/en/leather-penny-loafers-p12641720.html",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#5a3a25"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "leather"
+      ],
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 7550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Both jeans, all trousers",
+      "notes": "Unlined leather. Size: your UK size.",
+      "attributes": {},
+      "imageIds": [
+        "9b94fa7b-856a-4a0e-8b0e-840c56f24dea",
+        "eb312c9b-acb2-4204-b898-b51e52505bd7",
+        "fe8b6891-5e14-4dba-8b9d-1108df1fc5c1"
+      ],
+      "id": "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99",
+      "createdAt": "2026-11-28T07:38:02.470Z",
+      "updatedAt": "2026-11-28T09:02:01.843Z"
+    },
+    {
+      "name": "White leather trainers",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Retro Leather Trainers",
+      "articleNo": "2280/820/001",
+      "link": "https://www.zara.com/in/en/retro-leather-trainers-p12280820.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "leather"
+      ],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "hot",
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 7550,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "Both jeans, all trousers",
+      "notes": "Size: your UK size.",
+      "attributes": {},
+      "imageIds": [
+        "80e0b01c-b84e-4616-b84f-69ab402a2a10",
+        "b97aad89-41d2-4464-8c6d-25a1538870d9",
+        "264d53a9-f459-4bdf-a50a-c8f436b727cb"
+      ],
+      "id": "e9b87728-a3de-4678-8e6f-765f5e599aa7",
+      "createdAt": "2026-11-28T07:38:02.472Z",
+      "updatedAt": "2026-11-28T09:02:01.290Z"
+    },
+    {
+      "name": "Black woven slip-ons",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
+      "productName": "Men Woven Design Slip-On Sneakers",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "ecc8a38d-9bc4-48b8-a83b-5b3423c4db2d"
+      ],
+      "weather": [],
+      "tags": [
+        "slip-on",
+        "laceless"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "3d20454d-1345-4d9f-afa6-45bc2d97598c"
+      ],
+      "id": "13cfee3e-840c-4cf0-aec5-f60fda5516e3",
+      "createdAt": "2026-11-28T09:27:58.618Z",
+      "updatedAt": "2026-11-28T11:07:48.728Z"
+    },
+    {
+      "name": "Delta-20 running shoes",
+      "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "brandId": "20e7cdad-0d4f-48d5-a47c-915fd796f22d",
+      "productName": "Men Grey Mesh Flyknit Delta-20 Running Shoes",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "bb5eb63a-0a0e-4631-8e2b-da249e0f84a4"
+      ],
+      "weather": [],
+      "tags": [
+        "mesh"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Photo note": "Photo shows the grey colourway listed on Myntra; yours is noted as white."
+      },
+      "imageIds": [
+        "ddef7a7b-2a0c-4d7a-a223-7f833a14e88f"
+      ],
+      "id": "9b98d15a-39fc-4ab2-83c5-5e8f1e4d9a93",
+      "createdAt": "2026-11-28T09:27:58.623Z",
+      "updatedAt": "2026-11-28T11:07:48.913Z"
+    },
+    {
+      "name": "Cult gym shoes",
+      "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "brandId": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#b89a78"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "6e535312-9eb8-4c06-b25a-8d4d416c91ab",
+        "8755b38e-0338-43e1-ae56-2d869c107e68"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "84817fdc-7bb0-4bbc-a2ba-f65f263f919a",
+      "createdAt": "2026-11-28T09:27:58.630Z",
+      "updatedAt": "2026-11-28T09:27:58.630Z"
+    },
+    {
+      "name": "RXN powerlifting shoes",
+      "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "brandId": "9023dc1d-8d63-48f4-8963-9f38b1eddab3",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "d3da31ce-79e0-4338-847c-e1f004126498"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "b4e638bd-0b41-49a7-8d2a-7b23ed3d50b5",
+      "createdAt": "2026-11-28T09:27:58.647Z",
+      "updatedAt": "2026-11-28T09:27:58.647Z"
+    },
+    {
+      "name": "Cult running shoes",
+      "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "brandId": "33754662-2d9c-49b4-b909-693b23ecd6ae",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "1e28dd1c-3e92-4084-a6e4-1fb29883a173"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "c1b3307d-af4d-4109-a060-374d52c58738",
+      "createdAt": "2026-11-28T09:27:58.650Z",
+      "updatedAt": "2026-11-28T09:27:58.650Z"
+    },
+    {
+      "name": "NIVIA Carbonite football studs",
+      "categoryId": "307aff16-3b78-4be2-9a63-b4c38876ccea",
+      "brandId": "df44e717-5149-4fee-a209-c4da0811b905",
+      "productName": "Carbonite 7.0 Football Studs",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#c8102e"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "7c8fd34c-91b2-45f9-b446-576613b9dd3a"
+      ],
+      "weather": [],
+      "tags": [
+        "studs"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "b71b1ecc-9866-44b5-bcea-fd9bef675201"
+      ],
+      "id": "b67e4daf-9b60-422a-87a4-a246f89fdc08",
+      "createdAt": "2026-11-28T09:27:58.658Z",
+      "updatedAt": "2026-11-28T11:07:49.194Z"
+    },
+    {
+      "name": "White Sparx sneakers",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb",
+      "productName": "SM-439",
+      "articleNo": "SM 439",
+      "link": "https://www.amazon.in/dp/B07Y4Y3DGB",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "materials": [
+        "synthetic"
+      ],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "Slim outfits",
+      "notes": "Synthetic upper, cushioned footbed, rubber sole. Sparx is made by Relaxo. Bought on Amazon.",
+      "attributes": {},
+      "imageIds": [
+        "6c6a6eb1-e3e3-4f2f-9710-2a9d2de65831",
+        "dc857e63-2ced-43e8-94de-8012ee21141d"
+      ],
+      "id": "f6c05ddf-1b6f-456e-b45f-9ccfbd7eb98c",
+      "createdAt": "2026-11-28T09:27:58.663Z",
+      "updatedAt": "2026-11-29T08:55:25.285Z"
+    },
+    {
+      "name": "PUMA C-Block sneakers",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "C-Block",
+      "link": "https://www.myntra.com/22154020",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        },
+        {
+          "family": "blue",
+          "name": "Blue",
+          "hex": "#3a6cc6"
+        },
+        {
+          "family": "green",
+          "name": "Green",
+          "hex": "#2ea866"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [
+        "synthetic",
+        "mesh"
+      ],
+      "size": "UK 10",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "purchasedAt": "2025-07",
+      "status": "active",
+      "pairsWith": "Relaxed outfits",
+      "notes": "Synthetic and mesh upper, cushioned footbed, rubber outsole. Bought on Myntra.",
+      "attributes": {},
+      "imageIds": [
+        "1a1420b5-28cd-4762-8d91-d7a77cdab20a",
+        "53c55235-909c-4b61-844b-54f06b77c4da",
+        "931a1ebb-b50c-4d88-b6d4-da5dd88dfc9a"
+      ],
+      "id": "4ae3c982-fbea-4681-8647-acb7ca802c19",
+      "createdAt": "2026-11-28T09:27:58.667Z",
+      "updatedAt": "2026-11-29T08:55:25.019Z"
+    },
+    {
+      "name": "Black RS Surge",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "RS Surge",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [],
+      "tags": [
+        "chunky"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "Oversized outfits",
+      "attributes": {},
+      "imageIds": [
+        "3fc52912-2d78-4168-9ae8-75120f41aef2",
+        "528e6b96-f458-42c5-bdb5-3d20f9bbde76",
+        "ac00ec35-29a0-421c-85c0-c990a008b3d5"
+      ],
+      "id": "cbe248a9-0b31-4566-bf1f-bd377a956d73",
+      "createdAt": "2026-11-28T09:27:58.670Z",
+      "updatedAt": "2026-11-28T11:07:16.902Z"
+    },
+    {
+      "name": "White RS Surge",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "RS Surge",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [],
+      "tags": [
+        "chunky"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "Oversized outfits",
+      "attributes": {},
+      "imageIds": [
+        "f9ac15a6-8b72-4a49-8d5b-bd7ddd9d5653",
+        "dbc926b0-9bd5-4a4a-8568-34b269cfb7cb",
+        "2ac88767-55d3-4941-97e9-864393429029"
+      ],
+      "id": "a11bf07b-cae3-472a-abcb-34ef2dd1e240",
+      "createdAt": "2026-11-28T09:27:58.672Z",
+      "updatedAt": "2026-11-28T11:07:21.956Z"
+    },
+    {
+      "name": "Beige chunky sneakers",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d9c8ae"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [],
+      "tags": [
+        "chunky"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "Oversized outfits",
+      "attributes": {},
+      "imageIds": [],
+      "id": "a22ff1bd-58ec-43c6-86c4-d9ceeb7d2715",
+      "createdAt": "2026-11-28T09:27:58.674Z",
+      "updatedAt": "2026-11-28T09:27:58.674Z"
+    },
+    {
+      "name": "BMW M Motorsport Caven 2.0",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "BMW M Motorsport Caven 2.0",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "tags": [
+        "special edition"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "91aa172c-8a0f-4d79-a17c-eb0b6e06628b",
+        "463d57a1-e708-46ba-bb6a-db6339665a15",
+        "316a5b3e-3ff7-429f-8170-900067150f4f"
+      ],
+      "id": "3aec6360-b0e5-4b8f-8260-0addb224bf24",
+      "createdAt": "2026-11-28T09:27:58.676Z",
+      "updatedAt": "2026-11-28T11:07:25.589Z"
+    },
+    {
+      "name": "BMW M Motorsport CA Match",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "BMW M Motorsport CA Match",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "tags": [
+        "special edition"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "4e941ef2-9eca-40ab-a721-2ef9e1c979f1",
+      "createdAt": "2026-11-28T09:27:58.680Z",
+      "updatedAt": "2026-11-28T09:27:58.680Z"
+    },
+    {
+      "name": "Adidas Grand Court Base 2.0",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
+      "productName": "Grand Court Base 2.0 Tennis Sneakers",
+      "link": "https://www.myntra.com/20702922",
+      "colors": [
+        {
+          "family": "white",
+          "name": "Cloud white",
+          "hex": "#f5f5f2"
+        },
+        {
+          "family": "blue",
+          "name": "Royal blue",
+          "hex": "#2b4c9b"
+        },
+        {
+          "family": "red",
+          "name": "Vivid red",
+          "hex": "#d6332f"
+        }
+      ],
+      "materials": [
+        "synthetic"
+      ],
+      "size": "UK 10",
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "tags": [
+        "special edition"
+      ],
+      "quantity": 1,
+      "purchasedAt": "2026-07",
+      "status": "active",
+      "notes": "Synthetic-leather upper (at least 50% recycled), rubber cupsole. Bought on Myntra.",
+      "attributes": {},
+      "imageIds": [
+        "69c08fc1-d270-4bf0-9c72-168f51d53066",
+        "b6807f57-d29c-46cd-82f6-a8eae6e1f1fb",
+        "a2d47838-bb60-43cc-9d99-caa91a0dee2b"
+      ],
+      "id": "3e5abaa9-8499-4238-a90e-e922cd644e27",
+      "createdAt": "2026-11-28T09:27:58.685Z",
+      "updatedAt": "2026-11-29T09:08:36.220Z"
+    },
+    {
+      "name": "Porsche Court Classic",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "Porsche Court Classic",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d2c1a3"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "weather": [],
+      "tags": [
+        "special edition"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Photo note": "Photo shows PUMA’s current Porsche Legacy Court Classic Lux in cream."
+      },
+      "imageIds": [
+        "7da3e3a1-e250-48eb-b8f9-902bd7d046d0",
+        "8b46a1c6-db3d-4332-9b76-d13832bfc744",
+        "44cadbd7-531d-4261-bbce-7518d0aebaa7"
+      ],
+      "id": "c6857394-fe3e-4c36-9c48-b886b65fc631",
+      "createdAt": "2026-11-28T09:27:58.688Z",
+      "updatedAt": "2026-11-28T11:07:36.596Z"
+    },
+    {
+      "name": "Nike Air Force 1 ’07",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
+      "productName": "Air Force 1 '07",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f5f2"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "special edition"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "All outfits",
+      "attributes": {},
+      "imageIds": [],
+      "id": "3a64f6a3-b9dc-43ae-898f-2c3e2d5a4ca1",
+      "createdAt": "2026-11-28T09:27:58.693Z",
+      "updatedAt": "2026-11-28T09:27:58.693Z"
+    },
+    {
+      "name": "PUMA Suede Charles F. Stead II",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "Suede Charles F. Stead II Sneakers",
+      "articleNo": "403701-01",
+      "link": "https://in.puma.com/in/en/pd/suede-charles-f-stead-ii-sneakers-unisex/403701",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "PUMA White (cream suede)",
+          "hex": "#ebe4d3"
+        }
+      ],
+      "materials": [
+        "suede"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "tags": [
+        "suede"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "notes": "Made with the English tannery Charles F. Stead: cowhide suede upper, rubber sole, spare laces and a suede lace tag.",
+      "attributes": {},
+      "imageIds": [
+        "04fe17ed-2daa-4f0c-b3b8-61fcd1ede8f6",
+        "0b88b7db-0b9f-4ea1-835c-8cf0a5424489",
+        "702aa0d9-b3d4-4b4f-942f-f0fdb1910725"
+      ],
+      "id": "da712754-c76c-4b52-a0c0-29ad2ad58cb8",
+      "createdAt": "2026-11-28T09:27:58.696Z",
+      "updatedAt": "2026-11-29T09:08:36.554Z"
+    },
+    {
+      "name": "Ferrari Suede OG",
+      "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+      "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
+      "productName": "Ferrari Suede OG Sneakers",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        },
+        {
+          "family": "red",
+          "name": "Ferrari red",
+          "hex": "#d40000"
+        }
+      ],
+      "materials": [
+        "suede"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [],
+      "tags": [
+        "suede",
+        "special edition"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "8feb628f-4f60-482d-9ab7-64a0166265e6",
+        "927da857-1128-4cc8-bd6a-20d383082251",
+        "3967bf91-dbc1-44b0-bcf0-392b1b842a71"
+      ],
+      "id": "c1ecfaa5-a5df-4143-8df2-fd545125a0bf",
+      "createdAt": "2026-11-28T09:27:58.700Z",
+      "updatedAt": "2026-11-28T11:07:48.305Z"
+    },
+    {
+      "name": "Tan Oxfords",
+      "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "brandId": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Tan",
+          "hex": "#a8703f"
+        },
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "oxford"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "102b494e-9168-4fd1-b1c4-85d335a149fe",
+      "createdAt": "2026-11-28T09:27:58.705Z",
+      "updatedAt": "2026-11-28T09:27:58.705Z"
+    },
+    {
+      "name": "Brown Oxfords",
+      "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "brandId": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#5c3a21"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "oxford"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "4ec11d20-028b-45cf-a1d5-8980502ea208",
+      "createdAt": "2026-11-28T09:27:58.707Z",
+      "updatedAt": "2026-11-28T09:27:58.707Z"
+    },
+    {
+      "name": "Black loafers",
+      "categoryId": "7401c471-2c23-48eb-ba3a-08369a3c899a",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "penny",
+        "tassel"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {
+        "Photo note": "Photo shows Zara’s black penny loafer; yours may be the tassel style."
+      },
+      "imageIds": [
+        "51f3708d-2e69-4edb-8343-c8ccf37a07c5",
+        "d115e99c-3054-40a1-a547-98b5b3e33942",
+        "a72f8352-e093-4f58-b484-22b4ca0c99fb"
+      ],
+      "id": "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
+      "createdAt": "2026-11-28T09:27:58.709Z",
+      "updatedAt": "2026-11-28T11:07:50.014Z"
+    },
+    {
+      "name": "Beige high-top suede boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige suede",
+          "hex": "#c8ae8a"
+        }
+      ],
+      "materials": [
+        "suede"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "high-top"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "22845b37-bcc3-4f68-bdd7-3f6a3fd0b425",
+      "createdAt": "2026-11-28T09:27:58.711Z",
+      "updatedAt": "2026-11-28T09:27:58.711Z"
+    },
+    {
+      "name": "Beige suede Chelsea boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige suede",
+          "hex": "#c8ae8a"
+        }
+      ],
+      "materials": [
+        "suede"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "chelsea"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "d0d34500-6107-4f1e-97cb-03d20180d889",
+      "createdAt": "2026-11-28T09:27:58.713Z",
+      "updatedAt": "2026-11-28T09:27:58.713Z"
+    },
+    {
+      "name": "Brown leather Chelsea boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#5c3a21"
+        }
+      ],
+      "materials": [
+        "leather"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "chelsea"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "056109c4-2df8-43ae-8350-f7a2e99b2d23",
+      "createdAt": "2026-11-28T09:27:58.715Z",
+      "updatedAt": "2026-11-28T09:27:58.715Z"
+    },
+    {
+      "name": "Black leather Chelsea boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [
+        "leather"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "chelsea"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "4769c42a-58d1-4872-83fd-892ceaf12a1d",
+      "createdAt": "2026-11-28T09:27:58.718Z",
+      "updatedAt": "2026-11-28T09:27:58.718Z"
+    },
+    {
+      "name": "Beige suede chukka boots",
+      "categoryId": "08b2fc7e-a036-4a0b-9148-a6303360cf04",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige suede",
+          "hex": "#c8ae8a"
+        }
+      ],
+      "materials": [
+        "suede"
+      ],
+      "occasionIds": [
+        "35210a95-1878-490c-8e0f-6255b8ee4dc0"
+      ],
+      "weather": [],
+      "tags": [
+        "chukka"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "70688648-af38-4c44-b4cd-3404619e3c45",
+      "createdAt": "2026-11-28T09:27:58.721Z",
+      "updatedAt": "2026-11-28T09:27:58.721Z"
+    },
+    {
+      "name": "Brown sandals",
+      "categoryId": "96831908-9d13-4ba2-9b82-43f08bd41763",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#7a5230"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2",
+      "createdAt": "2026-11-28T09:27:58.727Z",
+      "updatedAt": "2026-11-28T09:27:58.727Z"
+    },
+    {
+      "name": "Brown juttis",
+      "categoryId": "0b79fe3e-7053-4895-b0b1-a8375c58204b",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#8b5a2b"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "f7f37d87-7c63-4a5f-9145-2fae6c062122"
+      ],
+      "weather": [],
+      "tags": [],
+      "quantity": 1,
+      "status": "active",
+      "pairsWith": "Kurta pajama",
+      "attributes": {},
+      "imageIds": [],
+      "id": "4709d319-1afe-4e66-973c-4c8a59016192",
+      "createdAt": "2026-11-28T09:27:58.730Z",
+      "updatedAt": "2026-11-28T09:27:58.730Z"
+    },
+    {
+      "name": "Black derbies",
+      "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "2c69cd91-097c-4f3b-8edc-69764d493ae0"
+      ],
+      "weather": [],
+      "tags": [
+        "derby"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "573e5bb8-a7c3-4214-bb93-b776fb6f1899",
+      "createdAt": "2026-11-28T09:27:58.733Z",
+      "updatedAt": "2026-11-28T09:27:58.733Z"
+    },
+    {
+      "name": "Brown derbies",
+      "categoryId": "ff51460e-956c-4e13-b02b-0e04cb574c73",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#5c3a21"
+        }
+      ],
+      "materials": [],
+      "occasionIds": [
+        "2c69cd91-097c-4f3b-8edc-69764d493ae0"
+      ],
+      "weather": [],
+      "tags": [
+        "derby"
+      ],
+      "quantity": 1,
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "7fe9d138-fdc0-4ad8-9d83-a13d0db51282",
+      "createdAt": "2026-11-28T09:27:58.748Z",
+      "updatedAt": "2026-11-28T09:27:58.748Z"
+    },
+    {
+      "name": "White jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "8062/430/250",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p08062430.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f6f4ef"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
+      "attributes": {},
+      "imageIds": [
+        "e6dbce90-5da6-448e-bd23-7388aa8d002f",
+        "6cd6fb01-a0e8-4c6c-b2cf-484ea484236b",
+        "02641a95-9d41-4bc7-8488-cc3693c7311f"
+      ],
+      "id": "5a17b535-5e33-4304-97f1-28517292fcf4",
+      "createdAt": "2026-11-29T07:45:11.160Z",
+      "updatedAt": "2026-11-29T08:55:24.629Z"
+    },
+    {
+      "name": "White linen trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "100% Linen Relaxed Fit Trousers",
+      "articleNo": "9621/910",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#ecebe4"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "linen"
+      ],
+      "fit": "relaxed",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot"
+      ],
+      "tags": [],
+      "price": 4350,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "100% linen. Zara India no longer lists 9621/910, so the price and photos come from its current white 100% linen relaxed trousers (5070/902).",
+      "attributes": {
+        "Photo note": "Stand-in photos of Zara’s white 100% linen relaxed trousers (5070/902)."
+      },
+      "imageIds": [
+        "5c2636af-4668-4ecf-baa5-9b1554ba4a12",
+        "a8aa6a19-d803-4717-a4b3-362eccfbe846",
+        "4fbe0beb-6044-4029-bb22-0ab36f0ccab6"
+      ],
+      "id": "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+      "createdAt": "2026-11-29T07:45:12.641Z",
+      "updatedAt": "2026-11-29T08:55:24.640Z"
+    },
+    {
+      "name": "Grey faded jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Straight-Leg Jeans",
+      "articleNo": "0774/360/802",
+      "link": "https://www.zara.com/in/en/straight-leg-jeans-p00774360.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Grey",
+          "hex": "#7d7874"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [],
+      "price": 2950,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, five pockets, faded finish.",
+      "attributes": {},
+      "imageIds": [
+        "ddbfac83-9ae3-4b24-af77-05dcbf86704b",
+        "d3db8a0c-2d4d-463d-b4c2-248c7484abd2",
+        "ac13e00a-1b0f-4ada-bdfa-08ee38b4e298"
+      ],
+      "id": "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+      "createdAt": "2026-11-29T07:45:14.265Z",
+      "updatedAt": "2026-11-29T08:55:24.653Z"
+    },
+    {
+      "name": "Acid-wash grey jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Acid Wash Straight-Leg Jeans",
+      "articleNo": "4365/335/809",
+      "link": "https://www.zara.com/in/en/acid-wash-straight-leg-jeans-p04365335.html",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Mid-grey",
+          "hex": "#a2a29c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "acid wash"
+      ],
+      "price": 4350,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, acid wash, button fly.",
+      "attributes": {},
+      "imageIds": [
+        "98741d98-15b6-46c8-8c8e-de0c0b9c4772",
+        "d92505dd-8bc1-419f-8266-4eab66e033a2",
+        "99ceee1b-1c66-4a6b-8667-d844e311da6e"
+      ],
+      "id": "c4f22836-4689-4c5b-9dcd-b8ff5806d197",
+      "createdAt": "2026-11-29T07:45:15.800Z",
+      "updatedAt": "2026-11-29T08:55:24.658Z"
+    },
+    {
+      "name": "Black ripped jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Ripped Straight-Leg Jeans",
+      "articleNo": "8062/313/800",
+      "link": "https://www.zara.com/in/en/ripped-straight-leg-jeans-p08062313.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1f1f20"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "denim",
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "EU 42 (UK 32)",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "tags": [
+        "ripped"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "Rigid 100% cotton denim. Mid-waist, washed, with rips on the legs.",
+      "attributes": {},
+      "imageIds": [
+        "59140c59-af36-4d1c-a767-a687de8e8720",
+        "6cad88b1-31d5-4157-a3f3-fe0e750889d9",
+        "1c20528b-bb67-4739-9697-13cc6900c5ef"
+      ],
+      "id": "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+      "createdAt": "2026-11-29T07:45:17.384Z",
+      "updatedAt": "2026-11-29T08:55:24.664Z"
+    },
+    {
+      "name": "Sky-blue striped linen shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Striped Cotton/Linen Regular Fit Shirt",
+      "articleNo": "1063/411/058",
+      "link": "https://www.zara.com/in/en/regular-fit-linen-cotton-shirt-p01063411.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f5f6f8"
+        },
+        {
+          "family": "blue",
+          "name": "Sky blue",
+          "hex": "#a8c5e8"
+        }
+      ],
+      "pattern": "striped",
+      "materials": [
+        "linen",
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [
+        "button-down collar"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "59% linen, 41% cotton. Button-down collar, chest pocket, buttoned cuffs.",
+      "attributes": {},
+      "imageIds": [
+        "fa511ad3-8876-40c5-a650-31348f34ace4",
+        "c4c151a7-9d83-46a0-b206-c3a48e6c7123",
+        "cab9eb96-c4cb-49dc-87fd-a3e42e520844"
+      ],
+      "id": "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
+      "createdAt": "2026-11-29T07:45:19.021Z",
+      "updatedAt": "2026-11-29T08:55:24.678Z"
+    },
+    {
+      "name": "Black leather-effect overshirt",
+      "categoryId": "3dd21646-e792-4e6a-a68a-84ab2d74aae8",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Regular Fit Leather Effect Overshirt",
+      "articleNo": "0155/751/800",
+      "link": "https://www.zara.com/in/en/regular-fit-leather-effect-overshirt-p00155751.html",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "faux leather"
+      ],
+      "fit": "regular",
+      "size": "L",
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "tags": [],
+      "price": 6550,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "notes": "Polyurethane-coated polyester with a polyester lining. Front zip, snap cuffs, welt hip pockets. Zara also makes it in chocolate.",
+      "attributes": {},
+      "imageIds": [
+        "2d36f40a-8d17-4736-b3a1-61728ee78cf2",
+        "96a34876-1044-4d77-a1e8-71ba8bbcd474",
+        "cf98d149-5414-4b37-828a-7b40367d11eb"
+      ],
+      "id": "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+      "createdAt": "2026-11-29T07:45:20.542Z",
+      "updatedAt": "2026-11-29T08:55:24.685Z"
+    },
+    {
+      "name": "Black tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-09",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=09",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "All bottoms; tonal under the black leather-effect overshirt",
+      "attributes": {},
+      "imageIds": [
+        "6d7e74f2-2bfc-4b2f-915c-0780be198ec9"
+      ],
+      "id": "e827d99f-fd94-4f9c-a62d-9d1cf50b2f77",
+      "createdAt": "2026-11-29T09:20:09.687Z",
+      "updatedAt": "2026-11-29T09:20:09.687Z"
+    },
+    {
+      "name": "Beige tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
+      "productName": "Supima Cotton Crew Neck T-Shirt",
+      "articleNo": "455365-31",
+      "link": "https://www.uniqlo.com/in/en/products/E455365-000/00?colorDisplayCode=31",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#d8ccb6"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "tags": [],
+      "price": 1490,
+      "quantity": 1,
+      "status": "wishlist",
+      "pairsWith": "White linen trousers, white and grey jeans; the cream suede PUMAs",
+      "attributes": {},
+      "imageIds": [
+        "bbba1ee4-80db-4406-9d38-0d928a081daa"
+      ],
+      "id": "b7847e45-78fb-4f37-a164-20045d7f905c",
+      "createdAt": "2026-11-29T09:20:09.918Z",
+      "updatedAt": "2026-11-29T09:20:09.918Z"
+    }
+  ],
+  "outfits": [
+    {
+      "name": "Evening out #1",
+      "itemIds": [
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "399d60f9-416a-4731-b2f4-65ae5e8630b2",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+      ],
+      "occasionIds": [
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [],
+      "notes": "Pinterest: brown leather jacket white tee dark jeans chelsea boots men",
+      "id": "437cd04d-fbfa-47f0-8324-2f3ca10bb716",
+      "createdAt": "2026-11-28T07:38:02.477Z"
+    },
+    {
+      "name": "Office #2",
+      "itemIds": [
+        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
+        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "tags": [],
+      "notes": "Pinterest: navy quarter zip polo beige pleated trousers loafers",
+      "id": "ef3c2f62-a6ea-4cc0-94f6-3c49f4cf3971",
+      "createdAt": "2026-11-28T07:38:02.482Z"
+    },
+    {
+      "name": "Weekend #3",
+      "itemIds": [
+        "1cfb15c7-acf5-4e25-87ef-65f7c46edf94",
+        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "tags": [],
+      "notes": "Pinterest: grey knit polo light wash straight jeans loafers men",
+      "id": "c60f34e0-fb71-4daf-bd8c-81829cdf3aba",
+      "createdAt": "2026-11-28T07:38:02.485Z"
+    },
+    {
+      "name": "Office #4",
+      "itemIds": [
+        "18b75a1f-ea76-4c5c-a008-c155b3564b79",
+        "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
+        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "cb3aac01-226f-431d-8c9e-84e18fa3fca7"
+      ],
+      "tags": [],
+      "notes": "Pinterest: camel suede jacket striped oxford grey trousers loafers",
+      "id": "9d211079-be77-4758-b404-8422e87c0297",
+      "createdAt": "2026-11-28T07:38:02.488Z"
+    },
+    {
+      "name": "Casual #5",
+      "itemIds": [
+        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
+        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "ca0087e1-d13a-4605-9183-80bbd64d6ae5",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
+        "82aee236-758b-42c5-95b5-6a30de5fa455"
+      ],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "tags": [],
+      "notes": "Pinterest: navy varsity jacket olive tee light jeans white sneakers",
+      "id": "23b003c4-794b-4cdf-9ff1-7d11303c3719",
+      "createdAt": "2026-11-28T07:38:02.490Z"
+    },
+    {
+      "name": "Weekend #6",
+      "itemIds": [
+        "66854eaf-0c41-4895-a134-e1da803f8e54",
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "ea7a1809-dad1-4651-aa84-113377b82bc7",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "tags": [],
+      "notes": "Stripe half-sleeve: open over off-white tee.\nPinterest: striped camp collar shirt brown pleated pants white sneakers men",
+      "id": "2c6f7804-8026-4872-9c22-472017dc983f",
+      "createdAt": "2026-11-28T07:38:02.493Z"
+    },
+    {
+      "name": "Smart casual #7",
+      "itemIds": [
+        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
+        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "tags": [],
+      "notes": "Pinterest: navy linen shirt beige trousers penny loafers men",
+      "id": "8a9cf0c7-95ec-41c4-994f-6432fd847a20",
+      "createdAt": "2026-11-28T07:38:02.495Z"
+    },
+    {
+      "name": "Casual #8",
+      "itemIds": [
+        "f8dd8ec8-251b-4328-bf04-668e18466288",
+        "399d60f9-416a-4731-b2f4-65ae5e8630b2",
+        "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "tags": [],
+      "notes": "Pinterest: olive bomber jacket grey tee dark jeans white sneakers",
+      "id": "831cd812-b6f9-4c73-a799-a3ae100e8c9a",
+      "createdAt": "2026-11-28T07:38:02.497Z"
+    },
+    {
+      "name": "Evening out #9",
+      "itemIds": [
+        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+      ],
+      "occasionIds": [
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [],
+      "notes": "Pinterest: white oxford shirt brown leather jacket grey trousers chelsea boots",
+      "id": "898f1522-904e-40ca-ac20-ef297b5f870d",
+      "createdAt": "2026-11-28T07:38:02.500Z"
+    },
+    {
+      "name": "Weekend #10",
+      "itemIds": [
+        "efdb1faf-8598-4258-b99a-56460cad890a",
+        "ea7a1809-dad1-4651-aa84-113377b82bc7",
+        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee",
+        "8a4bd182-e870-43e3-8b6a-c87fec6321ec"
+      ],
+      "occasionIds": [
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "tags": [],
+      "notes": "Pinterest: camel suede jacket navy tee brown trousers chelsea boots beanie",
+      "id": "27617b26-b315-43a1-85a1-3d2985a51ed3",
+      "createdAt": "2026-11-28T07:38:02.502Z"
+    },
+    {
+      "name": "Smart casual #11",
+      "itemIds": [
+        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
+        "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
+        "de8a9cbf-6063-4700-91de-a84e4ab0ac98",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "tags": [],
+      "notes": "Pinterest: camel suede jacket navy quarter zip mid blue jeans chelsea boots",
+      "id": "80163d58-2aa8-4b74-b34c-b9b4ed977a4a",
+      "createdAt": "2026-11-28T07:38:02.505Z"
+    },
+    {
+      "name": "Evening out #12",
+      "itemIds": [
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [],
+      "notes": "Pinterest: brown leather jacket white tee grey jeans loafers men",
+      "id": "f6ecabb9-6766-4ab9-be3f-2ec5743ce47b",
+      "createdAt": "2026-11-28T07:38:02.508Z"
+    },
+    {
+      "name": "Casual #13",
+      "itemIds": [
+        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+        "cd2111f1-8a11-429f-9fd1-4a0d4944152b",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "tags": [],
+      "notes": "Pinterest: olive bomber white oxford shirt black jeans white sneakers",
+      "id": "0df613e0-4cd0-484d-a7c0-21c2496e5476",
+      "createdAt": "2026-11-28T07:38:02.510Z"
+    },
+    {
+      "name": "Beach #14",
+      "itemIds": [
+        "66854eaf-0c41-4895-a134-e1da803f8e54",
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
+        "82aee236-758b-42c5-95b5-6a30de5fa455"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [],
+      "notes": "Stripe half-sleeve: open over off-white tee.\nBeige chinos: rolled.\nPinterest: striped camp collar shirt beige chinos rolled white sneakers beach men",
+      "id": "61bbd5fb-acd0-4b0e-95b9-335594c2d524",
+      "createdAt": "2026-11-28T07:38:02.512Z"
+    },
+    {
+      "name": "Beach #15",
+      "itemIds": [
+        "9808bb9d-0deb-4aca-84d6-39e01d29ee54",
+        "0fa11b47-180b-4310-8ffd-a564978c28a3",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [],
+      "notes": "Light-wash jeans: rolled.\nPinterest: navy linen shirt light wash jeans rolled white sneakers summer men",
+      "id": "1a4a65f5-7645-4a2c-b176-e3fb67c9ba5c",
+      "createdAt": "2026-11-28T07:38:02.514Z"
+    },
+    {
+      "name": "Date #16",
+      "itemIds": [
+        "8c1f6689-59ef-42f8-944c-e1da0599477e",
+        "1cb8ecbb-8d38-4c71-b479-28ba0f8c2787",
+        "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "tags": [],
+      "notes": "Pinterest: taupe boxy overshirt white oxford jeans loafers date night men",
+      "id": "278627b0-6a2e-41ad-a47c-c44e5d663073",
+      "createdAt": "2026-11-28T07:38:02.516Z"
+    },
+    {
+      "name": "Date #17",
+      "itemIds": [
+        "f56f8e3d-5ad3-481e-bf97-56a48a73f7f2",
+        "9c28ff7d-96b8-4e60-9e7b-97e50aba300a",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+      ],
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "tags": [],
+      "notes": "Pinterest: navy knit polo beige trousers brown leather jacket chelsea boots",
+      "id": "5cdf9adf-2990-4e09-b76a-790113a12a2e",
+      "createdAt": "2026-11-28T07:38:02.519Z"
+    },
+    {
+      "name": "Night party #18",
+      "itemIds": [
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+        "e25ed14b-8324-454d-973d-fa0e7d11faa0",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [],
+      "notes": "Pinterest: grey boxy overshirt white tee black jeans white sneakers night out",
+      "id": "12d2eda2-78c4-4e83-a726-7004db21d019",
+      "createdAt": "2026-11-28T07:38:02.521Z"
+    },
+    {
+      "name": "Night party #19",
+      "itemIds": [
+        "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
+        "f3bdcca2-bf4f-4864-9c34-de55559c3eac",
+        "f8b823ae-dfb6-47b3-a894-23a27ecfca1a",
+        "4670c91e-a577-4134-b8f8-b30f95ce4bee"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [],
+      "notes": "Pinterest: brown leather jacket olive tee grey jeans chelsea boots night out",
+      "id": "36302b80-2060-4a97-9b49-7a93c396ed81",
+      "createdAt": "2026-11-28T07:38:02.524Z"
+    },
+    {
+      "name": "Beach #20",
+      "itemIds": [
+        "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
+        "a0dd41e9-ed08-46fa-a7f7-5b02650ea213",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7",
+        "82aee236-758b-42c5-95b5-6a30de5fa455"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [],
+      "notes": "Pinterest: linen polo linen bermuda shorts white sneakers beach men",
+      "id": "901b0506-7eb7-4d1d-aa77-a534eeaaaa53",
+      "createdAt": "2026-11-28T07:38:02.527Z"
+    },
+    {
+      "name": "Beach #21",
+      "itemIds": [
+        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+        "63ed4e8f-2911-493e-9439-62be9253dad0",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [],
+      "notes": "White linen camp-collar shirt: open over off-white tee.\nPinterest: white linen shirt ecru linen trousers white sneakers beach men",
+      "id": "a954a3f0-51fd-4a13-9e0f-3fd458ba4869",
+      "createdAt": "2026-11-28T07:38:02.529Z"
+    },
+    {
+      "name": "Date #22",
+      "itemIds": [
+        "caba2ea9-fb6c-4508-8b00-6d17675d68ca",
+        "bfe33450-793b-4f9f-8fae-d563fbec5b9f",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "tags": [],
+      "notes": "Pinterest: white linen camp collar shirt navy linen trousers loafers men",
+      "id": "6a7c1a94-e00e-4374-af38-86da4adbfcc7",
+      "createdAt": "2026-11-28T07:38:02.531Z"
+    },
+    {
+      "name": "Date #23",
+      "itemIds": [
+        "95a43f16-4282-417b-88fb-40bfc3bfe1b7",
+        "ea7a1809-dad1-4651-aa84-113377b82bc7",
+        "d3755d9f-d3fd-4bc8-a8c8-3a938d102f14",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "tags": [],
+      "notes": "Pinterest: linen polo brown pleated trousers overshirt loafers date men",
+      "id": "7d5b1bfd-136f-459f-9766-549c2de03c16",
+      "createdAt": "2026-11-28T07:38:02.533Z"
+    },
+    {
+      "name": "Night party #24",
+      "itemIds": [
+        "5c493f2b-8f83-49d0-887d-d87d95af3b51",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "f6f1c1d4-8d0f-4e73-bc6c-4a156ef5da99"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [],
+      "notes": "Pinterest: navy linen shirt ecru linen trousers loafers night out men",
+      "id": "387e5420-93f9-4d1e-8708-3cdcffe2dcef",
+      "createdAt": "2026-11-28T07:38:02.535Z"
+    },
+    {
+      "name": "Night party #25",
+      "itemIds": [
+        "ddd9f6af-0732-426f-a07a-6e7a11341237",
+        "9e2b1a9c-a0e0-4b5c-b374-ce92c7e0f1f7",
+        "e9b87728-a3de-4678-8e6f-765f5e599aa7"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "tags": [],
+      "notes": "Pinterest: brown linen shirt black jeans white sneakers night out men",
+      "id": "649c21fe-d46c-4845-8db0-da0903e10c51",
+      "createdAt": "2026-11-28T07:38:02.537Z"
+    }
+  ],
+  "wearLogs": []
+}

@@ -32,7 +32,7 @@ src/features/           items/, outfits/, wear-log/, trips/, stats/, settings/, 
 src/lib/                cx(), form helpers, formatting (₹, dates), read-only flag
 src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
 src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
-data/                   db.json + images/ (DATA_DIR; committed to git)
+data/                   db.json + images/ + archive/ (pre-migration backups) (DATA_DIR; committed to git)
 product/                Future feature stories in Markdown (README.md lists them)
 .github/workflows/      pages.yml: builds and deploys the read-only copy
 ```

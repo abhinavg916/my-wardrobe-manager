@@ -22,7 +22,7 @@ const { store, created, migratedFrom } = opened
 if (created) console.log(`Created ${store.dbFile} with default categories and occasions`)
 if (migratedFrom !== undefined) {
   console.log(
-    `Upgraded ${store.dbFile} from schemaVersion ${migratedFrom} (backup saved alongside)`,
+    `Upgraded ${store.dbFile} from schemaVersion ${migratedFrom} (backup saved in archive/)`,
   )
 }
 

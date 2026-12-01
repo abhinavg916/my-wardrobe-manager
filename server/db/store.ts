@@ -82,7 +82,10 @@ export async function openStore(dataDir: string): Promise<OpenResult> {
 
   const db = new Low<Db>(adapter, data)
   if (migratedFrom !== undefined) {
-    await copyFile(dbFile, join(dataDir, `db.backup-v${migratedFrom}.json`))
+    // The pre-migration file is kept (and committed) in data/archive/ for history; nothing reads it.
+    const archiveDir = join(dataDir, 'archive')
+    await mkdir(archiveDir, { recursive: true })
+    await copyFile(dbFile, join(archiveDir, `db.backup-v${migratedFrom}.json`))
   }
   if (raw === null || migratedFrom !== undefined) await db.write()
 

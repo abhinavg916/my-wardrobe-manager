@@ -56,7 +56,8 @@
 
 Bump `SCHEMA_VERSION` and add `MIGRATIONS[oldVersion]` in `server/db/migrate.ts` (add the
 migration before bumping the version, so a running dev server never restarts into a state it
-can't load). A backup `db.backup-v{n}.json` is written before upgrading (git-ignored).
+can't load). Before upgrading, the old file is copied to `data/archive/db.backup-v{n}.json`,
+which is committed for history; the app never reads the archive.
 
 | Version | Change                                                 |
 | ------- | ------------------------------------------------------ |

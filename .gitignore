@@ -4,10 +4,10 @@ dist
 dist-pages
 *.local
 
-# data/ (db.json + images) is tracked. Ignored: lowdb's in-progress temp file and the backups
-# written before a schema migration (git history already has the old file).
+# data/ (db.json, images and archive/ with the pre-migration backups) is tracked. Ignored:
+# lowdb's in-progress temp files.
 data/.db.json.tmp
-data/db.backup-v*.json
+data/**/*.tmp
 
 # Personal Claude Code settings (shared conventions live in .claude/docs)
 .claude/settings.local.json
