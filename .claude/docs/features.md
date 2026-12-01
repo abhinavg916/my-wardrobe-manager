@@ -89,10 +89,10 @@
   suggested piece in the right category. Care and laundry pieces live in the Accessories
   categories "Garment care" and "Laundry & cleaning".
 - **Dressing your build** sits before the wardrobe gaps: the owner's styling brief as tips to
-  recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs and mood, each with
+  recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
   read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why). Aims
-  only, never measurements. Keep the tips in step with `stylist/scoring.ts` when either changes.
+  only, never measurements. Keep the tips in step with `stylist/scoring.ts` and `stylist/shoes.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and

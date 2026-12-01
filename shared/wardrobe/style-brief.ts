@@ -1,8 +1,8 @@
 /**
  * The owner's styling brief as tips to recall on the Stylist page. These are the same rules the
- * stylist scores every look on (stylist/scoring.ts and the fabric map), in plain words: keep the
- * two in step when either changes. The cloth lists are read off the fabric map's body effects,
- * so they follow it automatically.
+ * stylist scores every look on (stylist/scoring.ts, stylist/shoes.ts and the fabric map), in
+ * plain words: keep them in step when either changes. The cloth lists are read off the fabric
+ * map's body effects, so they follow it automatically.
  *
  * Aims only, never measurements: the repository and its Pages copy are public.
  */
@@ -62,10 +62,24 @@ export const STYLE_BRIEF: readonly BriefArea[] = [
     aim: 'Lengthen the leg',
     wear: [
       'Straight or regular legs, mid or high rise',
-      'Trousers and shoes in one tone',
+      'Ankle-length hems that show the shoe',
       'Tops that sit short rather than long',
     ],
     skip: ['Slim legs, cuffed joggers and bulky cargo pockets', 'Shine or leather below the waist'],
+  },
+  {
+    id: 'footwear',
+    area: 'Footwear',
+    aim: 'Finish the leg line',
+    wear: [
+      'Shoes close in tone to the trousers, so the leg reads long',
+      'Loafers with linen, drawstrings and shorts: the resort classic',
+      'Chelsea boots or chunky soles under straight jeans',
+    ],
+    skip: [
+      'Brown shoes under black trousers',
+      'Sporty sneakers with tailored trousers, loafers with ripped denim',
+    ],
   },
   {
     id: 'mood',
@@ -73,7 +87,7 @@ export const STYLE_BRIEF: readonly BriefArea[] = [
     aim: 'Relaxed, not formal',
     wear: [
       'Resort over office: linen, seersucker and open knit in the heat',
-      'Loafers or clean sneakers',
+      'Cloth that suits the season, so you stay comfortable',
       'One pattern and one accent colour per look at most',
     ],
     skip: ['Suiting outside events', 'Gym fabrics on the street'],
