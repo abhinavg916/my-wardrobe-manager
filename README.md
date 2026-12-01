@@ -17,14 +17,14 @@ Before committing: `npm run typecheck`, `npm run lint` and `npm run format:check
 
 ## Where things live
 
-| Folder                    | What's in it                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------- |
-| `shared/`                 | The data model and every rule the app reasons with; see `shared/README.md`      |
-| `server/`                 | The local API (Hono) over `data/db.json`, and the static export for Pages       |
-| `src/features/`           | One folder per page, named like the nav (closet, outfits, stylist, trips, log…) |
-| `src/common/`             | What several pages use (closet data, labels, item visuals, outfit helpers…)     |
-| `src/components/`         | The UI kit (Base UI wrappers) and the app shell                                 |
-| `src/lib/`, `src/routes/` | API client and helpers; file-based routes                                       |
-| `data/`                   | `db.json`, photos, and `archive/` with older schema versions                    |
-| `product/`                | Feature stories not built yet                                                   |
-| `.claude/docs/`           | Conventions, architecture, data model, features and the decision log            |
+| Folder                    | What's in it                                                                |
+| ------------------------- | --------------------------------------------------------------------------- |
+| `shared/`                 | The data model and every rule the app reasons with; see `shared/README.md`  |
+| `server/`                 | The local API (Hono) over `data/db.json`, and the static export for Pages   |
+| `src/features/`           | One folder per page, named like the nav (closet, stylist, trips, stats…)    |
+| `src/common/`             | What several pages use (closet data, labels, item visuals, outfit helpers…) |
+| `src/components/`         | The UI kit (Base UI wrappers) and the app shell                             |
+| `src/lib/`, `src/routes/` | API client and helpers; file-based routes                                   |
+| `data/`                   | `db.json`, photos, and `archive/` with older schema versions                |
+| `product/`                | Feature stories not built yet                                               |
+| `.claude/docs/`           | Conventions, architecture, data model, features and the decision log        |

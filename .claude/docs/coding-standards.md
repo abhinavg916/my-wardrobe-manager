@@ -45,6 +45,9 @@
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
 - Charts are plain HTML/CSS bars in `fg` on `surface-2` tracks.
+- Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
+  and select options, switches): a base rule in `styles.css` sets it, so don't add
+  `cursor-default` to clickable elements.
 
 ## Calm by default: space and text
 

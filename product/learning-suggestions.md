@@ -116,7 +116,7 @@ many closets and their feedback would then be worth its complexity.
 
 ## Plan
 
-1. **Record feedback.** Done on 1 Dec 2026: every generated look on the Outfits page can be
+1. **Record feedback.** Done on 1 Dec 2026: every generated look on the Stylist page can be
    saved, worn or skipped, and each choice is stored in the `feedback` collection (schema v5) with
    the look's pieces, tags and per-parameter scores. The generator already uses it with simple
    rules: skipped looks never return, and liked pieces and pairs rank higher.

@@ -53,46 +53,57 @@
   most); breathability and warmth for the season count under the season parameter.
   `pairsWellWith` adds the map's score too.
 
-## Outfits and wear log
+## Stylist: outfit generator, wardrobe gaps, saved outfits
 
-- `/outfits` is the outfit generator (`shared/outfit-ideas/`; UI in `features/outfits/generator/`). The owner picks tags: an
-  occasion (Everyday, Street, Date night, Party, Office, Smart casual, Weekend, Travel, Beach,
-  Event), a season or weather, moods (Resort, Minimal, Layered, Tonal, Light and airy, Dark
-  palette, Smart, Relaxed, Textured, One print), pieces (categories), colours and fabrics. With no
-  picks it starts with the occasions; after each pick it suggests the five tags most worth adding
-  next, judged on the best looks the closet can make for the current picks (a tag about half of
-  them answer narrows the choice without emptying it). "All tags" lists every tag by kind; a
-  second occasion replaces the first, a season replaces a weather, and conflicting moods drop out.
-- Generate outfits (`exploreIdeas`) builds looks with the weekly planner's scoring
-  (`searchLooks` in `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
+- `/stylist` is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
+  `/outfits` address redirects here). The owner picks tags: an occasion (Everyday, Street, Date
+  night, Party, Office, Smart casual, Weekend, Travel, Beach, Event), a season or weather, moods
+  (Resort, Minimal, Layered, Tonal, Light and airy, Dark palette, Smart, Relaxed, Textured, One
+  print), pieces (categories), colours and fabrics. With no picks it starts with the occasions;
+  after each pick it suggests the five tags most worth adding next, judged on the best looks the
+  closet can make for the current picks (a tag about half of them answer narrows the choice
+  without emptying it). "All tags" lists every tag by kind; a second occasion replaces the first,
+  a season replaces a weather, and conflicting moods drop out.
+- Generate outfits (`exploreIdeas`) builds looks with the stylist's scoring (`searchLooks` in
+  `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
   hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
-  the limits loosen). Six looks show, each with its collage, pieces, three strongest reasons and
+  the limits loosen). Six looks show, each with its collage, pieces, two distinctive reasons and
   Save, Wear today and Skip; a skipped look is replaced by the next one. More ideas reshuffles
   (`?seed=`); a wand copies a ChatGPT image prompt per look and a collage prompt for all six
   (`common/image-prompt.ts`, shared with trips). Results stay put while the owner acts on them and
-  update on the next Generate. Saved outfits are listed below; Build your own opens the builder.
+  update on the next Generate. Top bar: Build your own (the outfit builder).
 - Every Save, Wear today and Skip records feedback (`/api/feedback`: verdict, pieces, the tags
   and the stylist's per-parameter scores). The generator learns from it straight away: a skipped
   look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
   skipped looks lower ("You've liked … with … before"). Fitting the parameter weights to it is the
   next step (product/learning-suggestions.md). Search params (`outfitIdeasSearchSchema`):
   `tags[]`, `go`, `seed`, `wishlist`.
-- `/outfits/new` (`?item=` preselects a piece) and `/outfits/$outfitId/edit` are full pages built
-  on `OutfitBuilder`: `ItemPicker` on the left, a sticky form on the right. Outfits can mix owned
-  and wishlist pieces.
-- `/outfits/$outfitId`: pieces, rating, occasions, tags, notes and wear history, with Wear today,
-  Edit, Duplicate and Delete. Wear today is disabled while any piece is still on the wishlist.
-- `/log`: pick a date (Today/Yesterday, no future dates), then an outfit (only outfits made
-  entirely of owned pieces) or individual owned pieces; history grouped by month, with edit
-  (dialog) and delete (undo). `useLogWear()`/`useWearToday()` create logs with an Undo toast.
-- Wear count for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).
+- **Wardrobe gaps** (`shared/wardrobe/gaps.ts` → `wardrobeGaps`) follow the looks: only core
+  essentials that get most occasions dressed (headwear, upper and lower wear, footwear, innerwear,
+  everyday accessories, garment care, cleaning and laundry), judged on the closet **plus the
+  wishlist** (a wishlist piece will be bought soon, so it fills its gap). Each gap is ranked must,
+  should or could, sorted that way, and carries a tip; care checks only apply when relevant
+  (shoe trees once there are leather shoes, suede care once there's suede), and innerwear counts
+  quantities (a week of underwear and socks). Five show at first; "Add to wishlist" files the
+  suggested piece in the right category. Care and laundry pieces live in the Accessories
+  categories "Garment care" and "Laundry & cleaning".
+- **Saved outfits** are listed last. `/outfits/new` (`?item=` preselects a piece) and
+  `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
+  sticky form on the right; outfits can mix owned and wishlist pieces. `/outfits/$outfitId`
+  shows pieces, rating, occasions, tags, notes and wear history, with Wear today, Edit, Duplicate
+  and Delete (Wear today is disabled while any piece is still on the wishlist).
+- Wears are logged with the Wear today buttons (closet cards, item and outfit pages, generated
+  looks) through `useWearToday()`, with an Undo toast; there is no separate log page. Wear count
+  for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).
 
 ## Stats, settings, brands
 
-- `/stats`: summary figures, then (once something is logged) days logged per week (12 weeks),
-  most/least worn, best value and highest cost per wear and not worn in 90+ days; until then a
-  single line points to the log. Main colours, pieces by category and spend by brand follow. All
-  numbers come from pure functions in `shared/stats/wear-stats.ts`.
+- `/stats` (`?wishlist=true` includes the wishlist) is about **wardrobe balance, never price**
+  (`shared/wardrobe/balance.ts` → `wardrobeBalance`): pieces, tops, bottoms, footwear and layers in
+  the locked toolbar, then colours (with the share of neutral clothes), a season × slot table,
+  dress level (active and lounge, casual, smart casual, dressy), types by group, brands, fabrics,
+  occasions, patterns and fits; long lists show eight with "All". Once wears are logged, most
+  worn, least worn and not worn in 90+ days follow (`shared/stats/wear-stats.ts`).
 - `/settings` (`?tab=occasions`): categories per group and occasions (parents with children),
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
   row actions appear on hover or focus.
@@ -101,7 +112,10 @@
   wishlist counts and spend; add/edit via `BrandDialog`. Brands used by any item can't be
   deleted.
 
-## Stylist
+## Weekly planner (logic only, not on screen)
+
+The weekly planner below lives in `shared/stylist/` and is kept for later; no screen shows it now
+(the Stylist tab is the outfit generator). Its scoring powers the generator.
 
 - The stylist plans a **week**: Monday to Friday mix everyday and street fits, Saturday and Sunday
   are a date night and a party (the seed picks the weekday pattern and the weekend order). All
@@ -138,15 +152,9 @@
 - `pairsWellWith(ctx, itemId)` (item detail): complementary slots, scored on saved/worn pairs,
   accents, patterns, shoe–trouser pairing, the fabric map, dress level, shared occasions and
   shared seasons.
-- `findGaps(ctx)`: wishlist pieces that complete saved outfits, slots with nothing owned, seasons
-  without an owned top, bottoms or shoes, and occasions missing a slot (sportswear and the like
-  don't count).
-- `/stylist` (`?week=` any date in the week, `?day=`, `?wishlist=true`, `?weather=`, `?seed=`):
-  seven day cards (collage and day type; "Repeats" or "Worn" marks), then the selected day
-  (today by default) with its pieces, the bent rules and its four strongest reasons ("All
-  reasons" shows every parameter), Wear today (today only) and Save as outfit. Top bar: Shuffle
-  week. Toolbar: previous / this / next week, a weather select, Include wishlist. Wardrobe gaps
-  follow, three at a time.
+- `findGaps(ctx)` (`shared/stylist/gaps.ts`, the planner's older gap finder, unused on screen):
+  wishlist pieces that complete saved outfits, slots with nothing owned, seasons without an owned
+  top, bottoms or shoes, and occasions missing a slot.
 
 ## Trips
 

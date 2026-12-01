@@ -85,3 +85,10 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     spot, so every button has a border again. The window no longer scrolls: the top bar and each
     page's second section (summary, filters, tabs, overview) stay in place and only the content
     below scrolls, via the `toolbar` slot on `Page`.
+28. **One Stylist tab, no Log tab, essential gaps, balance stats** (2026-12-01). The Outfits tab
+    merged into Stylist (generator, wardrobe gaps, saved outfits), and the Log tab went: wears are
+    logged with Wear today. The weekly planner is off the screen until the owner asks for it; its
+    code in `shared/stylist/` stays unchanged. Wardrobe gaps now cover only core essentials
+    (including innerwear, garment care and laundry), judged on the closet plus the wishlist and
+    ranked must / should / could (`shared/wardrobe/gaps.ts`). Stats show wardrobe balance and no
+    prices (`shared/wardrobe/balance.ts`). Everything clickable shows the pointer cursor.
