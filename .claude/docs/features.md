@@ -17,6 +17,11 @@
   `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
   (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
+- Filters are remembered in localStorage (`rememberSearch` in `lib/remembered-search.ts`, run from
+  each route's `beforeLoad`): every change is saved, and arriving at the page with no filters set
+  restores the saved ones. Clearing filters on the page doesn't bring them back. The closet and
+  the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
+  trip page keeps its cards per row, and brands keep their segment filter.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
 - Items without photos show their colours as bands (`ItemVisual`; pass `showNoPhotoMark={false}`

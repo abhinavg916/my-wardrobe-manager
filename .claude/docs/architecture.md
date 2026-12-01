@@ -17,8 +17,9 @@
 - Zod 4 (`import * as z from 'zod'`).
 - Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
 - ESLint (flat config) + Prettier (no semicolons, single quotes, 100 cols).
-- **Not allowed:** Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage, any UI
-  kit other than Base UI.
+- **Not allowed:** Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage for closet
+  data, any UI kit other than Base UI. localStorage only remembers UI preferences (filters, sort,
+  cards per row) through `lib/remembered-search.ts`; everything else lives in the URL or the API.
 
 ## Layout
 

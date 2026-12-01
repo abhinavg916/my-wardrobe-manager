@@ -29,8 +29,7 @@
 - Type is Helvetica Neue. Labels, nav, buttons, tabs, chips and headings use the `label-caps`
   utility (11px uppercase, 0.14em tracking) or the same uppercase-tracked style. Inverted elements
   (`bg-fg text-canvas`) are primary buttons, pressed chips and toasts. Dark mode is the same
-  system inverted and follows the system setting; there is no toggle (it would need
-  localStorage).
+  system inverted and follows the system setting; there is no toggle.
 - Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
   turned off): `canvas`, `surface`, `surface-2/3`, `elevated` (popups), `fg`, `fg-muted`,
   `fg-subtle`, `line`, `line-strong`, `accent` (+ `-hover`, `-fg`, `-soft`, `-ink`),

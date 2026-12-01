@@ -67,3 +67,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     picker with predicted next tags and generated looks. Save, Wear today and Skip record feedback
     (schema v5) so the owner's taste can be learned; for now it steers the generator with simple
     rules, and the stylist stays in TypeScript (product/learning-suggestions.md).
+24. **Filters remembered in localStorage** (2026-12-01). The owner wanted filters, sort and the
+    cards-per-row view to survive leaving a page. localStorage is now allowed for UI preferences
+    only (never closet data, which stays in db.json); the URL is still the source of truth, and
+    the saved preferences fill it in when a page is opened without any.
