@@ -481,14 +481,16 @@
       "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
     },
     {
-      "name": "Aero Armour",
+      "id": "42aae519-d3c0-4237-b654-55e667a28a77",
+      "name": "Deployed",
       "knownFor": [
         {
           "segment": "T-shirts",
           "specialty": "Armed-forces graphic tees"
         }
       ],
-      "id": "42aae519-d3c0-4237-b654-55e667a28a77"
+      "website": "https://www.deployed.store",
+      "notes": "Formerly Aero Armour."
     },
     {
       "name": "Fuaark",
@@ -6976,7 +6978,9 @@
       "name": "Black Built Different tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Built Different T-Shirt",
+      "productName": "Built Different Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-552BT",
+      "link": "https://www.amazon.in/dp/B0FDL7VQCM",
       "colors": [
         {
           "family": "black",
@@ -6985,7 +6989,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7002,22 +7009,23 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Built Different print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "57847998-9f32-4df9-a6d0-b0c8908b84a8"
+        "493fe737-e3ad-41dc-a4f7-2e84837a417e",
+        "27008a98-280e-4253-8019-b0d11a28ac3c"
       ],
       "id": "9ef9e754-8119-4ea0-9438-e9b9fffea963",
       "createdAt": "2026-11-30T14:54:14.540Z",
-      "updatedAt": "2026-11-30T14:54:14.540Z"
+      "updatedAt": "2026-12-01T17:58:26.980Z"
     },
     {
       "name": "White A Battle to Remember tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "A Battle to Remember T-Shirt",
+      "productName": "A Battle to Remember Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-488WT",
+      "link": "https://www.amazon.in/dp/B0FDLBRK4J",
       "colors": [
         {
           "family": "white",
@@ -7026,7 +7034,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7043,22 +7054,23 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's A Battle to Remember print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "120f6e00-93f4-4bd5-9110-01ad3a1dc6e3"
+        "d30d469a-6a5c-4027-9fec-d0a1985020aa",
+        "592bbde9-7409-4389-80b2-75d6fd411a9c"
       ],
       "id": "11cba802-25d4-4b8b-b8a7-43a5955b444d",
       "createdAt": "2026-11-30T14:54:14.705Z",
-      "updatedAt": "2026-11-30T14:54:14.705Z"
+      "updatedAt": "2026-12-01T17:58:27.081Z"
     },
     {
       "name": "White Bon Voyage tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Bon Voyage T-Shirt",
+      "productName": "Bon Voyager Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-601WT",
+      "link": "https://www.amazon.in/dp/B0FDL8KRD4",
       "colors": [
         {
           "family": "white",
@@ -7067,7 +7079,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7084,16 +7099,15 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Bon Voyage print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "f39e98d1-c131-4252-9f22-b806941f42de"
+        "0b5aecec-8a13-4038-a168-47d3614684f1",
+        "cee35c98-dce7-49ea-858f-b07b776aa220"
       ],
       "id": "45bbc3eb-80ee-4aed-92e9-04ae4acae373",
       "createdAt": "2026-11-30T14:54:14.784Z",
-      "updatedAt": "2026-11-30T14:54:14.784Z"
+      "updatedAt": "2026-12-01T17:58:27.187Z"
     },
     {
       "name": "White Sentient tee",
@@ -7125,16 +7139,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Sentient print."
-      },
-      "imageIds": [
-        "e8a15c81-e734-4575-b188-df7f25078c0a"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "f036db7c-6e78-4c37-a41e-9c871b8d8b8a",
       "createdAt": "2026-11-30T14:54:14.869Z",
-      "updatedAt": "2026-11-30T14:54:14.869Z"
+      "updatedAt": "2026-12-01T17:58:27.192Z"
     },
     {
       "name": "Black Western Fleet tee",
@@ -7166,16 +7176,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Western Fleet print."
-      },
-      "imageIds": [
-        "fa37788e-d723-44bb-a467-d78fbd31ea1a"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "b951826f-e6d9-4b92-b21d-ed4b27206ebd",
       "createdAt": "2026-11-30T14:54:14.976Z",
-      "updatedAt": "2026-11-30T14:54:14.976Z"
+      "updatedAt": "2026-12-01T17:58:27.197Z"
     },
     {
       "name": "Black Airborne tee",
@@ -7207,16 +7213,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Airborne print."
-      },
-      "imageIds": [
-        "ad4e6284-cc3d-4370-abc4-37a516b962d2"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "44ce41bf-9823-41a6-85a3-5b165cba0bed",
       "createdAt": "2026-11-30T14:54:15.061Z",
-      "updatedAt": "2026-11-30T14:54:15.061Z"
+      "updatedAt": "2026-12-01T17:58:27.203Z"
     },
     {
       "name": "Blue Waves of Freedom tee",
@@ -7248,16 +7250,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in blue. The real tee is Aero Armour's Waves of Freedom print."
-      },
-      "imageIds": [
-        "cb20c0c5-e230-4090-bd38-d7d78f11c81e"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "5d44320b-b150-4455-aa4a-9a499cc6c4ff",
       "createdAt": "2026-11-30T14:54:16.164Z",
-      "updatedAt": "2026-11-30T14:54:16.164Z"
+      "updatedAt": "2026-12-01T17:58:27.208Z"
     },
     {
       "name": "Black Panther tee",
@@ -7289,16 +7287,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Panther print."
-      },
-      "imageIds": [
-        "d0c7e14d-daa2-44b9-9c0e-962a25f1f44b"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "cead1937-2f53-4c9e-9ea0-48862bea97ac",
       "createdAt": "2026-11-30T14:54:16.252Z",
-      "updatedAt": "2026-11-30T14:54:16.252Z"
+      "updatedAt": "2026-12-01T17:58:27.276Z"
     },
     {
       "name": "Black Maverick tee",
@@ -7330,16 +7324,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Maverick print."
-      },
-      "imageIds": [
-        "ea55ce3d-2ce6-45dd-a17e-2e7702f29cf5"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "71e75e97-ba4f-4436-b0e7-0df2596b96ad",
       "createdAt": "2026-11-30T14:54:16.329Z",
-      "updatedAt": "2026-11-30T14:54:16.329Z"
+      "updatedAt": "2026-12-01T17:58:27.286Z"
     },
     {
       "name": "Green Navy Seals tee",
@@ -7371,16 +7361,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in dark green. The real tee is Aero Armour's Navy Seals print."
-      },
-      "imageIds": [
-        "84fbe215-71ba-4d69-9601-8cceedd3dd44"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "f786220e-4991-4ed4-bb89-a88058c463e5",
       "createdAt": "2026-11-30T14:54:16.588Z",
-      "updatedAt": "2026-11-30T14:54:16.588Z"
+      "updatedAt": "2026-12-01T17:58:27.291Z"
     },
     {
       "name": "Beige Cult tee",
@@ -7412,22 +7398,20 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in beige. The real tee is Aero Armour's Cult print."
-      },
-      "imageIds": [
-        "fc62526f-aa91-4c1f-a5f7-163f0da82c3b"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "171b07fe-c252-4a0b-8b22-0eb5e9312067",
       "createdAt": "2026-11-30T14:54:16.942Z",
-      "updatedAt": "2026-11-30T14:54:16.942Z"
+      "updatedAt": "2026-12-01T17:58:27.296Z"
     },
     {
       "name": "Black Falcon Spirit tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Falcon Spirit T-Shirt",
+      "productName": "Falcon Spirit Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-513BT",
+      "link": "https://www.amazon.in/dp/B0FDLB2VTT",
       "colors": [
         {
           "family": "black",
@@ -7436,7 +7420,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7453,16 +7440,15 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Falcon Spirit print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "5a6fbe20-b8a7-45d7-a573-e686b3ab2394"
+        "807c0489-f28e-4efa-b05a-039f5b41186b",
+        "93ebd207-01ca-404c-92e7-4d89377ef275"
       ],
       "id": "54f57ac5-a702-4e5f-94b8-902aa83fd4d6",
       "createdAt": "2026-11-30T14:54:17.019Z",
-      "updatedAt": "2026-11-30T14:54:17.019Z"
+      "updatedAt": "2026-12-01T17:58:27.402Z"
     },
     {
       "name": "White Resilience tee",
@@ -7494,16 +7480,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in white. The real tee is Aero Armour's Resilience print."
-      },
-      "imageIds": [
-        "8fe80b93-a4a7-44e9-a516-cc7c7cb6c5f1"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "3caf5552-f1ac-468a-917b-5ccc658a4324",
       "createdAt": "2026-11-30T14:54:17.097Z",
-      "updatedAt": "2026-11-30T14:54:17.097Z"
+      "updatedAt": "2026-12-01T17:58:27.409Z"
     },
     {
       "name": "Black EME tee",
@@ -7535,16 +7517,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's EME print."
-      },
-      "imageIds": [
-        "92ac7af0-9dd9-48bc-9bd0-efb369b36072"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "015a6324-3928-4c52-8d87-b54992666324",
       "createdAt": "2026-11-30T14:54:17.174Z",
-      "updatedAt": "2026-11-30T14:54:17.174Z"
+      "updatedAt": "2026-12-01T17:58:27.414Z"
     },
     {
       "name": "Black Balidan tee",
@@ -7576,16 +7554,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Balidan print."
-      },
-      "imageIds": [
-        "2b45a55b-abf6-4553-b325-6967ea59818e"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "9283e6dc-1b64-4a42-8cd8-c13d206a18c9",
       "createdAt": "2026-11-30T14:54:17.250Z",
-      "updatedAt": "2026-11-30T14:54:17.250Z"
+      "updatedAt": "2026-12-01T17:58:27.421Z"
     },
     {
       "name": "Black Berserker tee",
@@ -7617,16 +7591,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Berserker print."
-      },
-      "imageIds": [
-        "5b74439c-de27-4b00-998d-58bf24c6b15e"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "b66a5716-263b-47ef-9c75-be3bbf5a05c3",
       "createdAt": "2026-11-30T14:54:17.326Z",
-      "updatedAt": "2026-11-30T14:54:17.326Z"
+      "updatedAt": "2026-12-01T17:58:27.426Z"
     },
     {
       "name": "Black NO MORE WITHDRAWALS tee",
@@ -7658,16 +7628,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's NO MORE WITHDRAWALS print."
-      },
-      "imageIds": [
-        "2797480d-9a50-456f-bc68-ab00cbdf9964"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "39c5571c-2c16-43b6-a63e-a2fd3f26cb5f",
       "createdAt": "2026-11-30T14:54:17.411Z",
-      "updatedAt": "2026-11-30T14:54:17.411Z"
+      "updatedAt": "2026-12-01T17:58:27.434Z"
     },
     {
       "name": "Black APVP Explorer tee",
@@ -7699,16 +7665,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's APVP Explorer print."
-      },
-      "imageIds": [
-        "4c2dc5c1-8e42-4dfd-8b3e-a3b510faac81"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "1feb97d1-972a-48e2-a3cc-869b5755de7c",
       "createdAt": "2026-11-30T14:54:17.505Z",
-      "updatedAt": "2026-11-30T14:54:17.505Z"
+      "updatedAt": "2026-12-01T17:58:27.439Z"
     },
     {
       "name": "Black Only Easy Day was Yesterday tee",
@@ -7740,16 +7702,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Only Easy Day was Yesterday print."
-      },
-      "imageIds": [
-        "555d053d-fc8f-429b-b631-1eef54c7e474"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "2dc39fc6-d82b-40b1-85d1-fcd60db52f0b",
       "createdAt": "2026-11-30T14:54:17.582Z",
-      "updatedAt": "2026-11-30T14:54:17.582Z"
+      "updatedAt": "2026-12-01T17:58:27.450Z"
     },
     {
       "name": "Black Army's Worthy Goals tee",
@@ -7781,22 +7739,19 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Army's Worthy Goals print."
-      },
-      "imageIds": [
-        "19492995-8715-4cd3-b230-fc55e448962d"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "3b9bb9fc-efc0-400c-a012-31ff1f19522b",
       "createdAt": "2026-11-30T14:54:17.671Z",
-      "updatedAt": "2026-11-30T14:54:17.671Z"
+      "updatedAt": "2026-12-01T17:58:27.454Z"
     },
     {
       "name": "Black Para Troopers Special Edition tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Para Troopers Special Edition T-Shirt",
+      "productName": "Para Troopers Special Edition Signature LuxeSoft Cotton T-Shirt",
+      "link": "https://www.deployed.store/products/para-troopers-special-edition-t-shirt",
       "colors": [
         {
           "family": "black",
@@ -7805,7 +7760,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7820,18 +7778,17 @@
         "winter"
       ],
       "tags": [],
+      "price": 399,
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Para Troopers Special Edition print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "2c2ce8e2-210c-4e74-90db-4944ed3fee1f"
+        "f265b7d7-03f8-444f-8b98-7aadd356b1a2"
       ],
       "id": "fcebaafc-174e-4257-93b2-335eef8de10c",
       "createdAt": "2026-11-30T14:54:17.747Z",
-      "updatedAt": "2026-11-30T14:54:17.747Z"
+      "updatedAt": "2026-12-01T17:58:27.575Z"
     },
     {
       "name": "Black MARCOS AGENT tee",
@@ -7863,22 +7820,20 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's MARCOS AGENT print."
-      },
-      "imageIds": [
-        "35eb9106-69a7-4b5b-96f2-dee1566f6d98"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "c8407db1-800b-4183-a9c2-298161ffa33b",
       "createdAt": "2026-11-30T14:54:17.823Z",
-      "updatedAt": "2026-11-30T14:54:17.823Z"
+      "updatedAt": "2026-12-01T17:58:27.581Z"
     },
     {
       "name": "Black Yeh Dil Mange More tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Yeh Dil Mange More T-Shirt",
+      "productName": "Dil Mange More Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-44BT",
+      "link": "https://www.amazon.in/dp/B0FDL6S2KS",
       "colors": [
         {
           "family": "black",
@@ -7887,7 +7842,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7904,16 +7862,15 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's Yeh Dil Mange More print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "718ad68e-b55d-4619-b919-b5242b8e7499"
+        "18f93473-7f47-46b7-a06a-e007ad0ac40b",
+        "2af49120-7a33-4d5e-8752-5fd1cadbede6"
       ],
       "id": "d4dbb400-b3ee-4f02-bc7c-3a2ffb73c30a",
       "createdAt": "2026-11-30T14:54:17.899Z",
-      "updatedAt": "2026-11-30T14:54:17.899Z"
+      "updatedAt": "2026-12-01T17:58:27.682Z"
     },
     {
       "name": "Black 10 Para SF tee",
@@ -7945,22 +7902,20 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's 10 Para SF print."
-      },
-      "imageIds": [
-        "b0df3e1c-b311-409b-87e0-41046998ecb0"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "c22c085f-8197-4ded-aedb-1dba8b2b6456",
       "createdAt": "2026-11-30T14:54:17.975Z",
-      "updatedAt": "2026-11-30T14:54:17.975Z"
+      "updatedAt": "2026-12-01T17:58:27.690Z"
     },
     {
-      "name": "Black DEAD MEN TELL NO TALES tee",
+      "name": "Black Dead Men Tell No Tales tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "DEAD MEN TELL NO TALES T-Shirt",
+      "productName": "Dead Men Tell No Tales Signature LuxeSoft Cotton T-Shirt",
+      "articleNo": "D-340BT",
+      "link": "https://www.amazon.in/dp/B0FDLC6FGQ",
       "colors": [
         {
           "family": "black",
@@ -7969,7 +7924,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "half",
       "tier": "plain",
       "occasionIds": [
@@ -7986,16 +7944,15 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's DEAD MEN TELL NO TALES print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "762c275d-aa1e-45d8-bd62-0afc2e7b9b66"
+        "fc444644-a00b-43d9-afed-b80b077f7cc7",
+        "3aaf4375-f3c3-415f-ac8d-e8a2d2c86e4e"
       ],
       "id": "37e21e2c-3de1-460a-a42e-bd92f73bf64a",
       "createdAt": "2026-11-30T14:54:18.050Z",
-      "updatedAt": "2026-11-30T14:54:18.050Z"
+      "updatedAt": "2026-12-01T17:58:27.790Z"
     },
     {
       "name": "Black PARA AGENT tee",
@@ -8028,22 +7985,20 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's PARA AGENT print."
-      },
-      "imageIds": [
-        "5107c0e3-de14-4c11-90fd-735fb2595271"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "0ca1c869-9ded-4ed3-825a-a2dfc803df62",
       "createdAt": "2026-11-30T14:54:18.126Z",
-      "updatedAt": "2026-11-30T14:54:18.126Z"
+      "updatedAt": "2026-12-01T17:58:27.794Z"
     },
     {
       "name": "Black Fierce long-sleeve tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Fierce Full Sleeve T-Shirt",
+      "productName": "Fierce Signature LuxeSoft Cotton Full Sleeve T-Shirt",
+      "articleNo": "D-93BF",
+      "link": "https://www.amazon.in/dp/B0FDLCRXRZ",
       "colors": [
         {
           "family": "black",
@@ -8052,7 +8007,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "full",
       "tier": "plain",
       "occasionIds": [
@@ -8067,22 +8025,23 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Fierce print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "d441e9d5-faa1-4567-a5af-c250de444b33"
+        "90754abc-b038-4bb0-bb90-afdac6f838e4",
+        "6bf32e97-02f8-4381-90f4-86e56bca001a"
       ],
       "id": "1ebefc2d-fa09-4728-a18c-9c659b93d70c",
       "createdAt": "2026-11-30T14:54:18.203Z",
-      "updatedAt": "2026-11-30T14:54:18.203Z"
+      "updatedAt": "2026-12-01T17:58:27.893Z"
     },
     {
       "name": "Black Core long-sleeve tee",
       "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
       "brandId": "42aae519-d3c0-4237-b654-55e667a28a77",
-      "productName": "Core Full Sleeve T-Shirt",
+      "productName": "Core Signature LuxeSoft Cotton Full Sleeve T-Shirt",
+      "articleNo": "D-58BF",
+      "link": "https://www.amazon.in/dp/B0FDL8G63Z",
       "colors": [
         {
           "family": "black",
@@ -8091,7 +8050,10 @@
         }
       ],
       "pattern": "graphic",
-      "materials": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "regular",
       "sleeve": "full",
       "tier": "plain",
       "occasionIds": [
@@ -8106,16 +8068,15 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Core print."
-      },
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee. Signature LuxeSoft cotton jersey (100% cotton, 180 GSM), pre-shrunk; regular fit, round neck.",
+      "attributes": {},
       "imageIds": [
-        "05aa3c69-50be-47e0-9c01-5486c93f8a24"
+        "db1adaf1-1926-4fa4-b26e-c38016db0fd8",
+        "b165a13d-ff28-4cb8-b7dd-3ab79237ec5e"
       ],
       "id": "686548b6-ccfd-4005-a324-c143a3ce5b31",
       "createdAt": "2026-11-30T14:54:18.296Z",
-      "updatedAt": "2026-11-30T14:54:18.296Z"
+      "updatedAt": "2026-12-01T17:58:28.012Z"
     },
     {
       "name": "Black Origin long-sleeve tee",
@@ -8145,16 +8106,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo AIRism Cotton Crew Neck Long-Sleeve T-Shirt (465193) in black; Uniqlo India has no long-sleeve Supima. The real tee is Aero Armour's Origin print."
-      },
-      "imageIds": [
-        "b6b12034-b216-493f-a0d0-a9b1a8c51d3c"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "cdb88a37-ecc3-4eaa-991b-52858ac0875f",
       "createdAt": "2026-11-30T14:54:18.372Z",
-      "updatedAt": "2026-11-30T14:54:18.372Z"
+      "updatedAt": "2026-12-01T17:58:28.022Z"
     },
     {
       "name": "Yellow Take Off Flight tee",
@@ -8186,12 +8143,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
       "attributes": {},
       "imageIds": [],
       "id": "a239f286-3322-42d9-b2bf-1107a670fd7e",
       "createdAt": "2026-11-30T14:54:18.376Z",
-      "updatedAt": "2026-11-30T14:54:18.376Z"
+      "updatedAt": "2026-12-01T17:58:28.027Z"
     },
     {
       "name": "Navy Tigers Sqrdn tee",
@@ -8223,16 +8180,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in navy. The real tee is Aero Armour's Tigers Sqrdn print."
-      },
-      "imageIds": [
-        "0e38188f-a396-4cec-b123-c3b0e444e58c"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "6229b27d-eeb6-426f-b62d-6c2c38d8cf74",
       "createdAt": "2026-11-30T14:54:21.696Z",
-      "updatedAt": "2026-11-30T14:54:21.696Z"
+      "updatedAt": "2026-12-01T17:58:28.031Z"
     },
     {
       "name": "Black NSG tee",
@@ -8264,16 +8217,12 @@
       "tags": [],
       "quantity": 1,
       "status": "active",
-      "notes": "Aero Armour armed-forces graphic tee.",
-      "attributes": {
-        "Photo note": "Stand-in photo: Uniqlo Supima Cotton Crew Neck T-Shirt (455365) in black. The real tee is Aero Armour's NSG print."
-      },
-      "imageIds": [
-        "593cc64c-778b-4b5a-8143-001a936fb4fa"
-      ],
+      "notes": "Deployed (formerly Aero Armour) armed-forces graphic tee.",
+      "attributes": {},
+      "imageIds": [],
       "id": "87faf8e6-7f69-4153-a9ba-11ac3d3dd189",
       "createdAt": "2026-11-30T14:54:21.772Z",
-      "updatedAt": "2026-11-30T14:54:21.772Z"
+      "updatedAt": "2026-12-01T17:58:28.035Z"
     },
     {
       "name": "Black track pants with orange detail",
