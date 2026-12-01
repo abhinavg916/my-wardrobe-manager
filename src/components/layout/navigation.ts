@@ -22,6 +22,12 @@ export const destinations = linkOptions([
       underPath('/stylist')(location) || underPath('/outfits')(location),
   },
   {
+    to: '/brands',
+    label: 'Brands',
+    icon: StampIcon,
+    isActive: underPath('/brands'),
+  },
+  {
     to: '/trips',
     label: 'Trips',
     icon: MapPinIcon,
@@ -48,12 +54,6 @@ export const destinations = linkOptions([
     label: 'Stats',
     icon: ChartColumnIncreasingIcon,
     isActive: underPath('/stats'),
-  },
-  {
-    to: '/brands',
-    label: 'Brands',
-    icon: StampIcon,
-    isActive: underPath('/brands'),
   },
 ])
 

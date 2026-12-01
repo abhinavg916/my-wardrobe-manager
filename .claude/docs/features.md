@@ -124,7 +124,7 @@ focus (queries go stale after 30 s).
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
-- `/brands` (the last tab): just the brand cards (no toolbar, search, segment filter or New
+- `/brands` (the second tab, after Stylist): just the brand cards (no toolbar, search, segment filter or New
   brand button), most pieces first, each with `knownFor` chips, piece thumbnails, owned / wishlist
   counts and spend; edit and delete from the card's menu (`BrandDialog`). New brands are created
   from the item form. Brands used by any item can't be deleted. Clicking a card opens
