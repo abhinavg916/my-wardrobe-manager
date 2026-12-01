@@ -11,19 +11,21 @@ const base =
   'inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap outline-offset-2 transition-colors duration-150 data-disabled:pointer-events-none data-disabled:opacity-40'
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-fg text-canvas hover:bg-accent-hover',
+  primary: 'border border-fg bg-fg text-canvas hover:border-accent-hover hover:bg-accent-hover',
   secondary:
     'border border-fg text-fg hover:bg-fg hover:text-canvas data-popup-open:bg-fg data-popup-open:text-canvas',
-  soft: 'bg-surface-2 text-fg hover:bg-surface-3',
-  ghost: 'text-fg decoration-1 underline-offset-4 hover:underline data-popup-open:underline',
-  danger: 'bg-danger text-danger-fg hover:bg-danger-hover',
+  soft: 'border border-line-strong bg-surface-2 text-fg hover:border-fg hover:bg-surface-3',
+  ghost:
+    'border border-line-strong text-fg hover:border-fg data-popup-open:border-fg data-popup-open:bg-surface-2',
+  danger: 'border border-danger bg-danger text-danger-fg hover:bg-danger-hover',
 }
 
 const iconVariants: Record<ButtonVariant, string> = {
   ...variants,
   secondary:
     'border border-line-strong text-fg hover:border-fg data-popup-open:border-fg data-popup-open:bg-surface-2',
-  ghost: 'text-fg hover:bg-surface-2 data-popup-open:bg-surface-2',
+  ghost:
+    'border border-line-strong text-fg hover:border-fg hover:bg-surface-2 data-popup-open:border-fg data-popup-open:bg-surface-2',
 }
 
 const sizes: Record<ButtonSize, string> = {
