@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import type { Item } from '#shared/model/schema.ts'
 import type { WeekCount } from '#shared/stats/wear-stats.ts'
-import { Card } from '@/components/ui/display'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cx } from '@/lib/cx'
 import { formatDate, formatShortDate } from '@/lib/format'
@@ -19,11 +18,11 @@ export function StatTile({
   hint?: ReactNode
 }) {
   return (
-    <Card className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1">
       <span className="label-caps text-fg-muted">{label}</span>
       <span className="text-[28px] leading-9 font-light tabular-nums">{value}</span>
       {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
-    </Card>
+    </div>
   )
 }
 

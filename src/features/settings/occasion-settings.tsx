@@ -154,7 +154,7 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
         key={occasion.id}
         name={occasion.name}
         nested={nested}
-        meta={uses.length > 0 ? uses.join(' · ') : 'Unused'}
+        meta={uses.length > 0 ? uses.join(' · ') : undefined}
         canMoveUp={index > 0}
         canMoveDown={index < list.length - 1}
         onMove={(offset) => move(list, index, offset)}

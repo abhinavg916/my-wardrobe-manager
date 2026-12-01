@@ -81,9 +81,9 @@ export function StatsPage() {
     }))
 
   return (
-    <Page bare title="Stats" subtitle={`As of ${formatRelativeDay(today)}`}>
-      <div className="flex flex-col gap-14">
-        <div className="grid grid-cols-4 gap-3">
+    <Page bare title="Stats">
+      <div className="flex flex-col gap-20">
+        <div className="grid grid-cols-4 gap-8">
           <StatTile
             label="Owned"
             value={plural(summary.owned, 'piece')}
@@ -98,160 +98,165 @@ export function StatsPage() {
                 : 'on pieces you own'
             }
           />
-          <StatTile
-            label="Days logged"
-            value={summary.daysLogged}
-            hint={`${summary.daysLoggedThisMonth} this month`}
-          />
-          <StatTile
-            label="Avg cost per wear"
-            value={
-              summary.averageCostPerWear !== undefined
-                ? formatPrice(summary.averageCostPerWear)
-                : '—'
-            }
-            hint={
-              summary.neverWorn > 0
-                ? `${plural(summary.neverWorn, 'piece')} never worn`
-                : 'across worn pieces with a price'
-            }
-          />
+          {summary.daysLogged > 0 && (
+            <>
+              <StatTile
+                label="Days logged"
+                value={summary.daysLogged}
+                hint={`${summary.daysLoggedThisMonth} this month`}
+              />
+              <StatTile
+                label="Avg cost per wear"
+                value={
+                  summary.averageCostPerWear !== undefined
+                    ? formatPrice(summary.averageCostPerWear)
+                    : '—'
+                }
+                hint={
+                  summary.neverWorn > 0
+                    ? `${plural(summary.neverWorn, 'piece')} never worn`
+                    : 'across worn pieces with a price'
+                }
+              />
+            </>
+          )}
         </div>
 
-        <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-10">
-          <Panel title="Days logged per week" aside="Last 12 weeks">
-            {summary.daysLogged === 0 ? (
-              <Quiet>
-                Nothing logged yet.
-                {!readOnly && (
-                  <>
-                    {' '}
-                    <Link to="/log" className="text-fg underline underline-offset-4">
-                      Log what you wore
-                    </Link>{' '}
-                    to fill this in.
-                  </>
-                )}
-              </Quiet>
-            ) : (
-              <WeeklyChart weeks={stats.weeks} />
+        {summary.daysLogged === 0 ? (
+          <Quiet>
+            Wear stats appear here once you log what you wear.
+            {!readOnly && (
+              <>
+                {' '}
+                <Link to="/log" className="text-fg underline underline-offset-4">
+                  Log a wear
+                </Link>
+              </>
             )}
-          </Panel>
-          <Panel title="Main colours" aside={plural(summary.owned, 'owned piece')}>
+          </Quiet>
+        ) : (
+          <>
+            <Panel title="Days logged per week" aside="Last 12 weeks">
+              <WeeklyChart weeks={stats.weeks} />
+            </Panel>
+            <div className="grid grid-cols-3 gap-10">
+              <Panel title="Most worn">
+                {stats.mostWorn.length === 0 ? (
+                  <Quiet>Log a few wears to see your favourites.</Quiet>
+                ) : (
+                  <ItemRankList
+                    data={data}
+                    entries={stats.mostWorn.map((item) => {
+                      const wear = wearStatsFor(data.wearIndex, item.id)
+                      return {
+                        item,
+                        value: `${wear.count}×`,
+                        hint: wear.lastWorn
+                          ? `Last ${formatRelativeDay(wear.lastWorn)}`
+                          : undefined,
+                      }
+                    })}
+                  />
+                )}
+              </Panel>
+              <Panel title="Least worn">
+                {stats.leastWorn.length === 0 ? (
+                  <Quiet>No owned pieces yet.</Quiet>
+                ) : (
+                  <ItemRankList
+                    data={data}
+                    entries={stats.leastWorn.map((item) => {
+                      const wear = wearStatsFor(data.wearIndex, item.id)
+                      return {
+                        item,
+                        value: wear.count === 0 ? 'Never' : `${wear.count}×`,
+                        hint: wear.lastWorn
+                          ? `Last ${formatRelativeDay(wear.lastWorn)}`
+                          : undefined,
+                      }
+                    })}
+                  />
+                )}
+              </Panel>
+              <Panel title="Best value" aside="Cost per wear">
+                {stats.bestValue.length === 0 ? (
+                  <Quiet>Pieces with a price show up here once you&apos;ve worn them.</Quiet>
+                ) : (
+                  <ItemRankList
+                    data={data}
+                    entries={stats.bestValue.map(({ item, wears, costPerWear }) => ({
+                      item,
+                      value: formatPrice(costPerWear),
+                      hint: plural(wears, 'wear'),
+                    }))}
+                  />
+                )}
+              </Panel>
+            </div>
+
+            {stats.worstValue.length > 0 && (
+              <Panel title="Highest cost per wear" aside="Wear these more">
+                <div className="grid grid-cols-5 gap-4">
+                  {stats.worstValue.map(({ item, wears, costPerWear }) => (
+                    <Link
+                      key={item.id}
+                      to="/items/$itemId"
+                      params={{ itemId: item.id }}
+                      className="group flex flex-col gap-2"
+                    >
+                      <ItemVisual item={item} className="aspect-[2/3]" />
+                      <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
+                        {item.name}
+                      </span>
+                      <span className="text-[11px] text-fg-muted">
+                        {formatPrice(costPerWear)} · {plural(wears, 'wear')}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </Panel>
+            )}
+            <Panel
+              title={`Not worn in ${IDLE_DAYS}+ days`}
+              aside={stats.idle.length > 0 ? plural(stats.idle.length, 'piece') : undefined}
+            >
+              {stats.idle.length === 0 ? (
+                <Quiet>
+                  Everything in rotation has been worn (or bought) in the last {IDLE_DAYS} days.
+                </Quiet>
+              ) : (
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-4 gap-y-6">
+                  {stats.idle.map(({ item, lastWorn, idleDays }) => (
+                    <Link
+                      key={item.id}
+                      to="/items/$itemId"
+                      params={{ itemId: item.id }}
+                      className="group flex flex-col gap-2"
+                    >
+                      <ItemVisual item={item} className="aspect-[2/3]" />
+                      <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
+                        {item.name}
+                      </span>
+                      <span className="text-[11px] text-fg-muted">
+                        {lastWorn ? `${idleDays} days since worn` : `Never worn · ${idleDays} days`}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </Panel>
+          </>
+        )}
+
+        <div className="grid grid-cols-3 gap-10">
+          <Panel title="Main colours">
             {colorRows.length === 0 ? (
               <Quiet>No owned pieces yet.</Quiet>
             ) : (
               <BarList rows={colorRows} />
             )}
           </Panel>
-        </div>
-
-        <div className="grid grid-cols-3 gap-10">
-          <Panel title="Most worn">
-            {stats.mostWorn.length === 0 ? (
-              <Quiet>Log a few wears to see your favourites.</Quiet>
-            ) : (
-              <ItemRankList
-                data={data}
-                entries={stats.mostWorn.map((item) => {
-                  const wear = wearStatsFor(data.wearIndex, item.id)
-                  return {
-                    item,
-                    value: `${wear.count}×`,
-                    hint: wear.lastWorn ? `Last ${formatRelativeDay(wear.lastWorn)}` : undefined,
-                  }
-                })}
-              />
-            )}
-          </Panel>
-          <Panel title="Least worn">
-            {stats.leastWorn.length === 0 ? (
-              <Quiet>No owned pieces yet.</Quiet>
-            ) : (
-              <ItemRankList
-                data={data}
-                entries={stats.leastWorn.map((item) => {
-                  const wear = wearStatsFor(data.wearIndex, item.id)
-                  return {
-                    item,
-                    value: wear.count === 0 ? 'Never' : `${wear.count}×`,
-                    hint: wear.lastWorn ? `Last ${formatRelativeDay(wear.lastWorn)}` : undefined,
-                  }
-                })}
-              />
-            )}
-          </Panel>
-          <Panel title="Best value" aside="Cost per wear">
-            {stats.bestValue.length === 0 ? (
-              <Quiet>Pieces with a price show up here once you&apos;ve worn them.</Quiet>
-            ) : (
-              <ItemRankList
-                data={data}
-                entries={stats.bestValue.map(({ item, wears, costPerWear }) => ({
-                  item,
-                  value: formatPrice(costPerWear),
-                  hint: plural(wears, 'wear'),
-                }))}
-              />
-            )}
-          </Panel>
-        </div>
-
-        {stats.worstValue.length > 0 && (
-          <Panel title="Highest cost per wear" aside="Wear these more">
-            <div className="grid grid-cols-5 gap-4">
-              {stats.worstValue.map(({ item, wears, costPerWear }) => (
-                <Link
-                  key={item.id}
-                  to="/items/$itemId"
-                  params={{ itemId: item.id }}
-                  className="group flex flex-col gap-2"
-                >
-                  <ItemVisual item={item} className="aspect-[2/3]" />
-                  <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
-                    {item.name}
-                  </span>
-                  <span className="text-[11px] text-fg-muted">
-                    {formatPrice(costPerWear)} · {plural(wears, 'wear')}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </Panel>
-        )}
-
-        <Panel
-          title={`Not worn in ${IDLE_DAYS}+ days`}
-          aside={stats.idle.length > 0 ? plural(stats.idle.length, 'piece') : undefined}
-        >
-          {stats.idle.length === 0 ? (
-            <Quiet>
-              Everything in rotation has been worn (or bought) in the last {IDLE_DAYS} days.
-            </Quiet>
-          ) : (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-x-4 gap-y-6">
-              {stats.idle.map(({ item, lastWorn, idleDays }) => (
-                <Link
-                  key={item.id}
-                  to="/items/$itemId"
-                  params={{ itemId: item.id }}
-                  className="group flex flex-col gap-2"
-                >
-                  <ItemVisual item={item} className="aspect-[2/3]" />
-                  <span className="truncate text-[11px] tracking-[0.06em] uppercase group-hover:underline">
-                    {item.name}
-                  </span>
-                  <span className="text-[11px] text-fg-muted">
-                    {lastWorn ? `${idleDays} days since worn` : `Never worn · ${idleDays} days`}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </Panel>
-
-        <div className="grid grid-cols-2 gap-10">
-          <Panel title="Pieces by category" aside={plural(summary.owned, 'owned piece')}>
+          <Panel title="Pieces by category">
             {stats.groups.length === 0 ? (
               <Quiet>No owned pieces yet.</Quiet>
             ) : (
@@ -275,7 +280,7 @@ export function StatsPage() {
               </div>
             )}
           </Panel>
-          <Panel title="Spend by brand" aside="Owned pieces">
+          <Panel title="Spend by brand">
             {brandRows.length === 0 ? (
               <Quiet>Add prices to your pieces to see where the money goes.</Quiet>
             ) : (

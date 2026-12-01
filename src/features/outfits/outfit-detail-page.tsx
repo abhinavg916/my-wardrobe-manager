@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { Badge, Card } from '@/components/ui/display'
+import { Badge } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Stars } from '@/components/ui/rating'
 import { toast } from '@/components/ui/toast'
@@ -135,7 +135,6 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
         <div className="grid grid-cols-3 gap-x-4 gap-y-10">
           {items.map((item) => {
             const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
-            const category = data.lookups.categories.get(item.categoryId)?.name
             return (
               <Link
                 key={item.id}
@@ -155,40 +154,42 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                   <span className="truncate text-[11px] leading-4 tracking-[0.08em] uppercase group-hover:underline">
                     {item.name}
                   </span>
-                  <span className="truncate text-[11px] leading-4 text-fg-muted">
-                    {[brand, category].filter(Boolean).join(' · ')}
-                  </span>
+                  {brand && (
+                    <span className="truncate text-[11px] leading-4 text-fg-muted">{brand}</span>
+                  )}
                 </span>
               </Link>
             )
           })}
         </div>
 
-        <div className="flex flex-col gap-8">
-          <div className="grid grid-cols-2 gap-3">
-            <Card className="flex flex-col gap-1">
-              <span className="label-caps text-fg-muted">Worn</span>
-              <span className="text-2xl font-light">
-                {wear.count === 0 ? 'Not yet' : `${wear.count}×`}
-              </span>
-              {wear.lastWorn && (
-                <span className="text-xs text-fg-subtle">{formatRelativeDay(wear.lastWorn)}</span>
+        <div className="flex flex-col gap-12">
+          {(wear.count > 0 || outfit.rating) && (
+            <div className="grid grid-cols-2 gap-8">
+              {wear.count > 0 && (
+                <div className="flex flex-col gap-1">
+                  <span className="label-caps text-fg-muted">Worn</span>
+                  <span className="text-2xl font-light">{wear.count}×</span>
+                  {wear.lastWorn && (
+                    <span className="text-xs text-fg-subtle">
+                      {formatRelativeDay(wear.lastWorn)}
+                    </span>
+                  )}
+                </div>
               )}
-            </Card>
-            <Card className="flex flex-col gap-1">
-              <span className="label-caps text-fg-muted">Rating</span>
-              {outfit.rating ? (
-                <span className="pt-2">
-                  <Stars value={outfit.rating} size={16} />
-                </span>
-              ) : (
-                <span className="text-2xl font-light">—</span>
+              {outfit.rating && (
+                <div className="flex flex-col gap-1">
+                  <span className="label-caps text-fg-muted">Rating</span>
+                  <span className="pt-2">
+                    <Stars value={outfit.rating} size={16} />
+                  </span>
+                </div>
               )}
-            </Card>
-          </div>
+            </div>
+          )}
 
           {wishlistItems.length > 0 && (
-            <p className="border border-line-strong p-4 text-sm text-fg-muted">
+            <p className="text-sm text-fg-muted">
               {plural(wishlistItems.length, 'piece')} in this outfit{' '}
               {wishlistItems.length === 1 ? 'is' : 'are'} still on your wishlist.
               {!readOnly &&
@@ -217,10 +218,8 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
             </Section>
           )}
 
-          <Section title="Wear history">
-            {history.length === 0 ? (
-              <p className="text-sm text-fg-subtle">Not worn yet.</p>
-            ) : (
+          {history.length > 0 && (
+            <Section title="Wear history">
               <ul className="divide-y divide-line border-y border-line">
                 {history.map((log) => (
                   <li key={log.id} className="flex justify-between py-2.5 text-sm">
@@ -229,12 +228,8 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                   </li>
                 ))}
               </ul>
-            )}
-          </Section>
-
-          <p className="text-xs text-fg-subtle">
-            Created {formatDate(outfit.createdAt.slice(0, 10))}
-          </p>
+            </Section>
+          )}
         </div>
       </div>
     </Page>

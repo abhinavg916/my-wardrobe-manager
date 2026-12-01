@@ -99,7 +99,6 @@ export function ItemPicker({
         <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-y-5">
           {visible.map((item) => {
             const isSelected = selected.includes(item.id)
-            const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
             return (
               <button
                 key={item.id}
@@ -132,9 +131,6 @@ export function ItemPicker({
                   <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase">
                     {item.name}
                   </span>
-                  {brand && (
-                    <span className="truncate text-[11px] leading-4 text-fg-muted">{brand}</span>
-                  )}
                 </span>
               </button>
             )

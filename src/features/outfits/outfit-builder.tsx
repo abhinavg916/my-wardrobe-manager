@@ -128,7 +128,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
         >
           <h2 className="label-caps">Your outfit</h2>
           {selectedItems.length === 0 ? (
-            <p className="text-sm text-fg-muted">Pick pieces on the left to build the look.</p>
+            <p className="text-sm text-fg-subtle">No pieces yet.</p>
           ) : (
             <ul className="flex flex-col divide-y divide-line border-y border-line">
               {selectedItems.map((item) => (

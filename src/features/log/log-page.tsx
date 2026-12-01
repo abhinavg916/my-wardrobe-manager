@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CalendarCheck, Ellipsis, Pencil, Trash2 } from 'lucide-react'
+import { Ellipsis, Pencil, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { WearLog } from '#shared/model/schema.ts'
 import { Page } from '@/components/layout/page'
@@ -117,15 +117,7 @@ function LogHistory({ data, onEdit }: { data: ClosetData; onEdit: (log: WearLog)
   }, [data.wearLogs])
 
   if (months.length === 0) {
-    return (
-      <div className="flex flex-col items-center border border-line px-6 py-14 text-center">
-        <CalendarCheck size={26} strokeWidth={1.25} className="mb-5" />
-        <p className="label-caps">Nothing logged yet</p>
-        <p className="mt-2 max-w-60 text-sm text-fg-muted">
-          Log what you wear to see wear counts, cost per wear and what you&apos;ve been neglecting.
-        </p>
-      </div>
-    )
+    return <p className="text-sm text-fg-subtle">Nothing logged yet.</p>
   }
 
   return (
@@ -159,11 +151,7 @@ export function LogPage() {
     <Page
       bare
       title="Wear log"
-      subtitle={
-        data.wearLogs.length === 0
-          ? 'Track what you wear, day by day'
-          : `${plural(daysLogged, 'day')} logged`
-      }
+      subtitle={data.wearLogs.length > 0 ? `${plural(daysLogged, 'day')} logged` : undefined}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_20rem] items-start gap-12">
         <LogComposer data={data} />

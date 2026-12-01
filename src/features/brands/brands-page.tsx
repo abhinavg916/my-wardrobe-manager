@@ -136,12 +136,10 @@ function BrandCard({
       )}
 
       <footer className="mt-auto flex items-center gap-4 border-t border-line pt-4 text-xs">
-        {owned > 0 ? (
+        {owned > 0 && (
           <Link to="/" search={{ brand: [brand.id] }} className="hover:underline">
             {owned} owned
           </Link>
-        ) : (
-          <span className="text-fg-subtle">None owned</span>
         )}
         {wishlist > 0 && (
           <Link
@@ -224,7 +222,7 @@ export function BrandsPage() {
       subtitle={
         filtering
           ? `${visible.length} of ${plural(data.brands.length, 'brand')}`
-          : `${plural(data.brands.length, 'brand')} · your shopping guide`
+          : plural(data.brands.length, 'brand')
       }
       actions={
         !readOnly && (

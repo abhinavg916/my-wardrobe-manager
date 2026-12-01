@@ -47,8 +47,10 @@ export function SettingsRow({
     >
       {nested && <span aria-hidden className="-ml-5 h-px w-3 bg-line-strong" />}
       <span className="min-w-0 flex-1 truncate text-sm">{name}</span>
-      {meta && <span className="shrink-0 text-xs text-fg-muted">{meta}</span>}
-      <span className="flex shrink-0 items-center opacity-40 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+      {meta !== undefined && (
+        <span className="shrink-0 text-xs text-fg-subtle tabular-nums">{meta}</span>
+      )}
+      <span className="flex shrink-0 items-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         <IconButton
           icon={ArrowUp}
           size="sm"

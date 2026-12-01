@@ -140,7 +140,7 @@ export function CategorySettings({ data }: { data: ClosetData }) {
                     <SettingsRow
                       key={category.id}
                       name={category.name}
-                      meta={used > 0 ? plural(used, 'piece') : 'Unused'}
+                      meta={used > 0 ? used : undefined}
                       canMoveUp={index > 0}
                       canMoveDown={index < categories.length - 1}
                       onMove={(offset) => move(categories, index, offset)}
