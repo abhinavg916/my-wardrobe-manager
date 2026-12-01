@@ -8,8 +8,10 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 2. If it isn't there (discontinued, not listed, page unreadable), look on **Myntra, Amazon.in and
    Flipkart**. Use the product id only, never order or tracking parameters from the owner's
    links.
-3. Only then use a stand-in photo of the closest product, and label it with an
-   `attributes["Photo note"]` that says what the photo shows.
+3. If the product still can't be found, leave it without photos: the app shows its "No photo"
+   placeholder. Never use another product's photo as a stand-in (no Uniqlo basics in place of a
+   graphic tee). A photo of the same product in another colourway or its current version is fine,
+   labelled with an `attributes["Photo note"]` that says what the photo shows.
 
 - Read product pages like a browser (headless Chrome): Zara exposes `window.zara.viewPayload`,
   Myntra `window.__myx`. Don't call retailers' private APIs with made-up headers.
@@ -41,7 +43,7 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 | `size`                       | The owner's sizes: tops **L**, bottoms **EU 42 (UK 32)**, shoes **UK 10**                                                           |
 | `seasons`                    | Every season the fabric suits (see below)                                                                                           |
 | `attributes` for the stylist | `Neckline`, `Rise`, `Leg`, `Length`, `Weight`, `Stripes`, `Formality` (1–5) or `Fabric` (a textile) when the derived value is wrong |
-| `attributes["Photo note"]`   | Only when the photos are a stand-in                                                                                                 |
+| `attributes["Photo note"]`   | Only when the photos show the same product in another colourway or version                                                          |
 
 ## Seasons
 

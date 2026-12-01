@@ -24,7 +24,8 @@
   trip page keeps its cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
-- Items without photos show their colours as bands (`ItemVisual`). Closet cards show the name and
+- Items without photos show one "No photo" placeholder (a hanger outline, `ItemVisual`), never
+  their colours as bands or another product's photo. Closet cards show the name and
   one muted line: the brand, plus wear count or price only when there is one.
 - Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles,
   wear history (only once worn), "Goes well with" (`pairsWellWith`), and the derived fabric
