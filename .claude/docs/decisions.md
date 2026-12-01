@@ -56,7 +56,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     and proportion details are derived from existing fields rather than stored, so there's no
     schema change. Body measurements stay out of the repository because it's public.
 22. **A fabric taxonomy and a stylist's fabric map** (2026-12-01). Fibres, blends and textiles
-    (Oxford, denim, jersey, dry-fit…) are a fixed list in `shared/fabrics.ts` rather than a
+    (Oxford, denim, jersey, dry-fit…) are a fixed list in `shared/fabrics/` rather than a
     managed list, because the pairing map encodes stylist rules per textile. The textile is
     derived from existing fields (no schema change) and can be pinned with a `Fabric` attribute.
     The map decides which cloths go together on top and below for the owner's build, and feeds
@@ -71,3 +71,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     cards-per-row view to survive leaving a page. localStorage is now allowed for UI preferences
     only (never closet data, which stays in db.json); the URL is still the source of truth, and
     the saved preferences fill it in when a page is opened without any.
+25. **Folders by topic, features that don't import each other** (2026-12-01). The code had grown
+    past its first layout: `shared/` was eleven flat files, three over 700 lines, and pages
+    reached into each other's folders. `shared/` is now grouped by topic (model, calendar, stats,
+    fabrics, stylist, outfit-ideas) with big files split at their sections; the app has
+    `src/common/` for what several pages use, feature folders named like the nav, and an ESLint
+    rule that keeps features independent. Moves only: outputs were checked byte-for-byte.

@@ -1,6 +1,6 @@
 # Data model
 
-`shared/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **5**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **5**.
 
 ## db.json
 
@@ -12,7 +12,7 @@
   the _local_ date on the client (`toLocalIsoDate`). `purchasedAt` keeps only the month:
   `YYYY-MM` (`toLocalIsoMonth`).
 - **Don't store wear counts.** Derive wear count, last worn and cost per wear from `wearLogs` with
-  `shared/stats.ts`. Wearing something more than once on the same day counts as one wear.
+  `shared/stats/wear-stats.ts`. Wearing something more than once on the same day counts as one wear.
 
 ## Entities
 

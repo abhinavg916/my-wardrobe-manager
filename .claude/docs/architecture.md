@@ -11,7 +11,7 @@
 - TanStack Router, file-based (`src/routes/`). Search params are validated with Zod schemas. In
   `vite.config.ts`, `tanstackRouter()` must stay before `react()` in the plugin list.
 - TanStack Query for all API calls.
-- React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/schema.ts`.
+- React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/model/schema.ts`.
 - Icons: `lucide-react` and `lucide-animated` (needs `motion`); the app is wrapped in
   `MotionConfig reducedMotion="user"`.
 - Zod 4 (`import * as z from 'zod'`).
@@ -24,12 +24,21 @@
 ## Layout
 
 ```text
-shared/                 Zod schemas + types, pure functions (stats, dates, seasons, fabrics, garment profiles, stylist, week plan, outfit ideas). Client AND server.
+shared/                 Pure TS for client AND server (shared/README.md maps it):
+                        model/ (schemas, API error), calendar/ (dates, seasons), stats/,
+                        fabrics/ (taxonomy, read-fabric, fabric-map), stylist/ (context,
+                        garment, day types, candidates, scoring, look search, week plan,
+                        shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         export-static.ts (read-only snapshot)
 src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
-src/features/           items/, outfits/, wear-log/, trips/, stats/, settings/, brands/, stylist/ (+ kit/)
+src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
+                        density, weather-icons, item-visual, item-picker, options, outfit-items,
+                        outfit-collage, image-prompt, use-wear-today, stylist-context
+src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
+                        outfits/ (+ generator/), stylist/, trips/, log/, stats/, brands/,
+                        settings/ (+ kit/). Features never import each other.
 src/lib/                cx(), form helpers, formatting (₹, dates), read-only flag
 src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
 src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
@@ -58,7 +67,7 @@ REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wea
 `feedback`
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
 GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Every body is validated
-with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/api.ts`):
+with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 `{ error, code?, issues?[{ path, message }] }`. `POST /api/images` takes a multipart `file` field
 and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
 `immutable` caching.
@@ -78,7 +87,8 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 ## Client data flow
 
 - Route loaders call `loadClosetData(queryClient)` (plus `tripsQuery` on trip routes);
-  components read it with `useClosetData()` (suspense queries + lookups + wear index).
+  components read it with `useClosetData()` (`common/closet-data.ts`: suspense queries + lookups
+  - wear index).
 - Mutations live in `lib/api/queries.ts` and update the cache with the server's response. A
   failed mutation shows an error toast automatically (`MutationCache.onError`) unless its
   `meta.silent` is set.

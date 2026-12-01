@@ -7,11 +7,11 @@
   toolbar with the item summary, search, **Brand**, **Occasion** and **Season** dropdown filters
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
   everything else, and sort; category tabs with counts and a cards-per-row switch (Compact 8, name
-  and colour only; Default 6; Comfortable 4, from `features/items/density.tsx`); active filters as
+  and colour only; Default 6; Comfortable 4, from `common/density.tsx`); active filters as
   removable chips. Cards have hover quick actions: Wear today (active
   pieces), Mark as bought (wishlist) and the ⋯ menu.
 - Filters live in URL search params, validated by `closetSearchSchema`
-  (`features/items/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
+  (`features/closet/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
   parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`,
   `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
@@ -33,7 +33,7 @@
 
 ## Fabrics
 
-- `shared/fabrics.ts` holds the fabric taxonomy: `FIBRES` (cotton, linen, wool, viscose,
+- `shared/fabrics/taxonomy.ts` holds the fabric taxonomy: `FIBRES` (cotton, linen, wool, viscose,
   polyester, elastane…), `BLENDS` (pure, natural blend, natural with stretch, natural–synthetic,
   viscose-type, synthetic, leather or suede) and `TEXTILES`, how the cloth is made (poplin,
   Oxford, linen, seersucker, textured weave, viscose, satin, flannel, twill, denim, corduroy, wool
@@ -54,7 +54,7 @@
 
 ## Outfits and wear log
 
-- `/outfits` is the outfit generator (`shared/outfit-ideas.ts`). The owner picks tags: an
+- `/outfits` is the outfit generator (`shared/outfit-ideas/`; UI in `features/outfits/generator/`). The owner picks tags: an
   occasion (Everyday, Street, Date night, Party, Office, Smart casual, Weekend, Travel, Beach,
   Event), a season or weather, moods (Resort, Minimal, Layered, Tonal, Light and airy, Dark
   palette, Smart, Relaxed, Textured, One print), pieces (categories), colours and fabrics. With no
@@ -63,12 +63,12 @@
   them answer narrows the choice without emptying it). "All tags" lists every tag by kind; a
   second occasion replaces the first, a season replaces a weather, and conflicting moods drop out.
 - Generate outfits (`exploreIdeas`) builds looks with the weekly planner's scoring
-  (`searchLooks` in `week-plan.ts`): picked pieces, colours and fabrics must appear, moods must
+  (`searchLooks` in `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
   hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
   the limits loosen). Six looks show, each with its collage, pieces, three strongest reasons and
   Save, Wear today and Skip; a skipped look is replaced by the next one. More ideas reshuffles
   (`?seed=`); a wand copies a ChatGPT image prompt per look and a collage prompt for all six
-  (`image-prompt.ts`, shared with trips). Results stay put while the owner acts on them and
+  (`common/image-prompt.ts`, shared with trips). Results stay put while the owner acts on them and
   update on the next Generate. Saved outfits are listed below; Build your own opens the builder.
 - Every Save, Wear today and Skip records feedback (`/api/feedback`: verdict, pieces, the tags
   and the stylist's per-parameter scores). The generator learns from it straight away: a skipped
@@ -90,7 +90,7 @@
 
 - `/stats`: summary tiles, days logged per week (12 weeks), main colours, most/least worn, best
   value and highest cost per wear, not worn in 90+ days, pieces by category, spend by brand. All
-  numbers come from pure functions in `shared/stats.ts`.
+  numbers come from pure functions in `shared/stats/wear-stats.ts`.
 - `/settings` (`?tab=occasions`): categories per group and occasions (parents with children),
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo.
   Delete is disabled with a tooltip when something still uses the entry.
@@ -105,15 +105,15 @@
   logic is pure and deterministic in `shared/` (seeded PRNG), so the plan recomputes whenever an
   item is added or changed, and the same week, closet and seed give the same plan. Wear logs only
   count up to the Monday, so logging this week's wears doesn't reshuffle it.
-- `shared/garment.ts` derives a garment profile per item (neckline, shoulder structure, cling,
+- `shared/stylist/garment.ts` derives a garment profile per item (neckline, shoulder structure, cling,
   banded hem, fabric weight, breathability, warmth, texture, top length, rise, leg shape and
   length, waistband, stripe direction, dress level 1–5, street / resort / evening mood, colour
   lightness and tone) from the category, fit, sleeve, materials, product name, notes and tags.
   Attributes override a wrong guess (see catalog-curation.md). Each profile carries the piece's
   fabric (see Fabrics).
-- `shared/seasons.ts`: the Indian season of a date; within a week of a change the neighbouring
+- `shared/calendar/seasons.ts`: the Indian season of a date; within a week of a change the neighbouring
   season's pieces still count (with a small penalty).
-- `shared/week-plan.ts` → `planWeek(ctx, { weekStart, includeWishlist, seed, weather })`:
+- `shared/stylist/week-plan.ts` → `planWeek(ctx, { weekStart, includeWishlist, seed, weather })`:
   - Candidates are active pieces (wishlist only when asked) whose `seasons` include the day's
     season, minus sportswear, swimwear, sleepwear and ethnic wear, pieces tagged only Home or
     Sleep, and gym-only pieces (except tees on a street day). Evenings drop shorts, joggers and
@@ -154,7 +154,7 @@
 - Clicking a day opens `/trips/$tripId/$date`: places on one line, then each look with its collage
   (links to the outfit), pieces (owned in black, wishlist in grey) and note. The header has
   previous / next day buttons.
-- Prompt generation (wand icon, `features/trips/look-prompt.ts`, copied by `copy-prompt.ts`):
+- Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with `common/image-prompt.ts`):
   "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
   on a day, and a button per look.
 - Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's outfits

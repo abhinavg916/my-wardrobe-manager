@@ -23,8 +23,7 @@ outfit-compatibility score, an AI stylist's second opinion, virtual try-on).
 
 ## Where things stand
 
-The stylist is plain TypeScript in `shared/` (`week-plan.ts`, `stylist.ts`, `garment.ts`,
-`fabrics.ts`). It scores every look on 16 parameters, each with a one-line reason, and recomputes
+The stylist is plain TypeScript in `shared/` (`stylist/`, `fabrics/` and `outfit-ideas/`). It scores every look on 16 parameters, each with a one-line reason, and recomputes
 in the browser in about 0.1–0.3 s whenever a piece changes. The same seed and closet always give the
 same plan.
 

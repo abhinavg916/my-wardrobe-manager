@@ -12,9 +12,14 @@
   `shared/`: relative imports end in `.ts`, shared code is imported as `#shared/…` (Node subpath
   imports from package.json), types use `import type`, and only erasable syntax is allowed (no
   enums, namespaces or constructor parameter properties).
-- In `src/`, import app code via `@/…` and shared code via `#shared/…`.
+- In `src/`, import app code via `@/…` and shared code via `#shared/<folder>/<file>.ts` (e.g.
+  `#shared/stylist/week-plan.ts`); within a feature or within `src/common/`, use relative paths.
+- A feature imports only from `@/common`, `@/components` and `@/lib`, never from another feature;
+  when a second page needs something, move it to `src/common/`. `src/common/` never imports a
+  feature.
 - ESLint enforces the boundaries: feature code can't import `@base-ui/react`, browser code can't
-  import `server/`, and `shared/` can't import `node:*`, React or server libraries.
+  import `server/`, features can't import each other, `src/common/` can't import features, and
+  `shared/` can't import `node:*`, React or server libraries.
 - Pure, deterministic logic (stats, dates, stylist) lives in `shared/` so client and server agree.
 - Prettier: no semicolons, single quotes, 100 columns.
 
@@ -60,7 +65,7 @@
 
 ## Forms
 
-- React Hook Form + `zodResolver` with the schemas from `shared/schema.ts`.
+- React Hook Form + `zodResolver` with the schemas from `shared/model/schema.ts`.
 - One `Controller` per field, rendering `<Field label {...fieldStateProps(fieldState)}>` around
   the control. Wire `value`/`onValueChange`, `onBlur` and the ref (`ref`, or `inputRef` for
   `Select`/`Switch`/`Checkbox`). `Select` takes its label through its own `label` prop.
