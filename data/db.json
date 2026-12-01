@@ -735,15 +735,11 @@
       "quantity": 1,
       "status": "wishlist",
       "pairsWith": "All bottoms; all jackets except olive bomber",
-      "attributes": {
-        "Photo note": "Photo shows the closest colour Uniqlo has (muted grey-green); there is no olive."
-      },
-      "imageIds": [
-        "a62cf546-6e58-4ced-8651-ded4b856288e"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "3a31e398-bf84-46a2-8d3c-e69f35bf53cc",
       "createdAt": "2026-11-28T07:38:02.340Z",
-      "updatedAt": "2026-11-30T14:32:14.597Z"
+      "updatedAt": "2026-12-01T17:25:06.852Z"
     },
     {
       "name": "Stripe half-sleeve shirt",
@@ -1454,18 +1450,11 @@
       "status": "wishlist",
       "pairsWith": "All",
       "notes": "Pick colour on page. Listings showed 3,950–4,350.",
-      "attributes": {
-        "Photo note": "Photo shows Zara’s current \"Grey\"; anthracite is no longer listed."
-      },
-      "imageIds": [
-        "b461168a-7d73-46b5-98dc-10874a76564c",
-        "fa8bf310-4a3c-437a-996f-34b0a86d2048",
-        "0f7c0837-6994-4f53-aed8-d730297111c5",
-        "14dd879b-47fe-430a-83b1-1ce871447991"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "7bb027d9-e1d1-4f03-8bc0-546d561d764f",
       "createdAt": "2026-11-28T07:38:02.423Z",
-      "updatedAt": "2026-11-30T14:32:14.709Z"
+      "updatedAt": "2026-12-01T17:25:06.862Z"
     },
     {
       "name": "Beige chinos",
@@ -2133,15 +2122,11 @@
       ],
       "quantity": 1,
       "status": "active",
-      "attributes": {
-        "Photo note": "Photo shows the grey colourway listed on Myntra; yours is noted as white."
-      },
-      "imageIds": [
-        "ddef7a7b-2a0c-4d7a-a223-7f833a14e88f"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "9b98d15a-39fc-4ab2-83c5-5e8f1e4d9a93",
       "createdAt": "2026-11-28T09:27:58.623Z",
-      "updatedAt": "2026-11-30T14:32:14.781Z"
+      "updatedAt": "2026-12-01T17:25:06.877Z"
     },
     {
       "name": "Cult gym shoes",
@@ -2675,17 +2660,11 @@
       ],
       "quantity": 1,
       "status": "active",
-      "attributes": {
-        "Photo note": "Photo shows PUMA’s current Porsche Legacy Court Classic Lux in cream."
-      },
-      "imageIds": [
-        "7da3e3a1-e250-48eb-b8f9-902bd7d046d0",
-        "8b46a1c6-db3d-4332-9b76-d13832bfc744",
-        "44cadbd7-531d-4261-bbce-7518d0aebaa7"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "c6857394-fe3e-4c36-9c48-b886b65fc631",
       "createdAt": "2026-11-28T09:27:58.688Z",
-      "updatedAt": "2026-11-30T14:32:14.852Z"
+      "updatedAt": "2026-12-01T17:25:06.884Z"
     },
     {
       "name": "Nike Air Force 1 ’07",
@@ -2928,17 +2907,11 @@
       ],
       "quantity": 1,
       "status": "active",
-      "attributes": {
-        "Photo note": "Photo shows Zara’s black penny loafer; yours may be the tassel style."
-      },
-      "imageIds": [
-        "51f3708d-2e69-4edb-8343-c8ccf37a07c5",
-        "d115e99c-3054-40a1-a547-98b5b3e33942",
-        "a72f8352-e093-4f58-b484-22b4ca0c99fb"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "6bb2187f-55ad-4ee0-915b-88fbbe0fb942",
       "createdAt": "2026-11-28T09:27:58.709Z",
-      "updatedAt": "2026-11-30T14:32:14.885Z"
+      "updatedAt": "2026-12-01T17:25:06.892Z"
     },
     {
       "name": "Beige high-top suede boots",
@@ -3354,18 +3327,11 @@
       "purchasedAt": "2026-11",
       "status": "active",
       "notes": "100% linen. Zara India no longer lists 9621/910, so the price and photos come from its current white 100% linen relaxed trousers (5070/902).",
-      "attributes": {
-        "Photo note": "Stand-in photos of Zara’s white 100% linen relaxed trousers (5070/902)."
-      },
-      "imageIds": [
-        "39f8a9c5-57c7-4fda-b7c5-b81b4ac5ece4",
-        "5c2636af-4668-4ecf-baa5-9b1554ba4a12",
-        "a8aa6a19-d803-4717-a4b3-362eccfbe846",
-        "4fbe0beb-6044-4029-bb22-0ab36f0ccab6"
-      ],
+      "attributes": {},
+      "imageIds": [],
       "id": "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
       "createdAt": "2026-11-29T07:45:12.641Z",
-      "updatedAt": "2026-11-30T14:32:14.936Z"
+      "updatedAt": "2026-12-01T17:25:06.905Z"
     },
     {
       "name": "Grey faded jeans",
