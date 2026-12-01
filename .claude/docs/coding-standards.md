@@ -42,7 +42,8 @@
 - Style Base UI states through data attributes with Tailwind variants (`data-[open]:`,
   `data-[checked]:`…). Design tokens are CSS variables in `@theme`.
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
-  handling. The shell is a fixed sidebar + content (min width 960px).
+  handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
+  only each page's content does (see architecture.md, App shell).
 - Charts are plain HTML/CSS bars in `fg` on `surface-2` tracks.
 
 ## Calm by default: space and text
@@ -61,9 +62,9 @@ whether it earns its place, when it should appear and how much of it.
   first three or four that matter, with a quiet "All …" toggle; per-row actions appear on hover
   or focus; card captions are one or two short lines.
 - **Prefer what's distinctive.** Skip a line every item shares (e.g. a reason all looks have).
-- **One loud control per area.** Primary actions are filled; search is the one boxed control in a
-  toolbar; other filters, sorts and switches are quiet (`ghost` buttons, `Select quiet`,
-  `SegmentedControl iconOnly`).
+- **Every button has a border**, so it reads as a button: primary is filled, secondary has a
+  dark border, and `ghost`, `soft` and icon buttons a light one (`Select quiet` too). Only links,
+  tabs and the cards-per-row switch (`SegmentedControl iconOnly`) are borderless.
 - **Room to breathe.** Pages start with generous top space (`Page`), sections are separated by
   `gap-12`–`gap-20`, card grids by `gap-x-6 gap-y-12` (default density), and stat figures sit on
   the page without boxes.

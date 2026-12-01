@@ -74,13 +74,17 @@ and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are 
 
 ## App shell
 
-- A sticky top navigation bar (`h-12`, `components/layout/app-shell.tsx`) holds every section, so
-  the content gets the full width; there is no sidebar.
+- **The window never scrolls.** The shell (`components/layout/app-shell.tsx`) is exactly the
+  viewport's height (`h-dvh`, body `overflow: hidden`): the top navigation bar (`h-12`) holds
+  every section (there is no sidebar), and each page fills the rest.
+- `Page` stacks three parts: the header, a locked `toolbar` slot for the page's second section
+  (summary line, search and filters, tabs, overview figures), and the content, which is the only
+  part that scrolls (vertically; never horizontally). Put anything that should stay in view in
+  `toolbar`; sticky elements inside the content are relative to the scrolling area (`top-10`).
 - Top-level pages (closet, outfits, stylist, trips, log, stats, brands, settings) are `bare`: no
   page header, their actions render in the top bar through `TopBarActions` (a portal into the
-  bar's slot) and their subtitle becomes a summary line. Detail pages (item, outfit, outfit
-  builder, trip) keep a sticky `Page` header just below the bar (`top-12`, `h-16`) for the back
-  button and title; their sticky panels use `top-32`.
+  bar's slot) and their subtitle becomes the summary line above the toolbar. Detail pages (item,
+  outfit, outfit builder, trip) have a `Page` header (`h-16`) for the back button and title.
 - `Page` widths: `full` (edge to edge: closet, outfits, brands, stylist, trip), `default`
   (`max-w-6xl`) and `narrow` (`max-w-3xl`).
 

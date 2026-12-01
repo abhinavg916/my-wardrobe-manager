@@ -81,3 +81,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     route was reviewed: explanatory subtitles, repeated rows, empty placeholders and "Optional"
     labels went; long lists show their strongest few with the rest on demand; secondary controls
     became quiet; spacing grew. The rules are in coding-standards.md ("Calm by default").
+27. **Bordered buttons and a fixed frame** (2026-12-01). The owner found borderless buttons hard to
+    spot, so every button has a border again. The window no longer scrolls: the top bar and each
+    page's second section (summary, filters, tabs, overview) stay in place and only the content
+    below scrolls, via the `toolbar` slot on `Page`.
