@@ -4,7 +4,6 @@ import { Controller, useWatch } from 'react-hook-form'
 import type * as z from 'zod'
 import type { BodyStats, ProfileSchema } from '#shared/model/schema.ts'
 import { proportions } from '#shared/profile/proportions.ts'
-import { sizesForBody, waistLabel } from '#shared/profile/sizes.ts'
 import { profileLookup } from '#shared/stylist/context.ts'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/choice'
@@ -51,16 +50,6 @@ const SLOT_LABELS: Record<Slot, string> = {
 const defined = (body: BodyStats | undefined): BodyStats =>
   Object.fromEntries(Object.entries(body ?? {}).filter(([, value]) => value !== undefined))
 
-function describeSizes(sizes: ReturnType<typeof sizesForBody>) {
-  return [
-    sizes.top && `tops ${sizes.top}`,
-    sizes.waistIn && `trousers ${waistLabel(sizes.waistIn)}`,
-    sizes.inseamIn && `inseam ${sizes.inseamIn} in`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
-}
-
 export function GoalVisualizer({
   control,
   setValue,
@@ -72,8 +61,6 @@ export function GoalVisualizer({
 }) {
   const body = defined(useWatch({ control, name: 'body' }))
   const goalOnly = defined(useWatch({ control, name: 'goalBody' }))
-  const sizes = useWatch({ control, name: 'sizes' })
-  const garmentFit = useWatch({ control, name: 'garmentFit' })
   const goal: BodyStats = { ...body, ...goalOnly }
   const typical = withTypical(body)
   const fallback: BodyStats = {
@@ -143,7 +130,6 @@ export function GoalVisualizer({
         : []
     },
   )
-  const goalSizes = sizesForBody(goal, sizes ?? {}, body, garmentFit ?? {})
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_20rem] gap-12">
@@ -229,11 +215,6 @@ export function GoalVisualizer({
             )}
           />
         ))}
-
-        <div className="flex flex-col gap-2 border-t border-line pt-5">
-          <span className="label-caps text-fg-muted">Sizes at your target</span>
-          <p className="text-sm">{describeSizes(goalSizes) || 'Add your chest and waist'}</p>
-        </div>
 
         <div className="flex flex-col gap-4 border-t border-line pt-5">
           <Switch label="Add outfit" checked={dressed} onCheckedChange={setDressed} />

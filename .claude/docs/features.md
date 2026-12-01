@@ -279,8 +279,7 @@ part.
   (`shared/profile/proportions.ts`): shoulder to waist ~1.6 (girths; by width when the shoulder
   girth isn't measured), chest to waist 1.3–1.4, waist 43–45 % of height, thigh to waist
   0.70–0.75, arm = calf = neck, plus BMI and leg to height; every rule either column has gets a
-  row), the
-  sizes the target would wear (`shared/profile/sizes.ts`), and **Add
+  row), and **Add
   outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes (their
   colours, fits, sleeves and lengths).
 - Item research uses the profile (sizes for the suggestions, physique and goals in the prompt).
