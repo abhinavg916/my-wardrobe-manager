@@ -117,3 +117,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     build at hand as a reminder. The page shows the brief the stylist scores on (aims, what to
     wear and skip, the cloths that work) rather than any body details: measurements stay out of
     the public repository and its Pages copy.
+35. **Insights follow the catalogue; trip upgrades are proposals** (2026-12-01). The owner wanted
+    every insight to re-run when the closet or wishlist changes. Stats, Brands, gaps and scores
+    already did; generated looks now regenerate on a catalogue change, and trips re-search each
+    look for a combination that scores at least 0.5 higher. Those are shown as proposals with one
+    click to apply (and Undo) rather than applied silently, because trip looks are hand-picked and
+    their notes name pieces.

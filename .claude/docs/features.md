@@ -1,5 +1,10 @@
 # Features
 
+Everything derived (Stats, Brands, Wardrobe gaps, the styling brief's cloth lists, scores and
+trip proposals) is computed from the live data on every render, so it follows each change to the
+closet or the wishlist straight away; changes made outside the app arrive when the window regains
+focus (queries go stale after 30 s).
+
 ## Closet and items
 
 - `/` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
@@ -71,8 +76,10 @@
   the limits loosen). Six looks show, each with its collage, pieces, two distinctive reasons and
   Save, Wear today and Skip; a skipped look is replaced by the next one. More ideas reshuffles
   (`?seed=`); a wand copies a ChatGPT image prompt per look and a collage prompt for all six
-  (`common/image-prompt.ts`, shared with trips). Results stay put while the owner acts on them and
-  update on the next Generate. Top bar: Build your own (the outfit builder).
+  (`common/image-prompt.ts`, shared with trips). Results stay put while the owner acts on them (Save,
+  Wear today and Skip don't reshuffle them) and regenerate, with the same picks and seed, as soon
+  as the catalogue changes: an item added, edited, bought or retired, on the closet or the
+  wishlist, or a category changed (a fingerprint of item ids, `updatedAt` and categories). Top bar: Build your own (the outfit builder).
 - Every Save, Wear today and Skip records feedback (`/api/feedback`: verdict, pieces, the tags
   and the stylist's per-parameter scores). The generator learns from it straight away: a skipped
   look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
@@ -206,6 +213,16 @@ part.
   date and look count, plus the dress code (Default) and look names (Comfortable).
 - Scores: the trip page header shows the trip score, each day card its day score, and the day
   page the day score plus one per look (see Scores).
+- **Better looks** (`shared/scores/trip-upgrades.ts`) are re-analysed whenever the data changes:
+  for each look the stylist searches the closet and wishlist for its occasion again and proposes
+  the best combination when it scores at least 0.5 higher (or any good one for a look with no
+  outfit). A proposal must dress every activity the look or its day's places mention at least as
+  well (water, trail, venue), never repeats a top another look wears or is proposed, and keeps
+  the look's cap and sunglasses. Proposals are never applied on their own, since look notes name
+  pieces: the day page shows "A better look" under the look (pieces, score, In / Out, Use this
+  look), day cards show the possible gain (+1.0), and the trip header has Update n looks. Applying
+  rewrites the look's outfit (or creates one and points the look at it when the outfit is shared
+  or missing), with Undo. New proposals can follow, since swapped-out tops become free.
 - Clicking a day opens `/trips/$tripId/$date`: places on one line, then each look with its collage
   (links to the outfit), pieces (owned in black, wishlist in grey) and note. The header has
   previous / next day buttons.
