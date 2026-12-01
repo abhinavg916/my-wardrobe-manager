@@ -256,12 +256,16 @@ part.
 
 ## My profile
 
-- `/profile` (the last tab): body now (height, weight, body fat, shoulders, chest, waist, hips,
-  neck, thigh, inseam; body shape), sizes now and to target (tops, trouser waist in inches with
-  the EU size, inseam, shoes UK), goals (chips plus notes), saved with Save. It's committed with
-  the rest of the data, by the owner's choice.
-- **Goal physique**: two SVG figures, Now and Goal (`features/profile/body-figure.tsx`, drawn to
-  scale from the measurements, typical values filling gaps), the Goal shaped with sliders
+- `/profile` (the last tab): **Body** as a table of Now, Target and Change (height, weight, body
+  fat, shoulders, chest, waist, hips, neck, thigh, inseam; inches, kg and %; height also in feet
+  and inches; height and inseam have no target) with the month it was measured and the body
+  shape; **Clothes that fit** (chest, shoulder, length, sleeve, waist range and hip measured on
+  garments that fit well); **Sizes** now and to target (tops, trouser waist in inches with the EU
+  size, inseam, shoes UK, foot length cm); **Goals** (chips plus notes). Saved with Save and
+  committed with the rest of the data, by the owner's choice.
+- **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, drawn to
+  scale from the measurements, typical values filling gaps), the Target shaped with sliders that
+  edit the same Target column
   (shoulders, chest, waist, hips, thigh, body fat, weight). Proportions now vs goal (BMI, waist to
   height, chest to waist, shoulder to waist, leg to height; `shared/profile/proportions.ts`), the
   sizes the goal would wear (`shared/profile/sizes.ts`) with Use as target sizes, and **Add

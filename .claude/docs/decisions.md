@@ -135,3 +135,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     repository like the rest of the data. This replaces the earlier rule that measurements stay
     out of the repository (decisions 21 and 34). A slider-shaped goal figure with an outfit
     overlay shows the proportions; research prompts carry the profile.
+38. **Measurements in inches** (2026-12-02). The owner measures in inches and buys shoes by UK size
+    or foot length in cm, so the profile stores inches (schema v9 converted the one value kept in
+    cm) and keeps two tables from their July 2026 sizing: the body, and the clothes that fit.
+    Sizes for a target body follow the ease and trouser offset those two tables show.
