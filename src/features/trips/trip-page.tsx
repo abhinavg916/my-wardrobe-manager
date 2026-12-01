@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ArrowLeft, MapPin, WandSparkles } from 'lucide-react'
+import { ArrowLeft, MapPin, TrendingUp, WandSparkles } from 'lucide-react'
 import type { Item, Trip } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -9,6 +9,7 @@ import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
 import { tripsQuery } from '@/lib/api/queries'
 import { cx } from '@/lib/cx'
+import { readOnly } from '@/lib/read-only'
 import { formatDateRange, formatShortDate, formatWeekday, plural } from '@/lib/format'
 import type { Density } from '@/common/density'
 import { densityGrids, densityOptions, densityParam } from '@/common/density'
@@ -17,11 +18,12 @@ import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
-import { ScoreBadge } from '@/common/score-badge'
+import { formatScore, ScoreBadge } from '@/common/score-badge'
 import { tripPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDates, tripDays, tripLooks } from './trip-utils'
 import { useTripScores } from './use-trip-scores'
+import { useTripUpgrades } from './use-trip-upgrades'
 
 export function TripPage({ tripId }: { tripId: string }) {
   const data = useClosetData()
@@ -71,6 +73,7 @@ function TripView({
 }) {
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
+  const upgrades = useTripUpgrades(trip, data)
   const { start, end, count } = tripDates(trip)
   const tripId = trip.id
 
@@ -93,6 +96,15 @@ function TripView({
             <span className="label-caps text-fg-muted">Trip score</span>
             <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
           </span>
+          {!readOnly && upgrades.count > 0 && (
+            <Button
+              icon={TrendingUp}
+              onClick={() => void upgrades.apply(tripLooks(trip))}
+              title="Swap in the better looks the stylist found in your closet and wishlist"
+            >
+              Update {plural(upgrades.count, 'look')}
+            </Button>
+          )}
           <SegmentedControl
             aria-label="Days per row"
             iconOnly
@@ -131,6 +143,7 @@ function TripView({
             data={data}
             density={density}
             score={scores.day(day.date)}
+            gain={Math.max(0, ...day.looks.map(({ look }) => upgrades.of(look)?.gain ?? 0))}
           />
         ))}
       </div>
@@ -153,9 +166,10 @@ type DayCardProps = {
   data: ClosetData
   density: Density
   score: Score | undefined
+  gain: number
 }
 
-function DayCard({ tripId, day, data, density, score }: DayCardProps) {
+function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
   return (
     <article className="group relative flex flex-col gap-2">
@@ -176,6 +190,14 @@ function DayCard({ tripId, day, data, density, score }: DayCardProps) {
               subject={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
               className="relative z-10 tracking-normal normal-case"
             />
+          )}
+          {gain > 0 && (
+            <span
+              title="A better look is waiting on this day"
+              className="tracking-normal text-fg-muted normal-case tabular-nums"
+            >
+              +{formatScore(gain)}
+            </span>
           )}
         </span>
       </p>

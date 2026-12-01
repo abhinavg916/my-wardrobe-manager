@@ -14,6 +14,7 @@ import type {
   Outfit,
   OutfitInput,
   Trip,
+  TripInput,
   WearLog,
   WearLogInput,
 } from '#shared/model/schema.ts'
@@ -137,6 +138,7 @@ export const useSaveCategory = () =>
 export const useSaveOccasion = () =>
   useSaveEntity<OccasionInput, Occasion>('/occasions', queryKeys.occasions)
 export const useSaveBrand = () => useSaveEntity<BrandInput, Brand>('/brands', queryKeys.brands)
+export const useSaveTrip = () => useSaveEntity<TripInput, Trip>('/trips', queryKeys.trips)
 export const useSaveFeedback = () =>
   useSaveEntity<FeedbackInput, Feedback>('/feedback', queryKeys.feedback)
 

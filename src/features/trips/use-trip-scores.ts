@@ -15,7 +15,7 @@ export type TripScores = {
   look: (look: TripLook) => Score | undefined
 }
 
-function lookInputs(trip: Trip, data: ClosetData) {
+export function tripLookInputs(trip: Trip, data: ClosetData) {
   const keys = new Map<TripLook, string>()
   const inputs: TripLookInput[] = []
   trip.days.forEach((row, rowIndex) => {
@@ -29,6 +29,7 @@ function lookInputs(trip: Trip, data: ClosetData) {
         text: [row.label, look.label, describesLook ? row.dressCode : undefined]
           .filter(Boolean)
           .join(' · '),
+        places: row.looks.length === 1 ? row.places : undefined,
         itemIds: lookOutfit(look.outfitId, data)?.itemIds,
       })
     })
@@ -40,7 +41,7 @@ export function useTripScores(trip: Trip, data: ClosetData): TripScores {
   const ctx = useStylistContext(data)
   const { data: feedback } = useSuspenseQuery(feedbackQuery)
   return useMemo(() => {
-    const { keys, inputs } = lookInputs(trip, data)
+    const { keys, inputs } = tripLookInputs(trip, data)
     const scores = scoreTrip(ctx, feedback, inputs, trip.climate)
     return {
       trip: scores.trip,

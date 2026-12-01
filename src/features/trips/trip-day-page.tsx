@@ -19,6 +19,9 @@ import { dayPrompt, lookPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDays } from './trip-utils'
 import { useTripScores } from './use-trip-scores'
+import type { TripUpgrades } from './use-trip-upgrades'
+import { useTripUpgrades } from './use-trip-upgrades'
+import { LookUpgradePanel } from './look-upgrade'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
   const navigate = useNavigate()
@@ -73,6 +76,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
   const data = useClosetData()
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
+  const upgrades = useTripUpgrades(trip, data)
   const dayScore = scores.day(day.date)
   const tripId = trip.id
   const go = (target: string) =>
@@ -142,6 +146,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
             look={look}
             data={data}
             score={scores.look(look)}
+            upgrades={upgrades}
           />
         ))}
       </div>
@@ -155,11 +160,16 @@ type DayLookProps = {
   look: TripLook
   data: ClosetData
   score: Score | undefined
+  upgrades: TripUpgrades
 }
 
-function DayLook({ trip, row, look, data, score }: DayLookProps) {
+function DayLook({ trip, row, look, data, score, upgrades }: DayLookProps) {
   const outfit = lookOutfit(look.outfitId, data)
   const items = outfit ? outfitItems(outfit, data) : []
+  const upgrade = upgrades.of(look)
+  const lookName = [row.label !== look.label ? row.label : undefined, look.label]
+    .filter(Boolean)
+    .join(' · ')
   return (
     <article className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
@@ -168,15 +178,7 @@ function DayLook({ trip, row, look, data, score }: DayLookProps) {
           {look.label}
         </span>
         <span className="ml-auto" />
-        {score && (
-          <ScoreBadge
-            score={score}
-            label="Look score"
-            subject={[row.label !== look.label ? row.label : undefined, look.label]
-              .filter(Boolean)
-              .join(' · ')}
-          />
-        )}
+        {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
         {outfit && (
           <IconButton
             icon={WandSparkles}
@@ -230,6 +232,15 @@ function DayLook({ trip, row, look, data, score }: DayLookProps) {
         </ul>
       )}
       {look.notes && <p className="text-xs leading-5 text-fg-muted">{look.notes}</p>}
+      {upgrade && (
+        <LookUpgradePanel
+          upgrade={upgrade}
+          current={items}
+          subject={lookName}
+          data={data}
+          onApply={() => upgrades.apply([look])}
+        />
+      )}
     </article>
   )
 }
