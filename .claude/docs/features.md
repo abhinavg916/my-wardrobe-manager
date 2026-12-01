@@ -24,11 +24,12 @@
   trip page keeps its cards per row, and brands keep their segment filter.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
-- Items without photos show their colours as bands (`ItemVisual`; pass `showNoPhotoMark={false}`
-  for small thumbnails and collages).
+- Items without photos show their colours as bands (`ItemVisual`). Closet cards show the name and
+  one muted line: the brand, plus wear count or price only when there is one.
 - Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles,
-  wear history, "Goes well with" (`pairsWellWith`), and the derived fabric ("Oxford cloth · pure
-  cotton") with the cloths it pairs with from the fabric map. Marking a wishlist item as bought
+  wear history (only once worn), "Goes well with" (`pairsWellWith`), and the derived fabric
+  ("Oxford cloth · pure cotton") with the cloths it pairs best with from the fabric map. Rows
+  that repeat the header (category, brand) or the price are left out, as are empty sections. Marking a wishlist item as bought
   sets `purchasedAt` to the current month.
 
 ## Fabrics
@@ -88,11 +89,13 @@
 
 ## Stats, settings, brands
 
-- `/stats`: summary tiles, days logged per week (12 weeks), main colours, most/least worn, best
-  value and highest cost per wear, not worn in 90+ days, pieces by category, spend by brand. All
+- `/stats`: summary figures, then (once something is logged) days logged per week (12 weeks),
+  most/least worn, best value and highest cost per wear and not worn in 90+ days; until then a
+  single line points to the log. Main colours, pieces by category and spend by brand follow. All
   numbers come from pure functions in `shared/stats/wear-stats.ts`.
 - `/settings` (`?tab=occasions`): categories per group and occasions (parents with children),
-  each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo.
+  each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
+  row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
 - `/brands` (`?q=`, `?segment[]=`): brand cards with `knownFor` chips, piece thumbnails, owned /
   wishlist counts and spend; add/edit via `BrandDialog`. Brands used by any item can't be
@@ -139,10 +142,11 @@
   without an owned top, bottoms or shoes, and occasions missing a slot (sportswear and the like
   don't count).
 - `/stylist` (`?week=` any date in the week, `?day=`, `?wishlist=true`, `?weather=`, `?seed=`):
-  seven day cards (collage, day type, pieces; "Repeats" or "Worn" marks), then the selected day
-  (today by default) with its pieces, the bent rules and the reason per parameter, Wear today
-  (today only) and Save as outfit. Top bar: Shuffle week. Toolbar: previous / this / next week,
-  weather chips, Include wishlist. Wardrobe gaps follow.
+  seven day cards (collage and day type; "Repeats" or "Worn" marks), then the selected day
+  (today by default) with its pieces, the bent rules and its four strongest reasons ("All
+  reasons" shows every parameter), Wear today (today only) and Save as outfit. Top bar: Shuffle
+  week. Toolbar: previous / this / next week, a weather select, Include wishlist. Wardrobe gaps
+  follow, three at a time.
 
 ## Trips
 

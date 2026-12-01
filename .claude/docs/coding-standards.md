@@ -45,14 +45,39 @@
   handling. The shell is a fixed sidebar + content (min width 960px).
 - Charts are plain HTML/CSS bars in `fg` on `surface-2` tracks.
 
+## Calm by default: space and text
+
+The owner wants screens that feel clear and calm, not crowded. Decide for every piece of text
+whether it earns its place, when it should appear and how much of it.
+
+- **Say it once, where it's needed.** No subtitles that restate the page ("Track what you wear"),
+  no rows that repeat the header or a tile above, no "Optional" on form labels (validation marks
+  the required fields).
+- **Hide empty values.** Show a count, a date or a status only when there is one: no "Not worn
+  yet" on every card, "Unused", "None owned" or "—" tiles. When a whole area has nothing yet (no
+  wears logged), replace it with one quiet sentence instead of a set of empty panels, and hide
+  empty sections.
+- **Show the strongest few, the rest on demand.** Lists of reasons, gaps or details show the
+  first three or four that matter, with a quiet "All …" toggle; per-row actions appear on hover
+  or focus; card captions are one or two short lines.
+- **Prefer what's distinctive.** Skip a line every item shares (e.g. a reason all looks have).
+- **One loud control per area.** Primary actions are filled; search is the one boxed control in a
+  toolbar; other filters, sorts and switches are quiet (`ghost` buttons, `Select quiet`,
+  `SegmentedControl iconOnly`).
+- **Room to breathe.** Pages start with generous top space (`Page`), sections are separated by
+  `gap-12`–`gap-20`, card grids by `gap-x-6 gap-y-12` (default density), and stat figures sit on
+  the page without boxes.
+
 ## UI kit (src/components/ui)
 
 - Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
   `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
   panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
   (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
-  optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl`, `ChipGroup`
-  (multi), `ChoiceChips` (single, deselectable), `Tabs`, `Separator`, `Badge`, `Card`,
+  optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl` (`iconOnly`
+  shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,
+  deselectable), `Chip` (a single chip button, optionally `pressed`), `Select` (`quiet`: a
+  borderless text trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
   `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups. See them all at `/kit`, and keep
   that page up to date when adding wrappers.

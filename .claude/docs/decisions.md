@@ -77,3 +77,7 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     fabrics, stylist, outfit-ideas) with big files split at their sections; the app has
     `src/common/` for what several pages use, feature folders named like the nav, and an ESLint
     rule that keeps features independent. Moves only: outputs were checked byte-for-byte.
+26. **Calm screens: more space, less text** (2026-12-01). The owner found the screens crowded. Every
+    route was reviewed: explanatory subtitles, repeated rows, empty placeholders and "Optional"
+    labels went; long lists show their strongest few with the rest on demand; secondary controls
+    became quiet; spacing grew. The rules are in coding-standards.md ("Calm by default").
