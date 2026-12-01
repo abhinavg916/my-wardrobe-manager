@@ -170,32 +170,27 @@ export function StylistPage() {
       bare
       width="full"
       toolbar={
-        <div className="flex max-h-[45dvh] flex-col gap-6 overflow-y-auto">
-          <div className="flex items-center gap-6">
-            <p className="text-xs text-fg-muted">{summary}</p>
-            <div className="ml-auto">
-              <Switch
-                label="Include wishlist"
-                checked={includeWishlist}
-                onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
-              />
-            </div>
-          </div>
-
-          <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10">
-            <TagPicker
-              tags={allTags}
-              selected={selectedTags}
-              next={exploration.next}
-              onAdd={(id) => changeTags(addIdeaTag(selected, id))}
-              onRemove={(id) => changeTags(selected.filter((other) => other !== id))}
-              onClear={() => changeTags([])}
-            />
+        <section className="grid max-h-[45dvh] grid-cols-[minmax(0,1fr)_auto] items-start gap-10 overflow-y-auto">
+          <TagPicker
+            tags={allTags}
+            selected={selectedTags}
+            next={exploration.next}
+            onAdd={(id) => changeTags(addIdeaTag(selected, id))}
+            onRemove={(id) => changeTags(selected.filter((other) => other !== id))}
+            onClear={() => changeTags([])}
+          />
+          <div className="flex flex-col items-end gap-3">
             <Button variant="primary" size="lg" icon={Sparkles} onClick={generate}>
               Generate outfits
             </Button>
-          </section>
-        </div>
+            <Switch
+              label="Include wishlist"
+              checked={includeWishlist}
+              onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
+            />
+            <p className="text-xs text-fg-muted">{summary}</p>
+          </div>
+        </section>
       }
       actions={
         !readOnly && (

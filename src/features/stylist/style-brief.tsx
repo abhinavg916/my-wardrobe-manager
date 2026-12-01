@@ -71,7 +71,7 @@ function ClothRow({ title, where }: { title: string; where: 'upper' | 'lower' })
 export function StyleBrief() {
   return (
     <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-3 gap-x-12 gap-y-12">
+      <div className="grid grid-cols-6 gap-8">
         {STYLE_BRIEF.map((entry) => (
           <article key={entry.id} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
