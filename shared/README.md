@@ -4,18 +4,18 @@ Pure TypeScript used by both the browser app and the Node server: the data model
 the app reasons with. Nothing here touches the network, the file system or React. Server code
 imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 
-| Folder          | What's in it                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------ |
-| `model/`        | `schema.ts`: the Zod schemas and types for everything stored in `db.json`; `api.ts`: error shape |
-| `calendar/`     | `dates.ts` (local ISO dates and months), `seasons.ts` (the Indian season of a date)              |
-| `stats/`        | `wear-stats.ts`: wear counts, last worn, cost per wear, sorting (derived, never stored)          |
-| `fabrics/`      | `taxonomy.ts` (fibres, blends, textiles), `read-fabric.ts` (a piece's fabric), `fabric-map.ts`   |
-| `stylist/`      | The styling engine (see below)                                                                   |
-| `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)       |
-| `wardrobe/`     | `gaps.ts` (missing essentials), `balance.ts` (colours, types…), `style-brief.ts` (build tips)    |
-| `requests/`     | Item requests: `prompt.ts` (the research brief), `research.ts` (answer schema, clean links)      |
-| `profile/`      | `sizes.ts` (sizes from measurements), `proportions.ts` (BMI, ratios and balanced ranges)         |
-| `scores/`       | Scores out of 10 with their breakdown: look, trip day, trip and wardrobe (see below)             |
+| Folder          | What's in it                                                                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `model/`        | `schema.ts`: the Zod schemas and types for everything stored in `db.json`; `api.ts`: error shape                                          |
+| `calendar/`     | `dates.ts` (local ISO dates and months), `seasons.ts` (the Indian season of a date)                                                       |
+| `stats/`        | `wear-stats.ts`: wear counts, last worn, cost per wear, sorting (derived, never stored)                                                   |
+| `fabrics/`      | `taxonomy.ts` (fibres, blends, textiles), `read-fabric.ts` (a piece's fabric), `fabric-map.ts`                                            |
+| `stylist/`      | The styling engine (see below)                                                                                                            |
+| `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)                                                |
+| `wardrobe/`     | `gaps.ts` (missing essentials), `balance.ts` (colours, types…), `style-brief.ts` (build tips), `colour-palettes.ts` (colour combinations) |
+| `requests/`     | Item requests: `prompt.ts` (the research brief), `research.ts` (answer schema, clean links)                                               |
+| `profile/`      | `sizes.ts` (sizes from measurements), `proportions.ts` (BMI, ratios and balanced ranges)                                                  |
+| `scores/`       | Scores out of 10 with their breakdown: look, trip day, trip and wardrobe (see below)                                                      |
 
 ## stylist/
 
