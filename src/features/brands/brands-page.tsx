@@ -1,30 +1,34 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
-import { Ellipsis, ExternalLink, Pencil, Stamp, Trash2 } from 'lucide-react'
+import { ExternalLink, LayoutGrid, Stamp, Table2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Brand } from '#shared/model/schema.ts'
 import { PRICE_BANDS } from '#shared/model/schema.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { totalsByBrand } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { Button, IconButton } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
-import { queryKeys } from '@/lib/api/queries'
-import { formatPrice, plural } from '@/lib/format'
-import { useUndoableDelete } from '@/lib/undoable-delete'
+import type { Option } from '@/components/ui/option'
+import { formatPrice } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { BrandDialog } from './brand-dialog'
-import { priceBandLabels, segmentsIn } from './brand-labels'
+import { hostOf, priceBandLabels, segmentsIn } from './brand-labels'
+import { BrandMenu } from './brand-menu'
 import type { BrandsSearch } from './search'
-import { PriceBandTag, TierList } from './tier-list'
+import { PriceBandTag, TierList, TierTable } from './tier-list'
 
 const MAX_THUMBS = 6
 
-const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
+type Layout = 'grid' | 'table'
+
+const layoutOptions: Option<Layout>[] = [
+  { value: 'grid', label: 'Grid', icon: <LayoutGrid size={14} /> },
+  { value: 'table', label: 'Table', icon: <Table2 size={14} /> },
+]
 
 function BrandCard({
   brand,
@@ -37,7 +41,6 @@ function BrandCard({
   data: ClosetData
   onEdit: () => void
 }) {
-  const undoableDelete = useUndoableDelete()
   const pieces = data.items
     .filter((item) => item.brandId === brand.id && item.status !== 'retired')
     .sort((a, b) => Number(b.imageIds.length > 0) - Number(a.imageIds.length > 0))
@@ -74,37 +77,7 @@ function BrandCard({
         </div>
         {!readOnly && (
           <div className="relative z-10">
-            <Menu>
-              <MenuTrigger
-                render={<IconButton icon={Ellipsis} label={`${brand.name} actions`} />}
-              />
-              <MenuContent>
-                <MenuItem icon={Pencil} onClick={onEdit}>
-                  Edit
-                </MenuItem>
-                <MenuSeparator />
-                {used > 0 ? (
-                  <MenuItem icon={Trash2} disabled>
-                    Used by {plural(used, 'piece')}
-                  </MenuItem>
-                ) : (
-                  <MenuItem
-                    icon={Trash2}
-                    tone="danger"
-                    onClick={() =>
-                      undoableDelete({
-                        id: brand.id,
-                        path: `/brands/${brand.id}`,
-                        title: `Deleted “${brand.name}”`,
-                        invalidate: [queryKeys.brands],
-                      })
-                    }
-                  >
-                    Delete
-                  </MenuItem>
-                )}
-              </MenuContent>
-            </Menu>
+            <BrandMenu brand={brand} used={used} onEdit={onEdit} size="md" />
           </div>
         )}
       </header>
@@ -184,6 +157,7 @@ export function BrandsPage() {
     void navigate({ to: '/brands', search: (prev) => ({ ...prev, ...patch }), replace: true })
 
   const view = search.view ?? 'tiers'
+  const layout = search.layout ?? 'grid'
   const segments = search.segment ?? []
   const bands = search.band ?? []
   const matchesSegment = (brand: Brand) =>
@@ -226,13 +200,26 @@ export function BrandsPage() {
                 value={view}
                 onValueChange={(next) => update({ view: next === 'mine' ? 'mine' : undefined })}
               />
-              {view === 'tiers' && bandOptions.length > 0 && (
-                <ChipGroup
-                  aria-label="Price band"
-                  options={bandOptions}
-                  value={bands}
-                  onValueChange={(band) => update({ band })}
-                />
+              {view === 'tiers' && (
+                <div className="flex items-end gap-8">
+                  {bandOptions.length > 0 && (
+                    <ChipGroup
+                      aria-label="Price band"
+                      options={bandOptions}
+                      value={bands}
+                      onValueChange={(band) => update({ band })}
+                    />
+                  )}
+                  <SegmentedControl
+                    aria-label="Layout"
+                    iconOnly
+                    options={layoutOptions}
+                    value={layout}
+                    onValueChange={(next) =>
+                      update({ layout: next === 'table' ? 'table' : undefined })
+                    }
+                  />
+                </div>
               )}
             </div>
             {view === 'tiers' && segmentOptions.length > 0 && (
@@ -264,12 +251,21 @@ export function BrandsPage() {
         <EmptyState icon={Stamp} title="No brands yet" />
       ) : view === 'tiers' ? (
         shown.length > 0 ? (
-          <TierList
-            brands={shown}
-            totals={totals}
-            usedBy={usedBy}
-            onEdit={(brand) => setEditing(brand)}
-          />
+          layout === 'table' ? (
+            <TierTable
+              brands={shown}
+              totals={totals}
+              usedBy={usedBy}
+              onEdit={(brand) => setEditing(brand)}
+            />
+          ) : (
+            <TierList
+              brands={shown}
+              totals={totals}
+              usedBy={usedBy}
+              onEdit={(brand) => setEditing(brand)}
+            />
+          )
         ) : (
           <div className="flex flex-col items-start gap-4">
             <p className="text-sm text-fg-muted">No brands match these filters.</p>
