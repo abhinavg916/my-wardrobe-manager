@@ -160,7 +160,7 @@ const SLOTS: Record<CategoryGroup, Slot> = {
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
 /** Perceived lightness (CIE L*, scaled to 0–1) of a #rrggbb colour. */
-function lightness(hex: string | undefined): number | undefined {
+export function lightness(hex: string | undefined): number | undefined {
   const digits = hex ? /^#?([0-9a-f]{6})$/i.exec(hex.trim())?.[1] : undefined
   if (!digits) return undefined
   const rgb = Number.parseInt(digits, 16)

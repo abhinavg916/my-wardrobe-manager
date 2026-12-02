@@ -20,6 +20,7 @@
  * The hex approximates the shade; check the real one in the product photos.
  */
 import type { ColorFamily } from '../model/schema.ts'
+import { lightness } from '../stylist/garment.ts'
 
 export const PALETTE_SLOTS = ['outerwear', 'upper', 'lower', 'footwear'] as const
 export type PaletteSlot = (typeof PALETTE_SLOTS)[number]
@@ -99,6 +100,36 @@ export type ColourPalette = {
   /** Why it works on the build, in one line. */
   why: string
   colours: Record<PaletteSlot, PaletteColour>
+}
+
+/** The shoe colours a palette can be browsed by, read off its footwear. */
+export const FOOTWEAR_SHADES = ['white', 'stone', 'tan', 'brown', 'black', 'grey', 'navy'] as const
+export type FootwearShade = (typeof FOOTWEAR_SHADES)[number]
+
+export const FOOTWEAR_SHADE_LABELS: Record<FootwearShade, string> = {
+  white: 'White',
+  stone: 'Stone and sand',
+  tan: 'Tan, camel and taupe',
+  brown: 'Brown',
+  black: 'Black',
+  grey: 'Grey',
+  navy: 'Navy',
+}
+
+/**
+ * White and off-white shoes by colour or a very light shade; beige and brown split by lightness
+ * into stone and sand (light), tan, camel and taupe (mid) and brown (dark).
+ */
+export function footwearShade(palette: ColourPalette): FootwearShade {
+  const { family, hex } = palette.colours.footwear
+  const value = lightness(hex) ?? 0.5
+  if (family === 'white' || family === 'cream' || value >= 0.85) return 'white'
+  if (family === 'beige' || family === 'brown') {
+    if (value >= 0.6) return 'stone'
+    return value >= 0.4 ? 'tan' : 'brown'
+  }
+  if (family === 'navy' || family === 'blue') return 'navy'
+  return family === 'black' ? 'black' : 'grey'
 }
 
 const colour = (
@@ -375,12 +406,12 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Off-white and olive',
     occasion: 'Resort',
     tones: ['off-white', 'olive', 'earth'],
-    why: 'Off-white over olive drawstrings with tobacco linen open on top; brown suede in their tone',
+    why: 'Off-white over olive drawstrings with tobacco linen open on top; tan suede in their tone',
     colours: {
       outerwear: colour('Tobacco linen shirt, open', '#6E5A44', 'brown', 'Rare Rabbit'),
       upper: colour('Off-white tee', '#F1EDE2', 'white', 'Uniqlo'),
       lower: colour('Olive drawstring trousers', '#6B6A4A', 'olive', 'H&M'),
-      footwear: colour('Brown suede loafers', '#74624E', 'brown', 'Mango'),
+      footwear: colour('Tan suede loafers', '#74624E', 'brown', 'Mango'),
     },
   },
   {
@@ -576,6 +607,110 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
       upper: colour('Ember-orange running tee', '#E9743F', 'orange', 'PUMA'),
       lower: colour('Slate running shorts', '#4F535A', 'grey', 'H&M'),
       footwear: colour('Slate running shoes', '#5A5E66', 'grey', 'PUMA'),
+    },
+  },
+  {
+    id: 'white-stone-navy',
+    name: 'Navy, stone and white',
+    occasion: 'Everyday',
+    tones: ['blue', 'off-white'],
+    why: 'White sneakers under light stone chinos keep the leg one light line; navy frames the chest',
+    colours: {
+      outerwear: colour('Navy overshirt', '#1F2A44', 'navy', 'Zara'),
+      upper: colour('White tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Light stone chinos', '#C2B9A6', 'beige', 'H&M'),
+      footwear: colour('White leather sneakers', '#F2F1EC', 'white', 'Zara'),
+    },
+  },
+  {
+    id: 'white-light-denim',
+    name: 'White and light denim',
+    occasion: 'Street',
+    tones: ['blue', 'grey', 'off-white'],
+    why: 'Bleached denim sits close to white sneakers, so the leg runs long; charcoal open on top',
+    colours: {
+      outerwear: colour('Charcoal overshirt', '#3B3D42', 'grey', 'H&M'),
+      upper: colour('White tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Bleached light-wash jeans', '#A7BBD3', 'blue', 'Zara'),
+      footwear: colour('White canvas sneakers', '#F4F3EE', 'white', 'H&M'),
+    },
+  },
+  {
+    id: 'white-camel-resort',
+    name: 'White and camel',
+    occasion: 'Resort',
+    tones: ['earth', 'grey', 'off-white'],
+    why: 'Camel linen open over white, light grey linen into white espadrilles: cool and light',
+    colours: {
+      outerwear: colour('Camel linen shirt, open', '#B08D66', 'brown', 'Mango'),
+      upper: colour('White tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Light grey linen trousers', '#B7B7B3', 'grey', 'Rare Rabbit'),
+      footwear: colour('White espadrilles', '#F1EEE6', 'white', 'Mango'),
+    },
+  },
+  {
+    id: 'camel-khaki',
+    name: 'Camel and khaki',
+    occasion: 'Smart casual',
+    tones: ['earth', 'blue', 'off-white'],
+    why: 'Camel suede loafers in the khaki’s tone lengthen the leg; navy frames a white Oxford',
+    colours: {
+      outerwear: colour('Navy blazer', '#1E2840', 'navy', 'Zara'),
+      upper: colour('White Oxford shirt', '#F3F3F0', 'white', 'Uniqlo'),
+      lower: colour('Khaki chinos', '#B39B78', 'beige', 'Uniqlo'),
+      footwear: colour('Camel suede loafers', '#A8825A', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'tan-grey',
+    name: 'Tan and grey',
+    occasion: 'Office',
+    tones: ['grey', 'earth', 'off-white'],
+    why: 'Tan leather under mid-grey wool, in one tone; an ecru Oxford lifts the shoulders',
+    colours: {
+      outerwear: colour('Charcoal blazer', '#3A3C41', 'grey', 'Mango'),
+      upper: colour('Ecru Oxford shirt', '#EDE7D9', 'cream', 'Rare Rabbit'),
+      lower: colour('Mid-grey wool trousers', '#85878B', 'grey', 'Zara'),
+      footwear: colour('Tan leather derbies', '#9C7048', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'brown-olive',
+    name: 'Brown and olive',
+    occasion: 'Weekend',
+    tones: ['earth', 'olive', 'off-white'],
+    why: 'Brown suede boots in the olive chinos’ tone; cream up top, brown suede open over it',
+    colours: {
+      outerwear: colour('Dark brown suede overshirt', '#4A3628', 'brown', 'Zara'),
+      upper: colour('Cream tee', '#EFE8D8', 'cream', 'Uniqlo'),
+      lower: colour('Olive chinos', '#6B6A4A', 'olive', 'H&M'),
+      footwear: colour('Brown suede chukka boots', '#5C4635', 'brown', 'Mango'),
+    },
+  },
+  {
+    id: 'camel-navy',
+    name: 'Camel and navy',
+    occasion: 'Date night',
+    tones: ['earth', 'blue'],
+    why: 'A camel knit between navy layers; dark brown suede runs into navy trousers',
+    colours: {
+      outerwear: colour('Navy blazer', '#1E2840', 'navy', 'Zara'),
+      upper: colour('Camel knit polo', '#B08A5E', 'brown', 'Zara'),
+      lower: colour('Navy wool trousers', '#1F2A44', 'navy', 'Mango'),
+      footwear: colour('Dark brown suede loafers', '#3A2A20', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'brown-shades',
+    name: 'Shades of brown',
+    occasion: 'Evening',
+    tones: ['earth'],
+    why: 'A taupe knit as the light step in a deep brown palette, brown boots under brown trousers',
+    colours: {
+      outerwear: colour('Chocolate overshirt', '#3E2D24', 'brown', 'Zara'),
+      upper: colour('Taupe knit polo', '#9A8A77', 'beige', 'Zara'),
+      lower: colour('Dark brown trousers', '#35281F', 'brown', 'Zara'),
+      footwear: colour('Dark brown Chelsea boots', '#2E221B', 'brown', 'Zara'),
     },
   },
 ]
