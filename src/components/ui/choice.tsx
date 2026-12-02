@@ -5,9 +5,10 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { Toggle as BaseToggle } from '@base-ui/react/toggle'
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
 import { Check } from 'lucide-react'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import type { Option } from './option'
+import { Tooltip } from './tooltip'
 
 type CheckboxProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className' | 'children'> & {
   label?: ReactNode
@@ -105,6 +106,16 @@ function OptionLabel<V extends string>({ option }: { option: Option<V> }) {
   )
 }
 
+function WithHint<V extends string>({
+  option,
+  children,
+}: {
+  option: Option<V>
+  children: ReactElement<Record<string, unknown>>
+}) {
+  return option.hint ? <Tooltip content={option.hint}>{children}</Tooltip> : children
+}
+
 const chipClass =
   'label-caps inline-flex h-8 items-center gap-1.5 border border-line-strong px-3 whitespace-nowrap text-fg transition-colors select-none hover:border-fg data-pressed:border-fg data-pressed:bg-fg data-pressed:text-canvas data-disabled:opacity-40'
 
@@ -150,9 +161,11 @@ export function ChipGroup<V extends string>({
       className={cx('flex flex-wrap gap-2', className)}
     >
       {options.map((option) => (
-        <BaseToggle key={option.value} value={option.value} className={chipClass}>
-          <OptionLabel option={option} />
-        </BaseToggle>
+        <WithHint key={option.value} option={option}>
+          <BaseToggle value={option.value} className={chipClass}>
+            <OptionLabel option={option} />
+          </BaseToggle>
+        </WithHint>
       ))}
     </BaseToggleGroup>
   )
@@ -173,9 +186,11 @@ export function ChoiceChips<V extends string>({
       className={cx('flex flex-wrap gap-2', className)}
     >
       {options.map((option) => (
-        <BaseToggle key={option.value} value={option.value} className={chipClass}>
-          <OptionLabel option={option} />
-        </BaseToggle>
+        <WithHint key={option.value} option={option}>
+          <BaseToggle value={option.value} className={chipClass}>
+            <OptionLabel option={option} />
+          </BaseToggle>
+        </WithHint>
       ))}
     </BaseToggleGroup>
   )

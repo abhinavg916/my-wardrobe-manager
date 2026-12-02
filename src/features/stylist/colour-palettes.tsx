@@ -14,10 +14,12 @@ import type {
 import {
   COLOUR_PALETTES,
   OCCASION_GROUPS,
+  OCCASION_GROUP_HINTS,
   OCCASION_GROUP_LABELS,
   PALETTE_SLOTS,
   PALETTE_STYLES,
   PALETTE_STYLE_LABELS,
+  PALETTE_STYLE_NOTES,
   PALETTE_TONES,
   PALETTE_TONE_LABELS,
   occasionGroup,
@@ -112,6 +114,28 @@ function PaletteCard({
   )
 }
 
+function StyleHint({ style }: { style: PaletteStyle }) {
+  const note = PALETTE_STYLE_NOTES[style]
+  const rows = [
+    ['Looks', note.looks],
+    ['Emphasis', note.emphasis],
+    ['Wear for', note.when],
+  ] as const
+  return (
+    <div className="flex flex-col gap-2 py-1 font-normal">
+      <p className="leading-5">{note.meaning}</p>
+      <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-2 gap-y-1 leading-4">
+        {rows.map(([label, text]) => (
+          <div key={label} className="contents">
+            <dt className="text-[10px] tracking-[0.14em] text-canvas/60 uppercase">{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 const filterLabel = 'text-[10px] leading-8 tracking-[0.14em] text-fg-subtle uppercase'
 
 export function ColourPalettes() {
@@ -161,6 +185,7 @@ export function ColourPalettes() {
   const styleOptions = PALETTE_STYLES.map((value) => ({
     value,
     label: PALETTE_STYLE_LABELS[value],
+    hint: <StyleHint style={value} />,
     count: countWhere(
       (palette) => isStyled(palette, value) && hasTone(palette) && hasGroup(palette),
     ),
@@ -175,6 +200,7 @@ export function ColourPalettes() {
   const groupOptions = OCCASION_GROUPS.map((value) => ({
     value,
     label: OCCASION_GROUP_LABELS[value],
+    hint: OCCASION_GROUP_HINTS[value],
     count: countWhere(
       (palette) => occasionGroup(palette) === value && hasStyle(palette) && hasTone(palette),
     ),

@@ -21,7 +21,7 @@ export function Tooltip({ content, children, side = 'top' }: TooltipProps) {
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner sideOffset={8} side={side}>
-          <BaseTooltip.Popup className="origin-(--transform-origin) bg-fg px-2 py-1 text-xs font-medium text-canvas transition-[scale,opacity] duration-100 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none">
+          <BaseTooltip.Popup className="max-w-xs origin-(--transform-origin) bg-fg px-2 py-1 text-xs font-medium text-canvas transition-[scale,opacity] duration-100 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none">
             {content}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>

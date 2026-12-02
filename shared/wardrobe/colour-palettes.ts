@@ -135,6 +135,74 @@ export const PALETTE_STYLE_LABELS: Record<PaletteStyle, string> = {
   linen: 'Linen',
 }
 
+export type StyleNote = {
+  /** What the style is, in a line. */
+  meaning: string
+  /** The impression it gives. */
+  looks: string
+  /** What it puts the weight on. */
+  emphasis: string
+  /** When it's ideally worn. */
+  when: string
+}
+
+export const PALETTE_STYLE_NOTES: Record<PaletteStyle, StyleNote> = {
+  suits: {
+    meaning: 'A matching jacket and trousers in one cloth, over a shirt or a fine tee.',
+    looks: 'Polished, capable and put together',
+    emphasis: 'Structured shoulders and one long column of colour from collar to shoe',
+    when: 'Conferences, semi-formal events, client and team meetings',
+  },
+  'old-money': {
+    meaning: 'Quiet luxury: classic cuts in cream, navy, camel and grey, with no logos.',
+    looks: 'Understated, refined and effortless',
+    emphasis: 'Fine cloth (knits, Oxford, linen, suede) and soft, muted colour',
+    when: 'Smart-casual dinners, weekend brunches, resort evenings',
+  },
+  streetwear: {
+    meaning: 'Relaxed city wear: graphic tees, bombers, denim jackets and sneakers.',
+    looks: 'Young, easy and confident',
+    emphasis: 'One bold layer over a simple base',
+    when: 'Days out with friends, cafés, concerts, travel days',
+  },
+  prints: {
+    meaning: 'A patterned shirt (floral, tropical or abstract) worn open over a plain tee.',
+    looks: 'Playful, holiday-ready and a little bold',
+    emphasis: 'The print as the one statement; everything else stays plain',
+    when: 'Resort days, brunches, date nights, summer parties',
+  },
+  ethnic: {
+    meaning: 'Indian occasion wear: a kurta and straight pyjama under a Nehru jacket.',
+    looks: 'Festive, traditional and well turned out',
+    emphasis: 'Rich colour on the jacket over a light kurta, mojaris or juttis to finish',
+    when: 'Weddings, receptions, haldi, anniversaries, pujas and Diwali',
+  },
+  pastels: {
+    meaning: 'Soft, light colour (butter, lavender, blush, sky, sage) on neutrals.',
+    looks: 'Fresh, friendly and approachable',
+    emphasis: 'A light top that brightens the face and lifts the shoulders',
+    when: 'Daytime: brunch, summer weekends, smart-casual work, day functions',
+  },
+  monochrome: {
+    meaning: 'Only black, grey and white, in steps from light to dark.',
+    looks: 'Sharp, modern and minimal',
+    emphasis: 'Shape and texture instead of colour',
+    when: 'Evenings, city nights, the gym, whenever clean and simple fits',
+  },
+  denim: {
+    meaning: 'Jeans, a denim jacket or denim shorts at the centre of the look.',
+    looks: 'Casual, rugged and dependable',
+    emphasis: 'The wash: light for the day, dark for the evening',
+    when: 'Everyday, weekends, travel, casual Fridays',
+  },
+  linen: {
+    meaning: 'Linen shirts, trousers or suits: light, airy and softly creased.',
+    looks: 'Relaxed, breezy and Mediterranean',
+    emphasis: 'Breathability and an easy drape in the heat',
+    when: 'Indian summers, resorts, beach days, daytime weddings',
+  },
+}
+
 export type ColourPalette = {
   id: string
   name: string
@@ -149,6 +217,16 @@ export type ColourPalette = {
 /** The specific occasion, for the card, the prompt and the score; the filter groups them. */
 export const OCCASION_GROUPS = ['casual', 'work', 'night', 'events', 'resort', 'sport'] as const
 export type OccasionGroup = (typeof OCCASION_GROUPS)[number]
+
+/** The occasions each group holds, for its hint. */
+export const OCCASION_GROUP_HINTS: Record<OccasionGroup, string> = {
+  casual: 'Everyday, weekends and the street',
+  work: 'The office and team meetings, conferences, smart casual',
+  night: 'Date nights, evenings out and parties',
+  events: 'Semi-formal events, weddings and festive days like anniversaries',
+  resort: 'Beach and resort holidays in the sun',
+  sport: 'The gym and running',
+}
 
 export const OCCASION_GROUP_LABELS: Record<OccasionGroup, string> = {
   casual: 'Casual',

@@ -297,7 +297,12 @@ const sortOptions = [
 ]
 
 const weatherOptions = [
-  { value: 'hot', label: 'Hot', icon: <SunIcon size={15} className="flex" /> },
+  {
+    value: 'hot',
+    label: 'Hot',
+    icon: <SunIcon size={15} className="flex" />,
+    hint: 'Above 30 °C: linen and open knit',
+  },
   { value: 'mild', label: 'Mild', icon: <CloudSunIcon size={15} className="flex" /> },
   { value: 'cold', label: 'Cold', icon: <SnowflakeIcon size={15} className="flex" /> },
   { value: 'rainy', label: 'Rainy', icon: <CloudRainIcon size={15} className="flex" /> },
