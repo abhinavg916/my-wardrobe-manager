@@ -14,8 +14,9 @@
  *   - evening palettes deep and dark overall.
  * Lightness is CIE L* scaled to 0–1, as in stylist/garment.ts.
  *
- * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango) that
- * sells that kind of piece in that kind of shade: inspiration for where to look, not a product.
+ * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango, and for
+ * gym and running gear Decathlon, Nike, Adidas and PUMA) that sells that kind of piece in that kind
+ * of shade: inspiration for where to look, not a product.
  * The hex approximates the shade; check the real one in the product photos.
  */
 import type { ColorFamily } from '../model/schema.ts'
@@ -23,7 +24,17 @@ import type { ColorFamily } from '../model/schema.ts'
 export const PALETTE_SLOTS = ['outerwear', 'upper', 'lower', 'footwear'] as const
 export type PaletteSlot = (typeof PALETTE_SLOTS)[number]
 
-export type PaletteBrand = 'Zara' | 'H&M' | 'Uniqlo' | 'Rare Rabbit' | 'Jockey' | 'Mango'
+export type PaletteBrand =
+  | 'Zara'
+  | 'H&M'
+  | 'Uniqlo'
+  | 'Rare Rabbit'
+  | 'Jockey'
+  | 'Mango'
+  | 'Decathlon'
+  | 'Nike'
+  | 'Adidas'
+  | 'PUMA'
 
 export type PaletteColour = {
   /** The piece in this colour: "Navy overshirt". */
@@ -75,6 +86,8 @@ export const PALETTE_OCCASIONS = [
   'Date night',
   'Evening',
   'Party',
+  'Gym',
+  'Running',
 ] as const
 export type PaletteOccasion = (typeof PALETTE_OCCASIONS)[number]
 
@@ -485,6 +498,84 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
       upper: colour('Grey melange tee', '#A3A3A5', 'grey', 'Jockey'),
       lower: colour('Navy chinos', '#26304A', 'navy', 'Uniqlo'),
       footwear: colour('Navy canvas sneakers', '#222B40', 'navy', 'H&M'),
+    },
+  },
+  {
+    id: 'gym-monochrome',
+    name: 'Gym monochrome',
+    occasion: 'Gym',
+    tones: ['black', 'grey'],
+    why: 'A grey melange tee as the lighter step between a black hoodie and black shorts',
+    colours: {
+      outerwear: colour('Black zip hoodie', '#151515', 'black', 'Jockey'),
+      upper: colour('Grey melange training tee', '#8E8F92', 'grey', 'Jockey'),
+      lower: colour('Black training shorts', '#1A1A1A', 'black', 'H&M'),
+      footwear: colour('Black training shoes', '#161616', 'black', 'Nike'),
+    },
+  },
+  {
+    id: 'gym-olive',
+    name: 'Olive and charcoal',
+    occasion: 'Gym',
+    tones: ['olive', 'grey'],
+    why: 'A light olive tee over charcoal shorts, the dark olive hoodie open on top',
+    colours: {
+      outerwear: colour('Dark olive zip hoodie', '#3B3D2E', 'olive', 'H&M'),
+      upper: colour('Olive training tee', '#8A8B78', 'olive', 'Uniqlo'),
+      lower: colour('Charcoal training shorts', '#2E3033', 'grey', 'Decathlon'),
+      footwear: colour('Charcoal trainers', '#333438', 'grey', 'PUMA'),
+    },
+  },
+  {
+    id: 'gym-maroon',
+    name: 'Maroon and black',
+    occasion: 'Gym',
+    tones: ['maroon', 'black'],
+    why: 'Maroon as the one accent up top, black from the waist down',
+    colours: {
+      outerwear: colour('Black track jacket', '#121212', 'black', 'Adidas'),
+      upper: colour('Maroon training tee', '#7E3341', 'red', 'Jockey'),
+      lower: colour('Black joggers', '#181818', 'black', 'Jockey'),
+      footwear: colour('Black training shoes', '#141414', 'black', 'Adidas'),
+    },
+  },
+  {
+    id: 'run-volt',
+    name: 'Volt and charcoal',
+    occasion: 'Running',
+    tones: ['grey', 'black'],
+    why: 'Volt stays visible on the road; charcoal shorts and grey shoes keep one leg line',
+    colours: {
+      outerwear: colour('Black running jacket', '#141414', 'black', 'Nike'),
+      upper: colour('Volt running tee', '#C9DB4C', 'yellow', 'Decathlon'),
+      lower: colour('Charcoal running shorts', '#4A4C50', 'grey', 'Decathlon'),
+      footwear: colour('Grey running shoes', '#55575C', 'grey', 'Nike'),
+    },
+  },
+  {
+    id: 'run-cobalt',
+    name: 'Cobalt and navy',
+    occasion: 'Running',
+    tones: ['blue'],
+    why: 'Bright cobalt as the one accent over navy shorts and navy shoes',
+    colours: {
+      outerwear: colour('Navy running jacket', '#1A2238', 'navy', 'Adidas'),
+      upper: colour('Cobalt running tee', '#3F6FD0', 'blue', 'Decathlon'),
+      lower: colour('Navy running shorts', '#1F2A44', 'navy', 'Uniqlo'),
+      footwear: colour('Navy running shoes', '#26304A', 'navy', 'Adidas'),
+    },
+  },
+  {
+    id: 'run-ember',
+    name: 'Ember and slate',
+    occasion: 'Running',
+    tones: ['grey'],
+    why: 'Hi-vis orange as the one accent; slate shorts run into slate shoes',
+    colours: {
+      outerwear: colour('Charcoal windbreaker', '#2F3135', 'grey', 'Decathlon'),
+      upper: colour('Ember-orange running tee', '#E9743F', 'orange', 'PUMA'),
+      lower: colour('Slate running shorts', '#4F535A', 'grey', 'H&M'),
+      footwear: colour('Slate running shoes', '#5A5E66', 'grey', 'PUMA'),
     },
   },
 ]
