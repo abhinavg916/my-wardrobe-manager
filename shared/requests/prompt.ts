@@ -27,7 +27,7 @@ import type {
   Season,
   Tier,
 } from '../model/schema.ts'
-import { COLOR_FAMILIES, ItemRequestInputSchema, SEASONS } from '../model/schema.ts'
+import { BRAND_RANKS, COLOR_FAMILIES, ItemRequestInputSchema, SEASONS } from '../model/schema.ts'
 import { proportions } from '../profile/proportions.ts'
 import { bodyShape, shapeLabels } from '../profile/shape.ts'
 import { feetAndInches, shoeLabel, sizeFor, waistLabel } from '../profile/sizes.ts'
@@ -165,6 +165,30 @@ function physiqueLines(profile: Profile | undefined): string[] {
   return lines.length > 0 ? lines : ['Not given. Fall back on the styling aims above.']
 }
 
+/**
+ * The owner's brand tier list (S best), each brand with its price band and what it's known for,
+ * so research leans on the brands he rates. Empty when nothing is ranked.
+ */
+function brandLines(brands: readonly Brand[]): string[] {
+  const describe = (brand: Brand) => {
+    const strengths = brand.knownFor.map((entry) => entry.specialty ?? entry.segment).join(', ')
+    const details = [brand.priceBand, strengths].filter(Boolean).join('; ')
+    return details ? `${brand.name} (${details})` : brand.name
+  }
+  const tiers = BRAND_RANKS.flatMap((rank) => {
+    const ranked = brands
+      .filter((brand) => brand.rank === rank)
+      .sort((a, b) => a.name.localeCompare(b.name))
+    return ranked.length > 0 ? [`- ${rank}: ${ranked.map(describe).join('; ')}`] : []
+  })
+  if (tiers.length === 0) return []
+  return [
+    'His own tier list, S best (price band; what each brand is known for):',
+    ...tiers,
+    'Prefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits. Brands not listed are fine too.',
+  ]
+}
+
 export function buildRequestPrompt(input: ItemRequestInput, ctx: PromptContext): string {
   const { text, filters } = ItemRequestInputSchema.parse(input)
   const categoryOf = new Map(ctx.categories.map((category) => [category.id, category]))
@@ -229,6 +253,7 @@ export function buildRequestPrompt(input: ItemRequestInput, ctx: PromptContext):
     .filter((item) => item.status !== 'retired' && (!category || item.categoryId === category.id))
     .slice(0, 60)
     .map(describeItem)
+  const rated = brandLines(ctx.brands)
 
   return [
     `You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best ${filters.count} options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.`,
@@ -249,6 +274,7 @@ export function buildRequestPrompt(input: ItemRequestInput, ctx: PromptContext):
           `  - ${area.area}: ${area.aim.toLowerCase()}. Wear: ${list(area.wear)}. Skip: ${list(area.skip)}.`,
       ),
     ]),
+    ...(rated.length > 0 ? ['', ...section('brands', rated)] : []),
     '',
     ...section('physique', physiqueLines(ctx.profile)),
     ...(similar.length > 0

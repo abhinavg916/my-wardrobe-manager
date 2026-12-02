@@ -1,0 +1,10 @@
+import * as z from 'zod'
+import { PRICE_BANDS } from '#shared/model/schema.ts'
+
+export const brandsSearchSchema = z.object({
+  view: z.enum(['mine']).optional().catch(undefined),
+  segment: z.array(z.string()).optional().catch(undefined),
+  band: z.array(z.enum(PRICE_BANDS)).optional().catch(undefined),
+})
+
+export type BrandsSearch = z.infer<typeof brandsSearchSchema>

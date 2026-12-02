@@ -1,11 +1,14 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { PlusIcon } from 'lucide-animated'
 import { Ellipsis, ExternalLink, Pencil, Stamp, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Brand } from '#shared/model/schema.ts'
+import { PRICE_BANDS } from '#shared/model/schema.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { totalsByBrand } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { IconButton } from '@/components/ui/button'
+import { Button, IconButton } from '@/components/ui/button'
+import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { queryKeys } from '@/lib/api/queries'
 import { formatPrice, plural } from '@/lib/format'
@@ -15,6 +18,9 @@ import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { BrandDialog } from './brand-dialog'
+import { priceBandLabels, segmentsIn } from './brand-labels'
+import type { BrandsSearch } from './search'
+import { PriceBandTag, TierList } from './tier-list'
 
 const MAX_THUMBS = 6
 
@@ -46,17 +52,25 @@ function BrandCard({
           <h2 className="truncate text-[15px] font-medium tracking-[0.18em] uppercase">
             {brand.name}
           </h2>
-          {brand.website && (
-            <a
-              href={brand.website}
-              target="_blank"
-              rel="noreferrer"
-              className="relative z-10 mt-1 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline"
-            >
-              {hostOf(brand.website)}
-              <ExternalLink size={11} />
-            </a>
-          )}
+          <div className="mt-1 flex items-center gap-2">
+            {brand.rank && (
+              <span className="grid size-4 place-items-center border border-fg text-[10px] leading-none">
+                {brand.rank}
+              </span>
+            )}
+            <PriceBandTag brand={brand} />
+            {brand.website && (
+              <a
+                href={brand.website}
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-10 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline"
+              >
+                {hostOf(brand.website)}
+                <ExternalLink size={11} />
+              </a>
+            )}
+          </div>
         </div>
         {!readOnly && (
           <div className="relative z-10">
@@ -142,28 +156,135 @@ function BrandCard({
 
 export function BrandsPage() {
   const data = useClosetData()
-  const [editing, setEditing] = useState<Brand | null>(null)
+  const navigate = useNavigate()
+  const search = useSearch({ from: '/brands/' })
+  const [editing, setEditing] = useState<Brand | 'new' | null>(null)
 
   const totals = useMemo(
     () => new Map(totalsByBrand(data.items).map((total) => [total.brandId, total])),
     [data.items],
   )
-
-  const brands = useMemo(() => {
-    const pieces = (brand: Brand) => {
-      const total = totals.get(brand.id)
-      return (total?.owned ?? 0) + (total?.wishlist ?? 0)
+  const usedBy = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const item of data.items) {
+      if (item.brandId) counts.set(item.brandId, (counts.get(item.brandId) ?? 0) + 1)
     }
-    return [...data.brands].sort((a, b) => pieces(b) - pieces(a) || a.name.localeCompare(b.name))
-  }, [data.brands, totals])
+    return counts
+  }, [data.items])
+
+  const piecesOf = (brand: Brand) => {
+    const total = totals.get(brand.id)
+    return (total?.owned ?? 0) + (total?.wishlist ?? 0)
+  }
+  const mine = data.brands
+    .filter((brand) => piecesOf(brand) > 0)
+    .sort((a, b) => piecesOf(b) - piecesOf(a) || a.name.localeCompare(b.name))
+
+  const update = (patch: Partial<BrandsSearch>) =>
+    void navigate({ to: '/brands', search: (prev) => ({ ...prev, ...patch }), replace: true })
+
+  const view = search.view ?? 'tiers'
+  const segments = search.segment ?? []
+  const bands = search.band ?? []
+  const matchesSegment = (brand: Brand) =>
+    segments.length === 0 || brand.knownFor.some((entry) => segments.includes(entry.segment))
+  const matchesBand = (brand: Brand) =>
+    bands.length === 0 || (brand.priceBand !== undefined && bands.includes(brand.priceBand))
+  const shown = data.brands.filter((brand) => matchesSegment(brand) && matchesBand(brand))
+
+  const segmentOptions = segmentsIn(data.brands).map((segment) => ({
+    value: segment,
+    label: segment,
+    count: data.brands.filter(
+      (brand) => matchesBand(brand) && brand.knownFor.some((entry) => entry.segment === segment),
+    ).length,
+  }))
+  const bandOptions = PRICE_BANDS.filter((band) =>
+    data.brands.some((brand) => brand.priceBand === band),
+  ).map((band) => ({
+    value: band,
+    label: priceBandLabels[band],
+    count: data.brands.filter((brand) => matchesSegment(brand) && brand.priceBand === band).length,
+  }))
+  const filtered = segments.length > 0 || bands.length > 0
 
   return (
-    <Page bare width="full" title="Brands">
-      {brands.length === 0 ? (
+    <Page
+      bare
+      width="full"
+      title="Brands"
+      toolbar={
+        data.brands.length > 0 && (
+          <div className="flex flex-col gap-5">
+            <div className="flex items-end justify-between gap-6">
+              <SegmentedControl
+                aria-label="View"
+                options={[
+                  { value: 'tiers', label: 'Tier list', count: data.brands.length },
+                  { value: 'mine', label: 'My brands', count: mine.length },
+                ]}
+                value={view}
+                onValueChange={(next) => update({ view: next === 'mine' ? 'mine' : undefined })}
+              />
+              {view === 'tiers' && bandOptions.length > 0 && (
+                <ChipGroup
+                  aria-label="Price band"
+                  options={bandOptions}
+                  value={bands}
+                  onValueChange={(band) => update({ band })}
+                />
+              )}
+            </div>
+            {view === 'tiers' && segmentOptions.length > 0 && (
+              <ChipGroup
+                aria-label="Known for"
+                options={segmentOptions}
+                value={segments}
+                onValueChange={(segment) => update({ segment })}
+              />
+            )}
+          </div>
+        )
+      }
+      actions={
+        !readOnly &&
+        view === 'tiers' && (
+          <Button
+            size="sm"
+            variant="secondary"
+            animatedIcon={PlusIcon}
+            onClick={() => setEditing('new')}
+          >
+            Add brand
+          </Button>
+        )
+      }
+    >
+      {data.brands.length === 0 ? (
         <EmptyState icon={Stamp} title="No brands yet" />
+      ) : view === 'tiers' ? (
+        shown.length > 0 ? (
+          <TierList
+            brands={shown}
+            totals={totals}
+            usedBy={usedBy}
+            onEdit={(brand) => setEditing(brand)}
+          />
+        ) : (
+          <div className="flex flex-col items-start gap-4">
+            <p className="text-sm text-fg-muted">No brands match these filters.</p>
+            {filtered && (
+              <Button size="sm" variant="ghost" onClick={() => update({ segment: [], band: [] })}>
+                Clear filters
+              </Button>
+            )}
+          </div>
+        )
+      ) : mine.length === 0 ? (
+        <EmptyState icon={Stamp} title="No pieces from any brand yet" />
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-5">
-          {brands.map((brand) => (
+          {mine.map((brand) => (
             <BrandCard
               key={brand.id}
               brand={brand}
@@ -176,7 +297,7 @@ export function BrandsPage() {
       )}
       <BrandDialog
         open={editing !== null}
-        brand={editing ?? undefined}
+        brand={editing === 'new' ? undefined : (editing ?? undefined)}
         onOpenChange={(open) => {
           if (!open) setEditing(null)
         }}

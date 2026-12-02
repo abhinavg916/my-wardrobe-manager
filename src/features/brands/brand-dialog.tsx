@@ -5,11 +5,15 @@ import * as z from 'zod'
 import type { Brand } from '#shared/model/schema.ts'
 import { BrandInputSchema, BrandStrengthSchema } from '#shared/model/schema.ts'
 import { Button, IconButton } from '@/components/ui/button'
+import { ChoiceChips } from '@/components/ui/choice'
+import { Combobox } from '@/components/ui/combobox'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Field, Input, Textarea } from '@/components/ui/field'
 import { toast } from '@/components/ui/toast'
 import { useSaveBrand } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
+import { useClosetData } from '@/common/closet-data'
+import { priceBandOptions, rankOptions, SEGMENTS, segmentsIn } from './brand-labels'
 
 const brandFormSchema = BrandInputSchema.extend({
   knownFor: z.array(BrandStrengthSchema).max(30),
@@ -19,6 +23,8 @@ type BrandFormValues = z.input<typeof brandFormSchema>
 function defaultsOf(brand: Brand | undefined): BrandFormValues {
   return {
     name: brand?.name ?? '',
+    rank: brand?.rank,
+    priceBand: brand?.priceBand,
     website: brand?.website ?? '',
     notes: brand?.notes ?? '',
     knownFor:
@@ -31,6 +37,8 @@ function defaultsOf(brand: Brand | undefined): BrandFormValues {
 
 function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) => void }) {
   const saveBrand = useSaveBrand()
+  const { brands } = useClosetData()
+  const segments = [...new Set([...SEGMENTS, ...segmentsIn(brands)])]
   const { control, handleSubmit } = useForm<
     BrandFormValues,
     unknown,
@@ -91,10 +99,39 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
           />
         </div>
 
+        <div className="grid grid-cols-[auto_1fr] gap-x-10">
+          <Controller
+            name="rank"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Tier" {...fieldStateProps(fieldState)}>
+                <ChoiceChips
+                  aria-label="Tier"
+                  options={rankOptions}
+                  value={field.value ?? null}
+                  onValueChange={(next) => field.onChange(next ?? undefined)}
+                />
+              </Field>
+            )}
+          />
+          <Controller
+            name="priceBand"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field label="Price band" {...fieldStateProps(fieldState)}>
+                <ChoiceChips
+                  aria-label="Price band"
+                  options={priceBandOptions}
+                  value={field.value ?? null}
+                  onValueChange={(next) => field.onChange(next ?? undefined)}
+                />
+              </Field>
+            )}
+          />
+        </div>
+
         <div className="flex flex-col gap-2">
-          <p className="label-caps">
-            Known for <span className="text-fg-subtle">optional</span>
-          </p>
+          <p className="label-caps">Known for</p>
           <p className="text-xs text-fg-muted">
             What you&apos;d go to this brand for: a segment, and what it&apos;s best at there.
           </p>
@@ -105,13 +142,16 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
                 control={control}
                 render={({ field, fieldState }) => (
                   <Field {...fieldStateProps(fieldState)}>
-                    <Input
+                    <Combobox
                       ref={field.ref}
-                      value={field.value}
-                      onValueChange={field.onChange}
+                      options={[...new Set([...segments, field.value].filter(Boolean))].map(
+                        (segment) => ({ value: segment, label: segment }),
+                      )}
+                      value={field.value || null}
+                      onValueChange={(next) => field.onChange(next ?? '')}
+                      onCreate={field.onChange}
                       onBlur={field.onBlur}
                       placeholder="Segment, e.g. Basics"
-                      aria-label="Segment"
                     />
                   </Field>
                 )}

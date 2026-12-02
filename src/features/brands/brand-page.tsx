@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ArrowLeft, ExternalLink, Stamp } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Pencil, Stamp } from 'lucide-react'
+import { useState } from 'react'
 import * as z from 'zod'
 import type { Item } from '#shared/model/schema.ts'
 import { isOwned } from '#shared/stats/wear-stats.ts'
@@ -8,12 +9,15 @@ import { buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
 import { cx } from '@/lib/cx'
 import { plural } from '@/lib/format'
+import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { ColorDots } from '@/common/colors'
 import type { Density } from '@/common/density'
 import { DensityParamSchema, densityGrids, densityOptions, densityParam } from '@/common/density'
 import { ItemVisual } from '@/common/item-visual'
+import { BrandDialog } from './brand-dialog'
+import { priceBandLabels } from './brand-labels'
 
 export const brandSearchSchema = z.object({ density: DensityParamSchema })
 
@@ -82,6 +86,7 @@ export function BrandPage({ brandId }: { brandId: string }) {
   const search = useSearch({ from: '/brands/$brandId' })
   const density: Density = search.density ?? 'default'
   const brand = data.lookups.brands.get(brandId)
+  const [editing, setEditing] = useState(false)
   const back = (
     <IconButton
       icon={ArrowLeft}
@@ -123,9 +128,10 @@ export function BrandPage({ brandId }: { brandId: string }) {
       width="full"
       title={brand.name}
       subtitle={[
+        brand.rank && `${brand.rank} tier`,
+        brand.priceBand && priceBandLabels[brand.priceBand],
         owned.length > 0 && `${owned.length} owned`,
         wishlist.length > 0 && `${wishlist.length} on the wishlist`,
-        brand.notes,
       ]
         .filter(Boolean)
         .join(' · ')}
@@ -142,6 +148,9 @@ export function BrandPage({ brandId }: { brandId: string }) {
               {hostOf(brand.website)}
               <ExternalLink size={11} />
             </a>
+          )}
+          {!readOnly && (
+            <IconButton icon={Pencil} label="Edit brand" onClick={() => setEditing(true)} />
           )}
           <SegmentedControl
             aria-label="Cards per row"
@@ -160,14 +169,39 @@ export function BrandPage({ brandId }: { brandId: string }) {
         </>
       }
     >
-      {pieces.length === 0 ? (
-        <EmptyState icon={Stamp} title={`No ${brand.name} pieces yet`} />
-      ) : (
-        <div className="flex flex-col gap-14">
-          <ItemGrid title="Owned" items={owned} data={data} density={density} />
-          <ItemGrid title="Wishlist" items={wishlist} data={data} density={density} />
-        </div>
-      )}
+      <div className="flex flex-col gap-14">
+        {(brand.knownFor.length > 0 || brand.notes) && (
+          <section className="flex max-w-3xl flex-col gap-4">
+            {brand.knownFor.length > 0 && (
+              <ul className="flex flex-wrap gap-1.5">
+                {brand.knownFor.map((strength, index) => (
+                  <li
+                    key={`${strength.segment}-${index}`}
+                    className="border border-line px-2 py-1 text-[11px] leading-4"
+                  >
+                    <span className="tracking-[0.08em] uppercase">{strength.segment}</span>
+                    {strength.specialty && (
+                      <span className="text-fg-muted"> · {strength.specialty}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {brand.notes && (
+              <p className="text-sm whitespace-pre-line text-fg-muted">{brand.notes}</p>
+            )}
+          </section>
+        )}
+        {pieces.length === 0 ? (
+          <p className="text-sm text-fg-muted">No {brand.name} pieces yet.</p>
+        ) : (
+          <>
+            <ItemGrid title="Owned" items={owned} data={data} density={density} />
+            <ItemGrid title="Wishlist" items={wishlist} data={data} density={density} />
+          </>
+        )}
+      </div>
+      <BrandDialog open={editing} brand={brand} onOpenChange={setEditing} />
     </Page>
   )
 }

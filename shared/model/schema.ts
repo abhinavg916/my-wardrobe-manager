@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 16
+export const SCHEMA_VERSION = 17
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -160,8 +160,22 @@ export const BrandStrengthSchema = z.strictObject({
 })
 export type BrandStrength = z.output<typeof BrandStrengthSchema>
 
+/** The owner's own ranking of a brand, best first (a tier list). */
+export const BRAND_RANKS = ['S', 'A', 'B', 'C'] as const
+export type BrandRank = (typeof BRAND_RANKS)[number]
+
+/**
+ * Where a brand's core men's range sits on price, at full price in India. Tops: value is a tee
+ * under ₹700 or a shirt under ₹1,500; mid up to ₹1,500 / ₹3,000; premium up to ₹4,000 / ₹7,000;
+ * luxury above. Footwear and ethnic wear have their own steps (see catalog-curation.md).
+ */
+export const PRICE_BANDS = ['value', 'mid', 'premium', 'luxury'] as const
+export type PriceBand = (typeof PRICE_BANDS)[number]
+
 export const BrandInputSchema = z.strictObject({
   name: name(80),
+  rank: z.enum(BRAND_RANKS).optional(),
+  priceBand: z.enum(PRICE_BANDS).optional(),
   knownFor: z.array(BrandStrengthSchema).max(30).default([]),
   website: optionalUrl,
   notes: optionalText(2000),
