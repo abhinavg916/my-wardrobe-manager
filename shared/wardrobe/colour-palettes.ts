@@ -18,7 +18,7 @@
  *
  * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Massimo
  * Dutti for old-money pieces and suits, Raymond and Louis Philippe for suits, Manyavar and Tasva for
- * ethnic wear, and Decathlon, Nike, Adidas and PUMA for gym and running gear) that sells that kind of piece in that kind of shade: inspiration
+ * ethnic wear, and Decathlon, Nike, Adidas, PUMA, Gymshark and Fuaark for gym and running gear) that sells that kind of piece in that kind of shade: inspiration
  * for where to look, not a product.
  *
  * Ethnic palettes follow the same rules: a light kurta over a mid-tone pyjama, the Nehru jacket as
@@ -48,6 +48,8 @@ export type PaletteBrand =
   | 'Nike'
   | 'Adidas'
   | 'PUMA'
+  | 'Gymshark'
+  | 'Fuaark'
 
 export type PaletteColour = {
   /** The piece in this colour: "Navy overshirt". */
@@ -1072,6 +1074,71 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
       upper: colour('White crew-neck tee', '#F4F3EF', 'white', 'Uniqlo'),
       lower: colour('Navy suit trousers', '#1F2A44', 'navy', 'Zara'),
       footwear: colour('Navy suede sneakers', '#26304A', 'navy', 'Zara'),
+    },
+  },
+  {
+    id: 'gym-navy-sky',
+    name: 'Navy and sky',
+    occasion: 'Gym',
+    tones: ['blue'],
+    why: 'A sky-blue tee as the one accent between a navy hoodie and slate-navy shorts',
+    colours: {
+      outerwear: colour('Navy zip hoodie', '#1F2A44', 'navy', 'Jockey'),
+      upper: colour('Sky-blue training tee', '#9DB7D5', 'blue', 'Gymshark'),
+      lower: colour('Slate-navy training shorts', '#3A4660', 'navy', 'Decathlon'),
+      footwear: colour('Navy trainers', '#2A3550', 'navy', 'Nike'),
+    },
+  },
+  {
+    id: 'gym-sand-olive',
+    name: 'Sand and olive',
+    occasion: 'Gym',
+    tones: ['olive', 'earth'],
+    why: 'A sand tee over olive shorts, olive track jacket on top and olive trainers to match',
+    colours: {
+      outerwear: colour('Dark olive track jacket', '#3B3D2E', 'olive', 'Adidas'),
+      upper: colour('Sand training tee', '#C9BBA0', 'beige', 'Gymshark'),
+      lower: colour('Olive training shorts', '#5B5B3C', 'olive', 'Fuaark'),
+      footwear: colour('Olive trainers', '#5E5A45', 'olive', 'PUMA'),
+    },
+  },
+  {
+    id: 'gym-offwhite-grey',
+    name: 'Off-white and grey',
+    occasion: 'Gym',
+    tones: ['off-white', 'grey', 'black'],
+    why: 'An off-white tee lifts the shoulders over mid-grey shorts; a black hoodie for the walk in',
+    colours: {
+      outerwear: colour('Black zip hoodie', '#141414', 'black', 'Nike'),
+      upper: colour('Off-white training tee', '#F2EFE6', 'white', 'Uniqlo'),
+      lower: colour('Mid-grey training shorts', '#6E7075', 'grey', 'H&M'),
+      footwear: colour('Grey trainers', '#686A6F', 'grey', 'Nike'),
+    },
+  },
+  {
+    id: 'gym-forest-black',
+    name: 'Forest and black',
+    occasion: 'Gym',
+    tones: ['olive', 'black'],
+    why: 'Forest green as the one accent up top, black from the waist down',
+    colours: {
+      outerwear: colour('Black track jacket', '#141414', 'black', 'PUMA'),
+      upper: colour('Forest-green training tee', '#3F5E4A', 'green', 'Fuaark'),
+      lower: colour('Black training shorts', '#181818', 'black', 'Fuaark'),
+      footwear: colour('Black trainers', '#151515', 'black', 'PUMA'),
+    },
+  },
+  {
+    id: 'gym-steel-charcoal',
+    name: 'Steel blue and charcoal',
+    occasion: 'Gym',
+    tones: ['blue', 'grey'],
+    why: 'A steel-blue tee over charcoal joggers, a charcoal hoodie open on top and charcoal trainers',
+    colours: {
+      outerwear: colour('Charcoal zip hoodie', '#36383C', 'grey', 'H&M'),
+      upper: colour('Steel-blue training tee', '#6F8BA8', 'blue', 'Decathlon'),
+      lower: colour('Charcoal joggers', '#36383C', 'grey', 'Jockey'),
+      footwear: colour('Charcoal trainers', '#3A3C40', 'grey', 'Adidas'),
     },
   },
 ]
