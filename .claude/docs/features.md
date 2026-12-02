@@ -21,7 +21,7 @@ focus (queries go stale after 30 s).
   (`features/closet/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
   parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`,
-  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `noPhoto`, `sort` (recent|most-worn|least-worn|last-worn), `density`
+  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `withPhoto` (hides items showing the "No photo" placeholder), `sort` (recent|most-worn|least-worn|last-worn), `density`
   (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
 - Filters are remembered in localStorage (`rememberSearch` in `lib/remembered-search.ts`, run from
@@ -279,7 +279,11 @@ part.
   calf, relaxed upper arm and forearm; chest, ab and deltoid definition appears as body fat
   drops below about 22 %. Then the proportions now vs target, and
   **Add outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes
-  (their colours, fits, sleeves and lengths). Targets are set only in the Body table's Target
+  (their colours, fits, sleeves and lengths). The clothes follow the body under them: shoulder
+  seams on the deltoids, the chest plus the fit's room, then a little drape from chest to waist
+  (5 % of the step for slim, 15 % regular, 35 % relaxed; boxy and oversized hang straight from the
+  chest), so the target's broader chest and narrower waist show through the outfit. A target navel
+  waist without a pelvis waist moves the pelvis waist by a third as much for the trousers. Targets are set only in the Body table's Target
   column. Proportions follow the owner's golden-aesthetic rules (`shared/profile/proportions.ts`):
   shoulder to waist ~1.6 (girths; by width when the shoulder girth isn't measured), chest to
   waist 1.3–1.4, waist 43–45 % of height, thigh to waist 0.70–0.75, arm = calf = neck, plus BMI
