@@ -14,9 +14,14 @@
  *   - evening palettes deep and dark overall.
  * Lightness is CIE L* scaled to 0–1, as in stylist/garment.ts.
  *
- * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango, and for
- * gym and running gear Decathlon, Nike, Adidas and PUMA) that sells that kind of piece in that kind
- * of shade: inspiration for where to look, not a product.
+ * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Massimo
+ * Dutti for old-money pieces, Manyavar and Tasva for ethnic wear, and Decathlon, Nike, Adidas and
+ * PUMA for gym and running gear) that sells that kind of piece in that kind of shade: inspiration
+ * for where to look, not a product.
+ *
+ * Ethnic palettes follow the same rules: a light kurta over a mid-tone pyjama, the Nehru jacket as
+ * the darker layer and mojaris or juttis in the pyjama's tone. Printed shirts are worn open over a
+ * plain tee, so the print is the layer and the tee stays the light step.
  * The hex approximates the shade; check the real one in the product photos.
  */
 import type { ColorFamily } from '../model/schema.ts'
@@ -32,6 +37,9 @@ export type PaletteBrand =
   | 'Rare Rabbit'
   | 'Jockey'
   | 'Mango'
+  | 'Massimo Dutti'
+  | 'Manyavar'
+  | 'Tasva'
   | 'Decathlon'
   | 'Nike'
   | 'Adidas'
@@ -87,16 +95,30 @@ export const PALETTE_OCCASIONS = [
   'Date night',
   'Evening',
   'Party',
+  'Wedding',
+  'Festive',
   'Gym',
   'Running',
 ] as const
 export type PaletteOccasion = (typeof PALETTE_OCCASIONS)[number]
+
+/** The looks a palette belongs to, for the Style chips; most palettes are plain classics. */
+export const PALETTE_STYLES = ['streetwear', 'prints', 'old-money', 'ethnic'] as const
+export type PaletteStyle = (typeof PALETTE_STYLES)[number]
+
+export const PALETTE_STYLE_LABELS: Record<PaletteStyle, string> = {
+  streetwear: 'Streetwear',
+  prints: 'Printed shirts',
+  'old-money': 'Old money',
+  ethnic: 'Ethnic',
+}
 
 export type ColourPalette = {
   id: string
   name: string
   occasion: PaletteOccasion
   tones: readonly PaletteTone[]
+  styles?: readonly PaletteStyle[]
   /** Why it works on the build, in one line. */
   why: string
   colours: Record<PaletteSlot, PaletteColour>
@@ -198,6 +220,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Chocolate and ecru',
     occasion: 'Date night',
     tones: ['earth', 'off-white'],
+    styles: ['old-money'],
     why: 'A warm, quiet palette: ecru knit lifts the shoulders, taupe and suede stay in one tone',
     colours: {
       outerwear: colour('Chocolate suede jacket', '#4A3426', 'brown', 'Zara'),
@@ -224,6 +247,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Light denim',
     occasion: 'Street',
     tones: ['blue', 'olive'],
+    styles: ['streetwear'],
     why: 'Light-wash jeans a step under a white tee; stone sneakers keep the ankle unbroken',
     colours: {
       outerwear: colour('Olive field jacket', '#5E5D3F', 'olive', 'H&M'),
@@ -289,6 +313,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Red, white and grey',
     occasion: 'Street',
     tones: ['red', 'grey', 'off-white'],
+    styles: ['streetwear'],
     why: 'A red overshirt open over off-white frames the chest; grey jeans run into grey suede',
     colours: {
       outerwear: colour('Red overshirt', '#9E2B2B', 'red', 'H&M'),
@@ -380,6 +405,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Pink and navy',
     occasion: 'Smart casual',
     tones: ['pink', 'blue'],
+    styles: ['old-money'],
     why: 'A pale pink Oxford under navy; stone chinos and sand loafers keep the leg light and long',
     colours: {
       outerwear: colour('Navy overshirt', '#1F2A44', 'navy', 'Zara'),
@@ -419,6 +445,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Off-white and black',
     occasion: 'Street',
     tones: ['off-white', 'black', 'grey'],
+    styles: ['streetwear'],
     why: 'Black open over off-white builds a strong column; ash jeans and suede keep one leg line',
     colours: {
       outerwear: colour('Black bomber', '#141414', 'black', 'H&M'),
@@ -458,6 +485,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Black leather',
     occasion: 'Street',
     tones: ['black', 'grey'],
+    styles: ['streetwear'],
     why: 'A black leather jacket builds the shoulder line; ash grey as the lighter step up top',
     colours: {
       outerwear: colour('Black leather jacket', '#121212', 'black', 'Zara'),
@@ -627,6 +655,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'White and light denim',
     occasion: 'Street',
     tones: ['blue', 'grey', 'off-white'],
+    styles: ['streetwear'],
     why: 'Bleached denim sits close to white sneakers, so the leg runs long; charcoal open on top',
     colours: {
       outerwear: colour('Charcoal overshirt', '#3B3D42', 'grey', 'H&M'),
@@ -653,6 +682,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Camel and khaki',
     occasion: 'Smart casual',
     tones: ['earth', 'blue', 'off-white'],
+    styles: ['old-money'],
     why: 'Camel suede loafers in the khaki’s tone lengthen the leg; navy frames a white Oxford',
     colours: {
       outerwear: colour('Navy blazer', '#1E2840', 'navy', 'Zara'),
@@ -666,6 +696,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Tan and grey',
     occasion: 'Office',
     tones: ['grey', 'earth', 'off-white'],
+    styles: ['old-money'],
     why: 'Tan leather under mid-grey wool, in one tone; an ecru Oxford lifts the shoulders',
     colours: {
       outerwear: colour('Charcoal blazer', '#3A3C41', 'grey', 'Mango'),
@@ -692,6 +723,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Camel and navy',
     occasion: 'Date night',
     tones: ['earth', 'blue'],
+    styles: ['old-money'],
     why: 'A camel knit between navy layers; dark brown suede runs into navy trousers',
     colours: {
       outerwear: colour('Navy blazer', '#1E2840', 'navy', 'Zara'),
@@ -711,6 +743,216 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
       upper: colour('Taupe knit polo', '#9A8A77', 'beige', 'Zara'),
       lower: colour('Dark brown trousers', '#35281F', 'brown', 'Zara'),
       footwear: colour('Dark brown Chelsea boots', '#2E221B', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'street-varsity',
+    name: 'Varsity green',
+    occasion: 'Street',
+    tones: ['olive', 'grey'],
+    styles: ['streetwear'],
+    why: 'A bottle-green bomber open over a white graphic tee; grey jeans run into grey retro sneakers',
+    colours: {
+      outerwear: colour('Bottle-green bomber', '#2F4A3A', 'green', 'H&M'),
+      upper: colour('White graphic tee', '#F3F2EE', 'white', 'H&M'),
+      lower: colour('Grey straight jeans', '#8A8C90', 'grey', 'Zara'),
+      footwear: colour('Grey retro sneakers', '#8E8E8A', 'grey', 'H&M'),
+    },
+  },
+  {
+    id: 'street-denim-jacket',
+    name: 'Denim jacket and stone',
+    occasion: 'Street',
+    tones: ['blue', 'off-white'],
+    styles: ['streetwear'],
+    why: 'A light-wash denim jacket as the one accent; stone trousers into white sneakers keep the leg light',
+    colours: {
+      outerwear: colour('Light-wash denim jacket', '#8FA5C0', 'blue', 'Zara'),
+      upper: colour('White heavyweight tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Stone straight trousers', '#C2B9A6', 'beige', 'H&M'),
+      footwear: colour('White leather sneakers', '#F2F1EC', 'white', 'Zara'),
+    },
+  },
+  {
+    id: 'street-lilac',
+    name: 'Lilac and black',
+    occasion: 'Street',
+    tones: ['lavender', 'black', 'grey'],
+    styles: ['streetwear'],
+    why: 'A lilac graphic tee under a black denim jacket; grey jeans and grey suede keep one leg line',
+    colours: {
+      outerwear: colour('Black denim jacket', '#1C1C1E', 'black', 'H&M'),
+      upper: colour('Lilac graphic tee', '#C9BEDD', 'purple', 'H&M'),
+      lower: colour('Grey straight jeans', '#85878B', 'grey', 'Zara'),
+      footwear: colour('Grey suede sneakers', '#7E7F83', 'grey', 'Zara'),
+    },
+  },
+  {
+    id: 'print-terracotta',
+    name: 'Terracotta print',
+    occasion: 'Resort',
+    tones: ['earth'],
+    styles: ['prints'],
+    why: 'A terracotta floral camp shirt worn open over white; sand linen and sand suede below',
+    colours: {
+      outerwear: colour('Terracotta floral camp shirt, open', '#B8653F', 'orange', 'Rare Rabbit'),
+      upper: colour('White tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Sand linen trousers', '#C2AE8A', 'beige', 'Mango'),
+      footwear: colour('Sand suede loafers', '#B39C79', 'beige', 'Mango'),
+    },
+  },
+  {
+    id: 'print-navy-floral',
+    name: 'Navy floral',
+    occasion: 'Date night',
+    tones: ['blue', 'off-white'],
+    styles: ['prints'],
+    why: 'A navy floral shirt open over ecru reads as a dark frame; stone linen into stone suede',
+    colours: {
+      outerwear: colour('Navy floral print shirt, open', '#24304D', 'navy', 'Zara'),
+      upper: colour('Ecru tee', '#EEE8DA', 'cream', 'Uniqlo'),
+      lower: colour('Stone linen trousers', '#B3A994', 'beige', 'Zara'),
+      footwear: colour('Stone suede loafers', '#A9A08B', 'beige', 'Mango'),
+    },
+  },
+  {
+    id: 'print-mono',
+    name: 'Monochrome print',
+    occasion: 'Street',
+    tones: ['black', 'grey'],
+    styles: ['prints', 'streetwear'],
+    why: 'A black-and-white abstract print open over a white tee; ash jeans and ash suede below',
+    colours: {
+      outerwear: colour('Black-and-white abstract print shirt, open', '#1E1E1E', 'black', 'H&M'),
+      upper: colour('White tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Ash-grey jeans', '#8C8C8C', 'grey', 'Zara'),
+      footwear: colour('Ash suede sneakers', '#7F7F7F', 'grey', 'Zara'),
+    },
+  },
+  {
+    id: 'print-sage-tropical',
+    name: 'Tropical print',
+    occasion: 'Weekend',
+    tones: ['olive', 'blue'],
+    styles: ['prints'],
+    why: 'A sage tropical print open over off-white, light denim shorts and light grey suede: easy and young',
+    colours: {
+      outerwear: colour('Sage tropical print shirt, open', '#7F9076', 'green', 'Rare Rabbit'),
+      upper: colour('Off-white tee', '#F2EFE6', 'white', 'Uniqlo'),
+      lower: colour('Light-wash denim shorts', '#8FA5C0', 'blue', 'Zara'),
+      footwear: colour('Light grey suede sneakers', '#A7A9AB', 'grey', 'H&M'),
+    },
+  },
+  {
+    id: 'oldmoney-riviera',
+    name: 'Riviera',
+    occasion: 'Resort',
+    tones: ['off-white', 'earth', 'blue'],
+    styles: ['old-money'],
+    why: 'A navy cardigan over a cream knit polo, pleated beige linen and sand suede loafers',
+    colours: {
+      outerwear: colour('Navy knit cardigan, open', '#1F2A44', 'navy', 'Massimo Dutti'),
+      upper: colour('Cream knit polo', '#EFE8D8', 'cream', 'Zara'),
+      lower: colour('Beige pleated linen trousers', '#BBA684', 'beige', 'Massimo Dutti'),
+      footwear: colour('Sand suede loafers', '#A99577', 'beige', 'Mango'),
+    },
+  },
+  {
+    id: 'oldmoney-flannel',
+    name: 'Grey flannel and tan',
+    occasion: 'Smart casual',
+    tones: ['grey', 'earth'],
+    styles: ['old-money'],
+    why: 'A charcoal blazer over a white piqué polo; light grey flannel into light tan suede',
+    colours: {
+      outerwear: colour('Charcoal unstructured blazer', '#3A3C41', 'grey', 'Massimo Dutti'),
+      upper: colour('White piqué polo', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Light grey flannel trousers', '#A9AAAC', 'grey', 'Zara'),
+      footwear: colour('Light tan suede loafers', '#B08F6A', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'oldmoney-forest',
+    name: 'Forest green and cream',
+    occasion: 'Weekend',
+    tones: ['olive', 'off-white', 'earth'],
+    styles: ['old-money'],
+    why: 'A forest-green cardigan as the one accent over a cream Oxford; fawn chinos into tan suede',
+    colours: {
+      outerwear: colour('Forest-green knit cardigan, open', '#2F4A3A', 'green', 'Massimo Dutti'),
+      upper: colour('Cream Oxford shirt', '#EFE8D8', 'cream', 'Uniqlo'),
+      lower: colour('Fawn chinos', '#A89A80', 'beige', 'Zara'),
+      footwear: colour('Tan suede loafers', '#9A7B58', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'ethnic-ivory-maroon',
+    name: 'Ivory and maroon',
+    occasion: 'Wedding',
+    tones: ['maroon', 'off-white'],
+    styles: ['ethnic'],
+    why: 'A maroon Nehru jacket frames an ivory kurta; champagne pyjama into gold-tan mojaris',
+    colours: {
+      outerwear: colour('Maroon Nehru jacket', '#5E1E2A', 'red', 'Manyavar'),
+      upper: colour('Ivory kurta', '#F1EADB', 'cream', 'Manyavar'),
+      lower: colour('Champagne straight pyjama', '#C4AE87', 'beige', 'Manyavar'),
+      footwear: colour('Gold-tan mojaris', '#B8996A', 'beige', 'Tasva'),
+    },
+  },
+  {
+    id: 'ethnic-green-gold',
+    name: 'Bottle green and gold',
+    occasion: 'Wedding',
+    tones: ['olive', 'earth', 'off-white'],
+    styles: ['ethnic'],
+    why: 'A bottle-green Nehru jacket over off-white, gold-beige pyjama and antique-gold juttis',
+    colours: {
+      outerwear: colour('Bottle-green Nehru jacket', '#23402F', 'green', 'Tasva'),
+      upper: colour('Off-white kurta', '#EFE8D6', 'cream', 'Tasva'),
+      lower: colour('Gold-beige straight pyjama', '#BFA57A', 'beige', 'Tasva'),
+      footwear: colour('Antique-gold juttis', '#A8875A', 'brown', 'Tasva'),
+    },
+  },
+  {
+    id: 'ethnic-blush-navy',
+    name: 'Blush and navy',
+    occasion: 'Festive',
+    tones: ['pink', 'blue'],
+    styles: ['ethnic'],
+    why: 'A blush kurta as the one soft accent under a navy Nehru jacket, for an anniversary or family dinner',
+    colours: {
+      outerwear: colour('Navy Nehru jacket', '#1F2A44', 'navy', 'Manyavar'),
+      upper: colour('Blush-pink kurta', '#EBCFCB', 'pink', 'Manyavar'),
+      lower: colour('Beige straight pyjama', '#A99878', 'beige', 'Manyavar'),
+      footwear: colour('Tan juttis', '#9C7E5C', 'brown', 'Tasva'),
+    },
+  },
+  {
+    id: 'ethnic-midnight-champagne',
+    name: 'Midnight and champagne',
+    occasion: 'Wedding',
+    tones: ['blue', 'earth'],
+    styles: ['ethnic'],
+    why: 'A midnight velvet Nehru jacket over a champagne kurta for the reception; fawn pyjama, gold mojaris',
+    colours: {
+      outerwear: colour('Midnight-blue velvet Nehru jacket', '#1C2236', 'navy', 'Manyavar'),
+      upper: colour('Champagne silk-blend kurta', '#D8C49A', 'beige', 'Manyavar'),
+      lower: colour('Fawn straight pyjama', '#9E8E73', 'beige', 'Manyavar'),
+      footwear: colour('Antique-gold mojaris', '#9A8258', 'beige', 'Manyavar'),
+    },
+  },
+  {
+    id: 'ethnic-haldi',
+    name: 'Haldi marigold',
+    occasion: 'Festive',
+    tones: ['yellow', 'olive'],
+    styles: ['ethnic'],
+    why: 'A marigold kurta as the one bright accent for a haldi, an olive Nehru jacket and tan kolhapuris',
+    colours: {
+      outerwear: colour('Olive Nehru jacket', '#5B5B3C', 'olive', 'Tasva'),
+      upper: colour('Marigold-yellow kurta', '#E8C25A', 'yellow', 'Tasva'),
+      lower: colour('Fawn straight pyjama', '#9E8E73', 'beige', 'Tasva'),
+      footwear: colour('Tan kolhapuris', '#9C7E5C', 'brown', 'Tasva'),
     },
   },
 ]

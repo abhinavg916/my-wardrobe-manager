@@ -22,6 +22,10 @@ const SETTINGS: Record<PaletteOccasion, string> = {
   'Date night': 'a candlelit rooftop restaurant at night with city lights behind',
   Evening: 'a softly lit city lounge in the evening',
   Party: 'a stylish house party at night with warm, low lighting',
+  Wedding:
+    'a decorated Indian wedding venue in the evening, with marigold garlands and warm fairy lights',
+  Festive:
+    'a family celebration such as an anniversary dinner, in a heritage courtyard with diyas and string lights',
   Gym: 'a clean, well-lit gym with free weights and racks',
   Running: 'a seaside promenade at sunrise',
 }
@@ -77,10 +81,18 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 /** How each piece should sit on him, from the fits he buys and the styling brief. */
 function fitFor(slot: PaletteSlot, name: string): string | undefined {
   const piece = name.toLowerCase()
-  if (slot === 'outerwear')
+  if (slot === 'outerwear') {
+    if (piece.includes('nehru'))
+      return 'sleeveless, buttoned, cut clean at the shoulder, ending just below the hip'
     return 'worn open over the top, regular or boxy fit, shoulder seams on the shoulder, ending at the hip'
-  if (slot === 'upper') return 'regular fit with a little ease, ending at the hip, worn untucked'
+  }
+  if (slot === 'upper') {
+    if (piece.includes('kurta'))
+      return 'straight cut with a little ease, ending just above the knee'
+    return 'regular fit with a little ease, ending at the hip, worn untucked'
+  }
   if (slot === 'lower') {
+    if (piece.includes('pyjama')) return 'straight, ankle length, not gathered at the ankle'
     if (piece.includes('shorts')) return 'regular fit, ending just above the knee'
     if (piece.includes('joggers')) return 'straight-leg joggers with an open, uncuffed hem'
     return 'straight or regular leg, mid or high rise, ankle length so the shoes show'

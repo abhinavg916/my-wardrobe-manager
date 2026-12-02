@@ -7,6 +7,7 @@ import type {
   FootwearShade,
   PaletteOccasion,
   PaletteSlot,
+  PaletteStyle,
   PaletteTone,
 } from '#shared/wardrobe/colour-palettes.ts'
 import {
@@ -15,6 +16,8 @@ import {
   FOOTWEAR_SHADE_LABELS,
   PALETTE_OCCASIONS,
   PALETTE_SLOTS,
+  PALETTE_STYLES,
+  PALETTE_STYLE_LABELS,
   PALETTE_TONES,
   PALETTE_TONE_LABELS,
   footwearShade,
@@ -106,26 +109,28 @@ const slotLabels: Record<PaletteSlot, string> = {
 function PaletteCard({ palette, profile }: { palette: ColourPalette; profile: Profile }) {
   return (
     <article className="flex flex-col gap-4">
-      <header className="flex items-center justify-between gap-3">
-        <h3 className="text-[13px] font-medium tracking-[0.14em] uppercase">{palette.name}</h3>
-        <div className="flex shrink-0 items-center gap-3">
+      <header className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h3 className="truncate text-[13px] font-medium tracking-[0.14em] uppercase">
+            {palette.name}
+          </h3>
           <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
             {palette.occasion}
           </span>
-          <IconButton
-            icon={WandSparkles}
-            size="sm"
-            label={`Copy an image prompt for ${palette.name}`}
-            title="Copy an image prompt for ChatGPT"
-            onClick={() =>
-              void copyPrompt(
-                palettePrompt(palette, profile),
-                'Image prompt copied',
-                'Paste it into ChatGPT to see this combination on you.',
-              )
-            }
-          />
         </div>
+        <IconButton
+          icon={WandSparkles}
+          size="sm"
+          label={`Copy an image prompt for ${palette.name}`}
+          title="Copy an image prompt for ChatGPT"
+          onClick={() =>
+            void copyPrompt(
+              palettePrompt(palette, profile),
+              'Image prompt copied',
+              'Paste it into ChatGPT to see this combination on you.',
+            )
+          }
+        />
       </header>
       <div className="flex gap-4">
         <div aria-hidden className="flex w-14 shrink-0 flex-col gap-px border border-line bg-line">
@@ -169,6 +174,7 @@ function ColourPalettes() {
   const [tone, setTone] = useState<PaletteTone | null>(null)
   const [occasions, setOccasions] = useState<PaletteOccasion[]>([])
   const [shoes, setShoes] = useState<FootwearShade[]>([])
+  const [styles, setStyles] = useState<PaletteStyle[]>([])
   const [showAll, setShowAll] = useState(false)
 
   const hasTone = (palette: ColourPalette) => tone === null || palette.tones.includes(tone)
@@ -176,10 +182,12 @@ function ColourPalettes() {
     occasions.length === 0 || occasions.includes(palette.occasion)
   const hasShoes = (palette: ColourPalette) =>
     shoes.length === 0 || shoes.includes(footwearShade(palette))
+  const hasStyle = (palette: ColourPalette) =>
+    styles.length === 0 || styles.some((style) => palette.styles?.includes(style))
   const matching = COLOUR_PALETTES.filter(
-    (palette) => hasTone(palette) && hasOccasion(palette) && hasShoes(palette),
+    (palette) => hasStyle(palette) && hasTone(palette) && hasOccasion(palette) && hasShoes(palette),
   )
-  const filtered = tone !== null || occasions.length > 0 || shoes.length > 0
+  const filtered = styles.length > 0 || tone !== null || occasions.length > 0 || shoes.length > 0
   const shown = filtered || showAll ? matching : matching.slice(0, FIRST_PALETTES)
 
   const countWhere = (test: (palette: ColourPalette) => boolean) =>
@@ -188,21 +196,41 @@ function ColourPalettes() {
     value,
     label: PALETTE_TONE_LABELS[value],
     count: countWhere(
-      (palette) => palette.tones.includes(value) && hasOccasion(palette) && hasShoes(palette),
+      (palette) =>
+        palette.tones.includes(value) &&
+        hasStyle(palette) &&
+        hasOccasion(palette) &&
+        hasShoes(palette),
     ),
   })).filter((option) => option.count > 0 || option.value === tone)
   const occasionOptions = PALETTE_OCCASIONS.map((value) => ({
     value,
     label: value,
     count: countWhere(
-      (palette) => palette.occasion === value && hasTone(palette) && hasShoes(palette),
+      (palette) =>
+        palette.occasion === value && hasStyle(palette) && hasTone(palette) && hasShoes(palette),
     ),
   })).filter((option) => option.count > 0 || occasions.includes(option.value))
+  const styleOptions = PALETTE_STYLES.map((value) => ({
+    value,
+    label: PALETTE_STYLE_LABELS[value],
+    count: countWhere(
+      (palette) =>
+        Boolean(palette.styles?.includes(value)) &&
+        hasTone(palette) &&
+        hasOccasion(palette) &&
+        hasShoes(palette),
+    ),
+  })).filter((option) => option.count > 0 || styles.includes(option.value))
   const shoeOptions = FOOTWEAR_SHADES.map((value) => ({
     value,
     label: FOOTWEAR_SHADE_LABELS[value],
     count: countWhere(
-      (palette) => footwearShade(palette) === value && hasTone(palette) && hasOccasion(palette),
+      (palette) =>
+        footwearShade(palette) === value &&
+        hasStyle(palette) &&
+        hasTone(palette) &&
+        hasOccasion(palette),
     ),
   })).filter((option) => option.count > 0 || shoes.includes(option.value))
 
@@ -211,6 +239,13 @@ function ColourPalettes() {
       <div className="flex flex-col gap-4">
         <span className="label-caps text-fg-muted">Colour combinations</span>
         <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3">
+          <span className={filterLabel}>Style</span>
+          <ChipGroup
+            aria-label="Style"
+            options={styleOptions}
+            value={styles}
+            onValueChange={setStyles}
+          />
           <span className={filterLabel}>Colour</span>
           <ChoiceChips
             aria-label="Colour"
