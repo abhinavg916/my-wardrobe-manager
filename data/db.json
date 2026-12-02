@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 17,
+  "schemaVersion": 18,
   "categories": [
     {
       "name": "T-shirts",
@@ -1994,7 +1994,6 @@
       "id": "154b3bfc-3658-4d00-b45e-397e580a38c7"
     },
     {
-      "id": "cf67756b-7c14-4772-a715-0bd969a0624d",
       "name": "Arrow",
       "rank": "B",
       "priceBand": "mid",
@@ -2013,7 +2012,8 @@
         }
       ],
       "website": "https://arrow.nnnow.com/",
-      "notes": "Arvind Fashions runs it in India; Arrow Sports is the casual line."
+      "notes": "Arvind Fashions runs it in India; Arrow Sports is the casual line.",
+      "id": "cf67756b-7c14-4772-a715-0bd969a0624d"
     }
   ],
   "items": [
@@ -12172,7 +12172,90 @@
             {
               "label": "Day to night",
               "outfitId": "dc038995-3821-4d11-9842-5d86a62b6cb8",
-              "notes": "Wear the shirt open with the sleeves rolled over the tee, and button it for Curlies. Swap to the brown sandals for kayaking. The blue stripe stands out against the red fort walls and the sea."
+              "notes": "Wear the shirt open with the sleeves rolled over the tee, and button it for Curlies. Swap to the brown sandals for kayaking. The blue stripe stands out against the red fort walls and the sea.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Navy linen shirt",
+                    "brand": "Loro Piana",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "navy",
+                        "name": "Navy",
+                        "hex": "#1f2a44"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "full"
+                  },
+                  {
+                    "name": "White cotton crew-neck tee",
+                    "brand": "Brunello Cucinelli",
+                    "category": "T-shirts",
+                    "colors": [
+                      {
+                        "family": "white",
+                        "name": "White",
+                        "hex": "#f4f3ef"
+                      }
+                    ],
+                    "materials": [
+                      "cotton"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Sand linen drawstring trousers",
+                    "brand": "Loro Piana",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Sand",
+                        "hex": "#c2ae8a"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Sand suede loafers",
+                    "brand": "Loro Piana",
+                    "category": "Loafers",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Sand",
+                        "hex": "#b39c79"
+                      }
+                    ],
+                    "materials": [
+                      "suede"
+                    ]
+                  },
+                  {
+                    "name": "Tortoiseshell sunglasses",
+                    "brand": "Persol",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tortoiseshell",
+                        "hex": "#5a3a22"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Navy linen open over a white tee frames the shoulders for the fort photos; sand linen into sand suede makes one long leg line. Button the linen for Curlies, and swap to sandals if you kayak."
+              }
             }
           ]
         },
@@ -12185,12 +12268,162 @@
             {
               "label": "Day",
               "outfitId": "1af4967c-e5ac-4d54-9956-2cff5558d35c",
-              "notes": "Open-collar knit polo and linen Bermudas for the Parra Road photos and the beach walks."
+              "notes": "Open-collar knit polo and linen Bermudas for the Parra Road photos and the beach walks.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Ecru open-knit polo",
+                    "brand": "Orlebar Brown",
+                    "category": "Polos",
+                    "colors": [
+                      {
+                        "family": "cream",
+                        "name": "Ecru",
+                        "hex": "#eae3d2"
+                      }
+                    ],
+                    "materials": [
+                      "cotton"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half",
+                    "pattern": "textured"
+                  },
+                  {
+                    "name": "Sage tailored linen shorts",
+                    "brand": "Orlebar Brown",
+                    "category": "Shorts",
+                    "colors": [
+                      {
+                        "family": "green",
+                        "name": "Sage",
+                        "hex": "#8e9c80"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "Tan leather sandals",
+                    "brand": "Hermès",
+                    "category": "Sandals & slides",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tan",
+                        "hex": "#9c7e5c"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  },
+                  {
+                    "name": "Straw Panama hat",
+                    "brand": "Borsalino",
+                    "category": "Caps & hats",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Natural straw",
+                        "hex": "#d8c7a3"
+                      }
+                    ],
+                    "materials": [
+                      "straw"
+                    ]
+                  },
+                  {
+                    "name": "Tortoiseshell sunglasses",
+                    "brand": "Oliver Peoples",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tortoiseshell",
+                        "hex": "#5a3a22"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Ecru open knit over sage linen shorts: airy and photogenic for Parra Road, easy on the beach walks, with a Panama for the midday sun."
+              }
             },
             {
               "label": "Night",
               "outfitId": "250a63cb-df8e-46b3-8f2d-f92e71bbb9a2",
-              "notes": "Sand open-knit polo with stone drawstring trousers and the Porsche Court Classic for Thalassa."
+              "notes": "Sand open-knit polo with stone drawstring trousers and the Porsche Court Classic for Thalassa.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Taupe linen knit polo",
+                    "brand": "Brunello Cucinelli",
+                    "category": "Polos",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Taupe",
+                        "hex": "#8e8170"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Dark brown linen trousers",
+                    "brand": "Zegna",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Dark brown",
+                        "hex": "#3b2a20"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Dark brown suede loafers",
+                    "brand": "Bottega Veneta",
+                    "category": "Loafers",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Dark brown",
+                        "hex": "#3a2a20"
+                      }
+                    ],
+                    "materials": [
+                      "suede"
+                    ]
+                  },
+                  {
+                    "name": "Gold watch on a brown leather strap",
+                    "brand": "Cartier",
+                    "category": "Watches",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Brown",
+                        "hex": "#6a4a30"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  }
+                ],
+                "notes": "A warm taupe knit over deep brown linen glows at the Morjim sunset; dark suede loafers keep the leg one line into Thalassa."
+              }
             }
           ]
         },
@@ -12203,17 +12436,236 @@
             {
               "label": "Kayaking",
               "outfitId": "79efdebf-f364-4f73-bea1-03dd7c135f20",
-              "notes": "Seersucker and linen dry fast."
+              "notes": "Seersucker and linen dry fast.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Navy-stripe seersucker tee",
+                    "brand": "Orlebar Brown",
+                    "category": "T-shirts",
+                    "colors": [
+                      {
+                        "family": "white",
+                        "name": "White with navy stripes",
+                        "hex": "#eef0f2"
+                      }
+                    ],
+                    "materials": [
+                      "cotton",
+                      "seersucker"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half",
+                    "pattern": "striped"
+                  },
+                  {
+                    "name": "Slate linen drawstring shorts",
+                    "brand": "Orlebar Brown",
+                    "category": "Shorts",
+                    "colors": [
+                      {
+                        "family": "blue",
+                        "name": "Slate blue",
+                        "hex": "#5e7088"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "Tan leather sandals",
+                    "brand": "Hermès",
+                    "category": "Sandals & slides",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tan",
+                        "hex": "#8a6e55"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  },
+                  {
+                    "name": "Polarised sport sunglasses",
+                    "brand": "Oakley",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#1c1c1c"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Seersucker and linen dry almost as fast as sportswear and look far better in the kayak photos; vertical stripes lengthen the torso, and leather sandals survive a splash."
+              }
             },
             {
               "label": "Day",
               "outfitId": "0d379762-4a05-4bf7-a65a-50eebfe8971d",
-              "notes": "Boxy linen polo untucked over the white jeans; loafers without socks."
+              "notes": "Boxy linen polo untucked over the white jeans; loafers without socks.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Navy unstructured linen blazer",
+                    "brand": "Boglioli",
+                    "category": "Blazers",
+                    "colors": [
+                      {
+                        "family": "navy",
+                        "name": "Navy",
+                        "hex": "#1f2a44"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "White linen shirt",
+                    "brand": "Loro Piana",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "white",
+                        "name": "White",
+                        "hex": "#f4f3ef"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "full"
+                  },
+                  {
+                    "name": "Stone pleated linen trousers",
+                    "brand": "Brunello Cucinelli",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Stone",
+                        "hex": "#b3a994"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Tan suede loafers",
+                    "brand": "Loro Piana",
+                    "category": "Loafers",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tan",
+                        "hex": "#a8825a"
+                      }
+                    ],
+                    "materials": [
+                      "suede"
+                    ]
+                  },
+                  {
+                    "name": "Gold aviator sunglasses",
+                    "brand": "Oliver Peoples",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Gold",
+                        "hex": "#c8a85a"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Riviera polish for the ferry, Fontainhas and the cruise: navy linen tailoring over white, stone trousers and tan suede, no socks."
+              }
             },
             {
               "label": "Night",
               "outfitId": "88c047d6-f5f0-4b25-943c-d63f3aa0dd55",
-              "notes": "All black for the casino and the clubs. Carry the overshirt for the air-conditioned casino; casinos usually turn away shorts, sleeveless tops and slippers, and this look avoids all three."
+              "notes": "All black for the casino and the clubs. Carry the overshirt for the air-conditioned casino; casinos usually turn away shorts, sleeveless tops and slippers, and this look avoids all three.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Black unstructured linen blazer",
+                    "brand": "Zegna",
+                    "category": "Blazers",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#121212"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "Smoke-grey cotton knit polo",
+                    "brand": "Brunello Cucinelli",
+                    "category": "Polos",
+                    "colors": [
+                      {
+                        "family": "grey",
+                        "name": "Smoke grey",
+                        "hex": "#8a8b8e"
+                      }
+                    ],
+                    "materials": [
+                      "cotton"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Black linen trousers",
+                    "brand": "Loro Piana",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#151515"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Black leather horsebit loafers",
+                    "brand": "Gucci",
+                    "category": "Loafers",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#141414"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  }
+                ],
+                "notes": "A smoke-grey knit polo under black linen tailoring is casino-smart without a tie and cool on a Goa night; black trousers and loafers keep one long line, and the blazer handles the air-conditioning."
+              }
             }
           ]
         },
@@ -12226,7 +12678,88 @@
             {
               "label": "All day",
               "outfitId": "b25d30ee-cf23-4ed7-916c-c7b0282b856c",
-              "notes": "Earthy taupe and sage that cover the knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs."
+              "notes": "Earthy taupe and sage that cover the knees for the temple. Swap to the beige chunky sneakers for better grip on the cliffs.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Oatmeal linen shirt",
+                    "brand": "Auralee",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "cream",
+                        "name": "Oatmeal",
+                        "hex": "#dcd3c2"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "full"
+                  },
+                  {
+                    "name": "Olive linen trousers",
+                    "brand": "Lemaire",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "olive",
+                        "name": "Olive",
+                        "hex": "#6b6a4a"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Olive suede trail sneakers",
+                    "brand": "Brunello Cucinelli",
+                    "category": "Sneakers",
+                    "colors": [
+                      {
+                        "family": "olive",
+                        "name": "Olive",
+                        "hex": "#5e5a45"
+                      }
+                    ],
+                    "materials": [
+                      "suede"
+                    ]
+                  },
+                  {
+                    "name": "Straw Panama hat",
+                    "brand": "Borsalino",
+                    "category": "Caps & hats",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Natural straw",
+                        "hex": "#d8c7a3"
+                      }
+                    ],
+                    "materials": [
+                      "straw"
+                    ]
+                  },
+                  {
+                    "name": "Tortoiseshell sunglasses",
+                    "brand": "Persol",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tortoiseshell",
+                        "hex": "#5a3a22"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Oatmeal linen over olive covers shoulders and knees for the Agonda temple; grippy suede sneakers in the trousers’ tone for the Cabo de Rama cliffs."
+              }
             }
           ]
         },
@@ -12239,7 +12772,89 @@
             {
               "label": "All day",
               "outfitId": "41323403-fad5-4b86-ada6-d9ed1fe5fc98",
-              "notes": "Skip cotton and denim: they stay wet and heavy. Your Delta-20 mesh runners are the backup shoes."
+              "notes": "Skip cotton and denim: they stay wet and heavy. Your Delta-20 mesh runners are the backup shoes.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Olive packable windshell",
+                    "brand": "Arc'teryx",
+                    "category": "Jackets",
+                    "colors": [
+                      {
+                        "family": "olive",
+                        "name": "Olive",
+                        "hex": "#4b4c33"
+                      }
+                    ],
+                    "materials": [
+                      "nylon"
+                    ]
+                  },
+                  {
+                    "name": "Sand merino quick-dry tee",
+                    "brand": "Arc'teryx",
+                    "category": "T-shirts",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Sand",
+                        "hex": "#c9bba0"
+                      }
+                    ],
+                    "materials": [
+                      "merino",
+                      "polyester"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Charcoal quick-dry trek shorts",
+                    "brand": "Arc'teryx",
+                    "category": "Shorts",
+                    "colors": [
+                      {
+                        "family": "grey",
+                        "name": "Charcoal",
+                        "hex": "#36383c"
+                      }
+                    ],
+                    "materials": [
+                      "nylon"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "Charcoal amphibious trail shoes",
+                    "brand": "Salomon",
+                    "category": "Sports shoes",
+                    "colors": [
+                      {
+                        "family": "grey",
+                        "name": "Charcoal",
+                        "hex": "#3a3c40"
+                      }
+                    ],
+                    "materials": [
+                      "mesh"
+                    ]
+                  },
+                  {
+                    "name": "Polarised sport sunglasses",
+                    "brand": "Oakley",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#1c1c1c"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Merino and a packable shell dry fast on the jeep ride to Dudhsagar; amphibious trail shoes grip wet rock and drain after the swim."
+              }
             }
           ]
         },
@@ -12253,7 +12868,90 @@
             {
               "label": "Beach",
               "outfitId": "f320f05f-b13c-4390-b6e4-605fafac87b7",
-              "notes": "Wear the seersucker camp shirt open over the swim trunks and button it for lunch."
+              "notes": "Wear the seersucker camp shirt open over the swim trunks and button it for lunch.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Tobacco linen shirt",
+                    "brand": "Loro Piana",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tobacco",
+                        "hex": "#6e5a44"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "full"
+                  },
+                  {
+                    "name": "White cotton tee",
+                    "brand": "Sunspel",
+                    "category": "T-shirts",
+                    "colors": [
+                      {
+                        "family": "white",
+                        "name": "White",
+                        "hex": "#f4f3ef"
+                      }
+                    ],
+                    "materials": [
+                      "cotton"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Sand tailored swim shorts",
+                    "brand": "Orlebar Brown",
+                    "category": "Shorts",
+                    "colors": [
+                      {
+                        "family": "beige",
+                        "name": "Sand",
+                        "hex": "#c2ae8a"
+                      }
+                    ],
+                    "materials": [
+                      "polyester"
+                    ],
+                    "fit": "regular"
+                  },
+                  {
+                    "name": "Tan leather sandals",
+                    "brand": "Hermès",
+                    "category": "Sandals & slides",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tan",
+                        "hex": "#b08f6a"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  },
+                  {
+                    "name": "Tortoiseshell sunglasses",
+                    "brand": "Persol",
+                    "category": "Sunglasses",
+                    "colors": [
+                      {
+                        "family": "brown",
+                        "name": "Tortoiseshell",
+                        "hex": "#5a3a22"
+                      }
+                    ],
+                    "materials": []
+                  }
+                ],
+                "notes": "Swim-ready sand shorts under a white tee and an open tobacco linen shirt for the water sports; button the linen for lunch."
+              }
             }
           ]
         },
@@ -12267,12 +12965,150 @@
             {
               "label": "Beach party",
               "outfitId": "0bc47329-e2cd-4f34-a785-d4765f2ac334",
-              "notes": "Navy linen button-down with the sleeves rolled, white linen trousers and loafers without socks: understated night-resort."
+              "notes": "Navy linen button-down with the sleeves rolled, white linen trousers and loafers without socks: understated night-resort.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Black linen camp-collar shirt",
+                    "brand": "Bottega Veneta",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#141414"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Ecru linen knit tee",
+                    "brand": "Brunello Cucinelli",
+                    "category": "T-shirts",
+                    "colors": [
+                      {
+                        "family": "cream",
+                        "name": "Ecru",
+                        "hex": "#eae3d2"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Black linen trousers",
+                    "brand": "Loro Piana",
+                    "category": "Chinos & trousers",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#151515"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Black suede loafers",
+                    "brand": "Gucci",
+                    "category": "Loafers",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#141414"
+                      }
+                    ],
+                    "materials": [
+                      "suede"
+                    ]
+                  },
+                  {
+                    "name": "Steel dive watch",
+                    "brand": "Rolex",
+                    "category": "Watches",
+                    "colors": [
+                      {
+                        "family": "grey",
+                        "name": "Steel",
+                        "hex": "#a9aaac"
+                      }
+                    ],
+                    "materials": [
+                      "steel"
+                    ]
+                  }
+                ],
+                "notes": "Night-resort chic for the New Year’s Eve beach party: an ecru linen knit under a black linen camp shirt worn open, black linen trousers and black suede loafers without socks."
+              }
             },
             {
               "label": "If it’s a club",
               "outfitId": "8daa0c38-31b8-432f-aad2-423d753b1106",
-              "notes": "Near-black camp-collar shirt with your black ripped jeans and loafers; carry the overshirt for the air-conditioning."
+              "notes": "Near-black camp-collar shirt with your black ripped jeans and loafers; carry the overshirt for the air-conditioning.",
+              "ideal": {
+                "pieces": [
+                  {
+                    "name": "Emerald linen camp-collar shirt",
+                    "brand": "Saint Laurent",
+                    "category": "Shirts",
+                    "colors": [
+                      {
+                        "family": "green",
+                        "name": "Emerald",
+                        "hex": "#1f6b4f"
+                      }
+                    ],
+                    "materials": [
+                      "linen"
+                    ],
+                    "fit": "regular",
+                    "sleeve": "half"
+                  },
+                  {
+                    "name": "Black straight jeans",
+                    "brand": "Saint Laurent",
+                    "category": "Jeans",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#1c1c1c"
+                      }
+                    ],
+                    "materials": [
+                      "cotton"
+                    ],
+                    "fit": "straight"
+                  },
+                  {
+                    "name": "Black leather Chelsea boots",
+                    "brand": "Saint Laurent",
+                    "category": "Boots",
+                    "colors": [
+                      {
+                        "family": "black",
+                        "name": "Black",
+                        "hex": "#1c1c1c"
+                      }
+                    ],
+                    "materials": [
+                      "leather"
+                    ]
+                  }
+                ],
+                "notes": "Emerald linen as the one rich accent, cool enough to dance in; black straight jeans and Chelsea boots keep the leg one long line for the club."
+              }
             }
           ]
         }
