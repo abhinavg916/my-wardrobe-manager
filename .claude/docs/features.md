@@ -131,9 +131,12 @@ focus (queries go stale after 30 s).
     ranked), alphabetical within a row. Each tile shows the name, the price band, up to three
     specialities and the owned / wishlist counts; its ⋯ menu (on hover) edits it, moves it to
     another tier or deletes it. Price band chips and Known for (segment) chips, with live counts,
-    filter it (`band[]`, `segment[]`). Add brand sits in the top bar.
+    filter it (`band[]`, `segment[]`). Add brand sits in the top bar. A Grid / Table switch
+    (`layout=table`, remembered with the filters) shows the same rows as a table instead: tier
+    (it stays in view while its rows scroll), brand, price band, every speciality, pieces,
+    website and the ⋯ menu on hover.
   - **My brands**: brands with pieces, most first, each card with its tier, price band,
-    `knownFor` chips, piece thumbnails, owned / wishlist counts and spend.
+    `knownFor` chips, piece thumbnails, owned / wishlist counts and spend, and the same ⋯ menu.
   - Brands are edited in `BrandDialog` (name, website, tier, price band, known for, notes); the
     segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those in
     use. Brands used by any item can't be deleted.
