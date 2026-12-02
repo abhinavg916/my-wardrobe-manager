@@ -1,5 +1,9 @@
+import { useState } from 'react'
+import type { ColourPalette, PaletteSlot } from '#shared/wardrobe/colour-palettes.ts'
+import { COLOUR_PALETTES, PALETTE_SLOTS } from '#shared/wardrobe/colour-palettes.ts'
 import type { ClothTip } from '#shared/wardrobe/style-brief.ts'
 import { STYLE_BRIEF, clothTips } from '#shared/wardrobe/style-brief.ts'
+import { Button } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cx } from '@/lib/cx'
 
@@ -68,6 +72,80 @@ function ClothRow({ title, where }: { title: string; where: 'upper' | 'lower' })
   )
 }
 
+const FIRST_PALETTES = 4
+
+const slotLabels: Record<PaletteSlot, string> = {
+  outerwear: 'Outerwear',
+  upper: 'Upper',
+  lower: 'Lower',
+  footwear: 'Footwear',
+}
+
+function PaletteCard({ palette }: { palette: ColourPalette }) {
+  return (
+    <article className="flex flex-col gap-4">
+      <header className="flex items-baseline justify-between gap-3">
+        <h3 className="text-[13px] font-medium tracking-[0.14em] uppercase">{palette.name}</h3>
+        <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
+          {palette.occasion}
+        </span>
+      </header>
+      <div className="flex gap-4">
+        <div aria-hidden className="flex w-14 shrink-0 flex-col gap-px border border-line bg-line">
+          {PALETTE_SLOTS.map((slot) => (
+            <span
+              key={slot}
+              className="h-11"
+              style={{ backgroundColor: palette.colours[slot].hex }}
+            />
+          ))}
+        </div>
+        <dl className="flex min-w-0 flex-1 flex-col gap-px py-px">
+          {PALETTE_SLOTS.map((slot) => {
+            const colour = palette.colours[slot]
+            return (
+              <div key={slot} className="flex h-11 items-center gap-3">
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
+                    {slotLabels[slot]}
+                  </dt>
+                  <dd className="truncate text-xs leading-5">{colour.name}</dd>
+                </div>
+                <dd className="shrink-0 text-[11px] text-fg-muted uppercase tabular-nums select-all">
+                  {colour.hex}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
+      <p className="text-xs leading-5 text-fg-muted">{palette.why}</p>
+    </article>
+  )
+}
+
+function ColourPalettes() {
+  const [showAll, setShowAll] = useState(false)
+  const shown = showAll ? COLOUR_PALETTES : COLOUR_PALETTES.slice(0, FIRST_PALETTES)
+  return (
+    <div className="flex flex-col gap-6 border-t border-line pt-6">
+      <span className="label-caps text-fg-muted">Colour combinations</span>
+      <div className="grid grid-cols-4 gap-x-10 gap-y-12">
+        {shown.map((palette) => (
+          <PaletteCard key={palette.id} palette={palette} />
+        ))}
+      </div>
+      {COLOUR_PALETTES.length > FIRST_PALETTES && (
+        <div>
+          <Button size="sm" variant="ghost" onClick={() => setShowAll((all) => !all)}>
+            {showAll ? 'Fewer combinations' : `All ${COLOUR_PALETTES.length} combinations`}
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function StyleBrief() {
   return (
     <div className="flex flex-col gap-10">
@@ -87,6 +165,7 @@ export function StyleBrief() {
         <ClothRow title="Cloth up top" where="upper" />
         <ClothRow title="Cloth below" where="lower" />
       </div>
+      <ColourPalettes />
     </div>
   )
 }
