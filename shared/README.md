@@ -41,6 +41,7 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `look-score.ts`     | One look: eight of the stylist's parameters, quality and personal taste          |
 | `trip-score.ts`     | Trip days (looks, activity fit, flow, owned) and the whole trip                  |
 | `trip-upgrades.ts`  | Better looks for a trip: the best combination per look when it beats the current |
+| `palette-score.ts`  | One colour combination: colour rules by degree, occasion, cloth and the closet   |
 | `wardrobe-score.ts` | The wardrobe as a whole: nineteen parameters, owned or with the wishlist         |
 
 Imports flow one way: `model` → `calendar`, `stats` → `fabrics` → `stylist` → `outfit-ideas` →

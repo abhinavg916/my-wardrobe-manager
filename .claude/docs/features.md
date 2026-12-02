@@ -100,27 +100,35 @@ focus (queries go stale after 30 s).
 - **Dressing your build** sits before the wardrobe gaps: the owner's styling brief as tips to
   recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
-  read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why), then
-  **Colour combinations**: fifty-nine palettes (`shared/wardrobe/colour-palettes.ts`), each one
-  colour for outerwear, upper, lower and footwear with its hex code and a brand the owner shops
-  for that piece and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Massimo Dutti for
-  old-money pieces, Manyavar and Tasva for ethnic wear, Decathlon, Nike, Adidas and PUMA for gym
-  and running gear: where to look, not a product), the occasion and why it works. Four chip rows
-  filter them, each with live counts given the others: Style (several: streetwear, printed
-  shirts, old money, ethnic; most palettes are plain classics with no style), Colour (one of red,
-  maroon, butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth
-  tones), Occasion (several: everyday, street, weekend, smart casual, office, resort, date night,
-  evening, party, wedding, festive, gym, running) and Shoes (several: white, stone and sand, tan /
-  camel / taupe, brown, black, grey, navy; read off the footwear's colour and lightness by
-  `footwearShade`). With nothing picked four show, the rest under "All". Every palette passes
-  the stylist's colour and proportion rules (one accent at most, the top a step lighter than the
-  bottoms, the layer a step darker than the top, shoes in the trousers' tone, so white shoes only
-  come under light trousers); ethnic palettes put a light kurta over a mid-tone pyjama under a
-  darker Nehru jacket, and printed shirts are worn open over a plain tee. Each card's wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`)
-  that draws the owner as he is now from My profile (height, weight, body fat, body shape and
-  girths, not idealised), with his sizes and fit rules, how each piece sits, the occasion's
-  setting, the styling aims and the exact hex codes; an attached photo keeps his face. Aims only (the numbers live on My profile).
-  Keep the tips and palettes in step with `stylist/scoring.ts` and `stylist/shoes.ts`.
+  read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why). Aims
+  only (the numbers live on My profile). Keep the tips in step with `stylist/scoring.ts` and
+  `stylist/shoes.ts`.
+- **Colour combinations** is its own section after Dressing your build
+  (`features/stylist/colour-palettes.tsx`): seventy-two palettes
+  (`shared/wardrobe/colour-palettes.ts`), each one colour for outerwear, upper, lower and footwear
+  with its hex code and a brand the owner shops for that piece and shade (Zara, H&M, Uniqlo, Rare
+  Rabbit, Jockey, Mango; Massimo Dutti for old-money pieces and suits, Raymond and Louis Philippe
+  for suits, Manyavar and Tasva for ethnic wear, Decathlon, Nike, Adidas, PUMA, Gymshark and Fuaark
+  for gym and running gear: where to look, not a product), the occasion and why it works. Each card
+  has a score out of 10 (`shared/scores/palette-score.ts`, see Scores) and palettes are listed best
+  first. Four chip rows filter them, each with live counts given the others and hidden when empty:
+  Style (several: suits, streetwear, printed shirts, old money, ethnic; most palettes are plain
+  classics with no style), Colour (one of red, maroon, butter yellow, lavender, pink, off-white,
+  blues, blacks, olive greens, greys, earth tones), Occasion (several: everyday, street, weekend,
+  smart casual, office (team meetings), conference, semi-formal, resort, date night, evening, party,
+  wedding, festive, gym (eight palettes, a six-day week with spares), running) and Shoes (several:
+  white, stone and sand, tan / camel / taupe, brown, black, grey, navy; read off the footwear's
+  colour and lightness by `footwearShade`). With nothing picked four show, the rest under "All".
+  Every palette passes the stylist's colour and proportion rules (one accent at most, the top a step
+  lighter than the bottoms, the layer a step darker than the top, shoes in the trousers' tone, so
+  white shoes only come under light trousers; a white shirt under a dark suit is further from the
+  trousers, which the buttoned jacket bridges); ethnic palettes put a light kurta over a mid-tone
+  pyjama under a darker Nehru jacket, and printed shirts are worn open over a plain tee. Each card's
+  wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`) that draws the owner as
+  he is now from My profile (height, weight, body fat, body shape and girths, not idealised), with
+  his sizes and fit rules, how each piece sits, the occasion's setting, the styling aims and the
+  exact hex codes; an attached photo keeps his face. Keep the palettes and their score in step with
+  `stylist/scoring.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and
@@ -230,6 +238,14 @@ part.
 - **Trip**: look quality 25, variety 15, volume (packing: pieces per look, pairs of shoes, heavy
   cloth) 15, mix and match 10, dress-code coverage 10, climate fit 10, ready to wear 10, care on
   the go 5. A trip's optional `climate` overrides the calendar season everywhere in its scores.
+- **Colour combination** (`palette-score.ts`, each palette on the Stylist page): shoulder lift 15
+  (the top 0.3–0.45 lighter than the bottoms is best; a suit jacket bridging a bigger gap scores
+  0.8), leg line 15 (shoes against the trousers), colour harmony 15 (one accent on neutrals best,
+  warm earthy palettes a little more), occasion fit 15 (deep for evenings, light in the resort sun,
+  quiet for work, a festive colour for weddings, dark bottoms at the gym, a bright top for running),
+  in your closet 12 (a piece of that slot in that colour owned counts fully, on the wishlist half),
+  slimming column 10 (the layer against the top), flatters the build 10 (the fabric map's body
+  effect, the cloth read off each piece's name) and Indian climate 8 (breathability).
 - **Wardrobe** (`wardrobe-score.ts`, Stats toolbar, owned or with the wishlist; the hint shows
   the other): essentials 12 (`essentialsCoverage`, must 3 / should 2 / could 1), versatility 12,
   flatters the build 10, balance 8, colour cohesion 8, season coverage 8, occasion coverage 8
