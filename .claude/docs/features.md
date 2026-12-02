@@ -101,14 +101,17 @@ focus (queries go stale after 30 s).
   recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
   read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why), then
-  **Colour combinations**: thirty palettes (`shared/wardrobe/colour-palettes.ts`), each one colour
-  for outerwear, upper, lower and footwear with its hex code and a brand the owner shops for that
-  piece and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango: where to look, not a product),
-  the occasion and why it works. Colour chips (red, maroon, butter yellow, lavender, pink,
-  off-white, blues, blacks, olive greens, greys, earth tones) show every palette of that colour;
-  with none picked four show, the rest under "All". Every palette passes the stylist's colour and
-  proportion rules (one accent at most, the top a step lighter than the bottoms, the layer a step
-  darker than the top, shoes in the trousers' tone). Aims only (the numbers live on My profile).
+  **Colour combinations**: thirty-six palettes (`shared/wardrobe/colour-palettes.ts`), each one
+  colour for outerwear, upper, lower and footwear with its hex code and a brand the owner shops
+  for that piece and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Decathlon, Nike,
+  Adidas and PUMA for gym and running gear: where to look, not a product), the occasion and why
+  it works. Two chip rows filter them, each with live counts given the other: Colour (one of red,
+  maroon, butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth
+  tones) and Occasion (several: everyday, street, weekend, smart casual, office, resort, date
+  night, evening, party, gym, running). With nothing picked four show, the rest under "All".
+  Every palette passes the stylist's colour and proportion rules (one accent at most, the top a
+  step lighter than the bottoms, the layer a step darker than the top, shoes in the trousers'
+  tone). Aims only (the numbers live on My profile).
   Keep the tips and palettes in step with `stylist/scoring.ts` and `stylist/shoes.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
