@@ -269,7 +269,9 @@ part.
 
 ## Trips
 
-- `/trips` lists trips (newest first) with look previews and the trip score. `/trips/$tripId` is a quiet grid of
+- `/trips` lists trips (newest first) with look previews and the trip score. `/trips/$tripId`
+  starts with the **Itinerary** (the trip's notes, then one row per day: date and label linking
+  to the day, places, dress code and vibe), then **Day by day**, a quiet grid of
   **day cards**, one per date (Day and Night rows of a date merge; `tripDays` in
   `features/trips/trip-utils.ts`), with the shared cards-per-row switch (`?density=`). A card's
   cover is the look's collage on one-look days, or one lead piece per look; the caption is the
@@ -286,12 +288,20 @@ part.
   look), day cards show the possible gain (+1.0), and the trip header has Update n looks. Applying
   rewrites the look's outfit (or creates one and points the look at it when the outfit is shared
   or missing), with Undo. New proposals can follow, since swapped-out tops become free.
-- Clicking a day opens `/trips/$tripId/$date`: places on one line, then each look with its collage
-  (links to the outfit), pieces (owned in black, wishlist in grey) and note. The header has
-  previous / next day buttons.
+- Clicking a day opens `/trips/$tripId/$date`: **The day** (each row's places, dress code and vibe),
+  then **Looks**, one row per look comparing **From your closet** (its collage linking to the
+  outfit, pieces with owned in black and wishlist in grey, note, and any better look) with the
+  **Stylist's pick** (the look's `ideal`: what a top stylist would curate for that plan with no
+  budget, each piece with a colour swatch, brand, cloth and hex, and a note). Both sides have a
+  score and an image prompt. The stylist's pieces become stand-in items
+  (`shared/scores/ideal-look.ts`, premium tier, category matched by name) and are scored by the same
+  look scorer (`itemScorer`), counted as tagged for the look's occasion and weather and without
+  personal taste, so the two numbers compare fairly. The header has previous / next day buttons.
+  The Goa trip's picks were curated by Claude on 3 Dec 2026 to the styling brief (Loro Piana, Brunello Cucinelli, Zegna, Orlebar Brown, Hermès, Gucci, Saint Laurent, Arc'teryx…); each beats its closet look by 0.1 to 1.2.
 - Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with `common/image-prompt.ts`):
   "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
-  on a day, and a button per look.
+  on a day, and a button per look on each side (the stylist's prompt names each piece's brand and
+  says it's dressed by a top stylist with no budget).
 - Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's 11 outfits
   (tagged `goa`) were deleted with the other seeded outfits on 1 Dec 2026 and recreated the same
   day from `data/archive/db.backup-v4.json`, one per look, day by day. There's no trip editor yet: trips are

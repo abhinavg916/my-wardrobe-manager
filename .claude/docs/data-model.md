@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **17**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **18**.
 
 ## db.json
 
@@ -35,8 +35,11 @@ requests, profile }`.
 - **Outfit**: name?, itemIds, occasionIds, tags, rating 1–5, notes, createdAt.
 - **WearLog**: date, itemIds, outfitId?.
 - **Trip**: name, destination?, notes?, climate? (hot | mild | cold | rainy: the weather to dress
-  for, which overrides the calendar season in the scores; Goa in December is hot), days (date, label?, places?, dressCode?, vibe?, looks of
-  `{ label, outfitId?, notes? }`), createdAt. A date can have several rows (`label` Day / Night).
+  for, which overrides the calendar season in the scores; Goa in December is hot), days (date,
+  label?, places?, dressCode?, vibe?, looks of `{ label, outfitId?, notes?, ideal? }`), createdAt. A
+  date can have several rows (`label` Day / Night). `ideal` is a top stylist's no-budget pick for
+  the look: pieces (name, brand, category by name, colours, materials, fit?, sleeve?, pattern?) and
+  notes. It's described rather than linked, so it never blocks deleting categories or items.
 - **Feedback**: what the owner did with a generated look: verdict (saved|skipped|worn), itemIds,
   tags (the generator's tag ids, e.g. `occasion:date`), scores (the stylist's total per
   parameter), outfitId? (the outfit a saved look became), createdAt. The raw material for
@@ -99,3 +102,4 @@ which is committed for history; the app never reads the archive.
 | 15      | Profile `goals` chips dropped (goalNotes says it)      |
 | 16      | Profile `goalComposition` (optional)                   |
 | 17      | Brand `rank` and `priceBand` (optional)                |
+| 18      | Trip looks' `ideal` (optional)                         |

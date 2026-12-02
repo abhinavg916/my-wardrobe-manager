@@ -188,3 +188,11 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     optional for days too hot for a layer, and the set grew to 119 with palettes built from the
     owner's own pieces, hot-weather three-pieces, party, travel, beach, monsoon, winter, trek and
     interview looks, and Indo-western, athleisure, preppy and smart-sporty styles.
+47. **A stylist's no-budget pick beside every trip look** (2026-12-03). The owner wanted the trip's
+    itinerary as context and, for each look, what a top stylist would choose with no budget, side by
+    side with the closet look, both scored and both with prompts. The pick is stored on the trip
+    look (`ideal`, schema v18) as described pieces rather than items, so it never touches the
+    closet, the wishlist or the stats; to compare fairly it's scored by the same look scorer through
+    stand-in items, tagged for the occasion and weather as a stylist would pick and without personal
+    taste. The trip page leads with the itinerary; the day page shows the day's plan, then each
+    look's two sides.
