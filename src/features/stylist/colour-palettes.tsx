@@ -84,14 +84,23 @@ function PaletteCard({
           {PALETTE_SLOTS.map((slot) => (
             <span
               key={slot}
-              className="h-11"
-              style={{ backgroundColor: palette.colours[slot].hex }}
+              className="h-11 bg-canvas"
+              style={{ backgroundColor: palette.colours[slot]?.hex }}
             />
           ))}
         </div>
         <dl className="flex min-w-0 flex-1 flex-col gap-px py-px">
           {PALETTE_SLOTS.map((slot) => {
             const colour = palette.colours[slot]
+            if (!colour)
+              return (
+                <div key={slot} className="flex h-11 flex-col justify-center">
+                  <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
+                    {slotLabels[slot]}
+                  </dt>
+                  <dd className="text-xs leading-5 text-fg-muted">No layer: too hot for one</dd>
+                </div>
+              )
             return (
               <div key={slot} className="flex h-11 items-center gap-3">
                 <div className="flex min-w-0 flex-1 flex-col">
