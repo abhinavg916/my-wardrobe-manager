@@ -179,3 +179,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     The owner asked for its own section, filters by style, colour and grouped occasions (the shoe
     filter and the fifteen separate occasions were too many), and a ChatGPT prompt per palette drawn
     from the profile as he is now.
+46. **Palettes graded rather than gated, and built around the closet** (2026-12-03). The first
+    rules required a lighter top, a darker layer and shoes in the trousers' tone, which shut out
+    what the owner wears most: 24 black tees, six pairs of white sneakers, grey jeans. Palettes now
+    only have to pass what the stylist penalises (one accent, no dark top over light bottoms, no
+    unbridged break at the waist, no shoes that cut the leg, no brown under black, no very light
+    evenings); what it merely rewards is graded by the palette score. The outerwear slot became
+    optional for days too hot for a layer, and the set grew to 119 with palettes built from the
+    owner's own pieces, hot-weather three-pieces, party, travel, beach, monsoon, winter, trek and
+    interview looks, and Indo-western, athleisure, preppy and smart-sporty styles.
