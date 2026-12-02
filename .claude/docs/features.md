@@ -101,19 +101,22 @@ focus (queries go stale after 30 s).
   recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
   read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why), then
-  **Colour combinations**: forty-four palettes (`shared/wardrobe/colour-palettes.ts`), each one
+  **Colour combinations**: fifty-nine palettes (`shared/wardrobe/colour-palettes.ts`), each one
   colour for outerwear, upper, lower and footwear with its hex code and a brand the owner shops
-  for that piece and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Decathlon, Nike,
-  Adidas and PUMA for gym and running gear: where to look, not a product), the occasion and why
-  it works. Three chip rows filter them, each with live counts given the others: Colour (one of
-  red, maroon, butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth
+  for that piece and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Massimo Dutti for
+  old-money pieces, Manyavar and Tasva for ethnic wear, Decathlon, Nike, Adidas and PUMA for gym
+  and running gear: where to look, not a product), the occasion and why it works. Four chip rows
+  filter them, each with live counts given the others: Style (several: streetwear, printed
+  shirts, old money, ethnic; most palettes are plain classics with no style), Colour (one of red,
+  maroon, butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth
   tones), Occasion (several: everyday, street, weekend, smart casual, office, resort, date night,
-  evening, party, gym, running) and Shoes (several: white, stone and sand, tan / camel / taupe,
-  brown, black, grey, navy; read off the footwear's colour and lightness by `footwearShade`).
-  With nothing picked four show, the rest under "All". Every palette passes the stylist's colour
-  and proportion rules (one accent at most, the top a step lighter than the bottoms, the layer a
-  step darker than the top, shoes in the trousers' tone, so white shoes only come under light
-  trousers). Each card's wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`)
+  evening, party, wedding, festive, gym, running) and Shoes (several: white, stone and sand, tan /
+  camel / taupe, brown, black, grey, navy; read off the footwear's colour and lightness by
+  `footwearShade`). With nothing picked four show, the rest under "All". Every palette passes
+  the stylist's colour and proportion rules (one accent at most, the top a step lighter than the
+  bottoms, the layer a step darker than the top, shoes in the trousers' tone, so white shoes only
+  come under light trousers); ethnic palettes put a light kurta over a mid-tone pyjama under a
+  darker Nehru jacket, and printed shirts are worn open over a plain tee. Each card's wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`)
   that draws the owner as he is now from My profile (height, weight, body fat, body shape and
   girths, not idealised), with his sizes and fit rules, how each piece sits, the occasion's
   setting, the styling aims and the exact hex codes; an attached photo keeps his face. Aims only (the numbers live on My profile).
