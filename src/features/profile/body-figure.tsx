@@ -298,17 +298,24 @@ function topPoints(g: Geometry, garment: GarmentProfile) {
       : garment.topLength === 'long' || garment.slot === 'layer'
         ? g.levels.crotch + g.height * 0.03
         : g.levels.hip + g.height * 0.03
-  const widest = Math.max(g.chest, g.waist, g.hips * 0.94)
   const dropped = garment.item.fit === 'oversized' ? g.upperArm * 0.5 : 0
   const neckDip =
     garment.neckline === 'crew' || garment.neckline === 'band' ? g.height * 0.014 : g.height * 0.055
+  const drape = garment.item.fit === 'slim' ? 0.05 : garment.item.fit === 'relaxed' ? 0.35 : 0.15
+  const waistWidth = boxy
+    ? Math.max(g.chest, g.waist) + ease
+    : g.waist + ease + Math.max(0, g.chest - g.waist) * drape
+  const hemWidth = boxy
+    ? Math.max(g.chest, g.waist) + ease
+    : Math.max(waistWidth, g.hips * 0.9 + ease * 0.5)
   const right: Point[] = [
     [CX + g.neck + 3, g.levels.neck - 2],
     [CX + g.acromion * 0.8, g.levels.shoulder - g.height * 0.004],
     [CX + g.shoulder * 0.98 + dropped, g.levels.shoulder + g.height * 0.015],
     [CX + g.chest + ease, g.levels.armpit],
-    [CX + (boxy ? widest : Math.max(g.waist, g.chest * 0.92)) + ease, g.levels.waist],
-    [CX + (boxy ? widest : Math.max(g.waist, g.hips * 0.92)) + ease, hemY],
+    [CX + (boxy ? waistWidth : (g.chest + ease + waistWidth) / 2), g.y(0.34)],
+    [CX + waistWidth, g.levels.waist],
+    [CX + hemWidth, hemY],
   ]
   return { right, hemY, neckY: g.levels.neck + neckDip }
 }

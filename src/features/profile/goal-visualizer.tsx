@@ -35,7 +35,15 @@ export function GoalVisualizer({
 }) {
   const body = defined(useWatch({ control, name: 'body' }))
   const goalOnly = defined(useWatch({ control, name: 'goalBody' }))
-  const goal: BodyStats = { ...body, ...goalOnly }
+  const goal: BodyStats = {
+    ...body,
+    ...goalOnly,
+    lowWaistIn:
+      goalOnly.lowWaistIn ??
+      (body.lowWaistIn && body.waistIn && goalOnly.waistIn
+        ? body.lowWaistIn + (goalOnly.waistIn - body.waistIn) / 3
+        : body.lowWaistIn),
+  }
   const [dressed, setDressed] = useState(false)
   const [picked, setPicked] = useState<Partial<Record<Slot, string>>>({})
 
@@ -108,7 +116,7 @@ export function GoalVisualizer({
             { label: 'Target', figure: goal },
           ].map(({ label, figure }) => (
             <figure key={label} className="flex flex-col items-center gap-3">
-              <div className="h-[30rem] w-full border border-line bg-surface">
+              <div className="h-[42rem] w-full border border-line bg-surface">
                 <BodyFigure body={figure} outfit={outfit} label={`${label} physique`} />
               </div>
               <figcaption className="label-caps text-fg-muted">{label}</figcaption>
