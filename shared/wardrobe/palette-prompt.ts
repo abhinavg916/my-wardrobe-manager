@@ -27,6 +27,8 @@ const SETTINGS: Record<PaletteOccasion, string> = {
   Party: 'a stylish house party at night with warm, low lighting',
   Wedding:
     'a decorated Indian wedding venue in the evening, with marigold garlands and warm fairy lights',
+  Engagement:
+    'an engagement ring ceremony in a banquet hall, with flowers, a decorated stage and warm lights',
   Festive:
     'a family celebration such as an anniversary dinner, in a heritage courtyard with diyas and string lights',
   Gym: 'a clean, well-lit gym with free weights and racks',

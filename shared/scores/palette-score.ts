@@ -8,8 +8,8 @@
  * colours get on. Occasion fit judges the palette against where it's worn (deep for evenings,
  * light in the resort sun, a bright top on the road), the build and climate parameters read the
  * cloth off each piece's name through the fabric map (body effect and breathability), and the
- * last asks how much of it the owner can wear today: a piece of that slot in that colour owned
- * counts fully, one on the wishlist half. Lightness is the stylist's (CIE L*, 0..1).
+ * last asks how much of it the owner can wear today: the same kind of piece (a kurta for a kurta,
+ * loafers for loafers) in that colour owned counts fully, one on the wishlist half. Lightness is the stylist's (CIE L*, 0..1).
  */
 import type { Textile } from '../fabrics/taxonomy.ts'
 import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'
@@ -152,6 +152,7 @@ function occasionFit(palette: ColourPalette, values: Record<PaletteSlot, number>
         ? { value: 0.85, note: 'One accent keeps it approachable for work' }
         : { value: 1, note: 'Quiet, polished colours for work' }
     case 'Wedding':
+    case 'Engagement':
     case 'Festive':
       return accent
         ? { value: 1, note: 'A festive colour for the celebration' }
@@ -230,38 +231,77 @@ function ownsColour(item: Item, colour: PaletteColour) {
   return value === undefined || Math.abs(value - valueOf(colour)) <= 0.15
 }
 
+/**
+ * The categories that hold the same kind of piece as a palette's, read off its name (first match
+ * wins), so a red tee doesn't stand in for a red kurta; anything unnamed falls back to the slot's
+ * whole group.
+ */
+const KINDS: Record<PaletteSlot, readonly [readonly string[], readonly string[]][]> = {
+  outerwear: [
+    [['nehru'], ['Jackets', 'Blazers']],
+    [['suit jacket', 'blazer'], ['Blazers']],
+    [['overshirt', 'chore jacket'], ['Overshirts']],
+    [['shirt'], ['Shirts', 'Overshirts']],
+    [['cardigan'], ['Sweaters & knits']],
+    [['hoodie'], ['Hoodies & sweatshirts']],
+    [['jacket', 'bomber', 'windbreaker'], ['Jackets']],
+  ],
+  upper: [
+    [['kurta'], ['Kurtas']],
+    [['tee'], ['T-shirts']],
+    [['polo'], ['Polos', 'Sweaters & knits']],
+    [['shirt'], ['Shirts']],
+    [['knit'], ['Sweaters & knits']],
+  ],
+  lower: [
+    [['jeans'], ['Jeans']],
+    [['shorts'], ['Shorts']],
+    [['joggers'], ['Joggers & track pants']],
+    [['pyjama'], ['Pyjamas', 'Chinos & trousers']],
+    [['chinos', 'trousers'], ['Chinos & trousers']],
+  ],
+  footwear: [
+    [['mojaris', 'juttis'], ['Juttis']],
+    [['kolhapuris'], ['Juttis', 'Sandals & slides']],
+    [
+      ['running shoes', 'training shoes', 'trainers'],
+      ['Sports shoes', 'Sneakers'],
+    ],
+    [['sneakers'], ['Sneakers']],
+    [['loafers'], ['Loafers']],
+    [['boots'], ['Boots']],
+    [['oxfords', 'derbies'], ['Formal shoes']],
+    [['espadrilles'], ['Loafers', 'Sandals & slides']],
+  ],
+}
+
 function inCloset(palette: ColourPalette, closet: PaletteCloset) {
   const categories = new Map(closet.categories.map((category) => [category.id, category]))
   const fits = (slot: PaletteSlot, item: Item) => {
     const category = categories.get(item.categoryId)
     if (!category) return false
-    if (category.group === SLOT_GROUPS[slot]) return true
     const name = palette.colours[slot].name.toLowerCase()
-    return (
-      slot === 'outerwear' &&
-      ((category.name === 'Shirts' && name.includes('shirt')) ||
-        (category.name === 'Sweaters & knits' && name.includes('cardigan')))
-    )
+    const kind = KINDS[slot].find(([words]) => words.some((word) => name.includes(word)))
+    return kind ? kind[1].includes(category.name) : category.group === SLOT_GROUPS[slot]
   }
   const found = PALETTE_SLOTS.map((slot) => {
     const colour = palette.colours[slot]
     const matching = closet.items.filter((item) => fits(slot, item) && ownsColour(item, colour))
-    if (matching.some((item) => item.status !== 'wishlist' && item.status !== 'retired'))
-      return { slot, credit: 1 }
-    if (matching.some((item) => item.status === 'wishlist')) return { slot, credit: 0.5 }
-    return { slot, credit: 0 }
+    const owned = matching.find((item) => item.status !== 'wishlist' && item.status !== 'retired')
+    if (owned) return { slot, credit: 1, name: owned.name }
+    const wished = matching.find((item) => item.status === 'wishlist')
+    if (wished) return { slot, credit: 0.5, name: wished.name }
+    return { slot, credit: 0, name: piece(colour) }
   })
   const names = (credit: number) =>
-    found
-      .filter((entry) => entry.credit === credit)
-      .map((entry) => piece(palette.colours[entry.slot]))
+    found.filter((entry) => entry.credit === credit).map((entry) => entry.name)
   const owned = names(1)
   const wished = names(0.5)
   const missing = names(0)
   const note = [
-    owned.length > 0 && `Owned: ${owned.join(', ')}`,
+    owned.length > 0 && `You own: ${owned.join(', ')}`,
     wished.length > 0 && `on the wishlist: ${wished.join(', ')}`,
-    missing.length > 0 && `not yet: ${missing.join(', ')}`,
+    missing.length > 0 && `still to find: ${missing.join(', ')}`,
   ]
     .filter(Boolean)
     .join('; ')
