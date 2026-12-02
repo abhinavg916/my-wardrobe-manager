@@ -298,10 +298,13 @@ part.
   look scorer (`itemScorer`), counted as tagged for the look's occasion and weather and without
   personal taste, so the two numbers compare fairly. The header has previous / next day buttons.
   The Goa trip's picks were curated by Claude on 3 Dec 2026 to the styling brief (Loro Piana, Brunello Cucinelli, Zegna, Orlebar Brown, Hermès, Gucci, Saint Laurent, Arc'teryx…); each beats its closet look by 0.1 to 1.2.
-- Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with `common/image-prompt.ts`):
-  "Copy collage prompt" on the trip (every look, one panel each, in day order), "Copy day prompt"
-  on a day, and a button per look on each side (the stylist's prompt names each piece's brand and
-  says it's dressed by a top stylist with no budget).
+- Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with
+  `common/image-prompt.ts`): "Copy collage prompt" on the trip and "Copy day prompt" on a day lay
+  the looks out in two columns, one row per look in day order: the outfit from his closet on the
+  left, the stylist's pick on the right, each piece listed the same way and each panel captioned (a
+  trip with no stylist's picks keeps the one-panel-per-look collage). Each look also has a button
+  per side (the stylist's prompt names each piece's brand and says it's dressed by a top stylist
+  with no budget).
 - Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's 11 outfits
   (tagged `goa`) were deleted with the other seeded outfits on 1 Dec 2026 and recreated the same
   day from `data/archive/db.backup-v4.json`, one per look, day by day. There's no trip editor yet: trips are
