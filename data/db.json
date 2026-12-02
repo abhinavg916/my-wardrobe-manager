@@ -10885,13 +10885,13 @@
       "hipIn": 42
     },
     "targetGarmentFit": {
-      "chestIn": 45.25,
-      "shoulderIn": 18,
+      "chestIn": 42,
+      "shoulderIn": 17,
       "lengthIn": 29,
       "sleeveIn": 25,
-      "waistIn": 30,
-      "waistMaxIn": 32,
-      "hipIn": 41.5
+      "waistIn": 32,
+      "waistMaxIn": 34,
+      "hipIn": 42
     },
     "sizes": {
       "top": "L",
@@ -10899,8 +10899,8 @@
       "shoeUk": 10
     },
     "targetSizes": {
-      "top": "XXL",
-      "waistIn": 30,
+      "top": "L",
+      "waistIn": 32,
       "shoeUk": 10
     },
     "goalNotes": "80 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 50.5 in around, chest 42 in, navel waist 31.5 in, so shoulder to waist 1.6 : 1 and chest to waist 1.33. Arms, calves and neck even at 15.5 in. About 9 kg of fat off and 7 kg of muscle on.",
@@ -10911,13 +10911,12 @@
       "shouldersAroundIn": 50.5,
       "chestIn": 42,
       "waistIn": 31.5,
-      "lowWaistIn": 32.5,
       "hipsIn": 38,
       "neckIn": 15.5,
       "armIn": 15.5,
       "thighIn": 23,
       "calfIn": 15.5
     },
-    "updatedAt": "2026-12-01T21:55:40.364Z"
+    "updatedAt": "2026-12-01T22:08:20.415Z"
   }
 }
