@@ -1,9 +1,15 @@
 import { useState } from 'react'
-import type { ColourPalette, PaletteSlot } from '#shared/wardrobe/colour-palettes.ts'
-import { COLOUR_PALETTES, PALETTE_SLOTS } from '#shared/wardrobe/colour-palettes.ts'
+import type { ColourPalette, PaletteSlot, PaletteTone } from '#shared/wardrobe/colour-palettes.ts'
+import {
+  COLOUR_PALETTES,
+  PALETTE_SLOTS,
+  PALETTE_TONES,
+  PALETTE_TONE_LABELS,
+} from '#shared/wardrobe/colour-palettes.ts'
 import type { ClothTip } from '#shared/wardrobe/style-brief.ts'
 import { STYLE_BRIEF, clothTips } from '#shared/wardrobe/style-brief.ts'
 import { Button } from '@/components/ui/button'
+import { ChoiceChips } from '@/components/ui/choice'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cx } from '@/lib/cx'
 
@@ -108,6 +114,7 @@ function PaletteCard({ palette }: { palette: ColourPalette }) {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
                     {slotLabels[slot]}
+                    <span className="text-fg-muted"> · {colour.brand}</span>
                   </dt>
                   <dd className="truncate text-xs leading-5">{colour.name}</dd>
                 </div>
@@ -124,18 +131,35 @@ function PaletteCard({ palette }: { palette: ColourPalette }) {
   )
 }
 
+const toneOptions = PALETTE_TONES.map((tone) => ({
+  value: tone,
+  label: PALETTE_TONE_LABELS[tone],
+}))
+
 function ColourPalettes() {
+  const [tone, setTone] = useState<PaletteTone | null>(null)
   const [showAll, setShowAll] = useState(false)
-  const shown = showAll ? COLOUR_PALETTES : COLOUR_PALETTES.slice(0, FIRST_PALETTES)
+  const matching = tone
+    ? COLOUR_PALETTES.filter((palette) => palette.tones.includes(tone))
+    : COLOUR_PALETTES
+  const shown = tone || showAll ? matching : matching.slice(0, FIRST_PALETTES)
   return (
     <div className="flex flex-col gap-6 border-t border-line pt-6">
-      <span className="label-caps text-fg-muted">Colour combinations</span>
+      <div className="flex flex-col gap-4">
+        <span className="label-caps text-fg-muted">Colour combinations</span>
+        <ChoiceChips
+          aria-label="Colour"
+          options={toneOptions}
+          value={tone}
+          onValueChange={setTone}
+        />
+      </div>
       <div className="grid grid-cols-4 gap-x-10 gap-y-12">
         {shown.map((palette) => (
           <PaletteCard key={palette.id} palette={palette} />
         ))}
       </div>
-      {COLOUR_PALETTES.length > FIRST_PALETTES && (
+      {!tone && COLOUR_PALETTES.length > FIRST_PALETTES && (
         <div>
           <Button size="sm" variant="ghost" onClick={() => setShowAll((all) => !all)}>
             {showAll ? 'Fewer combinations' : `All ${COLOUR_PALETTES.length} combinations`}
