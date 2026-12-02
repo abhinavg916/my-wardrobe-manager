@@ -126,12 +126,21 @@ focus (queries go stale after 30 s).
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
-- `/brands` (the second tab, after Stylist): just the brand cards (no toolbar, search, segment filter or New
-  brand button), most pieces first, each with `knownFor` chips, piece thumbnails, owned / wishlist
-  counts and spend; edit and delete from the card's menu (`BrandDialog`). New brands are created
-  from the item form. Brands used by any item can't be deleted. Clicking a card opens
-  `/brands/$brandId`: every piece of the brand in a grid, owned first and then the wishlist (each
-  in category order), with the shared cards-per-row switch (`?density=`) and the website link.
+- `/brands` (the second tab, after Stylist) has two views (`?view=`, remembered with the filters):
+  - **Tier list** (the default): every brand in rows by the owner's ranking (S, A, B, C, then Not
+    ranked), alphabetical within a row. Each tile shows the name, the price band, up to three
+    specialities and the owned / wishlist counts; its ⋯ menu (on hover) edits it, moves it to
+    another tier or deletes it. Price band chips and Known for (segment) chips, with live counts,
+    filter it (`band[]`, `segment[]`). Add brand sits in the top bar.
+  - **My brands**: brands with pieces, most first, each card with its tier, price band,
+    `knownFor` chips, piece thumbnails, owned / wishlist counts and spend.
+  - Brands are edited in `BrandDialog` (name, website, tier, price band, known for, notes); the
+    segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those in
+    use. Brands used by any item can't be deleted.
+- Clicking a brand opens `/brands/$brandId`: tier, price band and counts in the header, the
+  known-for chips and notes, then every piece of the brand in a grid, owned first and then the
+  wishlist (each in category order), with the shared cards-per-row switch (`?density=`), the
+  website link and Edit.
 
 ## Weekly planner (logic only, not on screen)
 
@@ -244,7 +253,8 @@ part.
   researching or waiting for review). The form takes a sentence plus tags: piece, budget per
   piece, occasions, fabric, season, colour, and under More details brands to try, pieces it must
   go with, fit, pattern, sleeve, quality tier, where to shop and how many options (3–8). It
-  previews the exact prompt, which also carries the owner's profile.
+  previews the exact prompt, which also carries the owner's profile and brand tier list (S and A
+  brands preferred, C only when nothing better fits).
 - On submit the server builds the prompt (`shared/requests/prompt.ts`: tagged sections for the
   request, the wearer and styling aims, the physique and goals from My profile, what's already
   owned, sourcing rules and the answer's shape) and queues it; Claude Code researches it headless

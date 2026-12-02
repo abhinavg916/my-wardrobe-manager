@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **16**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **17**.
 
 ## db.json
 
@@ -20,8 +20,9 @@ requests, profile }`.
 - **Category**: garment type (T-shirts, Chinos…) with a `group` (tops, bottoms, outerwear,
   footwear, innerwear, accessories); body part comes from the group.
 - **Occasion**: managed list, optional `parentId` (one level: Fitness › Running).
-- **Brand**: `name`, `knownFor[{ segment, specialty? }]`, website, notes. Doubles as a shopping
-  guide.
+- **Brand**: `name`, `rank?` (the owner's tier list: S | A | B | C), `priceBand?` (value | mid |
+  premium | luxury; see catalog-curation.md), `knownFor[{ segment, specialty? }]`, website,
+  notes. Doubles as a shopping guide.
 - **Item**: name, categoryId, brandId, productName, articleNo, link,
   `colors[{ family, name?, hex? }]` (the first is the main colour), pattern, materials, fit,
   sleeve, size (free text), tier (plain|comfort|premium), occasionIds, weather, seasons, tags,
@@ -97,3 +98,4 @@ which is committed for history; the app never reads the archive.
 | 14      | Profile `shape` dropped (worked out from measurements) |
 | 15      | Profile `goals` chips dropped (goalNotes says it)      |
 | 16      | Profile `goalComposition` (optional)                   |
+| 17      | Brand `rank` and `priceBand` (optional)                |

@@ -60,6 +60,27 @@ Pick by fabric first, then garment type; several seasons are normal.
 | Boots (suede and leather)                                      | spring, autumn, winter          |
 | Wool, leather/suede jackets, bombers, beanies                  | autumn, winter                  |
 
+## Brands
+
+- **Tier** (`rank`) is the owner's own ranking, S best. The first ranks were drafted by Claude
+  from each brand's reputation and the owner's style (natural fibres, regular fits, core
+  essentials); the owner moves brands from the tier list's menu.
+- **Price band**, from the core men's range at full price in India:
+
+  | Band    | Tees / shirts               | Footwear      | Ethnic sets   |
+  | ------- | --------------------------- | ------------- | ------------- |
+  | Value   | < ₹700 / < ₹1,500           | < ₹2,500      | < ₹2,000      |
+  | Mid     | ₹700–1,500 / ₹1,500–3,000   | ₹2,500–6,000  | ₹2,000–6,000  |
+  | Premium | ₹1,500–4,000 / ₹3,000–7,000 | ₹6,000–15,000 | ₹6,000–20,000 |
+  | Luxury  | above                       | > ₹15,000     | > ₹20,000     |
+
+- **Known for**: one entry per thing the brand is genuinely good at. The segment comes from the
+  standard list (Basics, Casualwear, Smart casual, Officewear, Denim, Linen, Knitwear, Graphic
+  tees, Streetwear, Partywear, Ethnicwear, Sportswear, Gymwear, Running, Outdoor, Footwear,
+  Innerwear, Loungewear, Travel); the specialty is a short phrase ("Supima cotton tees",
+  "Running shoes"). Most important first.
+- **Website**: the brand's India homepage, without tracking parameters.
+
 ## When something on the wishlist is bought
 
 Add the bought piece as owned. If a wishlist entry is the same or a close piece, ask the owner;

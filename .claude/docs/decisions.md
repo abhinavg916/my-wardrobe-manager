@@ -160,3 +160,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     Sizes at your target repeated the Body table's Target column and the Clothes that fit table,
     so they went: the figures, proportions and outfit overlay stay. (The `Slider` wrapper stays
     in the UI kit.)
+44. **A brand tier list on the Brands tab** (2026-12-02). The owner wanted brands ranked, each
+    with what it's known for, and both the owner's own ranking and a price band. It lives on the
+    Brands tab rather than a new tab, because brands already carry `knownFor` and the page is the
+    shopping guide: brands gained `rank` (S / A / B / C) and `priceBand` (schema v17), and the tab
+    shows a Tier list (every brand in rows by rank, filtered by price band and segment) beside My
+    brands (the earlier cards, now only brands with pieces). Add brand is back, on the tier list
+    only: decision 30 dropped it when the page listed just the brands with pieces, but brands the
+    owner doesn't own yet now belong there. Claude drafted the first ranks; the owner adjusts
+    them. Research prompts carry the tier list so suggestions lean on the brands the owner rates.

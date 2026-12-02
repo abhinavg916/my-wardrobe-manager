@@ -129,6 +129,6 @@ computer. It is public and only ever contains what's committed.
 this laptop. It downloads the photos Claude names through `saveImage`, falling back to the
 product page's own preview photo (og:image) when Claude names none, and stores the suggestions
 for review. A request interrupted by a restart is queued again; a run is stopped after 25
-minutes. The prompt is built from the closet, wishlist and profile when the request is made
+minutes. The prompt is built from the closet, wishlist, profile and brand tiers when the request is made
 (`shared/requests/prompt.ts`) and stored with it. Item requests aren't exported to the read-only
 copy; the profile is.
