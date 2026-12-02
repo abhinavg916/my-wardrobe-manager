@@ -15,13 +15,15 @@ import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
 import { ScoreBadge } from '@/common/score-badge'
-import { dayPrompt, lookPrompt } from './look-prompt'
+import { dayPrompt, idealPrompt, lookPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDays } from './trip-utils'
 import { useTripScores } from './use-trip-scores'
 import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
 import { LookUpgradePanel } from './look-upgrade'
+import type { IdealLookView } from './use-ideal-looks'
+import { useIdealLooks } from './use-ideal-looks'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
   const navigate = useNavigate()
@@ -77,12 +79,12 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
   const upgrades = useTripUpgrades(trip, data)
+  const ideals = useIdealLooks(trip, data)
   const dayScore = scores.day(day.date)
   const tripId = trip.id
   const go = (target: string) =>
     void navigate({ to: '/trips/$tripId/$date', params: { tripId, date: target } })
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
-  const places = day.rows.flatMap((row) => (row.places ? [row.places] : []))
 
   return (
     <Page
@@ -134,50 +136,204 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         </>
       }
     >
-      {places.length > 0 && (
-        <p className="mb-6 max-w-4xl text-xs leading-5 text-fg-muted">{places.join(' · ')}</p>
-      )}
-      <div className="grid grid-cols-4 gap-x-6 gap-y-10">
-        {day.looks.map(({ row, look }, lookIndex) => (
-          <DayLook
-            key={`${row.label ?? ''}-${look.label}-${lookIndex}`}
-            trip={trip}
-            row={row}
-            look={look}
-            data={data}
-            score={scores.look(look)}
-            upgrades={upgrades}
-          />
-        ))}
+      <div className="flex flex-col gap-14">
+        <DayHighlights rows={day.rows} />
+        <section className="flex flex-col gap-8">
+          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <h2 className="label-caps">Looks</h2>
+            <span className="text-xs text-fg-muted">
+              From your closet, beside a top stylist’s pick with no budget
+            </span>
+          </header>
+          {day.looks.map(({ row, look }, lookIndex) => (
+            <LookComparison
+              key={`${row.label ?? ''}-${look.label}-${lookIndex}`}
+              trip={trip}
+              row={row}
+              look={look}
+              data={data}
+              score={scores.look(look)}
+              ideal={ideals(look)}
+              upgrades={upgrades}
+            />
+          ))}
+        </section>
       </div>
     </Page>
   )
 }
 
-type DayLookProps = {
+function DayHighlights({ rows }: { rows: readonly TripDay[] }) {
+  const shown = rows.filter((row) => row.places || row.dressCode || row.vibe)
+  if (shown.length === 0) return null
+  return (
+    <section className="flex flex-col gap-5">
+      <header className="border-b border-fg pb-2">
+        <h2 className="label-caps">The day</h2>
+      </header>
+      <dl className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8 gap-y-5">
+        {shown.map((row, index) => (
+          <div key={`${row.label ?? ''}-${index}`} className="contents">
+            <dt className="label-caps pt-0.5 text-fg-muted">{row.label ?? 'All day'}</dt>
+            <dd className="flex flex-col gap-1">
+              {row.places && <p className="text-sm leading-6">{row.places}</p>}
+              {(row.dressCode || row.vibe) && (
+                <p className="text-xs leading-5 text-fg-muted">
+                  {row.dressCode && (
+                    <span className="tracking-[0.1em] text-fg uppercase">{row.dressCode}</span>
+                  )}
+                  {row.dressCode && row.vibe && ' · '}
+                  {row.vibe}
+                </p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+type LookComparisonProps = {
+  trip: Trip
+  row: TripDay
+  look: TripLook
+  data: ClosetData
+  score: Score | undefined
+  ideal: IdealLookView | undefined
+  upgrades: TripUpgrades
+}
+
+function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookComparisonProps) {
+  const lookName = [row.label !== look.label ? row.label : undefined, look.label]
+    .filter(Boolean)
+    .join(' · ')
+  return (
+    <article className="flex flex-col gap-5 border-t border-line pt-8 first-of-type:border-t-0 first-of-type:pt-0">
+      <h3 className="text-[15px] leading-6">{lookName}</h3>
+      <div className="grid grid-cols-2 gap-14">
+        <ClosetLook
+          trip={trip}
+          row={row}
+          look={look}
+          data={data}
+          score={score}
+          upgrades={upgrades}
+          lookName={lookName}
+        />
+        <StylistLook
+          trip={trip}
+          row={row}
+          look={look}
+          data={data}
+          ideal={ideal}
+          lookName={lookName}
+        />
+      </div>
+    </article>
+  )
+}
+
+function SideHeader({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-line pb-2">
+      <span className="label-caps">{title}</span>
+      <span className="ml-auto" />
+      {children}
+    </div>
+  )
+}
+
+function StylistLook({
+  trip,
+  row,
+  look,
+  data,
+  ideal,
+  lookName,
+}: {
+  trip: Trip
+  row: TripDay
+  look: TripLook
+  data: ClosetData
+  ideal: IdealLookView | undefined
+  lookName: string
+}) {
+  const pieces = look.ideal?.pieces ?? []
+  return (
+    <div className="flex flex-col gap-4">
+      <SideHeader title="Stylist’s pick">
+        {ideal && <ScoreBadge score={ideal.score} label="Stylist’s pick" subject={lookName} />}
+        {ideal && (
+          <IconButton
+            icon={WandSparkles}
+            size="sm"
+            label={`Copy an image prompt for the stylist’s ${look.label} look`}
+            title="Copy an image prompt for ChatGPT"
+            onClick={() =>
+              void copyPrompt(
+                idealPrompt({ trip, day: row, look, items: ideal.items, data }),
+                'Image prompt copied',
+                'Paste it into ChatGPT to picture the stylist’s pick.',
+              )
+            }
+          />
+        )}
+      </SideHeader>
+      {pieces.length > 0 ? (
+        <ul className="flex flex-col divide-y divide-line border-b border-line">
+          {pieces.map((piece, index) => {
+            const colour = piece.colors[0]
+            return (
+              <li key={`${piece.name}-${index}`} className="flex items-center gap-4 py-2">
+                <span
+                  aria-hidden
+                  className="size-10 shrink-0 border border-line"
+                  style={{ backgroundColor: colour?.hex }}
+                />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase">
+                    {piece.name}
+                  </span>
+                  <span className="truncate text-[11px] leading-4 text-fg-muted">
+                    {piece.brand}
+                    {piece.materials.length > 0 && ` · ${piece.materials.join(', ')}`}
+                  </span>
+                </div>
+                {colour?.hex && (
+                  <span className="shrink-0 text-[11px] text-fg-muted uppercase tabular-nums select-all">
+                    {colour.hex}
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      ) : (
+        <p className="text-xs text-fg-subtle">No stylist’s pick for this look yet.</p>
+      )}
+      {look.ideal?.notes && <p className="text-xs leading-5 text-fg-muted">{look.ideal.notes}</p>}
+    </div>
+  )
+}
+
+type ClosetLookProps = {
   trip: Trip
   row: TripDay
   look: TripLook
   data: ClosetData
   score: Score | undefined
   upgrades: TripUpgrades
+  lookName: string
 }
 
-function DayLook({ trip, row, look, data, score, upgrades }: DayLookProps) {
+function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: ClosetLookProps) {
   const outfit = lookOutfit(look.outfitId, data)
   const items = outfit ? outfitItems(outfit, data) : []
   const upgrade = upgrades.of(look)
-  const lookName = [row.label !== look.label ? row.label : undefined, look.label]
-    .filter(Boolean)
-    .join(' · ')
   return (
-    <article className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <span className="label-caps">
-          {row.label && row.label !== look.label ? `${row.label} · ` : ''}
-          {look.label}
-        </span>
-        <span className="ml-auto" />
+    <div className="flex flex-col gap-4">
+      <SideHeader title="From your closet">
         {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
         {outfit && (
           <IconButton
@@ -194,44 +350,50 @@ function DayLook({ trip, row, look, data, score, upgrades }: DayLookProps) {
             }
           />
         )}
-      </div>
-      {outfit ? (
-        <Link
-          to="/outfits/$outfitId"
-          params={{ outfitId: outfit.id }}
-          aria-label={outfitTitle(outfit)}
-          className="group block outline-offset-4"
-        >
-          <OutfitCollage
-            items={items}
-            className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
-          />
-        </Link>
-      ) : (
-        <div className="grid aspect-[4/5] place-items-center border border-dashed border-line-strong text-xs text-fg-subtle">
-          No outfit picked
+      </SideHeader>
+      <div className="grid grid-cols-[13rem_minmax(0,1fr)] gap-5">
+        {outfit ? (
+          <Link
+            to="/outfits/$outfitId"
+            params={{ outfitId: outfit.id }}
+            aria-label={outfitTitle(outfit)}
+            className="group block outline-offset-4"
+          >
+            <OutfitCollage
+              items={items}
+              className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+            />
+          </Link>
+        ) : (
+          <div className="grid aspect-[4/5] place-items-center border border-dashed border-line-strong text-xs text-fg-subtle">
+            No outfit picked
+          </div>
+        )}
+        <div className="flex min-w-0 flex-col gap-3">
+          {items.length > 0 && (
+            <ul className="flex flex-col divide-y divide-line border-b border-line">
+              {items.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    to="/items/$itemId"
+                    params={{ itemId: item.id }}
+                    title={
+                      item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
+                    }
+                    className={cx(
+                      'block truncate py-1.5 text-[11px] leading-4 tracking-[0.06em] uppercase hover:underline',
+                      item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {look.notes && <p className="text-xs leading-5 text-fg-muted">{look.notes}</p>}
         </div>
-      )}
-      {items.length > 0 && (
-        <ul className="flex flex-col divide-y divide-line border-y border-line">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Link
-                to="/items/$itemId"
-                params={{ itemId: item.id }}
-                title={item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name}
-                className={cx(
-                  'block truncate py-1.5 text-[11px] leading-4 tracking-[0.06em] uppercase hover:underline',
-                  item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
-                )}
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      {look.notes && <p className="text-xs leading-5 text-fg-muted">{look.notes}</p>}
+      </div>
       {upgrade && (
         <LookUpgradePanel
           upgrade={upgrade}
@@ -241,6 +403,6 @@ function DayLook({ trip, row, look, data, score, upgrades }: DayLookProps) {
           onApply={() => upgrades.apply([look])}
         />
       )}
-    </article>
+    </div>
   )
 }

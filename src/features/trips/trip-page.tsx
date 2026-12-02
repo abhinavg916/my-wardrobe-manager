@@ -134,20 +134,72 @@ function TripView({
         </>
       }
     >
-      <div className={cx('grid', densityGrids[density])}>
-        {tripDays(trip).map((day) => (
-          <DayCard
-            key={day.date}
-            tripId={tripId}
-            day={day}
-            data={data}
-            density={density}
-            score={scores.day(day.date)}
-            gain={Math.max(0, ...day.looks.map(({ look }) => upgrades.of(look)?.gain ?? 0))}
-          />
-        ))}
+      <div className="flex flex-col gap-14">
+        <Itinerary trip={trip} />
+        <section className="flex flex-col gap-6">
+          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <h2 className="label-caps">Day by day</h2>
+            <span className="text-xs text-fg-muted">
+              Open a day to compare your looks with a stylist’s
+            </span>
+          </header>
+          <div className={cx('grid', densityGrids[density])}>
+            {tripDays(trip).map((day) => (
+              <DayCard
+                key={day.date}
+                tripId={tripId}
+                day={day}
+                data={data}
+                density={density}
+                score={scores.day(day.date)}
+                gain={Math.max(0, ...day.looks.map(({ look }) => upgrades.of(look)?.gain ?? 0))}
+              />
+            ))}
+          </div>
+        </section>
       </div>
     </Page>
+  )
+}
+
+function Itinerary({ trip }: { trip: Trip }) {
+  const rows = trip.days.filter((row) => row.places || row.dressCode || row.vibe)
+  if (rows.length === 0 && !trip.notes) return null
+  return (
+    <section className="flex flex-col gap-5">
+      <header className="border-b border-fg pb-2">
+        <h2 className="label-caps">Itinerary</h2>
+      </header>
+      {trip.notes && <p className="max-w-4xl text-xs leading-5 text-fg-muted">{trip.notes}</p>}
+      {rows.length > 0 && (
+        <ol className="flex flex-col divide-y divide-line border-y border-line">
+          {rows.map((row, index) => (
+            <li
+              key={`${row.date}-${row.label ?? ''}-${index}`}
+              className="grid grid-cols-[9rem_minmax(0,3fr)_minmax(0,2fr)] gap-8 py-3"
+            >
+              <Link
+                to="/trips/$tripId/$date"
+                params={{ tripId: trip.id, date: row.date }}
+                className="flex flex-col text-[11px] leading-5 tracking-[0.12em] uppercase hover:underline"
+              >
+                <span>
+                  {formatWeekday(row.date)} {formatShortDate(row.date)}
+                </span>
+                {row.label && <span className="text-fg-muted">{row.label}</span>}
+              </Link>
+              <p className="text-sm leading-6">{row.places}</p>
+              <p className="text-xs leading-5 text-fg-muted">
+                {row.dressCode && (
+                  <span className="block tracking-[0.1em] text-fg uppercase">{row.dressCode}</span>
+                )}
+                {row.vibe}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   )
 }
 

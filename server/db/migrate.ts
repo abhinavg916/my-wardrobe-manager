@@ -113,6 +113,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   15: (db) => db,
   // v17: brands[].rank (the owner's S/A/B/C tier) and brands[].priceBand, both optional.
   16: (db) => db,
+  // v18: trips[].days[].looks[].ideal, a stylist's no-budget pick for the look (optional).
+  17: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

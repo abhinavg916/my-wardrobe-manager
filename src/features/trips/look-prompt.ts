@@ -1,4 +1,4 @@
-import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
+import type { Item, Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import { formatDate, formatDateRange, formatWeekday } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import type { CollagePanel } from '@/common/image-prompt'
@@ -25,6 +25,25 @@ export function lookPrompt({ trip, day, look, outfit, data }: LookPromptInput) {
     setting: day.places,
     mood: day.vibe,
     styling: look.notes,
+  })
+}
+
+export function idealPrompt({
+  trip,
+  day,
+  look,
+  items,
+  data,
+}: Omit<LookPromptInput, 'outfit'> & { items: readonly Item[] }) {
+  const when = `${formatWeekday(day.date)} ${formatDate(day.date)}${day.label ? `, ${day.label.toLowerCase()}` : ''}`
+  return photoPrompt({
+    occasion: `${[look.label, day.dressCode].filter(Boolean).join(' · ')} (${when}), dressed by a top menswear stylist with no budget`,
+    items,
+    data,
+    place: trip.destination,
+    setting: day.places,
+    mood: day.vibe,
+    styling: look.ideal?.notes,
   })
 }
 

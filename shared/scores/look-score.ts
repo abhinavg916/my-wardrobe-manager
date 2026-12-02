@@ -9,7 +9,7 @@
  * suit it; a trip's climate overrides the calendar season (Goa in December is hot).
  */
 import { blendSeason, seasonOf } from '../calendar/seasons.ts'
-import type { Feedback, Weather } from '../model/schema.ts'
+import type { Feedback, Item, Weather } from '../model/schema.ts'
 import { tasteNote, tasteOf } from '../outfit-ideas/taste.ts'
 import type { Day, Env } from '../stylist/candidates.ts'
 import { buildEnv, occasionIdsFor } from '../stylist/candidates.ts'
@@ -107,7 +107,32 @@ function toLook(pieces: readonly GarmentProfile[]): Partial<Look> {
 
 export type LookScorer = (itemIds: readonly string[], context: LookContext) => Score
 
+/**
+ * Scores pieces that may not be in the closet (a stylist's ideal look, described rather than
+ * owned). Curated pieces were picked for the look's occasion and weather, so they're treated as
+ * tagged for both, as the owner's own pieces usually are; there's no feedback on them, so personal
+ * taste is left out.
+ */
+export type ItemScorer = (
+  items: readonly Item[],
+  context: LookContext,
+  options?: { curated?: boolean },
+) => Score
+
 export function lookScorer(ctx: StylistContext, feedback: readonly Feedback[]): LookScorer {
+  const score = itemScorer(ctx, feedback)
+  const byId = new Map(ctx.items.map((item) => [item.id, item]))
+  return (itemIds, context) =>
+    score(
+      itemIds.flatMap((id) => {
+        const item = byId.get(id)
+        return item ? [item] : []
+      }),
+      context,
+    )
+}
+
+export function itemScorer(ctx: StylistContext, feedback: readonly Feedback[]): ItemScorer {
   const envs = new Map<string, Env>()
   const envFor = (climate: Weather | undefined) => {
     const key = climate ?? 'calendar'
@@ -119,14 +144,22 @@ export function lookScorer(ctx: StylistContext, feedback: readonly Feedback[]): 
     return env
   }
   const taste = tasteOf(feedback)
-  const byId = new Map(ctx.items.map((item) => [item.id, item]))
 
-  return (itemIds, context) => {
+  return (items, context, options = {}) => {
     const env = envFor(context.climate)
-    const pieces = itemIds.flatMap((id) => {
-      const item = byId.get(id)
-      return item ? [env.profileOf(item)] : []
-    })
+    const occasion = occasionOf((context.text ?? '').toLowerCase())
+    const curatedFor = options.curated ? occasionIdsFor(ctx, occasion.occasions ?? []) : []
+    const pieces = items.map((item) =>
+      env.profileOf(
+        options.curated
+          ? {
+              ...item,
+              occasionIds: [...new Set([...item.occasionIds, ...curatedFor])],
+              weather: context.climate ? [context.climate] : item.weather,
+            }
+          : item,
+      ),
+    )
     const look = toLook(pieces)
     const worn = pieces.filter((p) => p.slot !== 'accessory' && p.slot !== 'other')
     const quality: ScorePart = {
@@ -146,7 +179,6 @@ export function lookScorer(ctx: StylistContext, feedback: readonly Feedback[]): 
       })
     }
 
-    const occasion = occasionOf((context.text ?? '').toLowerCase())
     const style = DAY_STYLES[occasion.type]
     const weatherSeason = context.climate ? WEATHER_SEASONS[context.climate] : undefined
     const day: Day = {
@@ -188,13 +220,13 @@ export function lookScorer(ctx: StylistContext, feedback: readonly Feedback[]): 
         note: strongest?.text,
       }
     })
-    const liked = tasteNote(full, taste)
+    const liked = options.curated ? undefined : tasteNote(full, taste)
     parts.push(quality, {
       key: 'taste',
       label: 'Personal taste',
       weight: TASTE_WEIGHT,
       value: liked ? clamp01(0.5 + liked.score / 1.8) : undefined,
-      note: liked?.text ?? 'No feedback on these pieces yet',
+      note: liked?.text ?? (options.curated ? undefined : 'No feedback on these pieces yet'),
     })
     return combine(parts)
   }

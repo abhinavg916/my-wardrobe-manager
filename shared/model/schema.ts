@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 17
+export const SCHEMA_VERSION = 18
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -282,10 +282,31 @@ export type WearLog = z.output<typeof WearLogSchema>
 // ---------------------------------------------------------------------------------------------
 // Trip: a day-by-day plan of looks. Each look points at a saved outfit.
 
+/**
+ * One piece of a stylist's ideal look for a trip: not in the closet, so it's described rather
+ * than linked. The category is matched by name when the look is scored, so it never blocks
+ * changes to the categories.
+ */
+export const IdealPieceSchema = z.strictObject({
+  name: name(120),
+  brand: name(80),
+  category: name(60), // "Shirts", "Loafers"
+  colors: z.array(ColorSchema).min(1).max(5),
+  materials: tagList.default([]),
+  fit: FitSchema.optional(),
+  sleeve: SleeveSchema.optional(),
+  pattern: PatternSchema.optional(),
+})
+/** What a top stylist would put the owner in for a trip look, with no budget. */
+export const IdealLookSchema = z.strictObject({
+  pieces: z.array(IdealPieceSchema).min(1).max(10),
+  notes: optionalText(1000),
+})
 export const TripLookSchema = z.strictObject({
   label: name(60), // "Day", "Night", "Kayaking"
   outfitId: optionalId, // cleared when the outfit is deleted, so the plan keeps its slot
   notes: optionalText(1000),
+  ideal: IdealLookSchema.optional(),
 })
 export const TripDaySchema = z.strictObject({
   date: IsoDateSchema,
@@ -310,6 +331,8 @@ export const TripSchema = TripInputSchema.extend({
 export type TripInput = z.input<typeof TripInputSchema>
 export type TripDay = z.output<typeof TripDaySchema>
 export type TripLook = z.output<typeof TripLookSchema>
+export type IdealLook = z.output<typeof IdealLookSchema>
+export type IdealPiece = z.output<typeof IdealPieceSchema>
 export type Trip = z.output<typeof TripSchema>
 
 // ---------------------------------------------------------------------------------------------
