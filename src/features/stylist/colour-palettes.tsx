@@ -6,23 +6,22 @@ import type { Score } from '#shared/scores/score.ts'
 import { paletteScore } from '#shared/scores/palette-score.ts'
 import type {
   ColourPalette,
-  FootwearShade,
-  PaletteOccasion,
+  OccasionGroup,
   PaletteSlot,
   PaletteStyle,
   PaletteTone,
 } from '#shared/wardrobe/colour-palettes.ts'
 import {
   COLOUR_PALETTES,
-  FOOTWEAR_SHADES,
-  FOOTWEAR_SHADE_LABELS,
-  PALETTE_OCCASIONS,
+  OCCASION_GROUPS,
+  OCCASION_GROUP_LABELS,
   PALETTE_SLOTS,
   PALETTE_STYLES,
   PALETTE_STYLE_LABELS,
   PALETTE_TONES,
   PALETTE_TONE_LABELS,
-  footwearShade,
+  occasionGroup,
+  paletteStyles,
 } from '#shared/wardrobe/colour-palettes.ts'
 import { palettePrompt } from '#shared/wardrobe/palette-prompt.ts'
 import { Button, IconButton } from '@/components/ui/button'
@@ -135,68 +134,51 @@ export function ColourPalettes() {
       ),
     [scores],
   )
-  const [tone, setTone] = useState<PaletteTone | null>(null)
-  const [occasions, setOccasions] = useState<PaletteOccasion[]>([])
-  const [shoes, setShoes] = useState<FootwearShade[]>([])
+  const stylesOf = useMemo(
+    () => new Map(COLOUR_PALETTES.map((palette) => [palette.id, paletteStyles(palette)])),
+    [],
+  )
   const [styles, setStyles] = useState<PaletteStyle[]>([])
+  const [tone, setTone] = useState<PaletteTone | null>(null)
+  const [groups, setGroups] = useState<OccasionGroup[]>([])
   const [showAll, setShowAll] = useState(false)
 
-  const hasTone = (palette: ColourPalette) => tone === null || palette.tones.includes(tone)
-  const hasOccasion = (palette: ColourPalette) =>
-    occasions.length === 0 || occasions.includes(palette.occasion)
-  const hasShoes = (palette: ColourPalette) =>
-    shoes.length === 0 || shoes.includes(footwearShade(palette))
+  const isStyled = (palette: ColourPalette, style: PaletteStyle) =>
+    stylesOf.get(palette.id)?.includes(style) ?? false
   const hasStyle = (palette: ColourPalette) =>
-    styles.length === 0 || styles.some((style) => palette.styles?.includes(style))
+    styles.length === 0 || styles.some((style) => isStyled(palette, style))
+  const hasTone = (palette: ColourPalette) => tone === null || palette.tones.includes(tone)
+  const hasGroup = (palette: ColourPalette) =>
+    groups.length === 0 || groups.includes(occasionGroup(palette))
   const matching = ranked.filter(
-    (palette) => hasStyle(palette) && hasTone(palette) && hasOccasion(palette) && hasShoes(palette),
+    (palette) => hasStyle(palette) && hasTone(palette) && hasGroup(palette),
   )
-  const filtered = styles.length > 0 || tone !== null || occasions.length > 0 || shoes.length > 0
+  const filtered = styles.length > 0 || tone !== null || groups.length > 0
   const shown = filtered || showAll ? matching : matching.slice(0, FIRST_PALETTES)
 
   const countWhere = (test: (palette: ColourPalette) => boolean) =>
     COLOUR_PALETTES.filter(test).length
-  const toneOptions = PALETTE_TONES.map((value) => ({
-    value,
-    label: PALETTE_TONE_LABELS[value],
-    count: countWhere(
-      (palette) =>
-        palette.tones.includes(value) &&
-        hasStyle(palette) &&
-        hasOccasion(palette) &&
-        hasShoes(palette),
-    ),
-  })).filter((option) => option.count > 0 || option.value === tone)
-  const occasionOptions = PALETTE_OCCASIONS.map((value) => ({
-    value,
-    label: value,
-    count: countWhere(
-      (palette) =>
-        palette.occasion === value && hasStyle(palette) && hasTone(palette) && hasShoes(palette),
-    ),
-  })).filter((option) => option.count > 0 || occasions.includes(option.value))
   const styleOptions = PALETTE_STYLES.map((value) => ({
     value,
     label: PALETTE_STYLE_LABELS[value],
     count: countWhere(
-      (palette) =>
-        Boolean(palette.styles?.includes(value)) &&
-        hasTone(palette) &&
-        hasOccasion(palette) &&
-        hasShoes(palette),
+      (palette) => isStyled(palette, value) && hasTone(palette) && hasGroup(palette),
     ),
   })).filter((option) => option.count > 0 || styles.includes(option.value))
-  const shoeOptions = FOOTWEAR_SHADES.map((value) => ({
+  const toneOptions = PALETTE_TONES.map((value) => ({
     value,
-    label: FOOTWEAR_SHADE_LABELS[value],
+    label: PALETTE_TONE_LABELS[value],
     count: countWhere(
-      (palette) =>
-        footwearShade(palette) === value &&
-        hasStyle(palette) &&
-        hasTone(palette) &&
-        hasOccasion(palette),
+      (palette) => palette.tones.includes(value) && hasStyle(palette) && hasGroup(palette),
     ),
-  })).filter((option) => option.count > 0 || shoes.includes(option.value))
+  })).filter((option) => option.count > 0 || option.value === tone)
+  const groupOptions = OCCASION_GROUPS.map((value) => ({
+    value,
+    label: OCCASION_GROUP_LABELS[value],
+    count: countWhere(
+      (palette) => occasionGroup(palette) === value && hasStyle(palette) && hasTone(palette),
+    ),
+  })).filter((option) => option.count > 0 || groups.includes(option.value))
 
   return (
     <div className="flex flex-col gap-6">
@@ -224,25 +206,14 @@ export function ColourPalettes() {
               />
             </>
           )}
-          {occasionOptions.length > 0 && (
+          {groupOptions.length > 0 && (
             <>
               <span className={filterLabel}>Occasion</span>
               <ChipGroup
                 aria-label="Occasion"
-                options={occasionOptions}
-                value={occasions}
-                onValueChange={setOccasions}
-              />
-            </>
-          )}
-          {shoeOptions.length > 0 && (
-            <>
-              <span className={filterLabel}>Shoes</span>
-              <ChipGroup
-                aria-label="Shoes"
-                options={shoeOptions}
-                value={shoes}
-                onValueChange={setShoes}
+                options={groupOptions}
+                value={groups}
+                onValueChange={setGroups}
               />
             </>
           )}

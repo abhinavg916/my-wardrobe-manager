@@ -27,7 +27,6 @@
  * The hex approximates the shade; check the real one in the product photos.
  */
 import type { ColorFamily } from '../model/schema.ts'
-import { lightness } from '../stylist/garment.ts'
 
 export const PALETTE_SLOTS = ['outerwear', 'upper', 'lower', 'footwear'] as const
 export type PaletteSlot = (typeof PALETTE_SLOTS)[number]
@@ -111,15 +110,29 @@ export const PALETTE_OCCASIONS = [
 export type PaletteOccasion = (typeof PALETTE_OCCASIONS)[number]
 
 /** The looks a palette belongs to, for the Style chips; most palettes are plain classics. */
-export const PALETTE_STYLES = ['suits', 'streetwear', 'prints', 'old-money', 'ethnic'] as const
+export const PALETTE_STYLES = [
+  'suits',
+  'old-money',
+  'streetwear',
+  'prints',
+  'ethnic',
+  'pastels',
+  'monochrome',
+  'denim',
+  'linen',
+] as const
 export type PaletteStyle = (typeof PALETTE_STYLES)[number]
 
 export const PALETTE_STYLE_LABELS: Record<PaletteStyle, string> = {
   suits: 'Suits',
+  'old-money': 'Old money',
   streetwear: 'Streetwear',
   prints: 'Printed shirts',
-  'old-money': 'Old money',
   ethnic: 'Ethnic',
+  pastels: 'Pastels',
+  monochrome: 'Monochrome',
+  denim: 'Denim',
+  linen: 'Linen',
 }
 
 export type ColourPalette = {
@@ -133,34 +146,55 @@ export type ColourPalette = {
   colours: Record<PaletteSlot, PaletteColour>
 }
 
-/** The shoe colours a palette can be browsed by, read off its footwear. */
-export const FOOTWEAR_SHADES = ['white', 'stone', 'tan', 'brown', 'black', 'grey', 'navy'] as const
-export type FootwearShade = (typeof FOOTWEAR_SHADES)[number]
+/** The specific occasion, for the card, the prompt and the score; the filter groups them. */
+export const OCCASION_GROUPS = ['casual', 'work', 'night', 'events', 'resort', 'sport'] as const
+export type OccasionGroup = (typeof OCCASION_GROUPS)[number]
 
-export const FOOTWEAR_SHADE_LABELS: Record<FootwearShade, string> = {
-  white: 'White',
-  stone: 'Stone and sand',
-  tan: 'Tan, camel and taupe',
-  brown: 'Brown',
-  black: 'Black',
-  grey: 'Grey',
-  navy: 'Navy',
+export const OCCASION_GROUP_LABELS: Record<OccasionGroup, string> = {
+  casual: 'Casual',
+  work: 'Work',
+  night: 'Night out',
+  events: 'Events',
+  resort: 'Resort',
+  sport: 'Sport',
 }
 
+const GROUP_OF: Record<PaletteOccasion, OccasionGroup> = {
+  Everyday: 'casual',
+  Street: 'casual',
+  Weekend: 'casual',
+  'Smart casual': 'work',
+  Office: 'work',
+  Conference: 'work',
+  'Semi-formal': 'events',
+  Resort: 'resort',
+  'Date night': 'night',
+  Evening: 'night',
+  Party: 'night',
+  Wedding: 'events',
+  Festive: 'events',
+  Gym: 'sport',
+  Running: 'sport',
+}
+
+export const occasionGroup = (palette: ColourPalette) => GROUP_OF[palette.occasion]
+
+const MONOCHROME: ReadonlySet<ColorFamily> = new Set(['black', 'grey', 'white'])
+
 /**
- * White and off-white shoes by colour or a very light shade; beige and brown split by lightness
- * into stone and sand (light), tan, camel and taupe (mid) and brown (dark).
+ * The palette's styles: the ones it's tagged with, plus those read off its pieces, so new
+ * palettes sort themselves: denim and linen by name, monochrome when every piece is black, grey
+ * or white.
  */
-export function footwearShade(palette: ColourPalette): FootwearShade {
-  const { family, hex } = palette.colours.footwear
-  const value = lightness(hex) ?? 0.5
-  if (family === 'white' || family === 'cream' || value >= 0.85) return 'white'
-  if (family === 'beige' || family === 'brown') {
-    if (value >= 0.6) return 'stone'
-    return value >= 0.4 ? 'tan' : 'brown'
-  }
-  if (family === 'navy' || family === 'blue') return 'navy'
-  return family === 'black' ? 'black' : 'grey'
+export function paletteStyles(palette: ColourPalette): PaletteStyle[] {
+  const colours = PALETTE_SLOTS.map((slot) => palette.colours[slot])
+  const named = (pattern: RegExp) => colours.some((colour) => pattern.test(colour.name))
+  const derived: PaletteStyle[] = [
+    ...(named(/denim|jeans/i) ? (['denim'] as const) : []),
+    ...(named(/linen/i) ? (['linen'] as const) : []),
+    ...(colours.every((colour) => MONOCHROME.has(colour.family)) ? (['monochrome'] as const) : []),
+  ]
+  return [...new Set([...(palette.styles ?? []), ...derived])]
 }
 
 const colour = (
@@ -243,6 +277,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Sky and charcoal',
     occasion: 'Smart casual',
     tones: ['blue', 'grey'],
+    styles: ['pastels'],
     why: 'One accent: a sky-blue Oxford between charcoal and grey, with charcoal suede below',
     colours: {
       outerwear: colour('Charcoal overshirt', '#3B3D42', 'grey', 'Zara'),
@@ -270,6 +305,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Sage and stone',
     occasion: 'Resort',
     tones: ['olive'],
+    styles: ['pastels'],
     why: 'Sage as the one accent, open over white; stone drawstrings and espadrilles below',
     colours: {
       outerwear: colour('Sage linen shirt, open', '#8E9C80', 'green', 'Rare Rabbit'),
@@ -362,6 +398,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Butter and denim',
     occasion: 'Weekend',
     tones: ['yellow', 'blue'],
+    styles: ['pastels'],
     why: 'Butter yellow as the one accent, a step over light-wash denim; grey suede in its tone',
     colours: {
       outerwear: colour('Navy chore jacket', '#1F2A44', 'navy', 'H&M'),
@@ -375,6 +412,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Butter and olive',
     occasion: 'Resort',
     tones: ['yellow', 'olive', 'earth'],
+    styles: ['pastels'],
     why: 'Soft butter over sand linen with olive open on top; sand suede below',
     colours: {
       outerwear: colour('Olive linen shirt, open', '#5E5D3F', 'olive', 'Zara'),
@@ -388,6 +426,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Lavender and grey',
     occasion: 'Smart casual',
     tones: ['lavender', 'grey'],
+    styles: ['pastels'],
     why: 'A lavender Oxford as the one accent between charcoal and mid-grey',
     colours: {
       outerwear: colour('Charcoal overshirt', '#3B3D42', 'grey', 'Zara'),
@@ -401,6 +440,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Lavender and denim',
     occasion: 'Weekend',
     tones: ['lavender', 'blue'],
+    styles: ['pastels'],
     why: 'Lavender over mid-blue jeans with navy open on top; slate suede in the jeans’ tone',
     colours: {
       outerwear: colour('Navy overshirt', '#1F2A44', 'navy', 'Zara'),
@@ -414,7 +454,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Pink and navy',
     occasion: 'Smart casual',
     tones: ['pink', 'blue'],
-    styles: ['old-money'],
+    styles: ['old-money', 'pastels'],
     why: 'A pale pink Oxford under navy; stone chinos and sand loafers keep the leg light and long',
     colours: {
       outerwear: colour('Navy overshirt', '#1F2A44', 'navy', 'Zara'),
@@ -468,6 +508,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Shades of blue',
     occasion: 'Everyday',
     tones: ['blue'],
+    styles: ['pastels'],
     why: 'Navy, sky and mid-blue denim in steps from the shoulders down; slate suede below',
     colours: {
       outerwear: colour('Navy overshirt', '#1F2A44', 'navy', 'Zara'),
@@ -481,6 +522,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Powder blue and taupe',
     occasion: 'Resort',
     tones: ['blue', 'earth'],
+    styles: ['pastels'],
     why: 'Powder-blue linen as the one cool accent over warm taupe; taupe suede below',
     colours: {
       outerwear: colour('Navy linen overshirt', '#1F2A44', 'navy', 'Zara'),
@@ -787,7 +829,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Lilac and black',
     occasion: 'Street',
     tones: ['lavender', 'black', 'grey'],
-    styles: ['streetwear'],
+    styles: ['streetwear', 'pastels'],
     why: 'A lilac graphic tee under a black denim jacket; grey jeans and grey suede keep one leg line',
     colours: {
       outerwear: colour('Black denim jacket', '#1C1C1E', 'black', 'H&M'),
@@ -927,7 +969,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Blush and navy',
     occasion: 'Festive',
     tones: ['pink', 'blue'],
-    styles: ['ethnic'],
+    styles: ['ethnic', 'pastels'],
     why: 'A blush kurta as the one soft accent under a navy Nehru jacket, for an anniversary or family dinner',
     colours: {
       outerwear: colour('Navy Nehru jacket', '#1F2A44', 'navy', 'Manyavar'),
@@ -1081,6 +1123,7 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
     name: 'Navy and sky',
     occasion: 'Gym',
     tones: ['blue'],
+    styles: ['pastels'],
     why: 'A sky-blue tee as the one accent between a navy hoodie and slate-navy shorts',
     colours: {
       outerwear: colour('Navy zip hoodie', '#1F2A44', 'navy', 'Jockey'),
