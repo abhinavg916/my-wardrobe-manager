@@ -286,9 +286,9 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
 
           <FilterSection title="Photos">
             <Switch
-              label="Only items without a photo"
-              checked={search.noPhoto ?? false}
-              onCheckedChange={(checked) => update({ noPhoto: checked || undefined })}
+              label="Only items with a photo"
+              checked={search.withPhoto ?? false}
+              onCheckedChange={(checked) => update({ withPhoto: checked || undefined })}
             />
           </FilterSection>
         </div>
@@ -305,7 +305,7 @@ export function ActiveFilterChips({
   hide = [],
 }: Omit<FiltersProps, 'resultCount'> & { hide?: readonly ActiveFilter['key'][] }) {
   const filters = activeFilters(search, data.lookups).filter((filter) => !hide.includes(filter.key))
-  if (filters.length === 0 && !search.noPhoto) return null
+  if (filters.length === 0 && !search.withPhoto) return null
 
   const removeFilter = (filter: ActiveFilter) =>
     update({
@@ -329,9 +329,13 @@ export function ActiveFilterChips({
           <X size={13} />
         </button>
       ))}
-      {search.noPhoto && (
-        <button type="button" onClick={() => update({ noPhoto: undefined })} className={chipClass}>
-          No photo
+      {search.withPhoto && (
+        <button
+          type="button"
+          onClick={() => update({ withPhoto: undefined })}
+          className={chipClass}
+        >
+          With photo
           <X size={13} />
         </button>
       )}

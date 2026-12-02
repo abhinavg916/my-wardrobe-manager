@@ -47,7 +47,7 @@ export const closetSearchSchema = z.object({
   fabric: list(TextileSchema),
   material: list(z.string()),
   tag: list(z.string()),
-  noPhoto: z.boolean().optional().catch(undefined),
+  withPhoto: z.boolean().optional().catch(undefined),
   sort: z.enum(ITEM_SORTS).optional().catch(undefined),
   density: DensityParamSchema,
 })
@@ -119,7 +119,7 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
       return false
     if (!anyOf(search.material, item.materials)) return false
     if (!anyOf(search.tag, item.tags)) return false
-    if (search.noPhoto && item.imageIds.length > 0) return false
+    if (search.withPhoto && item.imageIds.length === 0) return false
     return matchesQuery(item, search.q, lookups)
   })
 }
@@ -192,6 +192,6 @@ export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): Act
 
 export const countFilters = (search: ClosetSearch) =>
   listFilterKeys.reduce((count, key) => count + (search[key]?.length ?? 0), 0) +
-  (search.noPhoto ? 1 : 0)
+  (search.withPhoto ? 1 : 0)
 
 export const groupLabel = (group: Category['group']) => groupLabels[group]
