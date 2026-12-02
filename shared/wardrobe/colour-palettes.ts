@@ -8,6 +8,8 @@
  *   - at most one accent colour on neutrals (blue bottoms count as denim, a neutral);
  *   - the top a step lighter than the bottoms (lightness 0.2 to 0.55 apart), which lifts the eye
  *     to the shoulders without a hard break at the waist, and never a dark top over light bottoms;
+ *     suits are the one exception: a light shirt under a dark suit is further apart, but the
+ *     buttoned jacket bridges the break (which the stylist rewards);
  *   - the outerwear a step darker than the top (0.25 or more), so it opens into a vertical column;
  *   - shoes within 0.25 of the bottoms (ideally 0.12), so the leg reads as one long line, and
  *     never brown shoes under black;
@@ -15,8 +17,8 @@
  * Lightness is CIE L* scaled to 0–1, as in stylist/garment.ts.
  *
  * Each colour names a brand the owner shops (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango; Massimo
- * Dutti for old-money pieces, Manyavar and Tasva for ethnic wear, and Decathlon, Nike, Adidas and
- * PUMA for gym and running gear) that sells that kind of piece in that kind of shade: inspiration
+ * Dutti for old-money pieces and suits, Raymond and Louis Philippe for suits, Manyavar and Tasva for
+ * ethnic wear, and Decathlon, Nike, Adidas and PUMA for gym and running gear) that sells that kind of piece in that kind of shade: inspiration
  * for where to look, not a product.
  *
  * Ethnic palettes follow the same rules: a light kurta over a mid-tone pyjama, the Nehru jacket as
@@ -38,6 +40,8 @@ export type PaletteBrand =
   | 'Jockey'
   | 'Mango'
   | 'Massimo Dutti'
+  | 'Raymond'
+  | 'Louis Philippe'
   | 'Manyavar'
   | 'Tasva'
   | 'Decathlon'
@@ -91,6 +95,8 @@ export const PALETTE_OCCASIONS = [
   'Weekend',
   'Smart casual',
   'Office',
+  'Conference',
+  'Semi-formal',
   'Resort',
   'Date night',
   'Evening',
@@ -103,10 +109,11 @@ export const PALETTE_OCCASIONS = [
 export type PaletteOccasion = (typeof PALETTE_OCCASIONS)[number]
 
 /** The looks a palette belongs to, for the Style chips; most palettes are plain classics. */
-export const PALETTE_STYLES = ['streetwear', 'prints', 'old-money', 'ethnic'] as const
+export const PALETTE_STYLES = ['suits', 'streetwear', 'prints', 'old-money', 'ethnic'] as const
 export type PaletteStyle = (typeof PALETTE_STYLES)[number]
 
 export const PALETTE_STYLE_LABELS: Record<PaletteStyle, string> = {
+  suits: 'Suits',
   streetwear: 'Streetwear',
   prints: 'Printed shirts',
   'old-money': 'Old money',
@@ -953,6 +960,118 @@ export const COLOUR_PALETTES: readonly ColourPalette[] = [
       upper: colour('Marigold-yellow kurta', '#E8C25A', 'yellow', 'Tasva'),
       lower: colour('Fawn straight pyjama', '#9E8E73', 'beige', 'Tasva'),
       footwear: colour('Tan kolhapuris', '#9C7E5C', 'brown', 'Tasva'),
+    },
+  },
+  {
+    id: 'suit-navy',
+    name: 'Navy suit',
+    occasion: 'Conference',
+    tones: ['blue', 'off-white'],
+    styles: ['suits'],
+    why: 'The classic: a navy suit builds the shoulder line, white poplin lifts the face, dark brown oxfords match the trousers',
+    colours: {
+      outerwear: colour('Navy suit jacket', '#1F2A44', 'navy', 'Massimo Dutti'),
+      upper: colour('White poplin shirt', '#F5F5F2', 'white', 'Louis Philippe'),
+      lower: colour('Navy suit trousers', '#1F2A44', 'navy', 'Massimo Dutti'),
+      footwear: colour('Dark brown leather oxfords', '#3A2A20', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'suit-charcoal',
+    name: 'Charcoal suit',
+    occasion: 'Semi-formal',
+    tones: ['grey', 'blue', 'black'],
+    styles: ['suits'],
+    why: 'A sky-blue shirt as the one accent in charcoal; black oxfords keep the leg one dark line',
+    colours: {
+      outerwear: colour('Charcoal suit jacket', '#36383C', 'grey', 'Raymond'),
+      upper: colour('Sky-blue poplin shirt', '#C7D6E8', 'blue', 'Massimo Dutti'),
+      lower: colour('Charcoal suit trousers', '#36383C', 'grey', 'Raymond'),
+      footwear: colour('Black leather oxfords', '#141414', 'black', 'Louis Philippe'),
+    },
+  },
+  {
+    id: 'suit-mid-grey',
+    name: 'Mid-grey suit',
+    occasion: 'Office',
+    tones: ['grey', 'earth'],
+    styles: ['suits'],
+    why: 'An easy team-meeting suit: mid-grey over a white shirt, a step apart, with mid-brown derbies in its tone',
+    colours: {
+      outerwear: colour('Mid-grey suit jacket', '#7F8185', 'grey', 'Mango'),
+      upper: colour('White Oxford shirt', '#F3F3F0', 'white', 'Uniqlo'),
+      lower: colour('Mid-grey suit trousers', '#7F8185', 'grey', 'Mango'),
+      footwear: colour('Mid-brown leather derbies', '#7A5A40', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'suit-beige-linen',
+    name: 'Beige linen suit',
+    occasion: 'Semi-formal',
+    tones: ['earth', 'off-white'],
+    styles: ['suits'],
+    why: 'A beige linen suit for daytime events in the heat; white linen shirt, tan suede loafers in its tone',
+    colours: {
+      outerwear: colour('Beige linen suit jacket', '#BBA684', 'beige', 'Zara'),
+      upper: colour('White linen shirt', '#F4F3EF', 'white', 'Zara'),
+      lower: colour('Beige linen suit trousers', '#BBA684', 'beige', 'Zara'),
+      footwear: colour('Tan suede loafers', '#A88B67', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'suit-light-grey',
+    name: 'Light grey suit',
+    occasion: 'Conference',
+    tones: ['grey', 'earth', 'off-white'],
+    styles: ['suits'],
+    why: 'A light grey suit for a daytime stage; white shirt a step lighter, tan loafers in the trousers’ tone',
+    colours: {
+      outerwear: colour('Light grey suit jacket', '#A9AAAC', 'grey', 'Massimo Dutti'),
+      upper: colour('White poplin shirt', '#F5F5F2', 'white', 'Uniqlo'),
+      lower: colour('Light grey suit trousers', '#A9AAAC', 'grey', 'Massimo Dutti'),
+      footwear: colour('Tan leather loafers', '#A27A55', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'suit-olive',
+    name: 'Olive suit',
+    occasion: 'Semi-formal',
+    tones: ['olive', 'off-white', 'earth'],
+    styles: ['suits'],
+    why: 'A younger take: an olive suit over an ecru shirt, dark brown suede loafers to match',
+    colours: {
+      outerwear: colour('Olive suit jacket', '#5B5B3C', 'olive', 'Zara'),
+      upper: colour('Ecru shirt', '#EDE7D9', 'cream', 'Zara'),
+      lower: colour('Olive suit trousers', '#5B5B3C', 'olive', 'Zara'),
+      footwear: colour('Dark brown suede loafers', '#4A3426', 'brown', 'Zara'),
+    },
+  },
+  {
+    id: 'suit-brown',
+    name: 'Brown suit',
+    occasion: 'Semi-formal',
+    tones: ['earth', 'off-white'],
+    styles: ['suits', 'old-money'],
+    why: 'A chocolate suit over an ecru shirt: warm and quiet, with dark brown suede in the same tone',
+    colours: {
+      outerwear: colour('Chocolate suit jacket', '#4A3426', 'brown', 'Massimo Dutti'),
+      upper: colour('Ecru shirt', '#EDE7D9', 'cream', 'Massimo Dutti'),
+      lower: colour('Chocolate suit trousers', '#4A3426', 'brown', 'Massimo Dutti'),
+      footwear: colour('Dark brown suede loafers', '#3A2A20', 'brown', 'Massimo Dutti'),
+    },
+  },
+  {
+    id: 'suit-navy-tee',
+    name: 'Navy suit and tee',
+    occasion: 'Conference',
+    tones: ['blue', 'off-white'],
+    styles: ['suits', 'streetwear'],
+    why: 'A navy suit over a white tee for a relaxed conference; navy suede sneakers keep the leg one line',
+    colours: {
+      outerwear: colour('Navy suit jacket', '#1F2A44', 'navy', 'Zara'),
+      upper: colour('White crew-neck tee', '#F4F3EF', 'white', 'Uniqlo'),
+      lower: colour('Navy suit trousers', '#1F2A44', 'navy', 'Zara'),
+      footwear: colour('Navy suede sneakers', '#26304A', 'navy', 'Zara'),
     },
   },
 ]

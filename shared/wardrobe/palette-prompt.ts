@@ -17,7 +17,10 @@ const SETTINGS: Record<PaletteOccasion, string> = {
   Street: 'a lively city street with cafés and murals in late-afternoon light',
   Weekend: 'a relaxed café terrace on a weekend morning',
   'Smart casual': 'a modern restaurant entrance in warm early-evening light',
-  Office: 'a bright, modern office lobby in daylight',
+  Office: 'a bright, modern office meeting room in daylight, before a team meeting',
+  Conference:
+    'the foyer of a modern conference venue, a stage and screens behind, bright even light',
+  'Semi-formal': 'an elegant hotel lounge in the early evening, warm light and polished stone',
   Resort: 'a beachside resort in Goa, warm sun, palms and white walls',
   'Date night': 'a candlelit rooftop restaurant at night with city lights behind',
   Evening: 'a softly lit city lounge in the evening',
@@ -79,8 +82,19 @@ function bodyLines(body: BodyStats): string[] {
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** How each piece should sit on him, from the fits he buys and the styling brief. */
-function fitFor(slot: PaletteSlot, name: string): string | undefined {
+function fitFor(slot: PaletteSlot, name: string, suit: boolean): string | undefined {
   const piece = name.toLowerCase()
+  if (suit) {
+    if (slot === 'outerwear')
+      return 'single-breasted, two buttons with the top one done up, notch lapels, shoulders that sit on his own shoulder line with light structure, regular fit with room through the waist, ending at the seat'
+    if (slot === 'upper')
+      return piece.includes('tee')
+        ? 'a plain crew-neck tee with a little ease, tucked in'
+        : 'regular fit, collar open with no tie, tucked in'
+    if (slot === 'lower')
+      return 'straight leg, mid or high rise, hemmed with little or no break so the shoes show'
+    return undefined
+  }
   if (slot === 'outerwear') {
     if (piece.includes('nehru'))
       return 'sleeveless, buttoned, cut clean at the shoulder, ending just below the hip'
@@ -132,7 +146,7 @@ export function palettePrompt(palette: ColourPalette, profile: Profile | undefin
     'Outfit (every colour exact to its hex code):',
     ...PALETTE_SLOTS.map((slot, index) => {
       const colour = palette.colours[slot]
-      const fit = fitFor(slot, colour.name)
+      const fit = fitFor(slot, colour.name, Boolean(palette.styles?.includes('suits')))
       return `${index + 1}. ${SLOT_WORDS[slot]}: ${colour.name.replace(/, open$/, '')} (${colour.hex})${fit ? `; ${fit}` : ''}.`
     }),
     '',
