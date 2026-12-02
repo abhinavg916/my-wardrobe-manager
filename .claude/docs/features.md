@@ -113,22 +113,24 @@ focus (queries go stale after 30 s).
   has a score out of 10 (`shared/scores/palette-score.ts`, see Scores) and palettes are listed best
   first. Three chip rows filter them, each with live counts given the others and hidden when empty:
   Style (several: suits, old money, streetwear, printed shirts, ethnic and pastels as tagged;
-  monochrome, denim and linen read off the pieces by `paletteStyles`), Colour (one of red, maroon,
-  butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth tones) and
-  Occasion (several groups by `occasionGroup`: casual for everyday, weekend and street; work for
-  office, conference and smart casual; night out for date night, evening and party; events for
-  semi-formal, wedding and festive; resort; sport for gym (eight palettes, a six-day week with
-  spares) and running). The card keeps the specific occasion, and the prompt and score use it. With
-  nothing picked four show, the rest under "All". Every palette passes the stylist's colour and
-  proportion rules (one accent at most, the top a step lighter than the bottoms, the layer a step
-  darker than the top, shoes in the trousers' tone, so white shoes only come under light trousers; a
-  white shirt under a dark suit is further from the trousers, which the buttoned jacket bridges);
-  ethnic palettes put a light kurta over a mid-tone pyjama under a darker Nehru jacket, and printed
-  shirts are worn open over a plain tee. Each card's wand copies a ChatGPT image prompt
-  (`shared/wardrobe/palette-prompt.ts`) that draws the owner as he is now from My profile (height,
-  weight, body fat, body shape and girths, not idealised), with his sizes and fit rules, how each
-  piece sits, the occasion's setting, the styling aims and the exact hex codes; an attached photo
-  keeps his face. Keep the palettes and their score in step with `stylist/scoring.ts`.
+  monochrome, denim and linen read off the pieces by `paletteStyles`; hovering a style shows what it
+  is, how it looks, what it emphasises and when to wear it, from `PALETTE_STYLE_NOTES`), Colour (one
+  of red, maroon, butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys,
+  earth tones) and Occasion (several groups by `occasionGroup`: casual for everyday, weekend and
+  street; work for office, conference and smart casual; night out for date night, evening and party;
+  events for semi-formal, wedding and festive; resort; sport for gym (eight palettes, a six-day week
+  with spares) and running; hovering a group lists what it holds). The card keeps the specific
+  occasion, and the prompt and score use it. With nothing picked four show, the rest under "All".
+  Every palette passes the stylist's colour and proportion rules (one accent at most, the top a step
+  lighter than the bottoms, the layer a step darker than the top, shoes in the trousers' tone, so
+  white shoes only come under light trousers; a white shirt under a dark suit is further from the
+  trousers, which the buttoned jacket bridges); ethnic palettes put a light kurta over a mid-tone
+  pyjama under a darker Nehru jacket, and printed shirts are worn open over a plain tee. Each card's
+  wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`) that draws the owner as
+  he is now from My profile (height, weight, body fat, body shape and girths, not idealised), with
+  his sizes and fit rules, how each piece sits, the occasion's setting, the styling aims and the
+  exact hex codes; an attached photo keeps his face. Keep the palettes and their score in step with
+  `stylist/scoring.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and

@@ -83,7 +83,8 @@ whether it earns its place, when it should appear and how much of it.
   deselectable), `Chip` (a single chip button, optionally `pressed`), `Select` (`quiet`: a
   borderless text trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
   `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
-  `count`, shown after the label in `SegmentedControl` and the chip groups. See them all at `/kit`, and keep
+  `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
+  the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep
   that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
   animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons via
