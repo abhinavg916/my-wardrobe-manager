@@ -125,7 +125,7 @@ function TripView({
               void copyPrompt(
                 tripPrompt(trip, data),
                 'Collage prompt copied',
-                'Paste it into ChatGPT to picture every look of the trip in one image.',
+                'Paste it into ChatGPT to picture every look of the trip beside the stylist’s pick.',
               )
             }
           >

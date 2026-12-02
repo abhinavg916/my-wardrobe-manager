@@ -127,7 +127,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
               void copyPrompt(
                 dayPrompt(trip, day, data),
                 'Day prompt copied',
-                'Paste it into ChatGPT to picture this day’s looks in one image.',
+                'Paste it into ChatGPT to picture this day’s looks beside the stylist’s picks.',
               )
             }
           >
