@@ -111,24 +111,24 @@ focus (queries go stale after 30 s).
   for suits, Manyavar and Tasva for ethnic wear, Decathlon, Nike, Adidas, PUMA, Gymshark and Fuaark
   for gym and running gear: where to look, not a product), the occasion and why it works. Each card
   has a score out of 10 (`shared/scores/palette-score.ts`, see Scores) and palettes are listed best
-  first. Four chip rows filter them, each with live counts given the others and hidden when empty:
-  Style (several: suits, streetwear, printed shirts, old money, ethnic; most palettes are plain
-  classics with no style), Colour (one of red, maroon, butter yellow, lavender, pink, off-white,
-  blues, blacks, olive greens, greys, earth tones), Occasion (several: everyday, street, weekend,
-  smart casual, office (team meetings), conference, semi-formal, resort, date night, evening, party,
-  wedding, festive, gym (eight palettes, a six-day week with spares), running) and Shoes (several:
-  white, stone and sand, tan / camel / taupe, brown, black, grey, navy; read off the footwear's
-  colour and lightness by `footwearShade`). With nothing picked four show, the rest under "All".
-  Every palette passes the stylist's colour and proportion rules (one accent at most, the top a step
-  lighter than the bottoms, the layer a step darker than the top, shoes in the trousers' tone, so
-  white shoes only come under light trousers; a white shirt under a dark suit is further from the
-  trousers, which the buttoned jacket bridges); ethnic palettes put a light kurta over a mid-tone
-  pyjama under a darker Nehru jacket, and printed shirts are worn open over a plain tee. Each card's
-  wand copies a ChatGPT image prompt (`shared/wardrobe/palette-prompt.ts`) that draws the owner as
-  he is now from My profile (height, weight, body fat, body shape and girths, not idealised), with
-  his sizes and fit rules, how each piece sits, the occasion's setting, the styling aims and the
-  exact hex codes; an attached photo keeps his face. Keep the palettes and their score in step with
-  `stylist/scoring.ts`.
+  first. Three chip rows filter them, each with live counts given the others and hidden when empty:
+  Style (several: suits, old money, streetwear, printed shirts, ethnic and pastels as tagged;
+  monochrome, denim and linen read off the pieces by `paletteStyles`), Colour (one of red, maroon,
+  butter yellow, lavender, pink, off-white, blues, blacks, olive greens, greys, earth tones) and
+  Occasion (several groups by `occasionGroup`: casual for everyday, weekend and street; work for
+  office, conference and smart casual; night out for date night, evening and party; events for
+  semi-formal, wedding and festive; resort; sport for gym (eight palettes, a six-day week with
+  spares) and running). The card keeps the specific occasion, and the prompt and score use it. With
+  nothing picked four show, the rest under "All". Every palette passes the stylist's colour and
+  proportion rules (one accent at most, the top a step lighter than the bottoms, the layer a step
+  darker than the top, shoes in the trousers' tone, so white shoes only come under light trousers; a
+  white shirt under a dark suit is further from the trousers, which the buttoned jacket bridges);
+  ethnic palettes put a light kurta over a mid-tone pyjama under a darker Nehru jacket, and printed
+  shirts are worn open over a plain tee. Each card's wand copies a ChatGPT image prompt
+  (`shared/wardrobe/palette-prompt.ts`) that draws the owner as he is now from My profile (height,
+  weight, body fat, body shape and girths, not idealised), with his sizes and fit rules, how each
+  piece sits, the occasion's setting, the styling aims and the exact hex codes; an attached photo
+  keeps his face. Keep the palettes and their score in step with `stylist/scoring.ts`.
 - **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and

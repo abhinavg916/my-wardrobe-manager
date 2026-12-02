@@ -169,3 +169,13 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     only: decision 30 dropped it when the page listed just the brands with pieces, but brands the
     owner doesn't own yet now belong there. Claude drafted the first ranks; the owner adjusts
     them. Research prompts carry the tier list so suggestions lean on the brands the owner rates.
+45. **Colour combinations: curated, rule-checked and scored** (2026-12-03). The owner wanted colour
+    combinations to shop and dress by, one colour per slot (outerwear, upper, lower, footwear) as hex
+    codes. They're a curated list in `shared/wardrobe/` rather than generated, so each reads as a
+    stylist's pick with a brand to look in, but every palette must pass the stylist's own colour and
+    proportion rules (white shoes only under light trousers; suits the one exception to the waist
+    contrast, bridged by the jacket). A score out of 10 grades the same rules by degree plus occasion,
+    cloth and what the closet already holds, so many palettes can be ranked once a filter shows them.
+    The owner asked for its own section, filters by style, colour and grouped occasions (the shoe
+    filter and the fifteen separate occasions were too many), and a ChatGPT prompt per palette drawn
+    from the profile as he is now.
