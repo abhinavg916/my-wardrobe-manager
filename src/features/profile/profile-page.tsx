@@ -203,7 +203,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const goal = useWatch({ control, name: 'goalBody' })
   const composition = useWatch({ control, name: 'composition' })
   const goalComposition = useWatch({ control, name: 'goalComposition' })
-  const target = { ...body, ...goal }
+  const target = filled(goal ?? {}, body ?? {})
   const fatOf = (weight?: number, fat?: number) =>
     weight && fat !== undefined ? Math.round(weight * fat) / 100 : undefined
   const fatNow = fatOf(body?.weightKg, body?.bodyFatPct)
@@ -380,7 +380,7 @@ const filled = <T extends object>(stored: T, worked: T): T => ({
 
 function prefilled(profile: Profile): ProfileValues {
   const now = profile.body
-  const target = { ...now, ...profile.goalBody }
+  const target = filled(profile.goalBody, now)
   const sizes = filled(profile.sizes, sizesForBody(now, profile.sizes, now, profile.garmentFit))
   return {
     ...profile,
@@ -407,7 +407,7 @@ function useTargetClothes(
     if (seen.current === inputs) return
     seen.current = inputs
     const now = body ?? {}
-    const target = { ...now, ...goal }
+    const target = filled(goal ?? {}, now)
     setValue('targetGarmentFit', garmentFitForBody(target, now, fit ?? {}), { shouldDirty: true })
     setValue('targetSizes', sizesForBody(target, sizes ?? {}, now, fit ?? {}), {
       shouldDirty: true,
