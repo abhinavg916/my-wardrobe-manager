@@ -1,7 +1,13 @@
 import { useState } from 'react'
-import type { ColourPalette, PaletteSlot, PaletteTone } from '#shared/wardrobe/colour-palettes.ts'
+import type {
+  ColourPalette,
+  PaletteOccasion,
+  PaletteSlot,
+  PaletteTone,
+} from '#shared/wardrobe/colour-palettes.ts'
 import {
   COLOUR_PALETTES,
+  PALETTE_OCCASIONS,
   PALETTE_SLOTS,
   PALETTE_TONES,
   PALETTE_TONE_LABELS,
@@ -9,7 +15,7 @@ import {
 import type { ClothTip } from '#shared/wardrobe/style-brief.ts'
 import { STYLE_BRIEF, clothTips } from '#shared/wardrobe/style-brief.ts'
 import { Button } from '@/components/ui/button'
-import { ChoiceChips } from '@/components/ui/choice'
+import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cx } from '@/lib/cx'
 
@@ -131,35 +137,65 @@ function PaletteCard({ palette }: { palette: ColourPalette }) {
   )
 }
 
-const toneOptions = PALETTE_TONES.map((tone) => ({
-  value: tone,
-  label: PALETTE_TONE_LABELS[tone],
-}))
+const filterLabel = 'text-[10px] leading-8 tracking-[0.14em] text-fg-subtle uppercase'
 
 function ColourPalettes() {
   const [tone, setTone] = useState<PaletteTone | null>(null)
+  const [occasions, setOccasions] = useState<PaletteOccasion[]>([])
   const [showAll, setShowAll] = useState(false)
-  const matching = tone
-    ? COLOUR_PALETTES.filter((palette) => palette.tones.includes(tone))
-    : COLOUR_PALETTES
-  const shown = tone || showAll ? matching : matching.slice(0, FIRST_PALETTES)
+
+  const hasTone = (palette: ColourPalette) => tone === null || palette.tones.includes(tone)
+  const hasOccasion = (palette: ColourPalette) =>
+    occasions.length === 0 || occasions.includes(palette.occasion)
+  const matching = COLOUR_PALETTES.filter((palette) => hasTone(palette) && hasOccasion(palette))
+  const filtered = tone !== null || occasions.length > 0
+  const shown = filtered || showAll ? matching : matching.slice(0, FIRST_PALETTES)
+
+  const toneOptions = PALETTE_TONES.map((value) => ({
+    value,
+    label: PALETTE_TONE_LABELS[value],
+    count: COLOUR_PALETTES.filter(
+      (palette) => palette.tones.includes(value) && hasOccasion(palette),
+    ).length,
+  })).filter((option) => option.count > 0 || option.value === tone)
+  const occasionOptions = PALETTE_OCCASIONS.map((value) => ({
+    value,
+    label: value,
+    count: COLOUR_PALETTES.filter((palette) => palette.occasion === value && hasTone(palette))
+      .length,
+  })).filter((option) => option.count > 0 || occasions.includes(option.value))
+
   return (
     <div className="flex flex-col gap-6 border-t border-line pt-6">
       <div className="flex flex-col gap-4">
         <span className="label-caps text-fg-muted">Colour combinations</span>
-        <ChoiceChips
-          aria-label="Colour"
-          options={toneOptions}
-          value={tone}
-          onValueChange={setTone}
-        />
+        <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3">
+          <span className={filterLabel}>Colour</span>
+          <ChoiceChips
+            aria-label="Colour"
+            options={toneOptions}
+            value={tone}
+            onValueChange={setTone}
+          />
+          <span className={filterLabel}>Occasion</span>
+          <ChipGroup
+            aria-label="Occasion"
+            options={occasionOptions}
+            value={occasions}
+            onValueChange={setOccasions}
+          />
+        </div>
       </div>
-      <div className="grid grid-cols-4 gap-x-10 gap-y-12">
-        {shown.map((palette) => (
-          <PaletteCard key={palette.id} palette={palette} />
-        ))}
-      </div>
-      {!tone && COLOUR_PALETTES.length > FIRST_PALETTES && (
+      {shown.length > 0 ? (
+        <div className="grid grid-cols-4 gap-x-10 gap-y-12">
+          {shown.map((palette) => (
+            <PaletteCard key={palette.id} palette={palette} />
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm text-fg-muted">No combinations for these picks.</p>
+      )}
+      {!filtered && COLOUR_PALETTES.length > FIRST_PALETTES && (
         <div>
           <Button size="sm" variant="ghost" onClick={() => setShowAll((all) => !all)}>
             {showAll ? 'Fewer combinations' : `All ${COLOUR_PALETTES.length} combinations`}

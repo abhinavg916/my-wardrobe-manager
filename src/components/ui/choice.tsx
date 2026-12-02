@@ -174,8 +174,7 @@ export function ChoiceChips<V extends string>({
     >
       {options.map((option) => (
         <BaseToggle key={option.value} value={option.value} className={chipClass}>
-          {option.icon}
-          {option.label}
+          <OptionLabel option={option} />
         </BaseToggle>
       ))}
     </BaseToggleGroup>

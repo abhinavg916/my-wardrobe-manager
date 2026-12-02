@@ -64,11 +64,24 @@ export const PALETTE_TONE_LABELS: Record<PaletteTone, string> = {
   earth: 'Earth tones',
 }
 
+/** When a palette is worn, in the order the page lists them. */
+export const PALETTE_OCCASIONS = [
+  'Everyday',
+  'Street',
+  'Weekend',
+  'Smart casual',
+  'Office',
+  'Resort',
+  'Date night',
+  'Evening',
+  'Party',
+] as const
+export type PaletteOccasion = (typeof PALETTE_OCCASIONS)[number]
+
 export type ColourPalette = {
   id: string
   name: string
-  /** When to wear it: "Everyday", "Resort", "Evening"… */
-  occasion: string
+  occasion: PaletteOccasion
   tones: readonly PaletteTone[]
   /** Why it works on the build, in one line. */
   why: string
