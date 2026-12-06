@@ -12,6 +12,10 @@ function compact<T extends object>(value: T): Partial<T> {
   return Object.fromEntries(Object.entries(value).filter(([, entry]) => isSet(entry))) as Partial<T>
 }
 
+export function readRemembered(key: string): unknown {
+  return read(key)
+}
+
 function read(key: string): unknown {
   try {
     const raw = localStorage.getItem(PREFIX + key)

@@ -115,6 +115,20 @@ export function usePatchItem() {
   })
 }
 
+export type ItemChange = { id: string; patch: Partial<ItemInput> }
+
+export function usePatchItems() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (changes: ItemChange[]) => api.patch<Item[]>('/items', { changes }),
+    onSuccess: (updated) => {
+      queryClient.setQueryData<Item[]>(queryKeys.items, (items) =>
+        updated.reduce((list, item) => upsert(list, item), items),
+      )
+    },
+  })
+}
+
 export function useCreateBrand() {
   const queryClient = useQueryClient()
   return useMutation({

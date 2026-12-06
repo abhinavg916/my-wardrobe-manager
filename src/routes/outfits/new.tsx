@@ -5,7 +5,12 @@ import { loadClosetData } from '@/common/closet-data'
 import { OutfitBuilder } from '@/features/outfits/outfit-builder'
 
 export const Route = createFileRoute('/outfits/new')({
-  validateSearch: z.object({ item: z.string().optional().catch(undefined) }),
+  validateSearch: z.object({
+    item: z
+      .union([z.string(), z.array(z.string())])
+      .optional()
+      .catch(undefined),
+  }),
   loader: ({ context }) => loadClosetData(context.queryClient),
   pendingComponent: ClosetSkeleton,
   component: NewOutfitRoute,
@@ -13,5 +18,5 @@ export const Route = createFileRoute('/outfits/new')({
 
 function NewOutfitRoute() {
   const { item } = Route.useSearch()
-  return <OutfitBuilder initialItemIds={item ? [item] : []} />
+  return <OutfitBuilder initialItemIds={item === undefined ? [] : [item].flat()} />
 }

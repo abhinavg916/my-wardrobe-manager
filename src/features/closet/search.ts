@@ -13,7 +13,9 @@ import {
   TierSchema,
   WeatherSchema,
 } from '#shared/model/schema.ts'
-import { isOwned, ITEM_SORTS } from '#shared/stats/wear-stats.ts'
+import type { WearIndex } from '#shared/stats/wear-stats.ts'
+import { isOwned, ITEM_SORTS, notWornSince, sortItems } from '#shared/stats/wear-stats.ts'
+import type { Outfit } from '#shared/model/schema.ts'
 import type { ClosetLookups } from '@/common/closet-lookups'
 import { matchesQuery, occasionLabel } from '@/common/closet-lookups'
 import { colorLabel } from '@/common/colors'
@@ -30,6 +32,9 @@ import {
 const list = <T extends z.ZodType>(schema: T) => z.array(schema).optional().catch(undefined)
 
 const TextileSchema = z.enum(TEXTILES)
+
+export const CLOSET_SORTS = [...ITEM_SORTS, 'photos', 'unlocks'] as const
+export type ClosetSort = (typeof CLOSET_SORTS)[number]
 
 export const closetSearchSchema = z.object({
   q: z.string().optional().catch(undefined),
@@ -48,7 +53,9 @@ export const closetSearchSchema = z.object({
   material: list(z.string()),
   tag: list(z.string()),
   withPhoto: z.boolean().optional().catch(undefined),
-  sort: z.enum(ITEM_SORTS).optional().catch(undefined),
+  idle: z.boolean().optional().catch(undefined),
+  incomplete: z.boolean().optional().catch(undefined),
+  sort: z.enum(CLOSET_SORTS).optional().catch(undefined),
   density: DensityParamSchema,
 })
 
@@ -91,10 +98,28 @@ const anyOf = <T>(selected: readonly T[] | undefined, values: readonly T[]) =>
 const oneOf = <T>(selected: readonly T[] | undefined, value: T | undefined) =>
   !selected?.length || (value !== undefined && selected.includes(value))
 
-export function filterItems(items: readonly Item[], search: ClosetSearch, lookups: ClosetLookups) {
+export const IDLE_DAYS = 90
+
+export const needsDetails = (item: Item) => item.imageIds.length === 0 || !item.brandId
+
+export type WearContext = { wearIndex: WearIndex; today: string }
+
+export function idleIds(items: readonly Item[], wear: WearContext) {
+  return new Set(
+    notWornSince(items, wear.wearIndex, wear.today, IDLE_DAYS).map(({ item }) => item.id),
+  )
+}
+
+export function filterItems(
+  items: readonly Item[],
+  search: ClosetSearch,
+  lookups: ClosetLookups,
+  wear?: WearContext,
+) {
   const textileOf = (item: Item): Textile | undefined =>
     fabricOf(item, lookups.categories.get(item.categoryId))?.textile
   const occasions = search.occasion?.length ? expandOccasions(search.occasion, lookups) : null
+  const idle = search.idle && wear ? idleIds(items, wear) : null
 
   return items.filter((item) => {
     if (!inScope(item, search.status)) return false
@@ -120,6 +145,8 @@ export function filterItems(items: readonly Item[], search: ClosetSearch, lookup
     if (!anyOf(search.material, item.materials)) return false
     if (!anyOf(search.tag, item.tags)) return false
     if (search.withPhoto && item.imageIds.length === 0) return false
+    if (idle && !idle.has(item.id)) return false
+    if (search.incomplete && !needsDetails(item)) return false
     return matchesQuery(item, search.q, lookups)
   })
 }
@@ -192,6 +219,41 @@ export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): Act
 
 export const countFilters = (search: ClosetSearch) =>
   listFilterKeys.reduce((count, key) => count + (search[key]?.length ?? 0), 0) +
-  (search.withPhoto ? 1 : 0)
+  (search.withPhoto ? 1 : 0) +
+  (search.idle ? 1 : 0) +
+  (search.incomplete ? 1 : 0)
+
+function unlockScores(outfits: readonly Outfit[], owned: (id: string) => boolean) {
+  const scores = new Map<string, number>()
+  for (const outfit of outfits) {
+    for (const id of outfit.itemIds) {
+      const lastMissing = outfit.itemIds.every((other) => other === id || owned(other))
+      scores.set(id, (scores.get(id) ?? 0) + (lastMissing ? 10 : 1))
+    }
+  }
+  return scores
+}
+
+export function sortCloset(
+  items: readonly Item[],
+  sort: ClosetSort,
+  context: { wearIndex: WearIndex; outfits: readonly Outfit[]; allItems: readonly Item[] },
+): Item[] {
+  if (sort === 'photos') {
+    const recent = sortItems(items, context.wearIndex, 'recent')
+    const hasPhoto = (item: Item) => (item.imageIds.length > 0 ? 0 : 1)
+    return recent.sort((a, b) => hasPhoto(a) - hasPhoto(b))
+  }
+  if (sort === 'unlocks') {
+    const status = new Map(context.allItems.map((item) => [item.id, item.status]))
+    const scores = unlockScores(context.outfits, (id) => {
+      const value = status.get(id)
+      return value !== undefined && value !== 'wishlist' && value !== 'retired'
+    })
+    const recent = sortItems(items, context.wearIndex, 'recent')
+    return recent.sort((a, b) => (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0))
+  }
+  return sortItems(items, context.wearIndex, sort)
+}
 
 export const groupLabel = (group: Category['group']) => groupLabels[group]

@@ -1,15 +1,24 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
-import { Heart, Search, SearchX, Send, Shirt } from 'lucide-react'
+import {
+  Clock,
+  Heart,
+  ImageOff,
+  Search,
+  SearchX,
+  Send,
+  Shirt,
+  SquareCheck,
+  WashingMachine,
+} from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CategoryGroup, Item, Season } from '#shared/model/schema.ts'
 import { CATEGORY_GROUPS, SEASONS } from '#shared/model/schema.ts'
-import type { ItemSort } from '#shared/stats/wear-stats.ts'
-import { sortItems } from '#shared/stats/wear-stats.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
-import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
+import { Chip, ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
@@ -30,14 +39,23 @@ import { SeasonDot } from '@/common/tones'
 import { sortOccasions } from '@/common/options'
 import type { Density } from '@/common/density'
 import { densityGrids, densityOptions, densityParam } from '@/common/density'
-import { countFilters, facetCounts, filterItems, inScope } from './search'
+import type { ClosetSort } from './search'
+import { countFilters, facetCounts, filterItems, inScope, sortCloset } from './search'
+import { SelectionBar } from './selection-bar'
 import { useClosetData } from '@/common/closet-data'
 
-const sortOptions: Option<ItemSort>[] = [
+const closetSortOptions: Option<ClosetSort>[] = [
   { value: 'recent', label: 'Recently added' },
+  { value: 'photos', label: 'Photos first' },
   { value: 'most-worn', label: 'Most worn' },
   { value: 'least-worn', label: 'Least worn' },
   { value: 'last-worn', label: 'Last worn' },
+]
+
+const wishlistSortOptions: Option<ClosetSort>[] = [
+  { value: 'recent', label: 'Recently added' },
+  { value: 'photos', label: 'Photos first' },
+  { value: 'unlocks', label: 'Unlocks most outfits' },
 ]
 
 const isSeason = (value: string): value is Season => SEASONS.some((season) => season === value)
@@ -57,6 +75,9 @@ export function ClosetPage() {
   const searchRef = useRef<HTMLInputElement>(null)
   const [dialog, setDialog] = useState<{ open: boolean; item?: Item }>({ open: false })
   const [requesting, setRequesting] = useState(false)
+  const [selecting, setSelecting] = useState(false)
+  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set())
+  const [anchorId, setAnchorId] = useState<string>()
 
   const isWishlist = search.status === 'wishlist'
   const requests = useQuery({ ...requestsQuery, enabled: isWishlist && !readOnly })
@@ -72,15 +93,51 @@ export function ClosetPage() {
     () => data.items.filter((item) => inScope(item, search.status)),
     [data.items, search.status],
   )
+  const today = toLocalIsoDate()
+  const wear = useMemo(() => ({ wearIndex: data.wearIndex, today }), [data.wearIndex, today])
+  const sortOptions = isWishlist ? wishlistSortOptions : closetSortOptions
+  const sort =
+    search.sort && sortOptions.some((option) => option.value === search.sort)
+      ? search.sort
+      : 'recent'
   const visible = useMemo(
     () =>
-      sortItems(
-        filterItems(data.items, search, data.lookups),
-        data.wearIndex,
-        search.sort ?? 'recent',
-      ),
-    [data.items, data.lookups, data.wearIndex, search],
+      sortCloset(filterItems(data.items, search, data.lookups, wear), sort, {
+        wearIndex: data.wearIndex,
+        outfits: data.outfits,
+        allItems: data.items,
+      }),
+    [data.items, data.lookups, data.wearIndex, data.outfits, search, wear, sort],
   )
+  const quickCounts = useMemo(
+    () => ({
+      laundry: filterItems(data.items, { ...search, status: 'laundry' }, data.lookups, wear).length,
+      idle: filterItems(data.items, { ...search, idle: true }, data.lookups, wear).length,
+      incomplete: filterItems(data.items, { ...search, incomplete: true }, data.lookups, wear)
+        .length,
+    }),
+    [data.items, data.lookups, search, wear],
+  )
+  const selected = visible.filter((item) => selectedIds.has(item.id))
+  const stopSelecting = () => {
+    setSelecting(false)
+    setSelectedIds(new Set())
+    setAnchorId(undefined)
+  }
+  const toggleSelect = (item: Item, range: boolean) => {
+    const anchor = anchorId ? visible.findIndex((entry) => entry.id === anchorId) : -1
+    const index = visible.findIndex((entry) => entry.id === item.id)
+    setSelectedIds((current) => {
+      const next = new Set(current)
+      if (range && anchor >= 0) {
+        const [from, to] = anchor < index ? [anchor, index] : [index, anchor]
+        for (const entry of visible.slice(from, to + 1)) next.add(entry.id)
+      } else if (next.has(item.id)) next.delete(item.id)
+      else next.add(item.id)
+      return next
+    })
+    setAnchorId(item.id)
+  }
   const wishlistCount = useMemo(
     () => data.items.filter((item) => item.status === 'wishlist').length,
     [data.items],
@@ -166,7 +223,14 @@ export function ClosetPage() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return
-      if (event.key === '/') {
+      if (event.key === 'Escape') {
+        setSelecting(false)
+        setSelectedIds(new Set())
+      } else if (event.key === 's' && !readOnly) {
+        event.preventDefault()
+        setSelecting((current) => !current)
+        setSelectedIds(new Set())
+      } else if (event.key === '/') {
         event.preventDefault()
         searchRef.current?.focus()
       } else if (event.key === 'n' && !readOnly) {
@@ -242,7 +306,7 @@ export function ClosetPage() {
                 <div className="w-44">
                   <Select
                     options={sortOptions}
-                    value={search.sort ?? 'recent'}
+                    value={sort}
                     onValueChange={(sort) =>
                       update({ sort: sort === 'recent' ? undefined : (sort ?? undefined) })
                     }
@@ -267,6 +331,41 @@ export function ClosetPage() {
                   })
                 }
               />
+              <div className="ml-auto flex items-center gap-2">
+                {!isWishlist && (quickCounts.laundry > 0 || search.status === 'laundry') && (
+                  <Chip
+                    pressed={search.status === 'laundry'}
+                    icon={<WashingMachine />}
+                    onClick={() =>
+                      update({ status: search.status === 'laundry' ? undefined : 'laundry' })
+                    }
+                  >
+                    In the wash
+                    <span className="tabular-nums opacity-60">{quickCounts.laundry}</span>
+                  </Chip>
+                )}
+                {!isWishlist && (quickCounts.idle > 0 || search.idle) && (
+                  <Chip
+                    pressed={Boolean(search.idle)}
+                    icon={<Clock />}
+                    onClick={() => update({ idle: !search.idle || undefined })}
+                  >
+                    Not worn in 90 days
+                    <span className="tabular-nums opacity-60">{quickCounts.idle}</span>
+                  </Chip>
+                )}
+                {(quickCounts.incomplete > 0 || search.incomplete) && (
+                  <Chip
+                    pressed={Boolean(search.incomplete)}
+                    icon={<ImageOff />}
+                    title="No photo or no brand yet"
+                    onClick={() => update({ incomplete: !search.incomplete || undefined })}
+                  >
+                    Needs details
+                    <span className="tabular-nums opacity-60">{quickCounts.incomplete}</span>
+                  </Chip>
+                )}
+              </div>
               <SegmentedControl
                 aria-label="Cards per row"
                 iconOnly
@@ -309,6 +408,17 @@ export function ClosetPage() {
             {isWishlist && (
               <Button size="sm" icon={Send} onClick={() => setRequesting(true)}>
                 Request item
+              </Button>
+            )}
+            {!emptyScope && (
+              <Button
+                size="sm"
+                variant={selecting ? 'soft' : 'secondary'}
+                icon={SquareCheck}
+                title="Select several pieces (S)"
+                onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
+              >
+                {selecting ? 'Done' : 'Select'}
               </Button>
             )}
             <Button
@@ -379,7 +489,7 @@ export function ClosetPage() {
           action={<Button onClick={resetAll}>Clear search and filters</Button>}
         />
       ) : (
-        <div className={cn('grid', densityGrids[density])}>
+        <div className={cn('grid', densityGrids[density], selecting && 'pb-24')}>
           {visible.map((item) => (
             <ItemCard
               key={item.id}
@@ -389,9 +499,21 @@ export function ClosetPage() {
               onEdit={openEdit}
               onWear={(worn) => wearToday(worn.name, [worn.id])}
               compact={density === 'compact'}
+              selecting={selecting}
+              selected={selectedIds.has(item.id)}
+              onToggleSelect={toggleSelect}
             />
           ))}
         </div>
+      )}
+
+      {selecting && !readOnly && (
+        <SelectionBar
+          selected={selected}
+          visibleCount={visible.length}
+          onSelectAll={() => setSelectedIds(new Set(visible.map((item) => item.id)))}
+          onClear={() => setSelectedIds(new Set())}
+        />
       )}
 
       {isWishlist && (

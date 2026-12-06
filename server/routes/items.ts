@@ -9,6 +9,10 @@ import { deleteUnreferencedImages } from '../images.ts'
 
 const PatchSchema = z.record(z.string(), z.unknown())
 
+const BulkPatchSchema = z.object({
+  changes: z.array(z.object({ id: z.string(), patch: PatchSchema })).min(1),
+})
+
 /** The client-editable fields of a stored item. */
 function inputOf(item: Item): ItemInput {
   const { id: _id, createdAt: _createdAt, updatedAt: _updatedAt, ...input } = item
@@ -61,6 +65,36 @@ export function itemRoutes(store: Store) {
         const patch = await parseBody(c, PatchSchema)
         const merged = { ...inputOf(findOr404(store.data.items, id, 'item')), ...patch }
         return c.json(await replace(id, validate(ItemInputSchema, merged)))
+      })
+
+      /**
+       * Several partial updates in one write (bulk actions in the closet: wear, laundry, store,
+       * buy, seasons). Each merged item is fully validated; if any fails, nothing is saved.
+       */
+      .patch('/', async (c) => {
+        const { changes } = await parseBody(c, BulkPatchSchema)
+        const merged = changes.map(({ id, patch }) => ({
+          id,
+          input: validate(ItemInputSchema, {
+            ...inputOf(findOr404(store.data.items, id, 'item')),
+            ...patch,
+          }),
+        }))
+        const { items, removed } = await store.update((db) => {
+          const now = new Date().toISOString()
+          const removed: string[] = []
+          const items = merged.map(({ id, input }) => {
+            const index = indexOf(db.items, id, 'item')
+            const previous = db.items[index]!
+            const item: Item = { ...input, id, createdAt: previous.createdAt, updatedAt: now }
+            removed.push(...previous.imageIds.filter((imageId) => !item.imageIds.includes(imageId)))
+            db.items[index] = item
+            return item
+          })
+          return { items, removed }
+        })
+        await deleteUnreferencedImages(store.imagesDir, removed, store.data)
+        return c.json(items)
       })
 
       /**

@@ -1,15 +1,17 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
-import type { WearLog, WearLogInput } from '#shared/model/schema.ts'
+import type { Item, WearLog, WearLogInput } from '#shared/model/schema.ts'
 import { toast } from '@/components/ui/toast'
 import { api, errorMessage } from '@/lib/api/client'
 import { queryKeys, useSaveWearLog } from '@/lib/api/queries'
 import { formatDate } from '@/lib/format'
 import { pendingDeletes } from '@/lib/pending-deletes'
+import { useItemChanges } from './item-changes'
 
 export function useLogWear() {
   const queryClient = useQueryClient()
   const saveWearLog = useSaveWearLog()
+  const { setStatus } = useItemChanges()
 
   const undo = (id: string, onUndone?: () => void) => {
     onUndone?.()
@@ -37,7 +39,14 @@ export function useLogWear() {
       {
         onSuccess: (log) => {
           onLogged?.(log)
+          const washable = (queryClient.getQueryData<Item[]>(queryKeys.items) ?? []).filter(
+            (item) => log.itemIds.includes(item.id) && item.status === 'active',
+          )
           toast.undoable({
+            extra:
+              washable.length > 0
+                ? { label: 'Send to laundry', onClick: () => setStatus(washable, 'laundry') }
+                : undefined,
             tone: 'success',
             title:
               log.date === toLocalIsoDate()

@@ -1,8 +1,18 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
 import { SquarePenIcon } from 'lucide-animated'
-import { ArrowLeft, ExternalLink, Plus, SearchX, Shirt, ShoppingBag } from 'lucide-react'
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  ImagePlus,
+  Layers,
+  SearchX,
+  Shirt,
+  ShoppingBag,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CategoryGroup, Item } from '#shared/model/schema.ts'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { FabricPartners } from '#shared/fabrics/fabric-map.ts'
@@ -13,7 +23,7 @@ import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import { costPerWear, isOwned, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { Button, IconButton } from '@/components/ui/button'
+import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { Badge, Card, CardHeader, CardTitle } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
@@ -40,13 +50,27 @@ import { occasionLabel } from '@/common/closet-lookups'
 import type { ClosetData } from '@/common/closet-data'
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { useClosetData } from '@/common/closet-data'
+import { usePhotoDrop } from '@/common/use-photo-drop'
+import { useItemNeighbours } from './item-neighbours'
+import { OccasionsEditor, SeasonsEditor, TagsEditor } from './item-quick-edit'
 
-function Gallery({ item }: { item: Item }) {
+function Gallery({ item, photos }: { item: Item; photos: ReturnType<typeof usePhotoDrop> }) {
   const [selected, setSelected] = useState(0)
+  const fileInput = useRef<HTMLInputElement>(null)
   const current = item.imageIds[selected] ?? item.imageIds[0]
   return (
     <div className="flex flex-col gap-3">
-      <ItemVisual item={item} size="full" imageId={current} className="aspect-[2/3] rounded-xl" />
+      <div className="relative" {...photos.dropProps}>
+        <ItemVisual item={item} size="full" imageId={current} className="aspect-[2/3] rounded-xl" />
+        {(photos.dragging || photos.uploading) && (
+          <div className="absolute inset-0 grid place-items-center rounded-xl border-2 border-dashed border-muted-foreground/40 bg-background/80 text-sm font-medium">
+            <span className="inline-flex items-center gap-2">
+              <ImagePlus className="size-4" />
+              {photos.uploading ? 'Adding photo…' : 'Drop to add photo'}
+            </span>
+          </div>
+        )}
+      </div>
       {item.imageIds.length > 1 && (
         <div className="grid grid-cols-5 gap-2">
           {item.imageIds.map((id, index) => (
@@ -66,6 +90,30 @@ function Gallery({ item }: { item: Item }) {
               <ItemVisual item={item} imageId={id} className="aspect-[2/3] rounded-none" />
             </button>
           ))}
+        </div>
+      )}
+      {!readOnly && (
+        <div className="flex items-center gap-3">
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={ImagePlus}
+            onClick={() => fileInput.current?.click()}
+          >
+            Add photo
+          </Button>
+          <span className="text-xs text-muted-foreground">or drop or paste one</span>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={(event) => {
+              void photos.addPhotos(event.target.files)
+              event.target.value = ''
+            }}
+          />
         </div>
       )}
     </div>
@@ -109,11 +157,11 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
   const stats = wearStatsFor(data.wearIndex, item.id)
   const perWear = costPerWear(item, stats.count)
   if (stats.count === 0) {
+    if (item.price === undefined) return null
     return (
-      <p className="text-sm text-muted-foreground">
-        Not worn yet
-        {item.price !== undefined && ` · ${formatPrice(item.price * item.quantity)}`}
-      </p>
+      <div className="grid grid-cols-3 gap-8">
+        <Stat label="Price" value={formatPrice(item.price * item.quantity)} />
+      </div>
     )
   }
   return (
@@ -180,7 +228,7 @@ function bestFabrics(partners: FabricPartners) {
   return best.length > 0 ? nouns(best.slice(0, 4)) : undefined
 }
 
-function Details({ item, data }: { item: Item; data: ClosetData }) {
+function Details({ item, data, editable }: { item: Item; data: ClosetData; editable: boolean }) {
   const category = data.lookups.categories.get(item.categoryId)
   const occasions = item.occasionIds.flatMap((id) => {
     const occasion = data.lookups.occasions.get(id)
@@ -191,6 +239,19 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
     if (value !== undefined && value !== null && value !== false) rows.push([label, value])
   }
 
+  add(
+    'Colour',
+    item.colors.length > 0 && (
+      <div className="flex flex-wrap gap-1.5">
+        {item.colors.map((color, index) => (
+          <Badge key={index} tone="outline">
+            <Swatch color={color} size={12} />
+            {colorLabel(color)}
+          </Badge>
+        ))}
+      </div>
+    ),
+  )
   add('Product', item.productName)
   add('Article no.', item.articleNo)
   add('Size', item.size)
@@ -204,16 +265,34 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
   if (!fabric?.known)
     add('Materials', item.materials.length > 0 && <Chips values={item.materials} />)
   add('Pairs best with', partners && bestFabrics(partners))
-  add('Occasions', occasions.length > 0 && <Chips values={occasions} />)
+  add(
+    'Occasions',
+    editable ? (
+      <OccasionsEditor item={item} data={data} />
+    ) : (
+      occasions.length > 0 && <Chips values={occasions} />
+    ),
+  )
   add(
     'Weather',
     item.weather.length > 0 && <Chips values={item.weather.map((w) => weatherLabels[w])} />,
   )
   add(
     'Seasons',
-    item.seasons.length > 0 && <Chips values={item.seasons.map((s) => seasonLabels[s])} />,
+    editable ? (
+      <SeasonsEditor item={item} />
+    ) : (
+      item.seasons.length > 0 && <Chips values={item.seasons.map((s) => seasonLabels[s])} />
+    ),
   )
-  add('Tags', item.tags.length > 0 && <Chips values={item.tags} />)
+  add(
+    'Tags',
+    editable ? (
+      <TagsEditor item={item} data={data} />
+    ) : (
+      item.tags.length > 0 && <Chips values={item.tags} />
+    ),
+  )
   add('Bought', item.purchasedAt && formatMonth(item.purchasedAt))
   add(
     'Link',
@@ -308,7 +387,7 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
   if (pairs.length === 0) return null
   return (
     <Section title="Goes well with">
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
+      <div className="grid grid-cols-5 gap-3">
         {pairs.map(({ item: other }) => (
           <Card key={other.id} size="sm" className="relative pt-0">
             <div className="relative">
@@ -349,11 +428,45 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
     (log) => log.date === toLocalIsoDate() && log.itemIds.includes(item.id),
   )
 
+  const neighbours = useItemNeighbours(item, data)
+  const photos = usePhotoDrop(item)
+  const editable = !readOnly && item.status !== 'retired'
+
   const goBack = () => {
     if (canGoBack) router.history.back()
     else
       void navigate({ to: '/', search: item.status === 'wishlist' ? { status: 'wishlist' } : {} })
   }
+
+  const goTo = (target: Item | undefined) => {
+    if (target)
+      void navigate({ to: '/items/$itemId', params: { itemId: target.id }, replace: true })
+  }
+
+  const { previous, next } = neighbours
+  const { addPhotos } = photos
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (target instanceof HTMLElement && target.closest('input, textarea, [role=combobox]'))
+        return
+      if (document.querySelector('[role=dialog]')) return
+      if (event.key === 'ArrowLeft' && previous) goTo(previous)
+      else if (event.key === 'ArrowRight' && next) goTo(next)
+    }
+    const onPaste = (event: ClipboardEvent) => {
+      if (readOnly || document.querySelector('[role=dialog]')) return
+      const files = event.clipboardData?.files
+      if (files && files.length > 0) void addPhotos(files)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('paste', onPaste)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('paste', onPaste)
+    }
+  })
 
   return (
     <Page
@@ -361,56 +474,83 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
       subtitle={[brand, category].filter(Boolean).join(' · ')}
       leading={<IconButton icon={ArrowLeft} label="Back" onClick={goBack} />}
       actions={
-        !readOnly && (
-          <>
-            {item.status === 'wishlist' && (
-              <Button
-                variant="primary"
-                icon={ShoppingBag}
-                onClick={() => actions.setStatus(item, 'active')}
-              >
-                Mark as bought
+        <>
+          {neighbours.total > 1 && (
+            <span className="mr-2 flex items-center gap-1">
+              <IconButton
+                icon={ChevronLeft}
+                label="Previous piece (←)"
+                disabled={!previous}
+                onClick={() => goTo(previous)}
+              />
+              <span className="min-w-14 text-center text-xs text-muted-foreground tabular-nums">
+                {neighbours.position} of {neighbours.total}
+              </span>
+              <IconButton
+                icon={ChevronRight}
+                label="Next piece (→)"
+                disabled={!next}
+                onClick={() => goTo(next)}
+              />
+            </span>
+          )}
+          {!readOnly && (
+            <>
+              {item.status === 'wishlist' && (
+                <Button
+                  variant="primary"
+                  icon={ShoppingBag}
+                  onClick={() => actions.setStatus(item, 'active')}
+                >
+                  Mark as bought
+                </Button>
+              )}
+              {isOwned(item) && (
+                <Button
+                  variant="primary"
+                  icon={Shirt}
+                  onClick={() => wearToday(item.name, [item.id])}
+                >
+                  {wornToday ? 'Wear again today' : 'Wear today'}
+                </Button>
+              )}
+              {item.status !== 'retired' && (
+                <Link
+                  to="/outfits/new"
+                  search={{ item: item.id }}
+                  className={buttonClasses('secondary')}
+                >
+                  <Layers />
+                  Create outfit
+                </Link>
+              )}
+              <Button animatedIcon={SquarePenIcon} onClick={() => setEditing(true)}>
+                Edit
               </Button>
-            )}
-            {isOwned(item) && (
-              <Button
-                variant="primary"
-                icon={Shirt}
-                onClick={() => wearToday(item.name, [item.id])}
-              >
-                {wornToday ? 'Wear again today' : 'Wear today'}
-              </Button>
-            )}
-            <Button animatedIcon={SquarePenIcon} onClick={() => setEditing(true)}>
-              Edit
-            </Button>
-            <ItemMenu
-              item={item}
-              actions={actions}
-              onEdit={() => setEditing(true)}
-              onRemoved={goBack}
-            />
-          </>
-        )
+              <ItemMenu
+                item={item}
+                actions={actions}
+                onEdit={() => setEditing(true)}
+                onRemoved={goBack}
+              />
+            </>
+          )}
+        </>
       }
     >
       <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-10">
         <div className="sticky top-10">
-          <Gallery item={item} />
+          <Gallery item={item} photos={photos} />
         </div>
-        <div className="flex flex-col gap-12">
-          <div className="flex flex-wrap items-center gap-2">
-            {item.status !== 'active' && (
-              <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
-            )}
-            {item.tier && <Badge>{tierLabels[item.tier]}</Badge>}
-            {item.colors.map((color, index) => (
-              <Badge key={index} tone="outline">
-                <Swatch color={color} size={12} />
-                {colorLabel(color)}
-              </Badge>
-            ))}
-          </div>
+        <div className="flex flex-col gap-10">
+          {(item.status !== 'active' || item.tier) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {item.status !== 'active' && (
+                <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
+              )}
+              {item.tier && <Badge>{tierLabels[item.tier]}</Badge>}
+            </div>
+          )}
 
           <Stats item={item} data={data} />
 
@@ -432,26 +572,11 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
           )}
 
           <Section title="Details">
-            <Details item={item} data={data} />
+            <Details item={item} data={data} editable={editable} />
           </Section>
 
-          <Section
-            title={outfits.length > 0 ? `In ${plural(outfits.length, 'outfit')}` : 'Outfits'}
-            aside={
-              item.status !== 'retired' &&
-              !readOnly && (
-                <Link
-                  to="/outfits/new"
-                  search={{ item: item.id }}
-                  className="text-sm font-medium inline-flex items-center gap-1 text-foreground hover:underline"
-                >
-                  <Plus size={13} />
-                  Create outfit
-                </Link>
-              )
-            }
-          >
-            {outfits.length === 0 ? null : (
+          {outfits.length > 0 && (
+            <Section title={`In ${plural(outfits.length, 'outfit')}`}>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
                 {outfits.map((outfit) => (
                   <Link
@@ -470,8 +595,8 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                   </Link>
                 ))}
               </div>
-            )}
-          </Section>
+            </Section>
+          )}
 
           {item.status !== 'retired' && <GoesWellWith item={item} data={data} />}
 

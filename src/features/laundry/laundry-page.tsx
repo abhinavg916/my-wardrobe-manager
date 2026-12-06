@@ -1,5 +1,5 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ExternalLink, Search } from 'lucide-react'
+import { ExternalLink, Search, WashingMachine } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { CareNeed, CareProduct, FabricCare, Machine } from '#shared/fabrics/care.ts'
 import {
@@ -21,7 +21,7 @@ import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
 import { isOwned } from '#shared/stats/wear-stats.ts'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
-import { SegmentedControl } from '@/components/ui/choice'
+import { Chip, SegmentedControl } from '@/components/ui/choice'
 import { plural } from '@/lib/format'
 import {
   Alert,
@@ -37,6 +37,10 @@ import {
 } from '@/components/ui/display'
 import type { Tone } from '@/components/ui/display'
 import { useClosetData } from '@/common/closet-data'
+import { ItemVisual } from '@/common/item-visual'
+import { useItemChanges } from '@/common/item-changes'
+import { readOnly } from '@/lib/read-only'
+import type { Item } from '#shared/model/schema.ts'
 
 type OwnedFabric = { textile: Textile; pieces: number; fibres: Set<Fibre> }
 
@@ -207,7 +211,7 @@ function FabricCard({
       })
     : []
   return (
-    <Card>
+    <Card id={`fabric-${textile}`} className="scroll-mt-6">
       <CardHeader>
         <CardTitle>{TEXTILE_TRAITS[textile].label}</CardTitle>
         {care.method && <CardDescription>{CARE_LEVEL_LABELS[care.level]}</CardDescription>}
@@ -268,6 +272,66 @@ function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machin
   )
 }
 
+function WashBasket({ items }: { items: readonly Item[] }) {
+  const changes = useItemChanges()
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <WashingMachine className="size-4" />
+          In the wash
+        </CardTitle>
+        <CardDescription>
+          {plural(items.length, 'piece')} out of rotation until washed
+        </CardDescription>
+        {!readOnly && (
+          <CardAction>
+            <Button
+              size="sm"
+              variant="primary"
+              disabled={changes.isPending}
+              onClick={() => changes.setStatus(items, 'active')}
+            >
+              All washed
+            </Button>
+          </CardAction>
+        )}
+      </CardHeader>
+      <CardContent>
+        <ul className="grid grid-cols-10 gap-3">
+          {items.map((item) => (
+            <li key={item.id} className="group relative flex flex-col gap-1.5">
+              <Link
+                to="/items/$itemId"
+                params={{ itemId: item.id }}
+                className="flex flex-col gap-1.5"
+              >
+                <ItemVisual item={item} className="aspect-[2/3] rounded-lg" />
+                <span className="truncate text-xs">{item.name}</span>
+              </Link>
+              {!readOnly && (
+                <Button
+                  size="sm"
+                  variant="soft"
+                  className="absolute top-1.5 right-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                  onClick={() => changes.setStatus([item], 'active')}
+                >
+                  Washed
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  )
+}
+
+const scrollToFabric = (textile: Textile) =>
+  document
+    .getElementById(`fabric-${textile}`)
+    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
 export function LaundryPage() {
   const { items, lookups } = useClosetData()
   const navigate = useNavigate()
@@ -293,6 +357,7 @@ export function LaundryPage() {
     return [...byTextile.values()].sort((a, b) => b.pieces - a.pieces)
   }, [items, lookups])
 
+  const inTheWash = items.filter((item) => item.status === 'laundry')
   const ownedTextiles = new Set(owned.map((entry) => entry.textile))
   const others = TEXTILES.filter((textile) => !ownedTextiles.has(textile))
   const shelfNeeds = CARE_NEEDS.filter((need) =>
@@ -317,6 +382,7 @@ export function LaundryPage() {
       }
     >
       <div className="flex flex-col gap-16">
+        {inTheWash.length > 0 && <WashBasket items={inTheWash} />}
         <section className="flex flex-col gap-6">
           <SectionHeader title="The basics" aside="Habits that keep every piece looking new" />
           <div className="grid grid-cols-5 gap-4">
@@ -337,6 +403,14 @@ export function LaundryPage() {
               title="Your fabrics"
               aside={`${plural(owned.length, 'fabric')} in your closet, the most pieces first`}
             />
+            <div className="flex flex-wrap gap-2">
+              {owned.map((entry) => (
+                <Chip key={entry.textile} onClick={() => scrollToFabric(entry.textile)}>
+                  {TEXTILE_TRAITS[entry.textile].label}
+                  <span className="tabular-nums opacity-60">{entry.pieces}</span>
+                </Chip>
+              ))}
+            </div>
             <div className="grid grid-cols-3 items-start gap-4">
               {owned.map((entry) => (
                 <FabricCard

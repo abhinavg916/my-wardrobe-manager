@@ -11,11 +11,16 @@ export const toastManager = Toast.createToastManager()
 
 type ToastOptions = { description?: string; timeout?: number }
 
+type ExtraAction = { label: string; onClick: () => void }
+
+type ToastData = { extra?: ExtraAction }
+
 type UndoableOptions = {
   title: string
   description?: string
   timeout?: number
   tone?: Extract<ToastTone, 'undo' | 'success'>
+  extra?: ExtraAction
   onCommit?: () => void
   onUndo?: () => void
 }
@@ -27,6 +32,7 @@ function undoable({
   description,
   timeout = 6000,
   tone = 'undo',
+  extra,
   onCommit,
   onUndo,
 }: UndoableOptions) {
@@ -42,6 +48,7 @@ function undoable({
     description,
     type: tone,
     timeout,
+    data: extra ? ({ extra } satisfies ToastData) : undefined,
     actionProps: {
       children: 'Undo',
       onClick: () => {
@@ -90,6 +97,7 @@ function ToastList() {
   return toasts.map((item) => {
     const tone = toneIcons[isTone(item.type) ? item.type : 'info']
     const ToneIcon = tone.icon
+    const extra = (item.data as ToastData | undefined)?.extra
     return (
       <Toast.Root
         key={item.id}
@@ -104,6 +112,18 @@ function ToastList() {
             <Toast.Title className="text-sm font-medium" />
             <Toast.Description className="text-sm text-muted-foreground" />
           </div>
+          {extra && (
+            <button
+              type="button"
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'shrink-0')}
+              onClick={() => {
+                toastManager.close(item.id)
+                extra.onClick()
+              }}
+            >
+              {extra.label}
+            </button>
+          )}
           <Toast.Action className={cn(buttonVariants({ size: 'sm' }), 'shrink-0')} />
           <Toast.Close
             aria-label="Dismiss"
