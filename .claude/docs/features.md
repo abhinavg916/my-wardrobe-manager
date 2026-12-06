@@ -161,8 +161,9 @@ focus (queries go stale after 30 s).
   `fabricOf` and shows one card per textile, the most pieces first: the machine settings for the
   chosen machine (cycle, water, spin in rpm on a front load or low / medium / high with cold tap
   water on a top load, and how long to soak), or the care level for cloth that never goes in water;
-  then how to wash, dry, iron and condition it, what to use (each need's budget and premium pick for
-  that machine, each name linking to where to buy it), one habit that adds the most years, and fibre notes (stretch, wool, silk, viscose,
+  then how to wash, dry, iron and condition it, a **Products** part (each need the cloth has, with
+  its budget and premium pick for that machine, the name linking to the best page and the shop links
+  under it, as on the shelf), one habit that adds the most years, and fibre notes (stretch, wool, silk, viscose,
   polyester) only when the owner's pieces in that cloth list the fibre. The piece count links to the
   closet filtered by that fabric. **Your laundry shelf** lists each need the owner's fabrics have
   (everyday detergent, wool and delicates wash, fabric conditioner, activewear wash, stain
