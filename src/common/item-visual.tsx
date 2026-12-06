@@ -1,8 +1,13 @@
+import { useQuery } from '@tanstack/react-query'
 import type { Item } from '#shared/model/schema.ts'
 import { imageUrl, thumbnailUrl } from '@/lib/api/client'
+import { categoriesQuery } from '@/lib/api/queries'
 import { cn } from '@/lib/utils'
+import { GARMENT_OUTLINES, garmentOutline } from './garment-outlines'
 
-function MissingPhoto() {
+function MissingPhoto({ categoryId }: { categoryId?: string }) {
+  const { data: categories } = useQuery(categoriesQuery)
+  const category = categories?.find((entry) => entry.id === categoryId)
   return (
     <div className="@container absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">
       <svg
@@ -15,8 +20,9 @@ function MissingPhoto() {
         aria-hidden="true"
         className="w-2/5 max-w-24"
       >
-        <path d="M10 5a2 2 0 1 1 2.8 1.83c-.5.22-.8.7-.8 1.24V9" />
-        <path d="M12 9 3.6 15.1c-.6.44-.3 1.4.45 1.4h15.9c.75 0 1.05-.96.45-1.4L12 9Z" />
+        {GARMENT_OUTLINES[garmentOutline(category)].map((path) => (
+          <path key={path} d={path} />
+        ))}
       </svg>
       <span className="hidden text-xs @[9rem]:block">No photo</span>
     </div>
@@ -24,7 +30,7 @@ function MissingPhoto() {
 }
 
 type ItemVisualProps = {
-  item: Pick<Item, 'name' | 'imageIds'>
+  item: Pick<Item, 'name' | 'imageIds'> & { categoryId?: string }
   size?: 'thumb' | 'full'
   imageId?: string
   swapOnHover?: boolean
@@ -64,7 +70,7 @@ export function ItemVisual({
           )}
         </>
       ) : (
-        <MissingPhoto />
+        <MissingPhoto categoryId={item.categoryId} />
       )}
     </div>
   )
