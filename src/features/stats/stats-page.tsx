@@ -4,7 +4,6 @@ import * as z from 'zod'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import type { CategoryGroup } from '#shared/model/schema.ts'
-import { CATEGORY_GROUPS } from '#shared/model/schema.ts'
 import { isOwned, notWornSince, sortItems, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import type { DressLevel } from '#shared/wardrobe/balance.ts'
 import { wardrobeBalance } from '#shared/wardrobe/balance.ts'
@@ -15,13 +14,7 @@ import { formatRelativeDay, plural } from '@/lib/format'
 import { Swatch, swatchBackground } from '@/common/colors'
 import { ItemVisual } from '@/common/item-visual'
 import { formatScore, ScoreBadge } from '@/common/score-badge'
-import {
-  colorFamilyLabels,
-  fitLabels,
-  groupLabels,
-  patternLabels,
-  seasonLabels,
-} from '@/common/labels'
+import { colorFamilyLabels, fitLabels, patternLabels, seasonLabels } from '@/common/labels'
 import { useClosetData } from '@/common/closet-data'
 import { Link } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
@@ -121,11 +114,6 @@ export function StatsPage() {
 
   const groupCount = (group: CategoryGroup) =>
     balance.groups.find((entry) => entry.key === group)?.count ?? 0
-  const categoryGroups = CATEGORY_GROUPS.map((group) => ({
-    group,
-    rows: balance.categories.filter((entry) => entry.key.group === group),
-  })).filter((entry) => entry.rows.length > 0)
-  const maxCategory = Math.max(1, ...balance.categories.map((entry) => entry.count))
   const fitted = balance.fits.reduce((sum, entry) => sum + entry.count, 0)
 
   return (
@@ -173,6 +161,7 @@ export function StatsPage() {
               value: count,
               color: swatchBackground({ family: key }),
               outlined: lightFamilies.has(key),
+              filter: { color: [key] },
             }))}
           />
         </Panel>
@@ -192,10 +181,14 @@ export function StatsPage() {
               {balance.seasons.map((row) => (
                 <TableRow key={row.season}>
                   <TableCell>
-                    <span className="inline-flex items-center gap-2">
+                    <Link
+                      to="/"
+                      search={{ season: [row.season] }}
+                      className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                    >
                       <SeasonDot season={row.season} />
                       {seasonLabels[row.season]}
-                    </span>
+                    </Link>
                   </TableCell>
                   {seasonSlots.map((slot) => (
                     <TableCell
@@ -226,23 +219,17 @@ export function StatsPage() {
         </Panel>
 
         <Panel title="Types">
-          <div className="flex flex-col gap-6">
-            {categoryGroups.map(({ group, rows }) => (
-              <div key={group} className="flex flex-col gap-2.5">
-                <h3 className="text-xs text-muted-foreground">
-                  {groupLabels[group]} · {rows.reduce((sum, row) => sum + row.count, 0)}
-                </h3>
-                <BarList
-                  max={maxCategory}
-                  rows={rows.map(({ key, count }) => ({
-                    key: key.id,
-                    label: key.name,
-                    value: count,
-                  }))}
-                />
-              </div>
-            ))}
-          </div>
+          <BarList
+            limit={LIMIT}
+            rows={[...balance.categories]
+              .sort((a, b) => b.count - a.count)
+              .map(({ key, count }) => ({
+                key: key.id,
+                label: key.name,
+                value: count,
+                filter: { category: [key.id] },
+              }))}
+          />
         </Panel>
 
         <Panel title="Brands">
@@ -252,6 +239,7 @@ export function StatsPage() {
               key: key ?? 'none',
               label: key ? (data.lookups.brands.get(key)?.name ?? 'Unknown') : 'No brand',
               value: count,
+              filter: key ? { brand: [key] } : undefined,
             }))}
           />
         </Panel>
@@ -263,6 +251,7 @@ export function StatsPage() {
               key,
               label: TEXTILE_TRAITS[key].label,
               value: count,
+              filter: { fabric: [key] },
             }))}
           />
         </Panel>
@@ -274,6 +263,7 @@ export function StatsPage() {
               key: key.id,
               label: key.name,
               value: count,
+              filter: { occasion: [key.id] },
             }))}
           />
         </Panel>
@@ -284,6 +274,7 @@ export function StatsPage() {
               key,
               label: patternLabels[key],
               value: count,
+              filter: { pattern: [key] },
             }))}
           />
         </Panel>
@@ -295,6 +286,7 @@ export function StatsPage() {
                 key,
                 label: fitLabels[key],
                 value: count,
+                filter: { fit: [key] },
               }))}
             />
           </Panel>

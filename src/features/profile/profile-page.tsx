@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Save } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Fragment, useEffect, useRef } from 'react'
@@ -25,12 +26,14 @@ import {
 } from '#shared/profile/sizes.ts'
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
+import { SegmentedControl } from '@/components/ui/choice'
 import { Field, Textarea } from '@/components/ui/field'
 import { NumberField } from '@/components/ui/number-field'
 import { Select } from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
 import { profileQuery, useSaveProfile } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
+import { cn } from '@/lib/utils'
 import { useClosetData } from '@/common/closet-data'
 import { purchaseMonthOptions } from '@/common/options'
 import {
@@ -50,6 +53,7 @@ import {
   CardTitle,
 } from '@/components/ui/display'
 import { GoalVisualizer } from './goal-visualizer'
+import type { ProfileView } from './search'
 
 type ProfileValues = z.input<typeof ProfileSchema>
 type ProfileOutput = z.output<typeof ProfileSchema>
@@ -146,14 +150,14 @@ function Section({
   aside,
   children,
 }: {
-  title: string
+  title?: string
   aside?: ReactNode
   children: ReactNode
 }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        {title && <CardTitle>{title}</CardTitle>}
         {aside && <CardDescription>{aside}</CardDescription>}
       </CardHeader>
       <CardContent>{children}</CardContent>
@@ -437,8 +441,17 @@ function useTargetClothes(
   }, [inputs, body, goal, fit, sizes, setValue])
 }
 
+const viewOptions: { value: ProfileView; label: string }[] = [
+  { value: 'body', label: 'Goals and body' },
+  { value: 'clothes', label: 'Clothes that fit' },
+  { value: 'physique', label: 'Goal physique' },
+]
+
 export function ProfilePage() {
   const data = useClosetData()
+  const search = useSearch({ from: '/profile' })
+  const navigate = useNavigate({ from: '/profile' })
+  const view: ProfileView = search.view ?? 'body'
   const { data: profile } = useSuspenseQuery(profileQuery)
   const saveProfile = useSaveProfile()
   const { control, handleSubmit, setValue, reset, formState } = useForm<
@@ -456,23 +469,57 @@ export function ProfilePage() {
     reset(prefilled(saved))
     toast.success('Profile saved')
   })
+  const dirty = Object.keys(formState.dirtyFields).length > 0
+
+  useEffect(() => {
+    if (readOnly) return
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === 's') {
+        event.preventDefault()
+        if (dirty) void submit()
+      }
+    }
+    const onLeave = (event: BeforeUnloadEvent) => {
+      if (dirty) event.preventDefault()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('beforeunload', onLeave)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('beforeunload', onLeave)
+    }
+  }, [dirty, submit])
 
   return (
     <Page
       bare
       title="My profile"
+      toolbar={
+        <SegmentedControl
+          aria-label="Section"
+          options={viewOptions}
+          value={view}
+          onValueChange={(next) =>
+            void navigate({ search: { view: next === 'body' ? undefined : next }, replace: true })
+          }
+        />
+      }
       actions={
         !readOnly && (
-          <Button
-            size="sm"
-            variant="primary"
-            icon={Save}
-            type="submit"
-            form="profile-form"
-            disabled={Object.keys(formState.dirtyFields).length === 0 || saveProfile.isPending}
-          >
-            Save
-          </Button>
+          <>
+            {dirty && <Badge tone="warning">Unsaved changes</Badge>}
+            <Button
+              size="sm"
+              variant="primary"
+              icon={Save}
+              type="submit"
+              form="profile-form"
+              title="Save (⌘S)"
+              disabled={!dirty || saveProfile.isPending}
+            >
+              Save
+            </Button>
+          </>
         )
       }
     >
@@ -482,106 +529,109 @@ export function ProfilePage() {
         onSubmit={(event) => void submit(event)}
         className="flex flex-col gap-6"
       >
-        <Section title="Goals">
-          <Controller
-            name="goalNotes"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field error={fieldState.error?.message} invalid={fieldState.invalid}>
-                <Textarea
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="The target you're working towards, in your words…"
-                  rows={3}
-                  disabled={readOnly}
-                  className="text-base leading-7"
-                />
-              </Field>
-            )}
-          />
-        </Section>
-
-        <Section
-          title="Body"
-          aside={
+        <div className={cn('flex flex-col gap-6', view !== 'body' && 'hidden')}>
+          <Section title="Goals">
             <Controller
-              name="measuredAt"
+              name="goalNotes"
               control={control}
-              render={({ field }) => (
-                <div className="flex items-center gap-3">
-                  <span>Measured</span>
-                  <div className="w-40">
-                    <Select
-                      options={purchaseMonthOptions(field.value)}
-                      value={field.value ?? null}
-                      onValueChange={(next) => field.onChange(next ?? undefined)}
-                      placeholder="Month"
-                      clearable
-                      disabled={readOnly}
-                    />
-                  </div>
-                </div>
+              render={({ field, fieldState }) => (
+                <Field error={fieldState.error?.message} invalid={fieldState.invalid}>
+                  <Textarea
+                    ref={field.ref}
+                    value={field.value ?? ''}
+                    onValueChange={field.onChange}
+                    onBlur={field.onBlur}
+                    placeholder="The target you're working towards, in your words…"
+                    rows={3}
+                    disabled={readOnly}
+                    className="text-base leading-7"
+                  />
+                </Field>
               )}
             />
-          }
-        >
-          <BodyTable control={control} />
-        </Section>
+          </Section>
 
-        <Section title="Clothes that fit" aside="Targets fill in from the target body">
-          <Table className="w-full max-w-5xl table-fixed text-sm">
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-40" />
-                <TableHead>Now · measurements</TableHead>
-                <TableHead>Now · size</TableHead>
-                <TableHead>Target · measurements</TableHead>
-                <TableHead>Target · size</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {CLOTHES_ROWS.map((row) => (
-                <TableRow key={row.label}>
-                  <TableCell>
-                    {row.label} <span className="text-muted-foreground">({row.unit})</span>
-                  </TableCell>
-                  {(['now', 'target'] as const).map((when) => (
-                    <Fragment key={when}>
-                      <TableCell>
-                        {row.fit && (
-                          <Measure
-                            control={control}
-                            name={`${when === 'now' ? 'garmentFit' : 'targetGarmentFit'}.${row.fit}`}
-                            step={0.25}
-                            narrow
-                          />
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {row.size && (
-                          <SizeInput
-                            control={control}
-                            name={`${when === 'now' ? 'sizes' : 'targetSizes'}.${row.size}`}
-                            kind={row.size}
-                          />
-                        )}
-                      </TableCell>
-                    </Fragment>
-                  ))}
+          <Section
+            title="Body"
+            aside={
+              <Controller
+                name="measuredAt"
+                control={control}
+                render={({ field }) => (
+                  <div className="flex items-center gap-3">
+                    <span>Measured</span>
+                    <div className="w-40">
+                      <Select
+                        options={purchaseMonthOptions(field.value)}
+                        value={field.value ?? null}
+                        onValueChange={(next) => field.onChange(next ?? undefined)}
+                        placeholder="Month"
+                        clearable
+                        disabled={readOnly}
+                      />
+                    </div>
+                  </div>
+                )}
+              />
+            }
+          >
+            <BodyTable control={control} />
+          </Section>
+        </div>
+
+        <div className={cn(view !== 'clothes' && 'hidden')}>
+          <Section aside="Targets fill in from the target body">
+            <Table className="w-full max-w-5xl table-fixed text-sm">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-40" />
+                  <TableHead>Now · measurements</TableHead>
+                  <TableHead>Now · size</TableHead>
+                  <TableHead>Target · measurements</TableHead>
+                  <TableHead>Target · size</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Section>
+              </TableHeader>
+              <TableBody>
+                {CLOTHES_ROWS.map((row) => (
+                  <TableRow key={row.label}>
+                    <TableCell>
+                      {row.label} <span className="text-muted-foreground">({row.unit})</span>
+                    </TableCell>
+                    {(['now', 'target'] as const).map((when) => (
+                      <Fragment key={when}>
+                        <TableCell>
+                          {row.fit && (
+                            <Measure
+                              control={control}
+                              name={`${when === 'now' ? 'garmentFit' : 'targetGarmentFit'}.${row.fit}`}
+                              step={0.25}
+                              narrow
+                            />
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {row.size && (
+                            <SizeInput
+                              control={control}
+                              name={`${when === 'now' ? 'sizes' : 'targetSizes'}.${row.size}`}
+                              kind={row.size}
+                            />
+                          )}
+                        </TableCell>
+                      </Fragment>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Section>
+        </div>
 
-        <Section
-          title="Goal physique"
-          aside="Drawn to scale from Body; put clothes on to see the proportions"
-        >
-          <GoalVisualizer control={control} data={data} />
-        </Section>
+        <div className={cn(view !== 'physique' && 'hidden')}>
+          <Section aside="Drawn to scale from Body; put clothes on to see the proportions">
+            <GoalVisualizer control={control} data={data} />
+          </Section>
+        </div>
       </form>
     </Page>
   )

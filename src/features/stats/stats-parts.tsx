@@ -2,7 +2,8 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { Item } from '#shared/model/schema.ts'
+import type { Textile } from '#shared/fabrics/taxonomy.ts'
+import type { ColorFamily, Fit, Item, Pattern, Season } from '#shared/model/schema.ts'
 import { cn } from '@/lib/utils'
 import { ItemVisual } from '@/common/item-visual'
 import {
@@ -68,14 +69,52 @@ export function Quiet({ children }: { children: ReactNode }) {
   return <p className="py-2 text-sm text-muted-foreground">{children}</p>
 }
 
+export type ClosetFilter = {
+  color?: ColorFamily[]
+  category?: string[]
+  brand?: string[]
+  fabric?: Textile[]
+  occasion?: string[]
+  pattern?: Pattern[]
+  fit?: Fit[]
+  season?: Season[]
+}
+
 export type BarRow = {
   key: string
+  filter?: ClosetFilter
   label: ReactNode
   leading?: ReactNode
   value: number
   display?: ReactNode
   color?: string
   outlined?: boolean
+}
+
+const barLine = 'grid grid-cols-[9rem_1fr_3.5rem] items-center gap-3 text-sm'
+
+function BarLine({ row, top }: { row: BarRow; top: number }) {
+  const content = (
+    <>
+      <span className="flex min-w-0 items-center gap-2">
+        {row.leading}
+        <span className="truncate underline-offset-4 group-hover/bar:underline">{row.label}</span>
+      </span>
+      <Progress
+        value={(row.value / top) * 100}
+        color={row.color ?? 'var(--chart-1)'}
+        outlined={row.outlined}
+        aria-label={`${row.key} share`}
+      />
+      <span className="text-right tabular-nums">{row.display ?? row.value}</span>
+    </>
+  )
+  if (!row.filter) return <div className={barLine}>{content}</div>
+  return (
+    <Link to="/" search={row.filter} className={cn(barLine, 'group/bar rounded-md')}>
+      {content}
+    </Link>
+  )
 }
 
 export function BarList({
@@ -94,18 +133,8 @@ export function BarList({
     <div className="flex flex-col gap-3">
       <ul className="flex flex-col gap-2.5">
         {shown.map((row) => (
-          <li key={row.key} className="grid grid-cols-[9rem_1fr_3.5rem] items-center gap-3 text-sm">
-            <span className="flex min-w-0 items-center gap-2">
-              {row.leading}
-              <span className="truncate">{row.label}</span>
-            </span>
-            <Progress
-              value={(row.value / top) * 100}
-              color={row.color ?? 'var(--chart-1)'}
-              outlined={row.outlined}
-              aria-label={`${row.key} share`}
-            />
-            <span className="text-right tabular-nums">{row.display ?? row.value}</span>
+          <li key={row.key}>
+            <BarLine row={row} top={top} />
           </li>
         ))}
       </ul>
