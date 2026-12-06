@@ -204,8 +204,9 @@ focus (queries go stale after 30 s).
 - `/stats` (`?wishlist=true` includes the wishlist) is about **wardrobe balance, never price**
   (`shared/wardrobe/balance.ts` → `wardrobeBalance`): pieces, tops, bottoms, footwear and layers in
   the locked toolbar, then colours (with the share of neutral clothes), a season × slot table,
-  dress level (active and lounge, casual, smart casual, dressy), types by group, brands, fabrics,
-  occasions, patterns and fits; long lists show eight with "All". Once wears are logged, most
+  dress level (active and lounge, casual, smart casual, dressy), types (most first), brands,
+  fabrics, occasions, patterns and fits; long lists show eight with "All". Each row (and each
+  season in the table) opens the closet filtered to it. Once wears are logged, most
   worn, least worn and not worn in 90+ days follow (`shared/stats/wear-stats.ts`).
 - `/settings` (`?tab=occasions`; not in the nav, open it by its address): categories per group
   and occasions (parents with children),
@@ -410,7 +411,9 @@ part.
 
 ## My profile
 
-- `/profile` (the last tab), top to bottom: **Goals**, the target as a reminder in the owner's
+- `/profile` (the last tab) has three tabs in its toolbar (`?view=`): Goals and body, Clothes that
+  fit and Goal physique, all one form (switching keeps edits). Unsaved changes show a badge beside
+  Save; Cmd/Ctrl+S saves and leaving asks first. In order: **Goals**, the target as a reminder in the owner's
   words; **Body**, one table of Now, Target and Change with the month measured: height in cm
   (feet and inches beside it), weight, body fat, shoulder width and girth, chest, waist at the
   navel and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf and
