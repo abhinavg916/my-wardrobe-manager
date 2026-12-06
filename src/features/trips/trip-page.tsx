@@ -1,13 +1,17 @@
 import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ArrowLeft, MapPin, TrendingUp, WandSparkles } from 'lucide-react'
+import { ArrowLeft, Ellipsis, MapPin, Pencil, Trash2, TrendingUp, WandSparkles } from 'lucide-react'
+import { useState } from 'react'
 import type { Item, Trip } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
-import { tripsQuery } from '@/lib/api/queries'
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { queryKeys, tripsQuery } from '@/lib/api/queries'
+import { usePendingDeletes } from '@/lib/pending-deletes'
+import { useUndoableDelete } from '@/lib/undoable-delete'
 import { cn } from '@/lib/utils'
 import { readOnly } from '@/lib/read-only'
 import { formatDateRange, formatShortDate, formatWeekday, plural } from '@/lib/format'
@@ -33,13 +37,15 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { useTripUpgrades } from './use-trip-upgrades'
+import { TripDialog } from './trip-dialog'
 
 export function TripPage({ tripId }: { tripId: string }) {
   const data = useClosetData()
   const navigate = useNavigate()
   const search = useSearch({ from: '/trips/$tripId/' })
   const { data: trips } = useSuspenseQuery(tripsQuery)
-  const trip = trips.find((entry) => entry.id === tripId)
+  const pending = usePendingDeletes()
+  const trip = pending.has(tripId) ? undefined : trips.find((entry) => entry.id === tripId)
   const density: Density = search.density ?? 'default'
   const back = (
     <IconButton
@@ -83,6 +89,8 @@ function TripView({
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
   const upgrades = useTripUpgrades(trip, data)
+  const undoableDelete = useUndoableDelete()
+  const [editing, setEditing] = useState(false)
   const { start, end, count } = tripDates(trip)
   const tripId = trip.id
 
@@ -140,6 +148,33 @@ function TripView({
           >
             Copy collage prompt
           </Button>
+          {!readOnly && (
+            <Menu>
+              <MenuTrigger render={<IconButton icon={Ellipsis} label={`${trip.name} actions`} />} />
+              <MenuContent>
+                <MenuItem icon={Pencil} onClick={() => setEditing(true)}>
+                  Edit trip
+                </MenuItem>
+                <MenuSeparator />
+                <MenuItem
+                  icon={Trash2}
+                  tone="danger"
+                  onClick={() =>
+                    undoableDelete({
+                      id: trip.id,
+                      path: `/trips/${trip.id}`,
+                      title: `Deleted “${trip.name}”`,
+                      description: 'Its outfits stay saved.',
+                      invalidate: [queryKeys.trips],
+                      onRemoved: () => void navigate({ to: '/trips' }),
+                    })
+                  }
+                >
+                  Delete trip
+                </MenuItem>
+              </MenuContent>
+            </Menu>
+          )}
         </>
       }
     >
@@ -167,6 +202,7 @@ function TripView({
           </div>
         </section>
       </div>
+      <TripDialog open={editing} trip={trip} onOpenChange={setEditing} />
     </Page>
   )
 }

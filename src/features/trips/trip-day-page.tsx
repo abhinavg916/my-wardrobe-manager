@@ -1,13 +1,22 @@
 import type { ReactNode } from 'react'
+import { useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, ChevronLeft, ChevronRight, MapPin, WandSparkles } from 'lucide-react'
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Pencil,
+  Replace,
+  WandSparkles,
+} from 'lucide-react'
 import type { Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
-import { cn } from '@/lib/utils'
+import { readOnly } from '@/lib/read-only'
 import { formatShortDate, formatWeekday, plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
@@ -23,8 +32,19 @@ import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
 import { LookUpgradePanel } from './look-upgrade'
 import type { IdealLookView } from './use-ideal-looks'
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
+import {
+  Badge,
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
+import { statusTones } from '@/common/labels'
 import { useIdealLooks } from './use-ideal-looks'
+import { DayDialog } from './day-dialog'
+import { LookOutfitDialog } from './look-outfit-dialog'
+import type { LookAt } from './trip-edits'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
   const navigate = useNavigate()
@@ -83,6 +103,8 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
   const ideals = useIdealLooks(trip, data)
   const dayScore = scores.day(day.date)
   const tripId = trip.id
+  const [editingDay, setEditingDay] = useState(false)
+  const [picking, setPicking] = useState<LookAt | null>(null)
   const go = (target: string) =>
     void navigate({ to: '/trips/$tripId/$date', params: { tripId, date: target } })
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
@@ -122,6 +144,11 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
             disabled={!next}
             onClick={() => next && go(next.date)}
           />
+          {!readOnly && (
+            <Button icon={Pencil} onClick={() => setEditingDay(true)}>
+              Edit day
+            </Button>
+          )}
           <Button
             icon={WandSparkles}
             onClick={() =>
@@ -140,11 +167,8 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
       <div className="flex flex-col gap-14">
         <DayHighlights rows={day.rows} />
         <section className="flex flex-col gap-8">
-          <header className="flex items-baseline justify-between">
+          <header>
             <h2 className="font-heading text-base font-medium">Looks</h2>
-            <span className="text-xs text-muted-foreground">
-              From your closet, beside a top stylist’s pick with no budget
-            </span>
           </header>
           {day.looks.map(({ row, look }, lookIndex) => (
             <LookComparison
@@ -156,10 +180,27 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
               score={scores.look(look)}
               ideal={ideals(look)}
               upgrades={upgrades}
+              onPick={() =>
+                setPicking({ row: trip.days.indexOf(row), look: row.looks.indexOf(look) })
+              }
             />
           ))}
         </section>
       </div>
+      {!readOnly && (
+        <>
+          <DayDialog open={editingDay} trip={trip} date={day.date} onOpenChange={setEditingDay} />
+          <LookOutfitDialog
+            open={picking !== null}
+            trip={trip}
+            at={picking}
+            data={data}
+            onOpenChange={(open) => {
+              if (!open) setPicking(null)
+            }}
+          />
+        </>
+      )}
     </Page>
   )
 }
@@ -203,9 +244,19 @@ type LookComparisonProps = {
   score: Score | undefined
   ideal: IdealLookView | undefined
   upgrades: TripUpgrades
+  onPick: () => void
 }
 
-function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookComparisonProps) {
+function LookComparison({
+  trip,
+  row,
+  look,
+  data,
+  score,
+  ideal,
+  upgrades,
+  onPick,
+}: LookComparisonProps) {
   const lookName = [row.label !== look.label ? row.label : undefined, look.label]
     .filter(Boolean)
     .join(' · ')
@@ -221,6 +272,7 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
           score={score}
           upgrades={upgrades}
           lookName={lookName}
+          onPick={onPick}
         />
         <StylistLook
           trip={trip}
@@ -325,9 +377,10 @@ type ClosetLookProps = {
   score: Score | undefined
   upgrades: TripUpgrades
   lookName: string
+  onPick: () => void
 }
 
-function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: ClosetLookProps) {
+function ClosetLook({ trip, row, look, data, score, upgrades, lookName, onPick }: ClosetLookProps) {
   const outfit = lookOutfit(look.outfitId, data)
   const items = outfit ? outfitItems(outfit, data) : []
   const upgrade = upgrades.of(look)
@@ -336,6 +389,15 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
       <Card>
         <SideHeader title="From your closet">
           {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
+          {!readOnly && outfit && (
+            <IconButton
+              icon={Replace}
+              size="sm"
+              label={`Change the outfit for ${look.label}`}
+              title="Change outfit"
+              onClick={onPick}
+            />
+          )}
           {outfit && (
             <IconButton
               icon={WandSparkles}
@@ -363,28 +425,33 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
               <OutfitCollage items={items} className="aspect-[4/5]" />
             </Link>
           ) : (
-            <div className="grid aspect-[4/5] place-items-center rounded-lg border border-dashed text-muted-foreground">
-              No outfit picked
+            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-muted-foreground/40 text-muted-foreground">
+              No outfit yet
+              {!readOnly && (
+                <Button size="sm" onClick={onPick}>
+                  Pick an outfit
+                </Button>
+              )}
             </div>
           )}
           <div className="flex min-w-0 flex-col gap-3">
             {items.length > 0 && (
               <ul className="flex flex-col divide-y">
                 {items.map((item) => (
-                  <li key={item.id}>
+                  <li key={item.id} className="flex items-center gap-2 py-1.5">
                     <Link
                       to="/items/$itemId"
                       params={{ itemId: item.id }}
-                      title={
-                        item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
-                      }
-                      className={cn(
-                        'block truncate py-1.5 underline-offset-4 hover:underline',
-                        item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
-                      )}
+                      title={item.name}
+                      className="min-w-0 truncate underline-offset-4 hover:underline"
                     >
                       {item.name}
                     </Link>
+                    {item.status === 'wishlist' && (
+                      <Badge tone={statusTones.wishlist} className="shrink-0">
+                        Wishlist
+                      </Badge>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -1,8 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
+import { PlusIcon } from 'lucide-animated'
 import { MapPin } from 'lucide-react'
+import { useState } from 'react'
 import type { Trip } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
+import { Button } from '@/components/ui/button'
+import { usePendingDeletes } from '@/lib/pending-deletes'
+import { readOnly } from '@/lib/read-only'
 import { tripsQuery } from '@/lib/api/queries'
 import { formatDateRange, plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
@@ -19,24 +24,51 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/display'
+import { TripDialog } from './trip-dialog'
 import { useTripScores } from './use-trip-scores'
 
 const PREVIEW_LOOKS = 8
 
 export function TripsPage() {
   const data = useClosetData()
-  const { data: trips } = useSuspenseQuery(tripsQuery)
+  const { data: allTrips } = useSuspenseQuery(tripsQuery)
+  const pending = usePendingDeletes()
+  const [creating, setCreating] = useState(false)
+  const trips = allTrips.filter((trip) => !pending.has(trip.id))
   const sorted = [...trips].sort((a, b) =>
     (tripDates(b).start ?? '').localeCompare(tripDates(a).start ?? ''),
   )
 
   return (
-    <Page bare title="Trips" subtitle={plural(trips.length, 'trip')}>
+    <Page
+      bare
+      title="Trips"
+      subtitle={plural(trips.length, 'trip')}
+      actions={
+        !readOnly && (
+          <Button
+            size="sm"
+            variant="secondary"
+            animatedIcon={PlusIcon}
+            onClick={() => setCreating(true)}
+          >
+            New trip
+          </Button>
+        )
+      }
+    >
       {trips.length === 0 ? (
         <EmptyState
           icon={MapPin}
           title="No trips yet"
-          description="A trip plans your looks day by day, from the outfits you've saved."
+          description="Plan your looks day by day."
+          action={
+            !readOnly && (
+              <Button variant="primary" onClick={() => setCreating(true)}>
+                New trip
+              </Button>
+            )
+          }
         />
       ) : (
         <div className="flex flex-col gap-6">
@@ -45,6 +77,7 @@ export function TripsPage() {
           ))}
         </div>
       )}
+      <TripDialog open={creating} onOpenChange={setCreating} />
     </Page>
   )
 }

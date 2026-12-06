@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import type { Outfit, Trip, TripLook } from '#shared/model/schema.ts'
+import type { Trip, TripLook } from '#shared/model/schema.ts'
 import type { LookUpgrade } from '#shared/scores/trip-upgrades.ts'
 import { tripUpgrades } from '#shared/scores/trip-upgrades.ts'
 import { toast } from '@/components/ui/toast'
@@ -8,6 +8,7 @@ import { feedbackQuery, tripsQuery, useSaveOutfit, useSaveTrip } from '@/lib/api
 import { plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
+import { outfitInput, outfitUses, tripInput } from './trip-edits'
 import { lookOutfit } from './trip-utils'
 import { tripLookInputs } from './use-trip-scores'
 
@@ -17,8 +18,32 @@ export type TripUpgrades = {
   apply: (looks: readonly TripLook[]) => Promise<void>
 }
 
-const outfitInput = ({ id, createdAt, ...input }: Outfit) => input
-const tripInput = ({ id, createdAt, ...input }: Trip) => input
+const GENERIC_PARTS = new Set(['quality', 'taste'])
+
+const sentenceCase = (name: string) =>
+  /^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name
+
+function listed(names: readonly string[]) {
+  const [first, ...rest] = names
+  if (!first) return ''
+  const tail = rest.map(sentenceCase)
+  const last = tail.pop()
+  return last ? [first, ...tail].join(', ') + ` and ${last}` : first
+}
+
+function upgradeNote(upgrade: LookUpgrade, data: ClosetData) {
+  const names = upgrade.itemIds.flatMap(
+    (id) => data.items.find((item) => item.id === id)?.name ?? [],
+  )
+  const reason = upgrade.to.parts
+    .filter((part) => part.note && part.value !== undefined && !GENERIC_PARTS.has(part.key))
+    .sort((a, b) => b.weight * (b.value ?? 0) - a.weight * (a.value ?? 0))[0]?.note
+  return [listed(names), reason]
+    .filter(Boolean)
+    .map((text) => text?.replace(/\.$/, ''))
+    .join('. ')
+    .concat('.')
+}
 
 export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
   const ctx = useStylistContext(data)
@@ -39,12 +64,10 @@ export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
   }
 
   const apply = async (looks: readonly TripLook[]) => {
-    const uses = new Map<string, number>()
-    for (const look of trips.flatMap((entry) => entry.days.flatMap((day) => day.looks))) {
-      if (look.outfitId) uses.set(look.outfitId, (uses.get(look.outfitId) ?? 0) + 1)
-    }
+    const uses = outfitUses(trips)
     const restore: (() => Promise<unknown>)[] = []
     const repointed = new Map<TripLook, string>()
+    const notes = new Map<TripLook, string>()
     let updated = 0
     for (const look of looks) {
       const upgrade = of(look)
@@ -67,15 +90,17 @@ export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
         })
         repointed.set(look, created.id)
       }
+      if (look.notes) notes.set(look, upgradeNote(upgrade, data))
       updated++
     }
-    if (repointed.size > 0) {
+    if (repointed.size > 0 || notes.size > 0) {
       const days = trip.days.map((day) => ({
         ...day,
-        looks: day.looks.map((look) => {
-          const outfitId = repointed.get(look)
-          return outfitId ? { ...look, outfitId } : look
-        }),
+        looks: day.looks.map((look) => ({
+          ...look,
+          outfitId: repointed.get(look) ?? look.outfitId,
+          notes: notes.get(look) ?? look.notes,
+        })),
       }))
       await saveTrip.mutateAsync({ id: trip.id, input: { ...tripInput(trip), days } })
       restore.push(() => saveTrip.mutateAsync({ id: trip.id, input: tripInput(trip) }))
