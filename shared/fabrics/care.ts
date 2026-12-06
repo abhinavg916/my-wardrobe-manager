@@ -9,6 +9,7 @@
  * and are shown only when the owner's pieces in that cloth contain the fibre. Products are real
  * ones sold in India (checked on BigBasket, Flipkart, Amazon.in, Nykaa and Ubuy in December
  * 2026), in budget and premium picks; premium imports are marked. No prices: they change weekly.
+ * Each links to the product pages checked by hand plus Amazon.in and Flipkart searches.
  */
 import type { Fibre, Textile } from './taxonomy.ts'
 
@@ -63,6 +64,8 @@ export const CARE_NEED_LABELS: Record<CareNeed, string> = {
   sneakers: 'Sneaker cleaner',
 }
 
+export type ShopLink = { label: string; url: string }
+
 export type CareProduct = {
   name: string
   brand: string
@@ -70,19 +73,87 @@ export type CareProduct = {
   /** Only for one kind of machine (the Matic detergents come in front- and top-load versions). */
   machine?: Machine
   note?: string
+  /** Product pages checked by hand, product id only (no order or tracking parameters). */
+  pages?: readonly ShopLink[]
+  /** What to search the shops for, when the name says how to use it rather than what it is. */
+  query?: string
 }
+
+const page = (label: string, url: string): ShopLink => ({ label, url })
 
 export const CARE_PRODUCTS: Record<CareNeed, readonly CareProduct[]> = {
   detergent: [
-    { brand: 'Ariel', name: 'Matic Liquid Front Load', tier: 'budget', machine: 'front' },
-    { brand: 'Surf Excel', name: 'Matic Liquid Front Load', tier: 'budget', machine: 'front' },
-    { brand: 'Surf Excel', name: 'Matic Liquid Top Load', tier: 'budget', machine: 'top' },
-    { brand: 'Ariel', name: 'Matic Liquid Top & Front Load', tier: 'budget', machine: 'top' },
+    {
+      brand: 'Ariel',
+      name: 'Matic Liquid Front Load',
+      tier: 'budget',
+      machine: 'front',
+      pages: [
+        page(
+          'Flipkart',
+          'https://www.flipkart.com/ariel-front-load-liquid-detergent/p/itme132d534f1f0b',
+        ),
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/1214200/ariel-matic-liquid-front-load-2-x-1-l/',
+        ),
+      ],
+    },
+    {
+      brand: 'Surf Excel',
+      name: 'Matic Liquid Front Load',
+      tier: 'budget',
+      machine: 'front',
+      pages: [
+        page(
+          'Flipkart',
+          'https://www.flipkart.com/surf-excel-matic-front-load-fresh-liquid-detergent/p/itmfcxre7fjb6hff',
+        ),
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/40077762/surf-excel-liquid-detergent-matic-front-load-1-l/',
+        ),
+      ],
+    },
+    {
+      brand: 'Surf Excel',
+      name: 'Matic Liquid Top Load',
+      tier: 'budget',
+      machine: 'top',
+      pages: [
+        page(
+          'Flipkart',
+          'https://www.flipkart.com/surf-matic-top-load-liquid-detergent-1000ml-fresh/p/itm2925eefee2b37',
+        ),
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/40077760/surf-excel-liquid-detergent-matic-top-load-1-ltr/',
+        ),
+      ],
+    },
+    {
+      brand: 'Ariel',
+      name: 'Matic Liquid Top & Front Load',
+      tier: 'budget',
+      machine: 'top',
+      pages: [
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/40189424/ariel-matic-liquid-detergent-15-l',
+        ),
+      ],
+    },
     {
       brand: 'Biokleen',
       name: 'Laundry Liquid',
       tier: 'premium',
       note: 'Imported, plant-based and low-suds, so it suits either machine',
+      pages: [
+        page(
+          'Ubuy',
+          'https://www.ubuy.co.in/product/KNY5K0LG-biokleen-laundry-detergent-liquid-eco-friendly-non-toxic-plant-based-no-artificial-fragrance-colors',
+        ),
+      ],
     },
   ],
   delicates: [
@@ -91,16 +162,53 @@ export const CARE_PRODUCTS: Record<CareNeed, readonly CareProduct[]> = {
       name: 'Liquid Detergent for Winterwear',
       tier: 'budget',
       note: 'Woolmark certified',
+      pages: [
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/40006995/godrej-ezee-liquid-detergent-for-winterwear-500-g',
+        ),
+      ],
     },
-    { brand: 'Woolite', name: 'Delicates', tier: 'premium', note: 'Imported' },
+    {
+      brand: 'Woolite',
+      name: 'Delicates',
+      tier: 'premium',
+      note: 'Imported',
+      pages: [
+        page(
+          'Ubuy',
+          'https://www.ubuy.co.in/product/5MQ6M6-woolite-delicates-liquid-laundry-detergent-for-machine-and-hand-wash-gentle-care-for-silk-wool-fine-fabrics-50oz',
+        ),
+      ],
+    },
   ],
   conditioner: [
-    { brand: 'Comfort', name: 'After Wash Morning Fresh', tier: 'budget' },
+    {
+      brand: 'Comfort',
+      name: 'After Wash Morning Fresh',
+      tier: 'budget',
+      pages: [
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/230745/comfort-after-wash-morning-fresh-fabric-conditioner-860-ml/',
+        ),
+      ],
+    },
     {
       brand: 'Comfort',
       name: 'After Wash Anti-Bacterial',
       tier: 'budget',
       note: 'For the monsoon',
+      pages: [
+        page(
+          'Flipkart',
+          'https://www.flipkart.com/comfort-anti-bacterial-action-fabric-conditioner-860ml/p/itm07fcebd317f63',
+        ),
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/285250/comfort-after-wash-anti-bacterial-fabric-conditioner-860-ml',
+        ),
+      ],
     },
     { brand: 'The Laundress', name: 'Fabric Conditioner', tier: 'premium', note: 'Imported' },
   ],
@@ -111,26 +219,68 @@ export const CARE_PRODUCTS: Record<CareNeed, readonly CareProduct[]> = {
       tier: 'budget',
       note: 'In the rinse; or a cup of white vinegar',
     },
-    { brand: 'The Laundress', name: 'Activewear Detergent', tier: 'premium', note: 'Imported' },
-    { brand: 'Nikwax', name: 'Sports Refresh', tier: 'premium', note: 'Imported' },
+    {
+      brand: 'The Laundress',
+      name: 'Activewear Detergent',
+      tier: 'premium',
+      note: 'Imported',
+      pages: [
+        page('The Laundress', 'https://www.thelaundress.com/products/activewear-laundry-detergent'),
+      ],
+    },
+    {
+      brand: 'Nikwax',
+      name: 'Sports Refresh',
+      tier: 'premium',
+      note: 'Imported',
+      pages: [page('Ubuy', 'https://www.ubuy.co.in/product/F9MGB1OEY-nikwax-sports-refresh')],
+    },
   ],
   stains: [
-    { brand: 'Vanish', name: 'Oxi Action liquid', tier: 'budget' },
+    {
+      brand: 'Vanish',
+      name: 'Oxi Action liquid',
+      tier: 'budget',
+      pages: [
+        page(
+          'BigBasket',
+          'https://www.bigbasket.com/pd/40007913/vanish-all-in-one-detergent-booster-bottle-oxi-action-800-ml',
+        ),
+      ],
+    },
     {
       brand: 'Surf Excel',
       name: 'Matic liquid, rubbed in neat',
       tier: 'budget',
       note: 'The detergent you already have',
+      query: 'Surf Excel Matic liquid',
     },
   ],
   leather: [
     { brand: 'Cherry Blossom', name: 'Wax shoe polish', tier: 'budget' },
-    { brand: 'Saphir', name: 'Médaille d’Or Rénovateur', tier: 'premium', note: 'Imported' },
+    {
+      brand: 'Saphir',
+      name: 'Médaille d’Or Rénovateur',
+      tier: 'premium',
+      note: 'Imported',
+      query: 'Saphir Renovateur',
+      pages: [page('Bridlen', 'https://bridlen.com/products/renovateur-cream')],
+    },
   ],
   suede: [
     { brand: 'Cherry Blossom', name: 'Suede & nubuck brush', tier: 'budget' },
-    { brand: 'Crep Protect', name: 'Rain & stain protector spray', tier: 'premium' },
-    { brand: 'Jason Markk', name: 'Repel spray', tier: 'premium' },
+    {
+      brand: 'Crep Protect',
+      name: 'Rain & stain protector spray',
+      tier: 'premium',
+      pages: [page('Nykaa Man', 'https://www.nykaaman.com/brands/crep-protect/c/66738')],
+    },
+    {
+      brand: 'Jason Markk',
+      name: 'Repel spray',
+      tier: 'premium',
+      pages: [page('VegNonVeg', 'https://vegnonveg.com/products/54-oz-repel-spray-multi')],
+    },
   ],
   sneakers: [
     {
@@ -138,10 +288,47 @@ export const CARE_PRODUCTS: Record<CareNeed, readonly CareProduct[]> = {
       name: 'Matic liquid with a soft brush',
       tier: 'budget',
       note: 'The detergent you already have',
+      query: 'Surf Excel Matic liquid',
     },
-    { brand: 'Crep Protect', name: 'Cure cleaning kit', tier: 'premium' },
-    { brand: 'Jason Markk', name: 'Essential cleaning kit', tier: 'premium' },
+    {
+      brand: 'Crep Protect',
+      name: 'Cure cleaning kit',
+      tier: 'premium',
+      pages: [page('Nykaa Man', 'https://www.nykaaman.com/brands/crep-protect/c/66738')],
+    },
+    {
+      brand: 'Jason Markk',
+      name: 'Essential cleaning kit',
+      tier: 'premium',
+      pages: [
+        page('Ubuy', 'https://www.ubuy.co.in/product/4Q10H133K-essential-kit-suede-kit-bundle'),
+      ],
+    },
   ],
+}
+
+export type ShopLinkFor = ShopLink & { search: boolean }
+
+/**
+ * Where to buy a product: Amazon.in and Flipkart first (the product page when one was checked,
+ * otherwise a search for the product, which never goes stale the way a single listing does),
+ * then any other shop whose page was checked.
+ */
+export function shopLinks(product: CareProduct): ShopLinkFor[] {
+  const pages = product.pages ?? []
+  const query = encodeURIComponent(product.query ?? `${product.brand} ${product.name}`)
+  const searches: Record<string, string> = {
+    Amazon: `https://www.amazon.in/s?k=${query}`,
+    Flipkart: `https://www.flipkart.com/search?q=${query}`,
+  }
+  const marketplaces = Object.entries(searches).map(([label, url]) => {
+    const checked = pages.find((link) => link.label === label)
+    return checked ? { ...checked, search: false } : { label, url, search: true }
+  })
+  const others = pages
+    .filter((link) => !(link.label in searches))
+    .map((link) => ({ ...link, search: false }))
+  return [...marketplaces, ...others]
 }
 
 /** The products for a need that suit the machine, budget first. */

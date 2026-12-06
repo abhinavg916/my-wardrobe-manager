@@ -1,4 +1,5 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { ExternalLink, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { CareNeed, CareProduct, FabricCare, Machine } from '#shared/fabrics/care.ts'
 import {
@@ -12,6 +13,7 @@ import {
   MACHINES,
   TEXTILE_CARE,
   productsFor,
+  shopLinks,
 } from '#shared/fabrics/care.ts'
 import { fabricOf } from '#shared/fabrics/read-fabric.ts'
 import type { Fibre, Textile } from '#shared/fabrics/taxonomy.ts'
@@ -76,6 +78,46 @@ function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) 
   )
 }
 
+function ProductLink({ product }: { product: CareProduct }) {
+  const links = shopLinks(product)
+  const best = links.find((link) => !link.search) ?? links[0]
+  if (!best) return productName(product)
+  return (
+    <a
+      href={best.url}
+      target="_blank"
+      rel="noreferrer"
+      title={best.search ? `Search ${best.label}` : `Open on ${best.label}`}
+      className="underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+    >
+      {productName(product)}
+    </a>
+  )
+}
+
+function ShopLinks({ product }: { product: CareProduct }) {
+  return (
+    <span className="flex flex-wrap gap-x-3 gap-y-1 pt-1">
+      {shopLinks(product).map((link) => {
+        const Icon = link.search ? Search : ExternalLink
+        return (
+          <a
+            key={link.label}
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+            title={link.search ? `Search ${link.label}` : `Open on ${link.label}`}
+            className="inline-flex items-center gap-1 text-[11px] leading-4 text-fg-muted hover:text-fg hover:underline"
+          >
+            {link.label}
+            <Icon size={10} className="shrink-0" />
+          </a>
+        )
+      })}
+    </span>
+  )
+}
+
 function NeedLine({ need, machine }: { need: CareNeed; machine: Machine }) {
   const products = productsFor(need, machine)
   const budget = products.find((product) => product.tier === 'budget')
@@ -83,9 +125,9 @@ function NeedLine({ need, machine }: { need: CareNeed; machine: Machine }) {
   return (
     <p>
       <span className="text-fg-muted">{CARE_NEED_LABELS[need]}: </span>
-      {budget && productName(budget)}
+      {budget && <ProductLink product={budget} />}
       {budget && premium && <span className="text-fg-muted"> · premium: </span>}
-      {premium && productName(premium)}
+      {premium && <ProductLink product={premium} />}
     </p>
   )
 }
@@ -180,6 +222,7 @@ function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machin
                 {product.note && (
                   <span className="text-[11px] leading-4 text-fg-muted">{product.note}</span>
                 )}
+                <ShopLinks product={product} />
               </li>
             ))}
           </ul>
@@ -273,7 +316,7 @@ export function LaundryPage() {
           <section className="flex flex-col gap-6">
             <SectionHeader
               title="Your laundry shelf"
-              aside="What your fabrics need, sold in India: budget and premium picks"
+              aside="What your fabrics need, sold in India: budget and premium picks, with where to buy"
             />
             <Shelf needs={shelfNeeds} machine={machine} />
           </section>
