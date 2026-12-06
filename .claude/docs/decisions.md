@@ -85,7 +85,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 27. **Bordered buttons and a fixed frame** (2026-12-01). The owner found borderless buttons hard to
     spot, so every button has a border again. The window no longer scrolls: the top bar and each
     page's second section (summary, filters, tabs, overview) stay in place and only the content
-    below scrolls, via the `toolbar` slot on `Page`.
+    below scrolls, via the `toolbar` slot on `Page`. The button borders were replaced by
+    decision 53 (shadcn's defaults); the fixed frame stays.
 28. **One Stylist tab, no Log tab, essential gaps, balance stats** (2026-12-01). The Outfits tab
     merged into Stylist (generator, wardrobe gaps, saved outfits), and the Log tab went: wears are
     logged with Wear today. The weekly planner is off the screen until the owner asks for it; its
@@ -238,3 +239,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     `@fontsource-variable/geist`, and the `shadcn` CLI as a dev tool. Old token names stay as
     aliases and the inline uppercase labels became sentence case; a page-by-page polish follows.
     Every button keeps a border (decision 27), and the brand cores keep their colours.
+53. **shadcn's defaults, not a retailer's look** (2026-12-06). Midway through the page-by-page
+    polish the owner dropped the idea of looking like (or being inspired by) a fashion retailer's
+    site and asked to keep everything as the component library ships it. The wrappers in
+    `src/components/ui` stopped restyling shadcn's components: buttons keep shadcn's variants
+    (which replaces decision 27's extra borders on ghost, secondary and destructive buttons),
+    dialogs and sheets use shadcn's header, close button and footer, inputs are shadcn's Input
+    and InputGroup, chips and toggles press to the muted state, and the quiet select went. Pages
+    are built from shadcn's components: item tiles are Cards, lists are Items, tables are Tables,
+    notices are Alerts, empty states are Empty, and single-share bars are Progress (Table, Item,
+    Alert, Empty and Progress were added with the shadcn CLI; no new dependencies). Classes on
+    them are for layout only.

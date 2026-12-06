@@ -13,8 +13,9 @@ Optimize for simplicity and a fast, polished UI over scalability.
   Verify with `typecheck`, `lint` and by running the app.
 - **No comments in frontend code** (see coding-standards.md). Comments in `server/` and `shared/`
   are fine.
-- **Look:** shadcn/ui (its base-nova style, built on Base UI), neutral black and white: rounded
-  corners, subtle shadows, Geist, sentence case (decision 52). Aesthetic only, no brand assets.
+- **Look:** shadcn/ui (its base-nova style, built on Base UI) with its defaults, neutral black and
+  white: rounded corners, subtle shadows, Geist, sentence case (decisions 52 and 53). No
+  retailer-inspired styling and no restyling of the components. Aesthetic only, no brand assets.
   Light and dark mode follow the system.
 - **Icons:** `lucide-react` (static) and `lucide-animated` (animated on hover).
 - **Stack is decided.** Don't substitute libraries; ask before adding any dependency.

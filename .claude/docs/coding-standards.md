@@ -25,18 +25,23 @@
 
 ## Look and styling
 
-- **shadcn/ui, neutral (decision 52).** The base-nova style on Base UI with the neutral base
-  colour: black and white, aesthetic only, no brand assets. Red is reserved for errors and
+- **shadcn/ui, neutral, as it ships (decisions 52 and 53).** The base-nova style on Base UI with
+  the neutral base colour: black and white, aesthetic only, no brand assets. **Use shadcn's
+  components with their default look**: don't restyle them, and build a screen from them (Card,
+  Table, Item, Badge, Alert, Empty, Progress, Tabs, ToggleGroup…) rather than from hand-made
+  boxes; pass classes only for layout (width, grid placement, spacing). Red is reserved for errors and
   destructive actions; item colours show only in swatches and photos. The one exception is the
   brand cores' colour coding (`--color-core-*`, decision 50), shown as small swatches and tile
   edges beside their word, never as text colour.
 - **Rounded corners and subtle shadows**, as shadcn draws them: controls `rounded-lg`, cards
   `rounded-xl` with a `ring-1 ring-foreground/10` edge, popups `shadow-md`, sheets and toasts
-  `shadow-lg`. The radius scale comes from `--radius`.
+  `shadow-lg`. The radius scale comes from `--radius`. Photos inside a Card sit flush at its top
+  (`pt-0` on the card, `rounded-none` on the photo).
 - Type is Geist (`@fontsource-variable/geist`), in sentence case: no `uppercase` or wide tracking
   (hex codes are the one exception). Labels, tabs and buttons are `text-sm font-medium`, small
-  labels `text-xs`, page titles `text-lg font-semibold tracking-tight`. Filled elements
-  (`bg-primary text-primary-foreground`) are primary buttons and pressed chips. Dark mode follows
+  labels `text-xs`, section headings `font-heading text-base font-medium` (like shadcn's card and
+  dialog titles), page titles `text-lg font-semibold tracking-tight`. Pressed chips and toggles
+  take shadcn's muted state; only primary buttons are filled. Dark mode follows
   the system setting (`prefers-color-scheme`, Tailwind's default `dark:`); there is no toggle.
 - Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
   turned off). Use shadcn's: `background`, `foreground`, `card`, `popover`, `primary`,
@@ -50,7 +55,8 @@
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
-- Charts are plain HTML/CSS bars in `foreground` on `muted` tracks, with rounded ends.
+- Charts are plain bars: shadcn's `Progress` where a bar shows one share, otherwise HTML/CSS bars
+  in `primary` on `muted` tracks with rounded ends.
 - Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
   and select options, switches): a base rule in `styles.css` sets it, so don't add
   `cursor-default` to clickable elements.
@@ -71,13 +77,12 @@ whether it earns its place, when it should appear and how much of it.
   first three or four that matter, with a quiet "All …" toggle; per-row actions appear on hover
   or focus; card captions are one or two short lines.
 - **Prefer what's distinctive.** Skip a line every item shares (e.g. a reason all looks have).
-- **Every button has a border**, so it reads as a button: primary is filled, secondary has a
-  border (shadcn's `outline`), and `ghost`, `soft` and icon buttons a light one (`Select quiet`
-  too). Only links,
-  tabs and the cards-per-row switch (`SegmentedControl iconOnly`) are borderless.
+- **Buttons are shadcn's variants as they are**: primary is filled (`default`), secondary is
+  `outline`, soft is `secondary`, ghost is `ghost` (icon buttons in toolbars and on cards) and
+  danger is `destructive`. Decision 27's extra borders went with decision 53.
 - **Room to breathe.** Pages start with generous top space (`Page`), sections are separated by
-  `gap-12`–`gap-20`, card grids by `gap-x-6 gap-y-12` (default density), and stat figures sit on
-  the page without boxes.
+  `gap-12`–`gap-20`, card grids by `gap-3` / `gap-4` / `gap-6` (compact, default, comfortable
+  density), and stat figures sit on the page without boxes.
 
 ## UI kit (src/components/ui)
 
@@ -87,14 +92,17 @@ whether it earns its place, when it should appear and how much of it.
   imports: ESLint keeps `@base-ui/react` and `@/components/shadcn` out of everything else. Merge
   classes with `cn` (`@/lib/utils`) where a later class must win.
 - Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
-  `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
-  panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
+  `Dialog`/`DialogContent` (title, description, footer: shadcn's header, close button and footer
+  around a scrolling body; a form whose buttons live in the footer gives them `form="<id>"`),
+  `Sheet`/`SheetContent` (right-side panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
   (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
   optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl` (`iconOnly`
   shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,
-  deselectable), `Chip` (a single chip button, optionally `pressed`), `Select` (`quiet`: a
-  lighter trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
-  `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
+  deselectable), `Chip` (a single chip button, optionally `pressed`), `Tabs`, `Separator`, `Badge`
+  (tones neutral, accent, outline, success, info, warning, danger), shadcn's `Card` parts
+  (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`),
+  `Alert`, `Progress`, `Table` parts (`ui/table`), `Item` parts (`ui/item`), `Empty` parts
+  (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
   the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep
   that page up to date when adding wrappers.
