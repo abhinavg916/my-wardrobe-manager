@@ -46,7 +46,8 @@ src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, item-picker, options, outfit-items,
                         outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge,
-                        tones, facet-filter, item-changes, use-photo-drop, request-item-dialog
+                        tones, facet-filter, item-changes, use-photo-drop, request-item-dialog,
+                        command-menu
 src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.
@@ -94,8 +95,9 @@ with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 
 - **The window never scrolls.** The shell (`components/layout/app-shell.tsx`) is exactly the
   viewport's height (`h-dvh`, body `overflow: hidden`): the top navigation bar (`h-12`) holds the
-  tabs Stylist, Brands, Closet, Wishlist, Trips, Stats, Laundry and My profile (Settings is reached by its address;
-  there is no sidebar), and each page fills the rest.
+  tabs Stylist, Brands, Closet, Wishlist, Trips, Stats, Laundry and My profile (Settings is reached by its address
+  or the ⌘K palette; there is no sidebar), then the page's actions and the search icon (`search`
+  slot: the ⌘K palette), and each page fills the rest.
 - `Page` stacks three parts: the header, a locked `toolbar` slot for the page's second section
   (summary line, search and filters, tabs, overview figures), and the content, which is the only
   part that scrolls (vertically; never horizontally). Put anything that should stay in view in

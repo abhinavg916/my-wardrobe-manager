@@ -122,7 +122,8 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
   (tones neutral, accent, outline, success, info, warning, danger), shadcn's `Card` parts
   (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`),
   `Alert`, `Progress`, `Table` parts (`ui/table`), `Item` parts (`ui/item`), `Empty` parts
-  (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
+  (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value), `CommandPalette` (`ui/command`: a
+  search dialog of grouped `Command`s, each with a label, icon, hint, keywords and `run`). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
   the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep
   that page up to date when adding wrappers.

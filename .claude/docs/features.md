@@ -5,6 +5,20 @@ trip proposals) is computed from the live data on every render, so it follows ea
 closet or the wishlist straight away; changes made outside the app arrive when the window regains
 focus (queries go stale after 30 s).
 
+## Search and actions (⌘K)
+
+- The search icon at the end of the top bar, or ⌘K / Ctrl+K anywhere, opens one palette
+  (`common/command-menu.tsx` on `ui/command`). Empty, it lists the actions (Add an item, Add to
+  the wishlist, Request an item from Claude, Build an outfit, New trip) and the pages, including
+  views like Colour combinations, Wardrobe gaps and Saved outfits, and Settings and the UI kit,
+  which aren't in the nav. Typing searches pieces (by name, brand, category, product name,
+  colour and tags; retired pieces left out), brands, saved outfits and trips too, eight per group;
+  every word must match. Arrow keys move, Enter runs, Escape closes. Its data loads only once it
+  opens.
+- Actions open their dialog through the URL, so they work from any page: `/?open=add`,
+  `/?status=wishlist&open=add`, `/?status=wishlist&open=request` and `/trips?open=new`. Closing
+  the dialog drops `open`. The read-only copy shows only the pages and the search.
+
 ## Closet and items
 
 - `/` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
