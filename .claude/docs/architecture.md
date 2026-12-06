@@ -48,7 +48,7 @@ src/common/             What several pages use: closet-data, closet-lookups, lab
 src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.
-src/lib/                cx(), form helpers, formatting (₹, dates), read-only flag
+src/lib/                cn() (utils.ts), form helpers, formatting (₹, dates), read-only flag
 src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
 src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
 data/                   db.json + images/ + archive/ (pre-migration backups) (DATA_DIR; committed to git)

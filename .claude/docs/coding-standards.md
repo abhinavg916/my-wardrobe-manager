@@ -41,16 +41,16 @@
 - Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
   turned off). Use shadcn's: `background`, `foreground`, `card`, `popover`, `primary`,
   `secondary`, `muted` (+ `-foreground`), `accent` (a light hover grey, not black), `destructive`,
-  `border`, `input`, `ring`. The older names are aliases of them until the pages are polished:
-  `canvas`, `surface`, `surface-2/3`, `elevated`, `fg`, `fg-muted`, `fg-subtle`, `line`,
-  `line-strong`, `danger`/`success`/`info`/`warning` (+ `-soft`).
+  `border`, `input`, `ring`, plus the brand cores (`core-*`) and `--figure-fill` (the body
+  figures on My profile). For a line stronger than `border` (dashed drop zones, dotted
+  underlines) use `muted-foreground/40`.
 - Style Base UI states through data attributes with Tailwind variants (`data-open:`,
   `data-checked:`…; `shadcn/tailwind.css` defines them). Design tokens are CSS variables in
   `:root`, mapped in `@theme inline`.
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
-- Charts are plain HTML/CSS bars in `fg` on `surface-2` tracks.
+- Charts are plain HTML/CSS bars in `foreground` on `muted` tracks, with rounded ends.
 - Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
   and select options, switches): a base rule in `styles.css` sets it, so don't add
   `cursor-default` to clickable elements.
