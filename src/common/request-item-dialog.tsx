@@ -42,7 +42,7 @@ import {
 } from './labels'
 import { brandOptions, categoryOptions, occasionOptions } from './options'
 
-type RequestValues = z.input<typeof ItemRequestInputSchema>
+export type RequestValues = z.input<typeof ItemRequestInputSchema>
 type RequestOutput = z.output<typeof ItemRequestInputSchema>
 
 const retailerLabels: Record<RequestRetailer, string> = {
@@ -66,7 +66,15 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void }) {
+function RequestForm({
+  data,
+  initial,
+  onDone,
+}: {
+  data: ClosetData
+  initial?: RequestValues
+  onDone: () => void
+}) {
   const navigate = useNavigate()
   const createRequest = useCreateRequest()
   const profile = useQuery(profileQuery)
@@ -74,7 +82,9 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
 
   const { control, handleSubmit } = useForm<RequestValues, unknown, RequestOutput>({
     resolver: zodResolver(ItemRequestInputSchema),
-    defaultValues: emptyValues,
+    defaultValues: initial
+      ? { ...initial, filters: { ...emptyValues.filters, ...initial.filters } }
+      : emptyValues,
   })
   const values = useWatch({ control }) as RequestValues
   const preview = (() => {
@@ -388,16 +398,18 @@ export function RequestItemDialog({
   open,
   onOpenChange,
   data,
+  initial,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   data: ClosetData
+  initial?: RequestValues
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         title="Request an item"
-        description="Describe it in your words and add tags; Claude researches real products for you to review."
+        description="Claude finds real products for you to review."
         size="xl"
         footer={
           <>
@@ -408,7 +420,7 @@ export function RequestItemDialog({
           </>
         }
       >
-        {open && <RequestForm data={data} onDone={() => onOpenChange(false)} />}
+        {open && <RequestForm data={data} initial={initial} onDone={() => onOpenChange(false)} />}
       </DialogContent>
     </Dialog>
   )

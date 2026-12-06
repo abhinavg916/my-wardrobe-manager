@@ -3,17 +3,25 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Tooltip } from '@/components/ui/tooltip'
 
-type FacetFilterProps = {
+type FacetFilterProps<V extends string> = {
   label: string
-  options: readonly Option[]
-  value: readonly string[]
-  onValueChange: (value: string[]) => void
+  options: readonly Option<V>[]
+  value: readonly V[]
+  onValueChange: (value: V[]) => void
+  align?: 'start' | 'end'
 }
 
-export function FacetFilter({ label, options, value, onValueChange }: FacetFilterProps) {
-  const selected = new Set(value)
-  const toggle = (id: string, checked: boolean) =>
+export function FacetFilter<V extends string>({
+  label,
+  options,
+  value,
+  onValueChange,
+  align = 'end',
+}: FacetFilterProps<V>) {
+  const selected = new Set<string>(value)
+  const toggle = (id: V, checked: boolean) =>
     onValueChange(checked ? [...value, id] : value.filter((existing) => existing !== id))
 
   return (
@@ -26,7 +34,7 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
           </Button>
         }
       />
-      <PopoverContent width="sm" align="end">
+      <PopoverContent width="sm" align={align}>
         {options.length === 0 ? (
           <p className="text-xs text-muted-foreground">Nothing to filter in this view.</p>
         ) : (
@@ -37,10 +45,19 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
                   checked={selected.has(option.value)}
                   onCheckedChange={(checked) => toggle(option.value, checked)}
                   label={
-                    <span className="inline-flex items-center gap-2">
-                      {option.icon}
-                      {option.label}
-                    </span>
+                    option.hint ? (
+                      <Tooltip content={option.hint} side="right">
+                        <span className="inline-flex items-center gap-2">
+                          {option.icon}
+                          {option.label}
+                        </span>
+                      </Tooltip>
+                    ) : (
+                      <span className="inline-flex items-center gap-2">
+                        {option.icon}
+                        {option.label}
+                      </span>
+                    )
                   }
                 />
                 <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>

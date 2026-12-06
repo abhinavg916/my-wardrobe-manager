@@ -356,24 +356,38 @@ const KINDS: Record<PaletteSlot, readonly [readonly string[], readonly string[]]
   ],
 }
 
-function inCloset(palette: ColourPalette, closet: PaletteCloset) {
+export type PalettePiece = {
+  slot: PaletteSlot
+  colour: PaletteColour
+  /** The owned piece that matches, else a wishlist one, else none. */
+  item?: Item
+  /** The categories that hold this kind of piece (a kurta for a kurta), or none to use the slot's group. */
+  categoryNames: readonly string[]
+}
+
+/** Each slot of a palette with the closet piece that already answers it, owned before wishlist. */
+export function palettePieces(palette: ColourPalette, closet: PaletteCloset): PalettePiece[] {
   const categories = new Map(closet.categories.map((category) => [category.id, category]))
-  const fits = (slot: PaletteSlot, colour: PaletteColour, item: Item) => {
-    const category = categories.get(item.categoryId)
-    if (!category) return false
+  return paletteEntries(palette).map(({ slot, colour }) => {
     const name = colour.name.toLowerCase()
     const kind = KINDS[slot].find(([words]) => words.some((word) => name.includes(word)))
-    return kind ? kind[1].includes(category.name) : category.group === SLOT_GROUPS[slot]
-  }
-  const found = paletteEntries(palette).map(({ slot, colour }) => {
-    const matching = closet.items.filter(
-      (item) => fits(slot, colour, item) && ownsColour(item, colour),
-    )
-    const owned = matching.find((item) => item.status !== 'wishlist' && item.status !== 'retired')
-    if (owned) return { slot, credit: 1, name: owned.name }
-    const wished = matching.find((item) => item.status === 'wishlist')
-    if (wished) return { slot, credit: 0.5, name: wished.name }
-    return { slot, credit: 0, name: piece(colour) }
+    const fits = (item: Item) => {
+      const category = categories.get(item.categoryId)
+      if (!category) return false
+      return kind ? kind[1].includes(category.name) : category.group === SLOT_GROUPS[slot]
+    }
+    const matching = closet.items.filter((item) => fits(item) && ownsColour(item, colour))
+    const item =
+      matching.find((entry) => entry.status !== 'wishlist' && entry.status !== 'retired') ??
+      matching.find((entry) => entry.status === 'wishlist')
+    return { slot, colour, item, categoryNames: kind?.[1] ?? [] }
+  })
+}
+
+function inCloset(palette: ColourPalette, closet: PaletteCloset) {
+  const found = palettePieces(palette, closet).map(({ slot, colour, item }) => {
+    if (!item) return { slot, credit: 0, name: piece(colour) }
+    return { slot, credit: item.status === 'wishlist' ? 0.5 : 1, name: item.name }
   })
   const names = (credit: number) =>
     found.filter((entry) => entry.credit === credit).map((entry) => entry.name)

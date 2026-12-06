@@ -26,7 +26,7 @@ const layoutOptions: Option<Layout>[] = [
 
 export function BrandsPage() {
   const data = useClosetData()
-  const navigate = useNavigate()
+  const navigate = useNavigate({ from: '/brands/' })
   const search = useSearch({ from: '/brands/' })
   const [editing, setEditing] = useState<Brand | 'new' | null>(null)
 
@@ -51,7 +51,7 @@ export function BrandsPage() {
     .sort((a, b) => piecesOf(b) - piecesOf(a) || a.name.localeCompare(b.name))
 
   const update = (patch: Partial<BrandsSearch>) =>
-    void navigate({ to: '/brands', search: (prev) => ({ ...prev, ...patch }), replace: true })
+    void navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true })
 
   const view = search.view ?? 'tiers'
   const layout = search.layout ?? 'grid'

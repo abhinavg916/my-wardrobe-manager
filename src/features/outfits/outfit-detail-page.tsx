@@ -72,7 +72,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
 
   const goBack = () => {
     if (canGoBack) router.history.back()
-    else void navigate({ to: '/stylist' })
+    else void navigate({ to: '/stylist', search: { view: 'saved' } })
   }
 
   const duplicate = () => {
@@ -95,7 +95,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
       title: `Deleted “${title}”`,
       description: history.length > 0 ? 'Your wear history keeps the pieces.' : undefined,
       invalidate: [queryKeys.outfits, queryKeys.wearLogs, queryKeys.trips],
-      onRemoved: () => void navigate({ to: '/stylist' }),
+      onRemoved: () => void navigate({ to: '/stylist', search: { view: 'saved' } }),
     })
 
   return (

@@ -25,50 +25,35 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
   })).filter((group) => group.tags.length > 0)
 
   return (
-    <div className="flex flex-col gap-5">
-      {selected.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-muted-foreground">Your picks</span>
-          <div className="flex flex-wrap items-center gap-2">
-            {selected.map((tag) => (
-              <Chip
-                key={tag.id}
-                pressed
-                icon={<X size={12} />}
-                aria-label={`Remove ${tag.label}`}
-                onClick={() => onRemove(tag.id)}
-              >
-                {tag.label}
-              </Chip>
-            ))}
-            <Button size="sm" variant="ghost" onClick={onClear}>
-              Clear
-            </Button>
-          </div>
-        </div>
-      )}
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-muted-foreground">
-          {selected.length > 0 ? 'Suggested next' : 'Start with the occasion'}
-        </span>
-        {suggestions.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {suggestions.map((tag) => (
-              <Chip key={tag.id} icon={<Plus size={12} />} onClick={() => onAdd(tag.id)}>
-                {tag.label}
-              </Chip>
-            ))}
-          </div>
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            Nothing more to narrow down: generate, or remove a pick.
-          </p>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        {selected.map((tag) => (
+          <Chip
+            key={tag.id}
+            pressed
+            icon={<X size={12} />}
+            aria-label={`Remove ${tag.label}`}
+            onClick={() => onRemove(tag.id)}
+          >
+            {tag.label}
+          </Chip>
+        ))}
+        {selected.length > 0 && suggestions.length > 0 && (
+          <span aria-hidden className="mx-1 h-5 w-px bg-border" />
         )}
-      </div>
-      <div>
+        {suggestions.map((tag) => (
+          <Chip key={tag.id} icon={<Plus size={12} />} onClick={() => onAdd(tag.id)}>
+            {tag.label}
+          </Chip>
+        ))}
         <Button size="sm" variant="ghost" onClick={() => setBrowsing((open) => !open)}>
-          {browsing ? 'Hide all tags' : 'All tags'}
+          {browsing ? 'Fewer tags' : 'All tags'}
         </Button>
+        {selected.length > 0 && (
+          <Button size="sm" variant="ghost" onClick={onClear}>
+            Clear
+          </Button>
+        )}
       </div>
       {browsing && (
         <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-6 gap-y-4 border-t pt-5">

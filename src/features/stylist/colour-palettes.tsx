@@ -1,9 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { WandSparkles } from 'lucide-react'
+import { useNavigate } from '@tanstack/react-router'
+import { Layers, Search, WandSparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import type { Profile } from '#shared/model/schema.ts'
+import type { Category, Profile } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
-import { paletteScore } from '#shared/scores/palette-score.ts'
+import type { PalettePiece } from '#shared/scores/palette-score.ts'
+import { palettePieces, paletteScore } from '#shared/scores/palette-score.ts'
 import type {
   ColourPalette,
   OccasionGroup,
@@ -32,11 +34,14 @@ import {
   CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/display'
-import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
 import { profileQuery } from '@/lib/api/queries'
+import { readOnly } from '@/lib/read-only'
+import { FacetFilter } from '@/common/facet-filter'
+import type { RequestValues } from '@/common/request-item-dialog'
 import { useClosetData } from '@/common/closet-data'
 import { copyPrompt } from '@/common/image-prompt'
 import { ScoreBadge } from '@/common/score-badge'
@@ -54,10 +59,18 @@ function PaletteCard({
   palette,
   profile,
   score,
+  owned,
+  total,
+  onBuild,
+  find,
 }: {
   palette: ColourPalette
   profile: Profile
   score: Score
+  owned: number
+  total: number
+  onBuild?: () => void
+  find?: { label: string; onClick: () => void }
 }) {
   return (
     <Card size="sm">
@@ -126,6 +139,29 @@ function PaletteCard({
         </div>
         <p className="text-muted-foreground">{palette.why}</p>
       </CardContent>
+      {!readOnly && (onBuild || find) && (
+        <CardFooter className="gap-1">
+          <span className="mr-auto text-xs text-muted-foreground tabular-nums">
+            {owned}/{total} in your closet
+          </span>
+          {onBuild && (
+            <Button size="sm" variant="ghost" icon={Layers} onClick={onBuild}>
+              Build
+            </Button>
+          )}
+          {find && (
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={Search}
+              title={`Ask Claude to find: ${find.label}`}
+              onClick={find.onClick}
+            >
+              Find
+            </Button>
+          )}
+        </CardFooter>
+      )}
     </Card>
   )
 }
@@ -152,10 +188,9 @@ function StyleHint({ style }: { style: PaletteStyle }) {
   )
 }
 
-const filterLabel = 'text-sm leading-7 text-muted-foreground'
+export type RequestHandler = (initial: RequestValues) => void
 
-export function ColourPalettes() {
-  const { data: profile } = useSuspenseQuery(profileQuery)
+export function usePaletteFilters() {
   const { items, categories } = useClosetData()
   const scores = useMemo(
     () =>
@@ -179,22 +214,20 @@ export function ColourPalettes() {
     [],
   )
   const [styles, setStyles] = useState<PaletteStyle[]>([])
-  const [tone, setTone] = useState<PaletteTone | null>(null)
+  const [tones, setTones] = useState<PaletteTone[]>([])
   const [groups, setGroups] = useState<OccasionGroup[]>([])
-  const [showAll, setShowAll] = useState(false)
 
   const isStyled = (palette: ColourPalette, style: PaletteStyle) =>
     stylesOf.get(palette.id)?.includes(style) ?? false
   const hasStyle = (palette: ColourPalette) =>
     styles.length === 0 || styles.some((style) => isStyled(palette, style))
-  const hasTone = (palette: ColourPalette) => tone === null || palette.tones.includes(tone)
+  const hasTone = (palette: ColourPalette) =>
+    tones.length === 0 || tones.some((tone) => palette.tones.includes(tone))
   const hasGroup = (palette: ColourPalette) =>
     groups.length === 0 || groups.includes(occasionGroup(palette))
   const matching = ranked.filter(
     (palette) => hasStyle(palette) && hasTone(palette) && hasGroup(palette),
   )
-  const filtered = styles.length > 0 || tone !== null || groups.length > 0
-  const shown = filtered || showAll ? matching : matching.slice(0, FIRST_PALETTES)
 
   const countWhere = (test: (palette: ColourPalette) => boolean) =>
     COLOUR_PALETTES.filter(test).length
@@ -212,7 +245,7 @@ export function ColourPalettes() {
     count: countWhere(
       (palette) => palette.tones.includes(value) && hasStyle(palette) && hasGroup(palette),
     ),
-  })).filter((option) => option.count > 0 || option.value === tone)
+  })).filter((option) => option.count > 0 || tones.includes(option.value))
   const groupOptions = OCCASION_GROUPS.map((value) => ({
     value,
     label: OCCASION_GROUP_LABELS[value],
@@ -222,55 +255,114 @@ export function ColourPalettes() {
     ),
   })).filter((option) => option.count > 0 || groups.includes(option.value))
 
+  return {
+    scores,
+    matching,
+    filtered: styles.length > 0 || tones.length > 0 || groups.length > 0,
+    styles,
+    setStyles,
+    tones,
+    setTones,
+    groups,
+    setGroups,
+    styleOptions,
+    toneOptions,
+    groupOptions,
+  }
+}
+
+export type PaletteFilterState = ReturnType<typeof usePaletteFilters>
+
+export function PaletteFilters({ filters }: { filters: PaletteFilterState }) {
+  return (
+    <div className="flex items-center gap-1">
+      <FacetFilter
+        label="Style"
+        options={filters.styleOptions}
+        value={filters.styles}
+        onValueChange={filters.setStyles}
+      />
+      <FacetFilter
+        label="Colour"
+        options={filters.toneOptions}
+        value={filters.tones}
+        onValueChange={filters.setTones}
+      />
+      <FacetFilter
+        label="Occasion"
+        options={filters.groupOptions}
+        value={filters.groups}
+        onValueChange={filters.setGroups}
+      />
+    </div>
+  )
+}
+
+function requestFor(
+  palette: ColourPalette,
+  missing: PalettePiece,
+  pieces: readonly PalettePiece[],
+  categories: readonly Category[],
+): RequestValues {
+  const category = categories.find((entry) => missing.categoryNames.includes(entry.name))
+  return {
+    text: `${missing.colour.name}, close to ${missing.colour.hex}, for ${palette.occasion} (the “${palette.name}” combination). ${missing.colour.brand} is a good place to start.`,
+    filters: {
+      categoryId: category?.id,
+      colors: [missing.colour.family],
+      pairsWith: pieces.flatMap((entry) => (entry.item ? [entry.item.id] : [])),
+    },
+  }
+}
+
+export function ColourPalettes({
+  filters,
+  onRequest,
+}: {
+  filters: PaletteFilterState
+  onRequest: RequestHandler
+}) {
+  const { data: profile } = useSuspenseQuery(profileQuery)
+  const { items, categories } = useClosetData()
+  const navigate = useNavigate()
+  const [showAll, setShowAll] = useState(false)
+  const { matching, filtered, scores } = filters
+  const shown = filtered || showAll ? matching : matching.slice(0, FIRST_PALETTES)
+
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-3">
-          {styleOptions.length > 0 && (
-            <>
-              <span className={filterLabel}>Style</span>
-              <ChipGroup
-                aria-label="Style"
-                options={styleOptions}
-                value={styles}
-                onValueChange={setStyles}
-              />
-            </>
-          )}
-          {toneOptions.length > 0 && (
-            <>
-              <span className={filterLabel}>Colour</span>
-              <ChoiceChips
-                aria-label="Colour"
-                options={toneOptions}
-                value={tone}
-                onValueChange={setTone}
-              />
-            </>
-          )}
-          {groupOptions.length > 0 && (
-            <>
-              <span className={filterLabel}>Occasion</span>
-              <ChipGroup
-                aria-label="Occasion"
-                options={groupOptions}
-                value={groups}
-                onValueChange={setGroups}
-              />
-            </>
-          )}
-        </div>
-      </div>
       {shown.length > 0 ? (
         <div className="grid grid-cols-4 gap-4">
-          {shown.map((palette) => (
-            <PaletteCard
-              key={palette.id}
-              palette={palette}
-              profile={profile}
-              score={scores.get(palette.id) ?? paletteScore(palette, { items, categories })}
-            />
-          ))}
+          {shown.map((palette) => {
+            const pieces = palettePieces(palette, { items, categories })
+            const found = pieces.flatMap((entry) => entry.item ?? [])
+            const missing = pieces.find((entry) => !entry.item)
+            return (
+              <PaletteCard
+                key={palette.id}
+                palette={palette}
+                profile={profile}
+                score={scores.get(palette.id) ?? paletteScore(palette, { items, categories })}
+                owned={found.length}
+                total={pieces.length}
+                onBuild={
+                  found.length >= 2
+                    ? () =>
+                        void navigate({
+                          to: '/outfits/new',
+                          search: { item: found.map((item) => item.id) },
+                        })
+                    : undefined
+                }
+                find={
+                  missing && {
+                    label: missing.colour.name,
+                    onClick: () => onRequest(requestFor(palette, missing, pieces, categories)),
+                  }
+                }
+              />
+            )
+          })}
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">No combinations for these picks.</p>

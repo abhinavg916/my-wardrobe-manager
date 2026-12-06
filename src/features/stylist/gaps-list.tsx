@@ -1,4 +1,4 @@
-import { Check, Heart } from 'lucide-react'
+import { Check, Heart, Search } from 'lucide-react'
 import { useState } from 'react'
 import type { GapArea, GapPriority, WardrobeGap } from '#shared/wardrobe/gaps.ts'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import { toast } from '@/components/ui/toast'
 import { useSaveItem } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
+import type { RequestValues } from '@/common/request-item-dialog'
 
 const priorityLabels: Record<GapPriority, string> = {
   must: 'Must',
@@ -42,7 +43,17 @@ const areaLabels: Record<GapArea, string> = {
 
 const FIRST = 5
 
-function GapRow({ gap, data }: { gap: WardrobeGap; data: ClosetData }) {
+type RequestHandler = (initial: RequestValues) => void
+
+function GapRow({
+  gap,
+  data,
+  onRequest,
+}: {
+  gap: WardrobeGap
+  data: ClosetData
+  onRequest: RequestHandler
+}) {
   const saveItem = useSaveItem()
   const [added, setAdded] = useState(false)
   const category = data.categories.find(
@@ -75,6 +86,20 @@ function GapRow({ gap, data }: { gap: WardrobeGap; data: ClosetData }) {
         <ItemActions>
           <Button
             size="sm"
+            variant="ghost"
+            icon={Search}
+            title="Ask Claude to find options"
+            onClick={() =>
+              onRequest({
+                text: `${gap.suggestion.name}. ${gap.tip}`,
+                filters: { categoryId: category.id },
+              })
+            }
+          >
+            Find
+          </Button>
+          <Button
+            size="sm"
             icon={added ? Check : Heart}
             disabled={added || saveItem.isPending}
             onClick={add}
@@ -87,7 +112,15 @@ function GapRow({ gap, data }: { gap: WardrobeGap; data: ClosetData }) {
   )
 }
 
-export function GapsList({ gaps, data }: { gaps: readonly WardrobeGap[]; data: ClosetData }) {
+export function GapsList({
+  gaps,
+  data,
+  onRequest,
+}: {
+  gaps: readonly WardrobeGap[]
+  data: ClosetData
+  onRequest: RequestHandler
+}) {
   const [showAll, setShowAll] = useState(false)
   if (gaps.length === 0) {
     return <p className="py-2 text-sm text-muted-foreground">Every essential is covered.</p>
@@ -97,7 +130,7 @@ export function GapsList({ gaps, data }: { gaps: readonly WardrobeGap[]; data: C
     <div className="flex flex-col gap-3">
       <ItemGroup>
         {shown.map((gap) => (
-          <GapRow key={gap.id} gap={gap} data={data} />
+          <GapRow key={gap.id} gap={gap} data={data} onRequest={onRequest} />
         ))}
       </ItemGroup>
       {gaps.length > FIRST && (
