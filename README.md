@@ -10,7 +10,8 @@ Needs Node 24 or newer.
 
 ```sh
 npm install
-npm run dev          # API on 127.0.0.1:3001 + the app on http://localhost:5173
+npm start            # build once, then the app on http://localhost:5173 with the API
+npm run dev          # while coding: API on 127.0.0.1:3001 + the app on http://localhost:5173
 ```
 
 Before committing: `npm run typecheck`, `npm run lint` and `npm run format:check`.

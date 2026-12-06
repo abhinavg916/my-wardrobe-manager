@@ -4,6 +4,7 @@
 
 | Command               | What it does                                                          |
 | --------------------- | --------------------------------------------------------------------- |
+| `npm start`           | Builds the app, then serves it on :5173 (`vite preview`) with the API |
 | `npm run dev`         | API on 127.0.0.1:3001 (Node `--watch`) + Vite, via `concurrently`     |
 | `npm run dev:lan`     | Same, but Vite listens on the LAN (`--host`); the API stays localhost |
 | `npm run typecheck`   | `tsc -b` over both tsconfig projects (app + node)                     |

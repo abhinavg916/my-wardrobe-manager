@@ -10,6 +10,7 @@
     "#shared/*": "./shared/*"
   },
   "scripts": {
+    "start": "vite build && concurrently -k -n api,web -c blue,magenta \"node server/index.ts\" \"vite preview --port 5173 --strictPort\"",
     "dev": "concurrently -k -n api,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
     "dev:lan": "concurrently -k -n api,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web -- --host\"",
     "dev:server": "node --watch server/index.ts",
