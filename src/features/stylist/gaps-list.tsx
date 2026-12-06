@@ -24,8 +24,8 @@ const priorityLabels: Record<GapPriority, string> = {
 }
 
 const priorityTones: Record<GapPriority, Tone> = {
-  must: 'accent',
-  should: 'neutral',
+  must: 'warning',
+  should: 'info',
   could: 'outline',
 }
 

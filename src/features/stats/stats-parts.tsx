@@ -74,6 +74,8 @@ export type BarRow = {
   leading?: ReactNode
   value: number
   display?: ReactNode
+  color?: string
+  outlined?: boolean
 }
 
 export function BarList({
@@ -97,7 +99,12 @@ export function BarList({
               {row.leading}
               <span className="truncate">{row.label}</span>
             </span>
-            <Progress value={(row.value / top) * 100} aria-label={`${row.key} share`} />
+            <Progress
+              value={(row.value / top) * 100}
+              color={row.color ?? 'var(--chart-1)'}
+              outlined={row.outlined}
+              aria-label={`${row.key} share`}
+            />
             <span className="text-right tabular-nums">{row.display ?? row.value}</span>
           </li>
         ))}

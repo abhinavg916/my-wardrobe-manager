@@ -33,7 +33,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  toneFill,
 } from '@/components/ui/display'
+import type { Tone } from '@/components/ui/display'
 import { useClosetData } from '@/common/closet-data'
 
 type OwnedFabric = { textile: Textile; pieces: number; fibres: Set<Fibre> }
@@ -61,12 +63,33 @@ function SectionHeader({ title, aside }: { title: string; aside?: string }) {
   )
 }
 
+function waterTone(water: string): Tone {
+  const degrees = Number(/(\d+)\s*°C/.exec(water)?.[1])
+  if (!degrees) return 'info'
+  if (degrees >= 60) return 'serious'
+  if (degrees >= 40) return 'warning'
+  return 'info'
+}
+
+function WaterTemperature({ water }: { water: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span
+        aria-hidden
+        className="size-2 shrink-0 rounded-full"
+        style={{ backgroundColor: toneFill[waterTone(water)] }}
+      />
+      {water}
+    </span>
+  )
+}
+
 function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) {
   if (!care.method) return <p className="text-muted-foreground">{CARE_LEVEL_LABELS[care.level]}</p>
   const settings = care.method[machine]
   const cells = [
     { label: 'Cycle', value: settings.cycle, wide: false },
-    { label: 'Water', value: settings.water, wide: false },
+    { label: 'Water', value: <WaterTemperature water={settings.water} />, wide: false },
     { label: 'Spin', value: settings.spin, wide: false },
     { label: 'Soak', value: care.method.soak, wide: true },
   ]
@@ -129,7 +152,7 @@ function ProductEntry({ product, withNote = false }: { product: CareProduct; wit
         <span>
           <ProductLink product={product} />
         </span>
-        <Badge tone="outline" className="shrink-0">
+        <Badge tone={product.tier === 'premium' ? 'violet' : 'info'} className="shrink-0">
           {product.tier}
         </Badge>
       </span>

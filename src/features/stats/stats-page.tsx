@@ -12,7 +12,7 @@ import { wardrobeScore } from '#shared/scores/wardrobe-score.ts'
 import { Page } from '@/components/layout/page'
 import { Switch } from '@/components/ui/choice'
 import { formatRelativeDay, plural } from '@/lib/format'
-import { Swatch } from '@/common/colors'
+import { Swatch, swatchBackground } from '@/common/colors'
 import { ItemVisual } from '@/common/item-visual'
 import { formatScore, ScoreBadge } from '@/common/score-badge'
 import {
@@ -25,6 +25,7 @@ import {
 import { useClosetData } from '@/common/closet-data'
 import { Link } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
+import { SeasonDot } from '@/common/tones'
 import {
   Table,
   TableBody,
@@ -50,6 +51,17 @@ const dressLevelLabels: Record<DressLevel, string> = {
   dressy: 'Dressy',
 }
 
+const seasonSlots = ['tops', 'bottoms', 'shoes', 'layers'] as const
+
+const lightFamilies = new Set(['white', 'cream', 'beige', 'yellow'])
+
+const heat = (count: number, max: number) =>
+  count > 0 && max > 0
+    ? {
+        backgroundColor: `color-mix(in oklab, var(--chart-1) ${Math.round(6 + 26 * (count / max))}%, transparent)`,
+      }
+    : undefined
+
 const figureGroups: { group: CategoryGroup; label: string }[] = [
   { group: 'tops', label: 'Tops' },
   { group: 'bottoms', label: 'Bottoms' },
@@ -73,6 +85,9 @@ export function StatsPage() {
     () => wardrobeBalance(scope, data.categories, data.occasions),
     [scope, data.categories, data.occasions],
   )
+  const seasonMax = Object.fromEntries(
+    seasonSlots.map((slot) => [slot, Math.max(0, ...balance.seasons.map((row) => row[slot]))]),
+  ) as Record<(typeof seasonSlots)[number], number>
   const scores = useMemo(() => {
     const scoreOf = (withWishlist: boolean) =>
       wardrobeScore({
@@ -156,6 +171,8 @@ export function StatsPage() {
               label: colorFamilyLabels[key],
               leading: <Swatch color={{ family: key }} size={12} />,
               value: count,
+              color: swatchBackground({ family: key }),
+              outlined: lightFamilies.has(key),
             }))}
           />
         </Panel>
@@ -174,13 +191,22 @@ export function StatsPage() {
             <TableBody>
               {balance.seasons.map((row) => (
                 <TableRow key={row.season}>
-                  <TableCell>{seasonLabels[row.season]}</TableCell>
-                  {[row.tops, row.bottoms, row.shoes, row.layers].map((count, index) => (
+                  <TableCell>
+                    <span className="inline-flex items-center gap-2">
+                      <SeasonDot season={row.season} />
+                      {seasonLabels[row.season]}
+                    </span>
+                  </TableCell>
+                  {seasonSlots.map((slot) => (
                     <TableCell
-                      key={index}
-                      className={cn('text-right', count === 0 && 'text-muted-foreground')}
+                      key={slot}
+                      className={cn(
+                        'text-right tabular-nums',
+                        row[slot] === 0 && 'text-muted-foreground',
+                      )}
+                      style={heat(row[slot], seasonMax[slot])}
                     >
-                      {count}
+                      {row[slot]}
                     </TableCell>
                   ))}
                 </TableRow>

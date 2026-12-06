@@ -173,14 +173,16 @@ export function BadgesSection() {
     <Section title="Badges, loading, tokens">
       <Row>
         <Badge>Stored</Badge>
-        <Badge tone="success">Active</Badge>
+        <Badge tone="accent">Accent</Badge>
+        <Badge tone="outline">Outline</Badge>
+        <Badge tone="success">8.6 · on target</Badge>
         <Badge tone="info">Laundry</Badge>
-        <Badge tone="accent" icon={Heart}>
+        <Badge tone="warning">Must</Badge>
+        <Badge tone="serious">Far from target</Badge>
+        <Badge tone="violet" icon={Heart}>
           Wishlist
         </Badge>
-        <Badge tone="warning">Not worn in 90 days</Badge>
-        <Badge tone="danger">Retired</Badge>
-        <Badge tone="outline">Premium</Badge>
+        <Badge tone="danger">Error</Badge>
       </Row>
       <Row>
         <Spinner />
@@ -464,7 +466,7 @@ export function SurfacesSection() {
             <ItemDescription>Fills the summer gap</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Badge tone="accent">Must</Badge>
+            <Badge tone="warning">Must</Badge>
           </ItemActions>
         </Item>
       </ItemGroup>

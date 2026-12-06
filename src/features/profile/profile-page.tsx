@@ -41,7 +41,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { GoalVisualizer } from './goal-visualizer'
 
 type ProfileValues = z.input<typeof ProfileSchema>
@@ -194,14 +201,22 @@ function Measure({
   )
 }
 
+function distanceTone(now: number, target: number) {
+  const share = Math.abs(target - now) / Math.max(Math.abs(target), 1)
+  if (share <= 0.02) return 'success'
+  if (share <= 0.1) return 'warning'
+  return 'serious'
+}
+
 function Change({ now, target, unit }: { now?: number; target?: number; unit: string }) {
-  if (now === undefined || target === undefined || now === target) return null
+  if (now === undefined || target === undefined) return null
+  if (now === target) return <Badge tone="success">On target</Badge>
   const difference = Math.round((target - now) * 100) / 100
   return (
-    <span className="text-xs text-muted-foreground tabular-nums">
+    <Badge tone={distanceTone(now, target)} className="tabular-nums">
       {difference > 0 ? '+' : '−'}
       {Math.abs(difference)} {unit}
-    </span>
+    </Badge>
   )
 }
 

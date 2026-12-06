@@ -30,11 +30,11 @@ export const statusLabels: Record<ItemStatus, string> = {
 }
 
 export const statusTones: Record<ItemStatus, Tone> = {
-  wishlist: 'accent',
+  wishlist: 'violet',
   active: 'success',
   laundry: 'info',
-  stored: 'warning',
-  retired: 'neutral',
+  stored: 'neutral',
+  retired: 'outline',
 }
 
 export const fitLabels: Record<Fit, string> = {

@@ -141,7 +141,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                 <div className="relative">
                   <ItemVisual item={item} swapOnHover className="aspect-[2/3] rounded-none" />
                   {item.status !== 'active' && (
-                    <Badge tone={statusTones[item.status]} className="absolute top-2 left-2">
+                    <Badge tone={statusTones[item.status]} overlay>
                       {statusLabels[item.status]}
                     </Badge>
                   )}

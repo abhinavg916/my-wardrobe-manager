@@ -267,7 +267,7 @@ function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
             {gain > 0 && (
               <span
                 title="A better look is waiting on this day"
-                className="text-xs text-muted-foreground tabular-nums"
+                className="text-xs font-medium text-success tabular-nums"
               >
                 +{formatScore(gain)}
               </span>

@@ -53,7 +53,7 @@ export function LookUpgradePanel({
         <CardAction className="flex items-center gap-2">
           <ScoreBadge score={upgrade.to} label="Better look" subject={subject} />
           {upgrade.from && (
-            <span className="text-xs text-muted-foreground tabular-nums">
+            <span className="text-xs font-medium text-success tabular-nums">
               +{formatScore(upgrade.gain)}
             </span>
           )}

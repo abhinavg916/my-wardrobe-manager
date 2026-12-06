@@ -43,6 +43,19 @@
   --color-core-smart: var(--core-smart);
   --color-core-basics: var(--core-basics);
 
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-serious: var(--serious);
+  --color-violet: var(--violet);
+  --color-chart-1: var(--chart-1);
+
+  --color-season-spring: var(--season-spring);
+  --color-season-summer: var(--season-summer);
+  --color-season-monsoon: var(--season-monsoon);
+  --color-season-autumn: var(--season-autumn);
+  --color-season-winter: var(--season-winter);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -83,6 +96,19 @@
   --core-active: #008a17;
   --core-smart: #6a4ce2;
   --core-basics: oklch(0.62 0 0);
+
+  --success: #0b7a2a;
+  --info: #1b64be;
+  --warning: #9a5b00;
+  --serious: #b84a0d;
+  --violet: #5b3fd1;
+  --chart-1: #257de0;
+
+  --season-spring: #00b894;
+  --season-summer: #f2a600;
+  --season-monsoon: #257de0;
+  --season-autumn: #f47230;
+  --season-winter: #6a4ce2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -115,6 +141,19 @@
     --core-active: #0aac23;
     --core-smart: #9887ef;
     --core-basics: oklch(0.6 0 0);
+
+    --success: #3cc556;
+    --info: #6aabf1;
+    --warning: #f2b33d;
+    --serious: #f18a59;
+    --violet: #a898f2;
+    --chart-1: #338ced;
+
+    --season-spring: #00a888;
+    --season-summer: #d28e05;
+    --season-monsoon: #338ced;
+    --season-autumn: #e76624;
+    --season-winter: #9887ef;
   }
 }
 

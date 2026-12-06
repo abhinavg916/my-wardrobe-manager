@@ -1,7 +1,8 @@
 import type { Score } from '#shared/scores/score.ts'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
-import { Progress } from '@/components/ui/display'
+import { Progress, toneFill, toneText } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
+import { scoreTone } from './tones'
 
 export const formatScore = (value: number) => value.toFixed(1)
 
@@ -12,7 +13,12 @@ function ScoreBreakdown({ score, wide }: { score: Score; wide: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <span className="text-4xl leading-none font-semibold tracking-tight tabular-nums">
+        <span
+          className={cn(
+            'text-4xl leading-none font-semibold tracking-tight tabular-nums',
+            toneText[scoreTone(score.value)],
+          )}
+        >
           {formatScore(score.value)}
           <span className="text-lg text-muted-foreground"> / 10</span>
         </span>
@@ -25,7 +31,11 @@ function ScoreBreakdown({ score, wide }: { score: Score; wide: boolean }) {
             <li key={part.key} className="flex flex-col gap-1">
               <div className="grid grid-cols-[10rem_minmax(0,1fr)_2rem] items-center gap-3 text-sm">
                 <span className="truncate">{part.label}</span>
-                <Progress value={value * 10} aria-label={part.label} />
+                <Progress
+                  value={value * 10}
+                  color={toneFill[scoreTone(value)]}
+                  aria-label={part.label}
+                />
                 <span className="text-right tabular-nums">{formatScore(value)}</span>
               </div>
               {part.note && <p className="text-xs text-muted-foreground">{part.note}</p>}
@@ -61,7 +71,7 @@ export function ScoreBadge({
           className,
         )}
       >
-        {formatScore(score.value)}
+        <span className={toneText[scoreTone(score.value)]}>{formatScore(score.value)}</span>
         <span
           className={cn(
             'text-muted-foreground',

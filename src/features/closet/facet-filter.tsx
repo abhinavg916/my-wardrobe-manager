@@ -36,7 +36,12 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
                 <Checkbox
                   checked={selected.has(option.value)}
                   onCheckedChange={(checked) => toggle(option.value, checked)}
-                  label={option.label}
+                  label={
+                    <span className="inline-flex items-center gap-2">
+                      {option.icon}
+                      {option.label}
+                    </span>
+                  }
                 />
                 <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>
               </li>

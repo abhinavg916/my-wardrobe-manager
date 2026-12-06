@@ -314,7 +314,7 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
             <div className="relative">
               <ItemVisual item={other} className="aspect-[2/3] rounded-none" />
               {other.status === 'wishlist' && (
-                <Badge tone="neutral" className="absolute top-2 left-2">
+                <Badge tone="violet" overlay>
                   Wishlist
                 </Badge>
               )}
@@ -400,8 +400,10 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
         </div>
         <div className="flex flex-col gap-12">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
-            {item.tier && <Badge tone="accent">{tierLabels[item.tier]}</Badge>}
+            {item.status !== 'active' && (
+              <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
+            )}
+            {item.tier && <Badge>{tierLabels[item.tier]}</Badge>}
             {item.colors.map((color, index) => (
               <Badge key={index} tone="outline">
                 <Swatch color={color} size={12} />

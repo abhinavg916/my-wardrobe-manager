@@ -26,6 +26,7 @@ import { useItemActions } from './item-actions'
 import { ItemCard } from './item-card'
 import { ItemDialog } from './item-form/item-dialog'
 import { groupLabels, seasonLabels, statusLabels } from '@/common/labels'
+import { SeasonDot } from '@/common/tones'
 import { sortOccasions } from '@/common/options'
 import type { Density } from '@/common/density'
 import { densityGrids, densityOptions, densityParam } from '@/common/density'
@@ -153,6 +154,7 @@ export function ClosetPage() {
   ).map((season) => ({
     value: season,
     label: seasonLabels[season],
+    icon: <SeasonDot season={season} />,
     count: seasonCounts.get(season) ?? 0,
   }))
 

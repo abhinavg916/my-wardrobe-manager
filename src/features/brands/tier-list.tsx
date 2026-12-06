@@ -3,7 +3,8 @@ import { ExternalLink } from 'lucide-react'
 import type { Brand, BrandRank } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
 import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
-import { Badge, Card, CardContent, CardFooter, CardTitle } from '@/components/ui/display'
+import { Badge, Card, CardContent, CardFooter, CardTitle, toneText } from '@/components/ui/display'
+import { rankTones } from '@/common/tones'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -125,7 +126,7 @@ export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
         className="relative z-10 inline-flex max-w-full items-center gap-2 outline-offset-4"
       >
         {rank ? (
-          <Badge tone="outline" className="shrink-0">
+          <Badge tone={rankTones[rank]} className="shrink-0">
             {rank}
           </Badge>
         ) : (
@@ -157,6 +158,7 @@ function TierHeading({
             className={cn(
               'leading-none font-semibold tracking-tight',
               large ? 'text-4xl' : 'text-2xl',
+              rank === 'E' ? 'text-muted-foreground' : toneText[rankTones[rank]],
             )}
           >
             {rank}

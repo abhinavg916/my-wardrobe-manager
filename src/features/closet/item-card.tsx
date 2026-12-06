@@ -54,7 +54,7 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
       <div className="relative">
         <ItemVisual item={item} swapOnHover className="aspect-[2/3] rounded-none" />
         {badge && (
-          <Badge tone={statusTones[badge]} className="absolute top-2 left-2">
+          <Badge tone={statusTones[badge]} overlay>
             {statusLabels[badge]}
           </Badge>
         )}

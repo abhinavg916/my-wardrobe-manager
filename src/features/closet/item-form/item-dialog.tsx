@@ -44,6 +44,7 @@ import {
   seasonMonths,
   weatherLabels,
 } from '@/common/labels'
+import { SeasonDot } from '@/common/tones'
 import {
   brandOptions,
   categoryOptions,
@@ -67,6 +68,7 @@ const weatherIcons: Record<Weather, ReactNode> = {
 const seasonOptions: Option<Season>[] = SEASONS.map((season) => ({
   value: season,
   label: seasonLabels[season],
+  icon: <SeasonDot season={season} />,
 }))
 
 const weatherOptions: Option<Weather>[] = WEATHERS.map((weather) => ({
