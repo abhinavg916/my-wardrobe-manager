@@ -6,6 +6,7 @@ import { brandRoutes } from './routes/brands.ts'
 import { categoryRoutes } from './routes/categories.ts'
 import { feedbackRoutes } from './routes/feedback.ts'
 import { imageFileRoutes, imageUploadRoutes } from './routes/images.ts'
+import { importRoutes } from './routes/imports.ts'
 import { itemRoutes } from './routes/items.ts'
 import { occasionRoutes } from './routes/occasions.ts'
 import { outfitRoutes } from './routes/outfits.ts'
@@ -29,6 +30,7 @@ export function createApp(store: Store, runner: ResearchRunner) {
     .route('/api/feedback', feedbackRoutes(store))
     .route('/api/requests', requestRoutes(store, runner))
     .route('/api/profile', profileRoutes(store))
+    .route('/api/imports', importRoutes(store))
     .route('/api/images', imageUploadRoutes(store))
     .route('/images', imageFileRoutes(store))
 }

@@ -26,12 +26,10 @@ import { RequestSuggestionSchema } from '#shared/model/schema.ts'
 import type { ResearchSuggestion } from '#shared/requests/research.ts'
 import { cleanProductLink, readResearch, RESEARCH_JSON_SCHEMA } from '#shared/requests/research.ts'
 import type { Store } from '../db/store.ts'
-import { saveImage } from '../images.ts'
+import { downloadImage, productPageImage } from '../product-page.ts'
 
 const TIMEOUT_MS = 25 * 60 * 1000
-const IMAGE_TIMEOUT_MS = 20 * 1000
 const MAX_IMAGES = 4
-const MAX_IMAGE_BYTES = 15 * 1024 * 1024
 
 export type ResearchRunner = {
   /** Starts the next queued request unless one is running. */
@@ -108,50 +106,6 @@ function runClaude(
       }
     })
   })
-}
-
-async function downloadImage(url: string, imagesDir: string): Promise<string | undefined> {
-  let parsed: URL
-  try {
-    parsed = new URL(url)
-  } catch {
-    return undefined
-  }
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return undefined
-  try {
-    const response = await fetch(parsed, { signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS) })
-    if (!response.ok) return undefined
-    const type = response.headers.get('content-type') ?? ''
-    if (type && !type.startsWith('image/')) return undefined
-    const buffer = Buffer.from(await response.arrayBuffer())
-    if (buffer.length < 2_000 || buffer.length > MAX_IMAGE_BYTES) return undefined
-    return await saveImage(buffer, imagesDir)
-  } catch {
-    return undefined
-  }
-}
-
-const OG_IMAGE = [
-  /<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image)["'][^>]*content=["']([^"']+)["']/i,
-  /<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:image|twitter:image)["']/i,
-]
-
-/**
- * The photo a product page publishes for link previews (og:image), for when Claude couldn't
- * open the page itself. One plain GET of the public page, like a browser; it's the product's own
- * photo, so there's no risk of a stand-in.
- */
-async function productPageImage(link: string): Promise<string | undefined> {
-  try {
-    const response = await fetch(link, { signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS) })
-    if (!response.ok) return undefined
-    const html = (await response.text()).slice(0, 500_000)
-    const found = OG_IMAGE.map((pattern) => pattern.exec(html)?.[1]).find(Boolean)
-    if (!found) return undefined
-    return new URL(found.replaceAll('&amp;', '&'), link).toString()
-  } catch {
-    return undefined
-  }
 }
 
 function categoryIdOf(name: string | undefined, categories: readonly Category[]) {

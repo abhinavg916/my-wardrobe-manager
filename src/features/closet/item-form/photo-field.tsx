@@ -136,7 +136,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
       />
       {value.length === 0 && pending.length === 0 && (
         <p className="col-span-4 self-center pl-2 text-sm text-muted-foreground">
-          Drop photos here or click to browse. The first one is the cover.
+          Drop or browse. The first is the cover.
         </p>
       )}
     </div>

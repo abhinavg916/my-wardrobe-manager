@@ -2,6 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { CloudRainIcon, CloudSunIcon, SnowflakeIcon, SunIcon } from 'lucide-animated'
 import type { ReactNode } from 'react'
 import { useCallback, useState } from 'react'
+import type { ProductDraft } from './link-fill'
+import { LinkFill, matchBrand, matchFamily } from './link-fill'
 import type { Control } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import type {
@@ -149,11 +151,41 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
   const [uploading, setUploading] = useState(false)
   const onUploadingChange = useCallback((value: boolean) => setUploading(value), [])
 
-  const { control, handleSubmit, setValue } = useForm<ItemInput, unknown, ItemInputData>({
-    resolver: zodResolver(ItemInputSchema),
-    defaultValues: item ? inputOf(item) : blankItem(defaultStatus),
-  })
+  const { control, handleSubmit, setValue, getValues } = useForm<ItemInput, unknown, ItemInputData>(
+    {
+      resolver: zodResolver(ItemInputSchema),
+      defaultValues: item ? inputOf(item) : blankItem(defaultStatus),
+    },
+  )
   const status = useWatch({ control, name: 'status' })
+  const [showMore, setShowMore] = useState(false)
+
+  const fill = (draft: ProductDraft) => {
+    const dirty = { shouldDirty: true }
+    const brand = matchBrand(draft.brand, data.brands)
+    const family = matchFamily(draft.color)
+    if (!getValues('name') && draft.productName) setValue('name', draft.productName, dirty)
+    if (draft.productName) setValue('productName', draft.productName, dirty)
+    setValue('link', draft.link, dirty)
+    if (draft.articleNo) setValue('articleNo', draft.articleNo, dirty)
+    if (draft.price !== undefined) setValue('price', draft.price, dirty)
+    if (brand) setValue('brandId', brand.id, dirty)
+    if (draft.materials.length > 0) setValue('materials', draft.materials, dirty)
+    if (family && (getValues('colors') ?? []).length === 0)
+      setValue('colors', [{ family, name: draft.color }], dirty)
+    if (draft.imageIds.length > 0)
+      setValue('imageIds', [...(getValues('imageIds') ?? []), ...draft.imageIds], dirty)
+    const found = [
+      draft.imageIds.length > 0 && 'photos',
+      draft.price !== undefined && 'price',
+      brand && 'brand',
+      draft.articleNo && 'article no.',
+    ].filter(Boolean)
+    toast.success('Filled from the link', {
+      description:
+        found.length > 0 ? `Found ${found.join(', ')}. Check the rest.` : 'Check the rest.',
+    })
+  }
 
   const submit = handleSubmit((input) => {
     saveItem.mutate(
@@ -171,7 +203,6 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
     <DialogContent
       size="lg"
       title={item ? `Edit ${item.name}` : 'Add an item'}
-      description={item ? undefined : 'Only the name and category are required.'}
       footer={
         <>
           {uploading && (
@@ -196,6 +227,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
         onSubmit={(event) => void submit(event)}
         className="flex flex-col gap-6"
       >
+        {!item && <LinkFill onFill={fill} />}
         <Section title="Photos">
           <Controller
             name="imageIds"
@@ -446,158 +478,163 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
           />
         </Section>
 
-        <Section title="Purchase">
-          <FormGrid>
-            <Controller
-              name="price"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field label="Price per piece" {...fieldStateProps(fieldState)}>
-                  <NumberField
-                    value={field.value ?? null}
-                    onValueChange={(next) => field.onChange(next ?? undefined)}
-                    ref={field.ref}
-                    onBlur={field.onBlur}
-                    min={0}
-                    format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }}
-                    locale="en-IN"
-                    placeholder="₹"
-                  />
-                </Field>
-              )}
-            />
-            <Controller
-              name="quantity"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field label="Quantity" {...fieldStateProps(fieldState)}>
-                  <NumberField
-                    steppers
-                    value={field.value ?? 1}
-                    onValueChange={(next) => field.onChange(next ?? 1)}
-                    ref={field.ref}
-                    onBlur={field.onBlur}
-                    min={1}
-                    max={99}
-                  />
-                </Field>
-              )}
-            />
-            <Controller
-              name="purchasedAt"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field {...fieldStateProps(fieldState)}>
-                  <Select
-                    label={
-                      <>
-                        Bought in<span className="ml-2 text-muted-foreground">Optional</span>
-                      </>
-                    }
-                    options={purchaseMonthOptions(field.value)}
-                    clearable
-                    placeholder="Not set"
-                    value={field.value ?? null}
-                    onValueChange={(next) => field.onChange(next ?? undefined)}
-                    inputRef={field.ref}
-                    onBlur={field.onBlur}
-                  />
-                </Field>
-              )}
-            />
-            <Controller
-              name="articleNo"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field label="Article no." {...fieldStateProps(fieldState)}>
-                  <Input
-                    ref={field.ref}
-                    value={field.value ?? ''}
-                    onValueChange={field.onChange}
-                    onBlur={field.onBlur}
-                  />
-                </Field>
-              )}
-            />
-          </FormGrid>
-          <Controller
-            name="productName"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field label="Product name" {...fieldStateProps(fieldState)}>
-                <Input
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="The maker's name, e.g. Supima Cotton Crew Neck T-Shirt"
+        <div>
+          <Button size="sm" variant="ghost" onClick={() => setShowMore((shown) => !shown)}>
+            {showMore ? 'Fewer details' : 'More: purchase, link and notes'}
+          </Button>
+        </div>
+        {showMore && (
+          <>
+            <Section title="Purchase">
+              <FormGrid>
+                <Controller
+                  name="price"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Field label="Price per piece" {...fieldStateProps(fieldState)}>
+                      <NumberField
+                        value={field.value ?? null}
+                        onValueChange={(next) => field.onChange(next ?? undefined)}
+                        ref={field.ref}
+                        onBlur={field.onBlur}
+                        min={0}
+                        format={{ style: 'currency', currency: 'INR', maximumFractionDigits: 0 }}
+                        locale="en-IN"
+                        placeholder="₹"
+                      />
+                    </Field>
+                  )}
                 />
-              </Field>
-            )}
-          />
-          <Controller
-            name="link"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field label="Link" {...fieldStateProps(fieldState)}>
-                <Input
-                  type="url"
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  placeholder="https://"
+                <Controller
+                  name="quantity"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Field label="Quantity" {...fieldStateProps(fieldState)}>
+                      <NumberField
+                        steppers
+                        value={field.value ?? 1}
+                        onValueChange={(next) => field.onChange(next ?? 1)}
+                        ref={field.ref}
+                        onBlur={field.onBlur}
+                        min={1}
+                        max={99}
+                      />
+                    </Field>
+                  )}
                 />
-              </Field>
-            )}
-          />
-        </Section>
+                <Controller
+                  name="purchasedAt"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Field {...fieldStateProps(fieldState)}>
+                      <Select
+                        label={
+                          <>
+                            Bought in<span className="ml-2 text-muted-foreground">Optional</span>
+                          </>
+                        }
+                        options={purchaseMonthOptions(field.value)}
+                        clearable
+                        placeholder="Not set"
+                        value={field.value ?? null}
+                        onValueChange={(next) => field.onChange(next ?? undefined)}
+                        inputRef={field.ref}
+                        onBlur={field.onBlur}
+                      />
+                    </Field>
+                  )}
+                />
+                <Controller
+                  name="articleNo"
+                  control={control}
+                  render={({ field, fieldState }) => (
+                    <Field label="Article no." {...fieldStateProps(fieldState)}>
+                      <Input
+                        ref={field.ref}
+                        value={field.value ?? ''}
+                        onValueChange={field.onChange}
+                        onBlur={field.onBlur}
+                      />
+                    </Field>
+                  )}
+                />
+              </FormGrid>
+              <Controller
+                name="productName"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field label="Product name" {...fieldStateProps(fieldState)}>
+                    <Input
+                      ref={field.ref}
+                      value={field.value ?? ''}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder="The maker's name, e.g. Supima Cotton Crew Neck T-Shirt"
+                    />
+                  </Field>
+                )}
+              />
+              <Controller
+                name="link"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field label="Link" {...fieldStateProps(fieldState)}>
+                    <Input
+                      type="url"
+                      ref={field.ref}
+                      value={field.value ?? ''}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      placeholder="https://"
+                    />
+                  </Field>
+                )}
+              />
+            </Section>
 
-        <Section title="Notes">
-          <Controller
-            name="pairsWith"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field label="Pairs with" {...fieldStateProps(fieldState)}>
-                <Textarea
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  rows={2}
-                  placeholder="e.g. All bottoms, best with dark jeans"
-                />
-              </Field>
-            )}
-          />
-          <Controller
-            name="notes"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Field label="Notes" {...fieldStateProps(fieldState)}>
-                <Textarea
-                  ref={field.ref}
-                  value={field.value ?? ''}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                />
-              </Field>
-            )}
-          />
-          <Controller
-            name="attributes"
-            control={control}
-            render={({ field }) => (
-              <Field
-                label="More details"
-
-                description="Anything else you want to keep, like fabric weight or care."
-              >
-                <AttributesField value={field.value ?? {}} onChange={field.onChange} />
-              </Field>
-            )}
-          />
-        </Section>
+            <Section title="Notes">
+              <Controller
+                name="pairsWith"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field label="Pairs with" {...fieldStateProps(fieldState)}>
+                    <Textarea
+                      ref={field.ref}
+                      value={field.value ?? ''}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      rows={2}
+                      placeholder="e.g. All bottoms, best with dark jeans"
+                    />
+                  </Field>
+                )}
+              />
+              <Controller
+                name="notes"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <Field label="Notes" {...fieldStateProps(fieldState)}>
+                    <Textarea
+                      ref={field.ref}
+                      value={field.value ?? ''}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                    />
+                  </Field>
+                )}
+              />
+              <Controller
+                name="attributes"
+                control={control}
+                render={({ field }) => (
+                  <Field label="Extra details" description="Key and value, e.g. Weight · 180 GSM">
+                    <AttributesField value={field.value ?? {}} onChange={field.onChange} />
+                  </Field>
+                )}
+              />
+            </Section>
+          </>
+        )}
       </form>
     </DialogContent>
   )
