@@ -77,7 +77,7 @@ product/                Future feature stories in Markdown (README.md lists them
 REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`,
 `feedback`, `requests`
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
-GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full). Requests also have `POST /:id/retry`, `PATCH
+GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full, and PATCH `/` with `{ changes: [{ id, patch }] }` for bulk actions in one write). Requests also have `POST /:id/retry`, `PATCH
 /:id/suggestions/:sid` (`{ verdict: 'skipped' | null }`) and `POST /:id/suggestions/:sid/add` (creates
 the wishlist item, and its brand when new, in one write). `GET` / `PUT /api/profile` read and
 replace the single profile. Every body is validated

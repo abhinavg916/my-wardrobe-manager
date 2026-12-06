@@ -16,12 +16,21 @@ focus (queries go stale after 30 s).
   cards-per-row switch (Compact 8, name
   and colour only; Default 6; Comfortable 4, from `common/density.tsx`); active filters as
   removable chips. Cards have hover quick actions: Wear today (active
-  pieces), Mark as bought (wishlist) and the ⋯ menu.
+  pieces), Mark as bought (wishlist) and the ⋯ menu. A photo dropped or pasted on a "No photo"
+  card is added to it.
+- Quick chips beside the category tabs, shown only when they have pieces: **In the wash**
+  (`status=laundry`), **Not worn in 90 days** (`idle`, `notWornSince`) and **Needs details**
+  (`incomplete`: no photo or no brand).
+- **Select mode** (Select in the top bar, or `S`; Escape leaves): click pieces, Shift-click for a
+  range, then act on all of them from a bar at the bottom: Wear today (one wear log), Save as
+  outfit (`/outfits/new?item=…` with every piece), Laundry, Store, Back in closet, Mark as
+  bought, Seasons (add or remove one on all) and Retire / Remove, each with Undo
+  (`common/item-changes.ts`, one `PATCH /api/items` write).
 - Filters live in URL search params, validated by `closetSearchSchema`
   (`features/closet/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
   parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`,
-  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `withPhoto` (hides items showing the "No photo" placeholder), `sort` (recent|most-worn|least-worn|last-worn), `density`
+  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `withPhoto` (hides items showing the "No photo" placeholder), `idle`, `incomplete`, `sort` (recent|photos|most-worn|least-worn|last-worn; the wishlist offers recent|photos|unlocks, most saved outfits a piece completes first), `density`
   (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
 - Filters are remembered in localStorage (`rememberSearch` in `lib/remembered-search.ts`, run from
@@ -30,15 +39,17 @@ focus (queries go stale after 30 s).
   the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
   trip page and a brand page keep their cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
-  `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search.
+  `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search, `s` selects.
 - Items without photos show one "No photo" placeholder (a hanger outline, `ItemVisual`), never
   their colours as bands or another product's photo. Closet cards show the name and
   one muted line: the brand, plus wear count or price only when there is one.
-- Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), outfit tiles,
-  wear history (only once worn), "Goes well with" (`pairsWellWith`), and the derived fabric
-  ("Oxford cloth · pure cotton") with the cloths it pairs best with from the fabric map. Rows
-  that repeat the header (category, brand) or the price are left out, as are empty sections. Marking a wishlist item as bought
-  sets `purchasedAt` to the current month.
+- Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), previous / next
+  piece (arrow keys) in the order of the closet's remembered filters and sort, outfit tiles (only
+  when there are some), wear history (only once worn), "Goes well with" (`pairsWellWith`), and
+  the derived fabric ("Oxford cloth · pure cotton") with the cloths it pairs best with from the
+  fabric map. Seasons, occasions and tags are edited in place; photos can be added, dropped or
+  pasted. Rows that repeat the header (category, brand) or the price are left out, as are empty
+  sections. Marking a wishlist item as bought sets `purchasedAt` to the current month.
 
 ## Fabrics
 
@@ -152,7 +163,9 @@ focus (queries go stale after 30 s).
 ## Laundry
 
 - `/laundry` (a tab after Stats, kept on the read-only copy) is a care guide for long-term quality
-  (`shared/fabrics/care.ts`). A Front load / Top load switch in the toolbar (`?machine=`, remembered
+  (`shared/fabrics/care.ts`). It opens with **In the wash** when pieces have the laundry status:
+  their thumbnails, Washed on each and All washed. Wear today's toast offers Send to laundry, so
+  the stylist only suggests clean pieces. Chips above Your fabrics jump to each fabric. A Front load / Top load switch in the toolbar (`?machine=`, remembered
   like filters; front by default) sets every machine instruction. **The basics** are two machine
   habits (the right Matic detergent; door ajar after a front-load wash, or don't overfill a top
   loader) and eight general ones written for the owner's conditions (sort and prep, 30 °C, less

@@ -80,8 +80,10 @@
 
 ## Calm by default: space and text
 
-The owner wants screens that feel clear and calm, not crowded. Decide for every piece of text
-whether it earns its place, when it should appear and how much of it.
+The owner wants screens that feel clear and calm, not crowded, and every element intentional,
+purposeful, actionable, productive, simple and lean. Decide for every piece of text and every
+control whether it earns its place (what does the owner _do_ with it?), when it should appear
+and how much of it. Copy is direct and crisp; prefer removing or reorganising to adding.
 
 - **Say it once, where it's needed.** No subtitles that restate the page ("Track what you wear"),
   no rows that repeat the header or a tile above, no "Optional" on form labels (validation marks
