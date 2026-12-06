@@ -110,7 +110,7 @@ function WithHint<V extends string>({
   return option.hint ? <Tooltip content={option.hint}>{children}</Tooltip> : children
 }
 
-const chipClass = toggleVariants({ variant: 'outline', size: 'sm' })
+const chipClass = cn(toggleVariants({ variant: 'outline', size: 'sm' }))
 
 type ChipProps = Omit<ComponentProps<'button'>, 'type'> & {
   pressed?: boolean

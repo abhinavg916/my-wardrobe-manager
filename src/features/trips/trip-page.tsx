@@ -137,7 +137,7 @@ function TripView({
       <div className="flex flex-col gap-14">
         <Itinerary trip={trip} />
         <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
+          <header className="flex items-baseline justify-between">
             <h2 className="font-heading text-base font-medium">Day by day</h2>
             <span className="text-xs text-muted-foreground">
               Open a day to compare your looks with a stylist’s
@@ -167,7 +167,7 @@ function Itinerary({ trip }: { trip: Trip }) {
   if (rows.length === 0 && !trip.notes) return null
   return (
     <section className="flex flex-col gap-5">
-      <header className="border-b border-foreground pb-2">
+      <header>
         <h2 className="font-heading text-base font-medium">Itinerary</h2>
       </header>
       {trip.notes && (

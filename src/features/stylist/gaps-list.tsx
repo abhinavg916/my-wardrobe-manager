@@ -2,9 +2,18 @@ import { Check, Heart } from 'lucide-react'
 import { useState } from 'react'
 import type { GapArea, GapPriority, WardrobeGap } from '#shared/wardrobe/gaps.ts'
 import { Button } from '@/components/ui/button'
+import type { Tone } from '@/components/ui/display'
+import { Badge } from '@/components/ui/display'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from '@/components/ui/item'
 import { toast } from '@/components/ui/toast'
 import { useSaveItem } from '@/lib/api/queries'
-import { cn } from '@/lib/utils'
 import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
 
@@ -12,6 +21,12 @@ const priorityLabels: Record<GapPriority, string> = {
   must: 'Must',
   should: 'Should',
   could: 'Could',
+}
+
+const priorityTones: Record<GapPriority, Tone> = {
+  must: 'accent',
+  should: 'neutral',
+  could: 'outline',
 }
 
 const areaLabels: Record<GapArea, string> = {
@@ -46,32 +61,29 @@ function GapRow({ gap, data }: { gap: WardrobeGap; data: ClosetData }) {
     )
   }
   return (
-    <li className="grid grid-cols-[5rem_9rem_minmax(0,1fr)_auto] items-center gap-6 py-5">
-      <span
-        className={cn(
-          'text-sm font-medium',
-          gap.priority === 'must' ? 'text-foreground' : 'text-muted-foreground',
-        )}
-      >
-        {priorityLabels[gap.priority]}
-      </span>
-      <span className="text-xs text-muted-foreground">{areaLabels[gap.area]}</span>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-sm">{gap.title}</span>
-        <span className="text-xs text-muted-foreground">{gap.tip}</span>
-      </span>
+    <Item variant="outline">
+      <ItemContent>
+        <ItemTitle>
+          {gap.title}
+          <Badge tone={priorityTones[gap.priority]}>{priorityLabels[gap.priority]}</Badge>
+        </ItemTitle>
+        <ItemDescription>
+          {areaLabels[gap.area]} · {gap.tip}
+        </ItemDescription>
+      </ItemContent>
       {!readOnly && category && (
-        <Button
-          size="sm"
-          variant="ghost"
-          icon={added ? Check : Heart}
-          disabled={added || saveItem.isPending}
-          onClick={add}
-        >
-          {added ? 'On the wishlist' : 'Add to wishlist'}
-        </Button>
+        <ItemActions>
+          <Button
+            size="sm"
+            icon={added ? Check : Heart}
+            disabled={added || saveItem.isPending}
+            onClick={add}
+          >
+            {added ? 'On the wishlist' : 'Add to wishlist'}
+          </Button>
+        </ItemActions>
       )}
-    </li>
+    </Item>
   )
 }
 
@@ -83,11 +95,11 @@ export function GapsList({ gaps, data }: { gaps: readonly WardrobeGap[]; data: C
   const shown = showAll ? gaps : gaps.slice(0, FIRST)
   return (
     <div className="flex flex-col gap-3">
-      <ul className="flex flex-col divide-y divide-border border-b border-border">
+      <ItemGroup>
         {shown.map((gap) => (
           <GapRow key={gap.id} gap={gap} data={data} />
         ))}
-      </ul>
+      </ItemGroup>
       {gaps.length > FIRST && (
         <div>
           <Button size="sm" variant="ghost" onClick={() => setShowAll((all) => !all)}>

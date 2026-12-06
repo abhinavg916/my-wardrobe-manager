@@ -71,10 +71,10 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
         </Button>
       </div>
       {browsing && (
-        <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-6 gap-y-4 border-t border-border pt-5">
+        <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-6 gap-y-4 border-t pt-5">
           {groups.map((group) => (
             <div key={group.kind} className="contents">
-              <span className="text-sm font-medium pt-2 text-muted-foreground">
+              <span className="text-sm leading-7 font-medium text-muted-foreground">
                 {IDEA_TAG_KIND_LABELS[group.kind]}
               </span>
               <div className="flex flex-wrap gap-2">

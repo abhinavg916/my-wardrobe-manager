@@ -38,7 +38,7 @@ export function Panel({
 }) {
   return (
     <section className={cn('flex min-w-0 flex-col gap-4', className)}>
-      <header className="flex items-baseline justify-between gap-3 border-b border-foreground pb-2">
+      <header className="flex items-baseline justify-between gap-3">
         <h2 className="font-heading text-base font-medium">{title}</h2>
         {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
       </header>

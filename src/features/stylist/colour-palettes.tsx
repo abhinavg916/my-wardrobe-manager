@@ -27,6 +27,14 @@ import {
 } from '#shared/wardrobe/colour-palettes.ts'
 import { palettePrompt } from '#shared/wardrobe/palette-prompt.ts'
 import { Button, IconButton } from '@/components/ui/button'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { ChipGroup, ChoiceChips } from '@/components/ui/choice'
 import { profileQuery } from '@/lib/api/queries'
 import { useClosetData } from '@/common/closet-data'
@@ -52,13 +60,11 @@ function PaletteCard({
   score: Score
 }) {
   return (
-    <article className="flex flex-col gap-4">
-      <header className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h3 className="truncate text-sm font-medium">{palette.name}</h3>
-          <span className="text-xs text-muted-foreground">{palette.occasion}</span>
-        </div>
-        <div className="flex shrink-0 items-center gap-3">
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle className="truncate">{palette.name}</CardTitle>
+        <CardDescription>{palette.occasion}</CardDescription>
+        <CardAction className="flex items-center gap-2">
           <ScoreBadge score={score} label="Palette score" subject={palette.name} />
           <IconButton
             icon={WandSparkles}
@@ -73,52 +79,54 @@ function PaletteCard({
               )
             }
           />
-        </div>
-      </header>
-      <div className="flex gap-4">
-        <div
-          aria-hidden
-          className="flex w-14 shrink-0 flex-col gap-px border border-border bg-border"
-        >
-          {PALETTE_SLOTS.map((slot) => (
-            <span
-              key={slot}
-              className="h-11 bg-background"
-              style={{ backgroundColor: palette.colours[slot]?.hex }}
-            />
-          ))}
-        </div>
-        <dl className="flex min-w-0 flex-1 flex-col gap-px py-px">
-          {PALETTE_SLOTS.map((slot) => {
-            const colour = palette.colours[slot]
-            if (!colour)
+        </CardAction>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <div className="flex gap-3">
+          <div
+            aria-hidden
+            className="flex w-14 shrink-0 flex-col gap-px overflow-hidden rounded-lg bg-border ring-1 ring-foreground/10"
+          >
+            {PALETTE_SLOTS.map((slot) => (
+              <span
+                key={slot}
+                className="h-11 bg-background"
+                style={{ backgroundColor: palette.colours[slot]?.hex }}
+              />
+            ))}
+          </div>
+          <dl className="flex min-w-0 flex-1 flex-col gap-px py-px">
+            {PALETTE_SLOTS.map((slot) => {
+              const colour = palette.colours[slot]
+              if (!colour)
+                return (
+                  <div key={slot} className="flex h-11 flex-col justify-center">
+                    <dt className="text-xs leading-4 text-muted-foreground">{slotLabels[slot]}</dt>
+                    <dd className="text-xs leading-5 text-muted-foreground">
+                      No layer: too hot for one
+                    </dd>
+                  </div>
+                )
               return (
-                <div key={slot} className="flex h-11 flex-col justify-center">
-                  <dt className="text-xs leading-4 text-muted-foreground">{slotLabels[slot]}</dt>
-                  <dd className="text-xs leading-5 text-muted-foreground">
-                    No layer: too hot for one
+                <div key={slot} className="flex h-11 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <dt className="text-xs leading-4 text-muted-foreground">
+                      {slotLabels[slot]}
+                      <span className="text-muted-foreground"> · {colour.brand}</span>
+                    </dt>
+                    <dd className="truncate text-xs leading-5">{colour.name}</dd>
+                  </div>
+                  <dd className="shrink-0 font-mono text-xs text-muted-foreground uppercase select-all">
+                    {colour.hex}
                   </dd>
                 </div>
               )
-            return (
-              <div key={slot} className="flex h-11 items-center gap-3">
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <dt className="text-xs leading-4 text-muted-foreground">
-                    {slotLabels[slot]}
-                    <span className="text-muted-foreground"> · {colour.brand}</span>
-                  </dt>
-                  <dd className="truncate text-xs leading-5">{colour.name}</dd>
-                </div>
-                <dd className="shrink-0 text-[11px] text-muted-foreground uppercase tabular-nums select-all">
-                  {colour.hex}
-                </dd>
-              </div>
-            )
-          })}
-        </dl>
-      </div>
-      <p className="text-xs leading-5 text-muted-foreground">{palette.why}</p>
-    </article>
+            })}
+          </dl>
+        </div>
+        <p className="text-muted-foreground">{palette.why}</p>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -144,7 +152,7 @@ function StyleHint({ style }: { style: PaletteStyle }) {
   )
 }
 
-const filterLabel = 'text-xs leading-8 text-muted-foreground'
+const filterLabel = 'text-sm leading-7 text-muted-foreground'
 
 export function ColourPalettes() {
   const { data: profile } = useSuspenseQuery(profileQuery)
@@ -254,7 +262,7 @@ export function ColourPalettes() {
         </div>
       </div>
       {shown.length > 0 ? (
-        <div className="grid grid-cols-4 gap-x-10 gap-y-12">
+        <div className="grid grid-cols-4 gap-4">
           {shown.map((palette) => (
             <PaletteCard
               key={palette.id}

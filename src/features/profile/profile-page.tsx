@@ -138,7 +138,7 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex items-end justify-between gap-6 border-b border-foreground pb-2">
+      <header className="flex items-end justify-between gap-6">
         <h2 className="font-heading text-base font-medium">{title}</h2>
         {aside && <div className="text-xs text-muted-foreground">{aside}</div>}
       </header>

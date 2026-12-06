@@ -1,6 +1,7 @@
 import type { ClothTip } from '#shared/wardrobe/style-brief.ts'
 import { STYLE_BRIEF, clothTips } from '#shared/wardrobe/style-brief.ts'
 import { Tooltip } from '@/components/ui/tooltip'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
 
 function TipList({
@@ -60,30 +61,36 @@ function Cloths({
 function ClothRow({ title, where }: { title: string; where: 'upper' | 'lower' }) {
   const { best, worst } = clothTips(where)
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-sm font-medium text-muted-foreground">{title}</span>
-      <Cloths label="Wear" tips={best} />
-      <Cloths label="Skip" tips={worst} muted />
-    </div>
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-2">
+        <Cloths label="Wear" tips={best} />
+        <Cloths label="Skip" tips={worst} muted />
+      </CardContent>
+    </Card>
   )
 }
 
 export function StyleBrief() {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid grid-cols-6 gap-8">
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-6 gap-4">
         {STYLE_BRIEF.map((entry) => (
-          <article key={entry.id} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <span className="text-sm font-medium text-muted-foreground">{entry.area}</span>
-              <h3 className="text-[15px] leading-6">{entry.aim}</h3>
-            </div>
-            <TipList label="Wear" tips={entry.wear} />
-            <TipList label="Skip" tips={entry.skip} muted />
-          </article>
+          <Card key={entry.id} size="sm">
+            <CardHeader>
+              <CardDescription>{entry.area}</CardDescription>
+              <CardTitle>{entry.aim}</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4">
+              <TipList label="Wear" tips={entry.wear} />
+              <TipList label="Skip" tips={entry.skip} muted />
+            </CardContent>
+          </Card>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-8 border-t border-border pt-6">
+      <div className="grid grid-cols-2 gap-4">
         <ClothRow title="Cloth up top" where="upper" />
         <ClothRow title="Cloth below" where="lower" />
       </div>

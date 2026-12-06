@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import { Button as ShadcnButton, buttonVariants } from '@/components/shadcn/button'
+import { cn } from '@/lib/utils'
 import type { AnimatedIcon, LucideIcon } from './icon'
 import { useIconHover } from './icon'
 
@@ -18,7 +19,7 @@ const shadcnSizes = { sm: 'sm', md: 'default', lg: 'lg' } as const
 const shadcnIconSizes = { sm: 'icon-sm', md: 'icon', lg: 'icon-lg' } as const
 
 export function buttonClasses(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md') {
-  return buttonVariants({ variant: shadcnVariants[variant], size: shadcnSizes[size] })
+  return cn(buttonVariants({ variant: shadcnVariants[variant], size: shadcnSizes[size] }))
 }
 
 type BaseProps = Omit<ComponentProps<typeof ShadcnButton>, 'className' | 'variant' | 'size'> & {

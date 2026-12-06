@@ -122,7 +122,7 @@ export function CategorySettings({ data }: { data: ClosetData }) {
         const categories = byGroup(group)
         return (
           <section key={group} className="flex flex-col">
-            <header className="flex items-center justify-between border-b border-foreground pb-2">
+            <header className="flex items-center justify-between">
               <h2 className="font-heading text-base font-medium">
                 {groupLabels[group]}{' '}
                 <span className="text-muted-foreground">· {categories.length}</span>

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { Badge } from '@/components/ui/display'
+import { Badge, Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Stars } from '@/components/ui/rating'
 import { toast } from '@/components/ui/toast'
@@ -18,6 +18,7 @@ import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { useWearToday } from '@/common/use-wear-today'
 import type { Outfit } from '#shared/model/schema.ts'
+import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { outfitItems, outfitOccasions, outfitTitle, outfitWear } from '@/common/outfit-items'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -132,35 +133,30 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
       }
     >
       <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-start gap-12">
-        <div className="grid grid-cols-3 gap-x-4 gap-y-10">
+        <div className="grid grid-cols-3 gap-4">
           {items.map((item) => {
             const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
             return (
-              <Link
-                key={item.id}
-                to="/items/$itemId"
-                params={{ itemId: item.id }}
-                className="group flex flex-col gap-3"
-              >
-                <span className="relative block">
-                  <ItemVisual item={item} swapOnHover className="aspect-[2/3]" />
+              <Card key={item.id} size="sm" className="group relative pt-0">
+                <div className="relative">
+                  <ItemVisual item={item} swapOnHover className="aspect-[2/3] rounded-none" />
                   {item.status !== 'active' && (
-                    <Badge tone={statusTones[item.status]} className="absolute top-3 left-3">
+                    <Badge tone={statusTones[item.status]} className="absolute top-2 left-2">
                       {statusLabels[item.status]}
                     </Badge>
                   )}
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="truncate text-[13px] leading-4 group-hover:underline">
-                    {item.name}
-                  </span>
-                  {brand && (
-                    <span className="truncate text-[11px] leading-4 text-muted-foreground">
-                      {brand}
-                    </span>
-                  )}
-                </span>
-              </Link>
+                </div>
+                <CardHeader>
+                  <CardTitle className="truncate">{item.name}</CardTitle>
+                  {brand && <CardDescription className="truncate">{brand}</CardDescription>}
+                </CardHeader>
+                <Link
+                  to="/items/$itemId"
+                  params={{ itemId: item.id }}
+                  aria-label={item.name}
+                  className="absolute inset-0 rounded-xl"
+                />
+              </Card>
             )
           })}
         </div>
@@ -170,8 +166,8 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {wear.count > 0 && (
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium text-muted-foreground">Worn</span>
-                  <span className="text-2xl font-light">{wear.count}×</span>
+                  <span className="text-sm text-muted-foreground">Worn</span>
+                  <span className="text-2xl font-semibold tracking-tight">{wear.count}×</span>
                   {wear.lastWorn && (
                     <span className="text-xs text-muted-foreground">
                       {formatRelativeDay(wear.lastWorn)}
@@ -181,7 +177,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
               )}
               {outfit.rating && (
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium text-muted-foreground">Rating</span>
+                  <span className="text-sm text-muted-foreground">Rating</span>
                   <span className="pt-2">
                     <Stars value={outfit.rating} size={16} />
                   </span>
@@ -222,14 +218,18 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
 
           {history.length > 0 && (
             <Section title="Wear history">
-              <ul className="divide-y divide-border border-y border-border">
-                {history.map((log) => (
-                  <li key={log.id} className="flex justify-between py-2.5 text-sm">
-                    <span>{formatDate(log.date)}</span>
-                    <span className="text-muted-foreground">{formatRelativeDay(log.date)}</span>
-                  </li>
-                ))}
-              </ul>
+              <Table>
+                <TableBody>
+                  {history.map((log) => (
+                    <TableRow key={log.id}>
+                      <TableCell>{formatDate(log.date)}</TableCell>
+                      <TableCell className="text-right text-muted-foreground">
+                        {formatRelativeDay(log.date)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </Section>
           )}
         </div>

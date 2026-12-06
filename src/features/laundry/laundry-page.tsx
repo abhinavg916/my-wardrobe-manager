@@ -43,7 +43,7 @@ const productName = (product: CareProduct) => `${product.brand} ${product.name}`
 
 function SectionHeader({ title, aside }: { title: string; aside?: string }) {
   return (
-    <header className="flex items-baseline justify-between border-b border-foreground pb-2">
+    <header className="flex items-baseline justify-between">
       <h2 className="font-heading text-base font-medium">{title}</h2>
       {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
     </header>

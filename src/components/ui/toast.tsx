@@ -109,7 +109,7 @@ function ToastList() {
             aria-label="Dismiss"
             className={cn(
               buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
-              'shrink-0 border-border text-muted-foreground',
+              'shrink-0 text-muted-foreground',
             )}
           >
             <X />

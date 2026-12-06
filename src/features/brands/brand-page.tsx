@@ -66,7 +66,7 @@ function ItemGrid({
   if (items.length === 0) return null
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex items-baseline justify-between border-b border-foreground pb-2">
+      <header className="flex items-baseline justify-between">
         <h2 className="font-heading text-base font-medium">{title}</h2>
         <span className="text-xs text-muted-foreground">{plural(items.length, 'piece')}</span>
       </header>

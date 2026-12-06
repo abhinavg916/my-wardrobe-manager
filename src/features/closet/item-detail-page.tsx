@@ -14,7 +14,7 @@ import { costPerWear, isOwned, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
-import { Badge } from '@/components/ui/display'
+import { Badge, Card, CardHeader, CardTitle } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
@@ -38,6 +38,7 @@ import {
 } from '@/common/labels'
 import { occasionLabel } from '@/common/closet-lookups'
 import type { ClosetData } from '@/common/closet-data'
+import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { useClosetData } from '@/common/closet-data'
 
 function Gallery({ item }: { item: Item }) {
@@ -269,32 +270,34 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
   if (logs.length === 0) return null
   return (
     <Section title="Wear history">
-      <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-        {logs.map((log) => {
-          const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
-          return (
-            <li
-              key={log.id}
-              className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
-            >
-              <span>{formatDate(log.date)}</span>
-              <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
-                {outfit && (
-                  <Link
-                    to="/outfits/$outfitId"
-                    params={{ outfitId: outfit.id }}
-                    className="truncate text-foreground hover:underline"
-                  >
-                    {outfitTitle(outfit)}
-                  </Link>
-                )}
-                {outfit && <span aria-hidden>·</span>}
-                <span className="shrink-0">{formatRelativeDay(log.date, today)}</span>
-              </span>
-            </li>
-          )
-        })}
-      </ul>
+      <Table>
+        <TableBody>
+          {logs.map((log) => {
+            const outfit = log.outfitId
+              ? data.outfits.find((o) => o.id === log.outfitId)
+              : undefined
+            return (
+              <TableRow key={log.id}>
+                <TableCell>{formatDate(log.date)}</TableCell>
+                <TableCell className="max-w-48 truncate">
+                  {outfit && (
+                    <Link
+                      to="/outfits/$outfitId"
+                      params={{ outfitId: outfit.id }}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {outfitTitle(outfit)}
+                    </Link>
+                  )}
+                </TableCell>
+                <TableCell className="text-right text-muted-foreground">
+                  {formatRelativeDay(log.date, today)}
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
     </Section>
   )
 }
@@ -305,27 +308,27 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
   if (pairs.length === 0) return null
   return (
     <Section title="Goes well with">
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
         {pairs.map(({ item: other }) => (
-          <Link
-            key={other.id}
-            to="/items/$itemId"
-            params={{ itemId: other.id }}
-            className="group flex flex-col gap-2"
-          >
-            <span className="relative block">
-              <ItemVisual
-                item={other}
-                className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
-              />
+          <Card key={other.id} size="sm" className="relative pt-0">
+            <div className="relative">
+              <ItemVisual item={other} className="aspect-[2/3] rounded-none" />
               {other.status === 'wishlist' && (
-                <span className="absolute bottom-1.5 left-1.5 rounded-md bg-background/90 px-1.5 py-0.5 text-xs font-medium">
+                <Badge tone="neutral" className="absolute top-2 left-2">
                   Wishlist
-                </span>
+                </Badge>
               )}
-            </span>
-            <span className="truncate text-sm group-hover:underline">{other.name}</span>
-          </Link>
+            </div>
+            <CardHeader>
+              <CardTitle className="truncate">{other.name}</CardTitle>
+            </CardHeader>
+            <Link
+              to="/items/$itemId"
+              params={{ itemId: other.id }}
+              aria-label={other.name}
+              className="absolute inset-0 rounded-xl"
+            />
+          </Card>
         ))}
       </div>
     </Section>
@@ -447,7 +450,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             }
           >
             {outfits.length === 0 ? null : (
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-x-3 gap-y-5">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
                 {outfits.map((outfit) => (
                   <Link
                     key={outfit.id}
