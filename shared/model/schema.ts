@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 19
+export const SCHEMA_VERSION = 20
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -194,6 +194,8 @@ export const BrandInputSchema = z.strictObject({
   knownFor: z.array(BrandStrengthSchema).max(30).default([]),
   website: optionalUrl,
   notes: optionalText(2000),
+  /** A square logo, stored like item photos (an image id in DATA_DIR/images). */
+  logoId: ImageIdSchema.optional(),
 })
 export const BrandSchema = BrandInputSchema.extend({ id: IdSchema })
 export type BrandInput = z.input<typeof BrandInputSchema>

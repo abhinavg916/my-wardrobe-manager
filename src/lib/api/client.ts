@@ -65,10 +65,11 @@ export const api = {
   delete: (path: string) => request<undefined>('DELETE', path),
 }
 
-export async function uploadImage(file: File): Promise<string> {
+export async function uploadImage(file: File, kind?: 'logo'): Promise<string> {
   if (readOnly) throw new ApiRequestError(403, readOnlyError)
   const form = new FormData()
   form.append('file', file)
+  if (kind) form.append('kind', kind)
   let response: Response
   try {
     response = await fetch('/api/images', { method: 'POST', body: form })

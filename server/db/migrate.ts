@@ -118,6 +118,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // v19: brand tiers D and E join S/A/B/C, and brands[].core (what the brand is at heart),
   // optional. No data change.
   18: (db) => db,
+  // v20: brands[].logoId, a square logo stored with the photos in DATA_DIR/images (optional).
+  19: (db) => db,
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

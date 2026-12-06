@@ -10,6 +10,7 @@ import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { hostOf, priceBandLabels, specialtiesOf } from './brand-labels'
+import { BrandLogo } from './brand-logo'
 import { BrandMenu } from './brand-menu'
 
 const MAX_SPECIALTIES = 3
@@ -75,10 +76,15 @@ function BrandTile({
         coreEdge(core),
       )}
     >
-      <CoreTag core={core} />
-      <h3 className="line-clamp-2 text-[13px] leading-5 font-medium tracking-[0.14em] uppercase">
-        {brand.name}
-      </h3>
+      <div className="flex items-start gap-3">
+        <BrandLogo brand={brand} className="size-10" />
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <CoreTag core={core} />
+          <h3 className="line-clamp-2 text-[13px] leading-5 font-medium tracking-[0.14em] uppercase">
+            {brand.name}
+          </h3>
+        </div>
+      </div>
       {specialties.length > 0 && (
         <p className="line-clamp-2 text-xs leading-5 text-fg-muted">
           {specialties.slice(0, MAX_SPECIALTIES).join(' · ')}
@@ -236,9 +242,12 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                 <Link
                   to="/brands/$brandId"
                   params={{ brandId: brand.id }}
-                  className="text-[13px] leading-5 font-medium tracking-[0.14em] uppercase hover:underline"
+                  className="group/name flex items-center gap-3"
                 >
-                  {brand.name}
+                  <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
+                  <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
+                    {brand.name}
+                  </span>
                 </Link>
               </td>
               <td className="py-3 pr-6">

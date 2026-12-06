@@ -10,6 +10,7 @@ import type { Db } from '#shared/model/schema.ts'
 
 export const FULL_SIZE = 1200
 export const THUMB_SIZE = 300
+export const LOGO_SIZE = 256
 export const MAX_UPLOAD_BYTES = 30 * 1024 * 1024
 
 /** Matches the files we create; anything else in the folder is left alone. */
@@ -50,15 +51,48 @@ export async function saveImage(input: Buffer, imagesDir: string): Promise<strin
   return id
 }
 
+/**
+ * Turns a brand logo into an opaque square on white, so it reads the same on light and dark
+ * screens. A full-bleed square icon (an app icon) fills the square; anything with transparency or
+ * another shape (a wordmark, a favicon) is centred with a margin. Small sources are enlarged, so
+ * pick ones at least 96px wide.
+ */
+export async function squareLogo(input: Buffer): Promise<Buffer> {
+  try {
+    const { width = 0, height = 0, hasAlpha } = await sharp(input, { failOn: 'error' }).metadata()
+    const square = Math.abs(width - height) <= Math.max(width, height) * 0.05
+    const inner = !hasAlpha && square ? LOGO_SIZE : Math.round(LOGO_SIZE * 0.8)
+    const margin = Math.floor((LOGO_SIZE - inner) / 2)
+    return await sharp(input, { failOn: 'error' })
+      .autoOrient()
+      .flatten({ background: '#ffffff' })
+      .resize(inner, inner, { fit: 'contain', background: '#ffffff' })
+      .extend({
+        top: margin,
+        left: margin,
+        bottom: LOGO_SIZE - inner - margin,
+        right: LOGO_SIZE - inner - margin,
+        background: '#ffffff',
+      })
+      .png()
+      .toBuffer()
+  } catch (error) {
+    throw new UnsupportedImageError(
+      `Couldn't read that logo${error instanceof Error ? ` (${error.message})` : ''}`,
+    )
+  }
+}
+
 export async function deleteImageFiles(imagesDir: string, ids: Iterable<string>): Promise<void> {
   const files = [...ids].flatMap((id) => imageFiles(imagesDir, id))
   await Promise.all(files.map((file) => rm(file, { force: true })))
 }
 
-/** Every image a stored record points at: item photos and request suggestions' photos. */
+/** Every image a stored record points at: item photos, brand logos and suggestions' photos. */
 export function referencedImageIds(db: Db): Set<string> {
   return new Set([
     ...db.items.flatMap((item) => item.imageIds),
+    ...db.brands.flatMap((brand) => (brand.logoId ? [brand.logoId] : [])),
     ...db.requests.flatMap((request) =>
       request.suggestions.flatMap((suggestion) => suggestion.imageIds),
     ),

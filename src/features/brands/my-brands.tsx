@@ -9,6 +9,7 @@ import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
 import { hostOf, specialtiesOf } from './brand-labels'
+import { BrandLogo } from './brand-logo'
 import { BrandMenu } from './brand-menu'
 import { CoreTag, coreEdge } from './core-tag'
 import type { TierProps } from './tier-list'
@@ -60,7 +61,8 @@ function BrandCard({
         coreEdge(core),
       )}
     >
-      <header className="flex items-start gap-3">
+      <header className="flex items-start gap-4">
+        <BrandLogo brand={brand} className="size-14 text-xs" />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <CoreTag core={core} />
           <h2 className="truncate text-[15px] font-medium tracking-[0.18em] uppercase">
@@ -168,9 +170,12 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
                 <Link
                   to="/brands/$brandId"
                   params={{ brandId: brand.id }}
-                  className="text-[13px] leading-5 font-medium tracking-[0.14em] uppercase hover:underline"
+                  className="group/name flex items-center gap-3"
                 >
-                  {brand.name}
+                  <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
+                  <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
+                    {brand.name}
+                  </span>
                 </Link>
               </td>
               <td className="py-3 pr-6">

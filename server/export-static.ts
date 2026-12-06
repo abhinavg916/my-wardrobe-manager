@@ -51,7 +51,10 @@ for (const [name, rows] of Object.entries(collections)) {
 
 const imagesDir = join(dataDir, 'images')
 await mkdir(join(outDir, 'images'), { recursive: true })
-const imageIds = new Set(db.items.flatMap((item) => item.imageIds))
+const imageIds = new Set([
+  ...db.items.flatMap((item) => item.imageIds),
+  ...db.brands.flatMap((brand) => (brand.logoId ? [brand.logoId] : [])),
+])
 for (const id of imageIds) {
   for (const file of imageFiles(imagesDir, id)) {
     await copyFile(file, join(outDir, 'images', basename(file)))
@@ -59,5 +62,5 @@ for (const id of imageIds) {
 }
 
 console.log(
-  `Exported ${db.items.length} items, ${db.outfits.length} outfits and ${imageIds.size} photos to ${outDir}`,
+  `Exported ${db.items.length} items, ${db.outfits.length} outfits and ${imageIds.size} photos and logos to ${outDir}`,
 )

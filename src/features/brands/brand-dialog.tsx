@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Plus, X } from 'lucide-react'
-import { Controller, useFieldArray, useForm } from 'react-hook-form'
+import { ImagePlus, Plus, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import * as z from 'zod'
 import type { Brand } from '#shared/model/schema.ts'
 import { BrandInputSchema, BrandStrengthSchema } from '#shared/model/schema.ts'
@@ -8,12 +9,15 @@ import { Button, IconButton } from '@/components/ui/button'
 import { ChoiceChips } from '@/components/ui/choice'
 import { Combobox } from '@/components/ui/combobox'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Spinner } from '@/components/ui/display'
 import { Field, Input, Textarea } from '@/components/ui/field'
 import { toast } from '@/components/ui/toast'
+import { errorMessage, uploadImage } from '@/lib/api/client'
 import { useSaveBrand } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
 import { useClosetData } from '@/common/closet-data'
 import { coreOptions, priceBandOptions, rankOptions, SEGMENTS, segmentsIn } from './brand-labels'
+import { BrandLogo } from './brand-logo'
 
 const brandFormSchema = BrandInputSchema.extend({
   knownFor: z.array(BrandStrengthSchema).max(30),
@@ -28,12 +32,71 @@ function defaultsOf(brand: Brand | undefined): BrandFormValues {
     core: brand?.core,
     website: brand?.website ?? '',
     notes: brand?.notes ?? '',
+    logoId: brand?.logoId,
     knownFor:
       brand?.knownFor.map((strength) => ({
         segment: strength.segment,
         specialty: strength.specialty ?? '',
       })) ?? [],
   }
+}
+
+function LogoField({
+  name,
+  value,
+  onChange,
+}: {
+  name: string
+  value: string | undefined
+  onChange: (id: string | undefined) => void
+}) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
+
+  const upload = (file: File | undefined) => {
+    if (!file?.type.startsWith('image/')) return
+    setUploading(true)
+    uploadImage(file, 'logo')
+      .then(onChange)
+      .catch((error: unknown) =>
+        toast.error('Could not upload the logo', { description: errorMessage(error) }),
+      )
+      .finally(() => setUploading(false))
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="label-caps">Logo</p>
+      <div className="flex items-center gap-4">
+        <BrandLogo brand={{ name, logoId: value }} className="size-16 text-sm" />
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(event) => {
+            upload(event.target.files?.[0])
+            event.target.value = ''
+          }}
+        />
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={ImagePlus}
+          disabled={uploading}
+          onClick={() => inputRef.current?.click()}
+        >
+          {value ? 'Replace' : 'Upload a square logo'}
+        </Button>
+        {value && (
+          <Button size="sm" variant="ghost" icon={X} onClick={() => onChange(undefined)}>
+            Remove
+          </Button>
+        )}
+        {uploading && <Spinner size={16} />}
+      </div>
+    </div>
+  )
 }
 
 function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) => void }) {
@@ -49,6 +112,7 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
     defaultValues: defaultsOf(brand),
   })
   const strengths = useFieldArray({ control, name: 'knownFor' })
+  const name = useWatch({ control, name: 'name' })
 
   const submit = handleSubmit((input) =>
     saveBrand.mutate(
@@ -99,6 +163,14 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
             )}
           />
         </div>
+
+        <Controller
+          name="logoId"
+          control={control}
+          render={({ field }) => (
+            <LogoField name={name} value={field.value} onChange={field.onChange} />
+          )}
+        />
 
         <div className="grid grid-cols-[auto_1fr] gap-x-10">
           <Controller

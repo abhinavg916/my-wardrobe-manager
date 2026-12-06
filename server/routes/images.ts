@@ -5,9 +5,18 @@ import { bodyLimit } from 'hono/body-limit'
 import type { UploadImageResponse } from '#shared/model/api.ts'
 import type { Store } from '../db/store.ts'
 import { ApiError } from '../http.ts'
-import { IMAGE_FILE_RE, MAX_UPLOAD_BYTES, saveImage, UnsupportedImageError } from '../images.ts'
+import {
+  IMAGE_FILE_RE,
+  MAX_UPLOAD_BYTES,
+  saveImage,
+  squareLogo,
+  UnsupportedImageError,
+} from '../images.ts'
 
-/** POST /api/images: multipart upload with a single `file` field. */
+/**
+ * POST /api/images: multipart upload with a single `file` field. With `kind=logo` the image is
+ * made a square logo first (see squareLogo).
+ */
 export function imageUploadRoutes(store: Store) {
   return new Hono().post(
     '/',
@@ -26,7 +35,9 @@ export function imageUploadRoutes(store: Store) {
         })
       }
       try {
-        const id = await saveImage(Buffer.from(await file.arrayBuffer()), store.imagesDir)
+        const upload = Buffer.from(await file.arrayBuffer())
+        const input = body['kind'] === 'logo' ? await squareLogo(upload) : upload
+        const id = await saveImage(input, store.imagesDir)
         return c.json({ id } satisfies UploadImageResponse, 201)
       } catch (error) {
         if (error instanceof UnsupportedImageError) throw new ApiError(415, error.message)
