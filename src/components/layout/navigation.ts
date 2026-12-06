@@ -7,6 +7,7 @@ import {
   SparklesIcon,
   StampIcon,
   UserIcon,
+  WashingMachineIcon,
 } from 'lucide-animated'
 
 export type NavLocation = { pathname: string; search: { status?: string } }
@@ -56,6 +57,12 @@ export const destinations = linkOptions([
     label: 'Stats',
     icon: ChartColumnIncreasingIcon,
     isActive: underPath('/stats'),
+  },
+  {
+    to: '/laundry',
+    label: 'Laundry',
+    icon: WashingMachineIcon,
+    isActive: underPath('/laundry'),
   },
   {
     to: '/profile',
