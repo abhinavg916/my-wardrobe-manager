@@ -208,7 +208,8 @@ focus (queries go stale after 30 s).
     lists the points behind the tier), price band, website, `knownFor` chips, piece thumbnails,
     owned / wishlist counts and spend, and the same ⋯ menu. The same Grid / Table switch shows
     them as a table: brand (logo and name), tier (letter, short line, hover), category (the core), price band,
-    every speciality, pieces, spend, website and the ⋯ menu on hover.
+    every speciality (the widest column), pieces, website and the ⋯ menu on hover (spend stays
+    on the cards).
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
     (with innerwear) or accessories. It's stored when curated and otherwise read off the first
