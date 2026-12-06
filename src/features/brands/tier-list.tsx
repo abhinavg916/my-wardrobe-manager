@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ExternalLink } from 'lucide-react'
+import type { DragEvent } from 'react'
+import { useState } from 'react'
 import type { Brand, BrandRank } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
 import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
@@ -14,7 +16,9 @@ import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { hostOf, priceBandLabels, specialtiesOf } from './brand-labels'
 import { BrandLogo } from './brand-logo'
-import { BrandMenu } from './brand-menu'
+import { BrandMenu, useMoveBrand } from './brand-menu'
+
+const BRAND_DRAG = 'application/x-closetmate-brand'
 
 const MAX_SPECIALTIES = 3
 
@@ -72,7 +76,20 @@ function BrandTile({
   const core = brandCore(brand)
 
   return (
-    <Card size="sm" className={cn('group relative', core && 'border-l-4', coreEdge(core))}>
+    <Card
+      size="sm"
+      draggable={!readOnly}
+      onDragStart={(event) => {
+        event.dataTransfer.setData(BRAND_DRAG, brand.id)
+        event.dataTransfer.effectAllowed = 'move'
+      }}
+      className={cn(
+        'group relative',
+        !readOnly && 'active:cursor-grabbing',
+        core && 'border-l-4',
+        coreEdge(core),
+      )}
+    >
       <CardContent className="flex items-start gap-3">
         <BrandLogo brand={brand} className="size-10" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -100,6 +117,7 @@ function BrandTile({
         to="/brands/$brandId"
         params={{ brandId: brand.id }}
         aria-label={brand.name}
+        draggable={false}
         className="absolute inset-0 rounded-xl"
       />
     </Card>
@@ -118,9 +136,27 @@ function TierPoints({ rank }: { rank: BrandRank | undefined }) {
   )
 }
 
-export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
+export function TierBadge({
+  rank,
+  compact = false,
+}: {
+  rank: BrandRank | undefined
+  compact?: boolean
+}) {
   return (
-    <Tooltip side="bottom" content={<TierPoints rank={rank} />}>
+    <Tooltip
+      side="bottom"
+      content={
+        compact ? (
+          <div className="flex flex-col gap-1">
+            <span className="font-medium">{tierNote(rank).short}</span>
+            <TierPoints rank={rank} />
+          </div>
+        ) : (
+          <TierPoints rank={rank} />
+        )
+      }
+    >
       <span
         tabIndex={0}
         className="relative z-10 inline-flex max-w-full items-center gap-2 outline-offset-4"
@@ -132,9 +168,11 @@ export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
         ) : (
           <span className="shrink-0 text-xs leading-4 text-muted-foreground">Not ranked</span>
         )}
-        <span className="truncate text-xs leading-5 text-muted-foreground underline decoration-muted-foreground/40 decoration-dotted underline-offset-4">
-          {tierNote(rank).short}
-        </span>
+        {!compact && (
+          <span className="truncate text-xs leading-5 text-muted-foreground underline decoration-muted-foreground/40 decoration-dotted underline-offset-4">
+            {tierNote(rank).short}
+          </span>
+        )}
       </span>
     </Tooltip>
   )
@@ -175,18 +213,40 @@ function TierHeading({
   )
 }
 
+const draggedBrand = (event: DragEvent) => event.dataTransfer.types.includes(BRAND_DRAG)
+
 export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
+  const moveBrand = useMoveBrand()
+  const [over, setOver] = useState<string | null>(null)
+
   return (
     <div className="flex flex-col gap-12">
       {tierRows(brands).map((row) => (
         <section
           key={row.rank ?? 'unranked'}
-          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t pt-6 first:border-t-0 first:pt-0"
+          data-over={over === (row.rank ?? 'unranked') || undefined}
+          onDragOver={(event) => {
+            if (readOnly || !draggedBrand(event)) return
+            event.preventDefault()
+            event.dataTransfer.dropEffect = 'move'
+            setOver(row.rank ?? 'unranked')
+          }}
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOver(null)
+          }}
+          onDrop={(event) => {
+            event.preventDefault()
+            setOver(null)
+            const id = event.dataTransfer.getData(BRAND_DRAG)
+            const brand = brands.find((entry) => entry.id === id)
+            if (brand) moveBrand(brand, row.rank)
+          }}
+          className="group/tier grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t pt-6 first:border-t-0 first:pt-0"
         >
           <header>
             <TierHeading rank={row.rank} count={row.brands.length} large />
           </header>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">
+          <div className="-m-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4 rounded-2xl p-2 transition-colors group-data-over/tier:bg-muted">
             {row.brands.map((brand) => (
               <BrandTile
                 key={brand.id}

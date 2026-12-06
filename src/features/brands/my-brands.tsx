@@ -61,10 +61,12 @@ function BrandCard({
           <div className="flex min-w-0 flex-col gap-1.5">
             <CardTitle className="truncate">{brand.name}</CardTitle>
             <CoreTag core={core} />
-            <TierBadge rank={brand.rank} />
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <TierBadge rank={brand.rank} compact />
               <PriceBandTag brand={brand} />
-              {brand.website && <WebsiteLink url={brand.website} className="relative z-10" />}
+              {brand.website && (
+                <WebsiteLink url={brand.website} className="relative z-10 min-w-0 text-xs" />
+              )}
             </div>
           </div>
         </div>

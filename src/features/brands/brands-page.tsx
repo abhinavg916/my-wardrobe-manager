@@ -7,10 +7,11 @@ import { PRICE_BANDS } from '#shared/model/schema.ts'
 import { totalsByBrand } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
-import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
+import { SegmentedControl } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { readOnly } from '@/lib/read-only'
 import { useClosetData } from '@/common/closet-data'
+import { FacetFilter } from '@/common/facet-filter'
 import { BrandDialog } from './brand-dialog'
 import { priceBandLabels, segmentsIn } from './brand-labels'
 import { MyBrandsGrid, MyBrandsTable } from './my-brands'
@@ -86,45 +87,45 @@ export function BrandsPage() {
       title="Brands"
       toolbar={
         data.brands.length > 0 && (
-          <div className="flex flex-col gap-5">
-            <div className="flex items-end justify-between gap-6">
+          <div className="flex items-center justify-between gap-6">
+            <SegmentedControl
+              aria-label="View"
+              options={[
+                { value: 'tiers', label: 'Tier list', count: data.brands.length },
+                { value: 'mine', label: 'My brands', count: mine.length },
+              ]}
+              value={view}
+              onValueChange={(next) => update({ view: next === 'mine' ? 'mine' : undefined })}
+            />
+            <div className="flex items-center gap-4">
+              {view === 'tiers' && (
+                <div className="flex items-center gap-1">
+                  {segmentOptions.length > 0 && (
+                    <FacetFilter
+                      label="Known for"
+                      options={segmentOptions}
+                      value={segments}
+                      onValueChange={(segment) => update({ segment })}
+                    />
+                  )}
+                  {bandOptions.length > 0 && (
+                    <FacetFilter
+                      label="Price"
+                      options={bandOptions}
+                      value={bands}
+                      onValueChange={(band) => update({ band })}
+                    />
+                  )}
+                </div>
+              )}
               <SegmentedControl
-                aria-label="View"
-                options={[
-                  { value: 'tiers', label: 'Tier list', count: data.brands.length },
-                  { value: 'mine', label: 'My brands', count: mine.length },
-                ]}
-                value={view}
-                onValueChange={(next) => update({ view: next === 'mine' ? 'mine' : undefined })}
+                aria-label="Layout"
+                iconOnly
+                options={layoutOptions}
+                value={layout}
+                onValueChange={(next) => update({ layout: next === 'table' ? 'table' : undefined })}
               />
-              <div className="flex items-end gap-8">
-                {view === 'tiers' && bandOptions.length > 0 && (
-                  <ChipGroup
-                    aria-label="Price band"
-                    options={bandOptions}
-                    value={bands}
-                    onValueChange={(band) => update({ band })}
-                  />
-                )}
-                <SegmentedControl
-                  aria-label="Layout"
-                  iconOnly
-                  options={layoutOptions}
-                  value={layout}
-                  onValueChange={(next) =>
-                    update({ layout: next === 'table' ? 'table' : undefined })
-                  }
-                />
-              </div>
             </div>
-            {view === 'tiers' && segmentOptions.length > 0 && (
-              <ChipGroup
-                aria-label="Known for"
-                options={segmentOptions}
-                value={segments}
-                onValueChange={(segment) => update({ segment })}
-              />
-            )}
           </div>
         )
       }

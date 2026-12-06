@@ -5,8 +5,28 @@ import type { ButtonSize } from '@/components/ui/button'
 import { IconButton } from '@/components/ui/button'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { queryKeys, useSaveBrand } from '@/lib/api/queries'
+import { toast } from '@/components/ui/toast'
 import { plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
+
+const tierName = (rank: BrandRank | undefined) => (rank ? `tier ${rank}` : 'Not ranked')
+
+export function useMoveBrand() {
+  const saveBrand = useSaveBrand()
+  const save = (brand: Brand, rank: BrandRank | undefined) => {
+    const { id, ...input } = brand
+    saveBrand.mutate({ id, input: { ...input, rank } })
+  }
+  return (brand: Brand, rank: BrandRank | undefined) => {
+    if (brand.rank === rank) return
+    save(brand, rank)
+    toast.undoable({
+      tone: 'success',
+      title: `Moved ${brand.name} to ${tierName(rank)}`,
+      onUndo: () => save(brand, brand.rank),
+    })
+  }
+}
 
 export function BrandMenu({
   brand,
@@ -19,13 +39,8 @@ export function BrandMenu({
   onEdit: () => void
   size?: ButtonSize
 }) {
-  const saveBrand = useSaveBrand()
+  const moveBrand = useMoveBrand()
   const undoableDelete = useUndoableDelete()
-
-  const moveTo = (rank: BrandRank) => {
-    const { id, ...input } = brand
-    saveBrand.mutate({ id, input: { ...input, rank } })
-  }
 
   return (
     <Menu>
@@ -38,7 +53,7 @@ export function BrandMenu({
         </MenuItem>
         <MenuSeparator />
         {BRAND_RANKS.filter((rank) => rank !== brand.rank).map((rank) => (
-          <MenuItem key={rank} onClick={() => moveTo(rank)}>
+          <MenuItem key={rank} onClick={() => moveBrand(brand, rank)}>
             Move to {rank}
           </MenuItem>
         ))}
