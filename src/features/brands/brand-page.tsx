@@ -18,6 +18,14 @@ import type { Density } from '@/common/density'
 import { DensityParamSchema, densityGrids, densityOptions, densityParam } from '@/common/density'
 import { ItemVisual } from '@/common/item-visual'
 import { BrandDialog } from './brand-dialog'
+import {
+  Badge,
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { priceBandLabels } from './brand-labels'
 
 export const brandSearchSchema = z.object({ density: DensityParamSchema })
@@ -27,28 +35,22 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
 function BrandItem({ item, data, compact }: { item: Item; data: ClosetData; compact: boolean }) {
   const category = data.lookups.categories.get(item.categoryId)?.name
   return (
-    <article className="group relative">
-      <ItemVisual
-        item={item}
-        swapOnHover
-        className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
-      />
-      <div className={compact ? 'mt-2' : 'mt-3 flex flex-col gap-1'}>
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="truncate text-[13px] leading-4">{item.name}</h3>
+    <Card size="sm" className="relative pt-0">
+      <ItemVisual item={item} swapOnHover className="aspect-[2/3] rounded-none" />
+      <CardHeader>
+        <CardTitle className="truncate">{item.name}</CardTitle>
+        {!compact && category && <CardDescription className="truncate">{category}</CardDescription>}
+        <CardAction>
           <ColorDots colors={item.colors} />
-        </div>
-        {!compact && category && (
-          <p className="truncate text-[11px] leading-4 text-muted-foreground">{category}</p>
-        )}
-      </div>
+        </CardAction>
+      </CardHeader>
       <Link
         to="/items/$itemId"
         params={{ itemId: item.id }}
         aria-label={item.name}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
-    </article>
+    </Card>
   )
 }
 
@@ -144,10 +146,10 @@ export function BrandPage({ brandId }: { brandId: string }) {
               href={brand.website}
               target="_blank"
               rel="noreferrer"
-              className="mr-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
+              className={buttonClasses('ghost')}
             >
               {hostOf(brand.website)}
-              <ExternalLink size={11} />
+              <ExternalLink />
             </a>
           )}
           {!readOnly && (
@@ -174,19 +176,16 @@ export function BrandPage({ brandId }: { brandId: string }) {
         {(brand.knownFor.length > 0 || brand.notes) && (
           <section className="flex max-w-3xl flex-col gap-4">
             {brand.knownFor.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {brand.knownFor.map((strength, index) => (
-                  <li
-                    key={`${strength.segment}-${index}`}
-                    className="border border-border px-2 py-1 text-[11px] leading-4"
-                  >
-                    <span>{strength.segment}</span>
+                  <Badge key={`${strength.segment}-${index}`} tone="outline">
+                    {strength.segment}
                     {strength.specialty && (
                       <span className="text-muted-foreground"> · {strength.specialty}</span>
                     )}
-                  </li>
+                  </Badge>
                 ))}
-              </ul>
+              </div>
             )}
             {brand.notes && (
               <p className="text-sm whitespace-pre-line text-muted-foreground">{brand.notes}</p>

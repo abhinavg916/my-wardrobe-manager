@@ -1,38 +1,38 @@
 import { Link } from '@tanstack/react-router'
-import { ExternalLink } from 'lucide-react'
 import type { Brand } from '#shared/model/schema.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { brandCore } from '#shared/brands/tiers.ts'
+import {
+  Badge,
+  Card,
+  CardAction,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
 import { formatPrice } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
-import { hostOf, specialtiesOf } from './brand-labels'
+import { specialtiesOf } from './brand-labels'
 import { BrandLogo } from './brand-logo'
 import { BrandMenu } from './brand-menu'
 import { CoreTag, coreEdge } from './core-tag'
 import type { TierProps } from './tier-list'
-import { PriceBandTag, TierBadge, headCell, piecesLine, revealOnHover } from './tier-list'
+import {
+  PriceBandTag,
+  TierBadge,
+  WebsiteLink,
+  headCell,
+  piecesLine,
+  revealOnHover,
+  tableClass,
+} from './tier-list'
 
 const MAX_THUMBS = 6
-
-function WebsiteLink({ url, className }: { url: string; className?: string }) {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      className={cn(
-        'inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline',
-        className,
-      )}
-    >
-      <span className="truncate">{hostOf(url)}</span>
-      <ExternalLink size={11} className="shrink-0" />
-    </a>
-  )
-}
 
 function BrandCard({
   brand,
@@ -54,62 +54,57 @@ function BrandCard({
   const core = brandCore(brand)
 
   return (
-    <article
-      className={cn(
-        'group relative flex flex-col gap-4 border border-border p-6 transition-colors hover:border-y-foreground hover:border-r-foreground',
-        core && 'border-l-[3px]',
-        coreEdge(core),
-      )}
-    >
-      <header className="flex items-start gap-4">
-        <BrandLogo brand={brand} className="size-14 text-xs" />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <CoreTag core={core} />
-          <h2 className="truncate text-base font-medium">{brand.name}</h2>
-          <TierBadge rank={brand.rank} />
-          <div className="flex items-center gap-3">
-            <PriceBandTag brand={brand} />
-            {brand.website && <WebsiteLink url={brand.website} className="relative z-10" />}
+    <Card className={cn('group relative', core && 'border-l-4', coreEdge(core))}>
+      <CardHeader>
+        <div className="flex items-start gap-4">
+          <BrandLogo brand={brand} className="size-14 text-xs" />
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <CardTitle className="truncate">{brand.name}</CardTitle>
+            <CoreTag core={core} />
+            <TierBadge rank={brand.rank} />
+            <div className="flex items-center gap-3">
+              <PriceBandTag brand={brand} />
+              {brand.website && <WebsiteLink url={brand.website} className="relative z-10" />}
+            </div>
           </div>
         </div>
         {!readOnly && (
-          <div className="relative z-10">
+          <CardAction className="relative z-10">
             <BrandMenu brand={brand} used={used} onEdit={onEdit} size="md" />
-          </div>
+          </CardAction>
         )}
-      </header>
+      </CardHeader>
 
-      {brand.knownFor.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5">
-          {brand.knownFor.map((strength, index) => (
-            <li
-              key={`${strength.segment}-${index}`}
-              className="border border-border px-2 py-1 text-[11px] leading-4"
-            >
-              <span>{strength.segment}</span>
-              {strength.specialty && (
-                <span className="text-muted-foreground"> · {strength.specialty}</span>
-              )}
-            </li>
-          ))}
-        </ul>
+      {(brand.knownFor.length > 0 || brand.notes || pieces.length > 0) && (
+        <CardContent className="flex flex-col gap-4">
+          {brand.knownFor.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {brand.knownFor.map((strength, index) => (
+                <Badge key={`${strength.segment}-${index}`} tone="outline">
+                  {strength.segment}
+                  {strength.specialty && (
+                    <span className="text-muted-foreground"> · {strength.specialty}</span>
+                  )}
+                </Badge>
+              ))}
+            </div>
+          )}
+
+          {brand.notes && (
+            <p className="line-clamp-3 whitespace-pre-line text-muted-foreground">{brand.notes}</p>
+          )}
+
+          {pieces.length > 0 && (
+            <div className="grid grid-cols-6 gap-1.5">
+              {pieces.slice(0, MAX_THUMBS).map((item) => (
+                <ItemVisual key={item.id} item={item} className="aspect-[2/3] rounded-md" />
+              ))}
+            </div>
+          )}
+        </CardContent>
       )}
 
-      {brand.notes && (
-        <p className="line-clamp-3 text-sm whitespace-pre-line text-muted-foreground">
-          {brand.notes}
-        </p>
-      )}
-
-      {pieces.length > 0 && (
-        <div className="grid grid-cols-6 gap-1.5">
-          {pieces.slice(0, MAX_THUMBS).map((item) => (
-            <ItemVisual key={item.id} item={item} className="aspect-[2/3]" />
-          ))}
-        </div>
-      )}
-
-      <footer className="mt-auto flex items-center gap-4 border-t border-border pt-4 text-xs">
+      <CardFooter className="mt-auto gap-4">
         {owned > 0 && <span>{owned} owned</span>}
         {wishlist > 0 && <span>{wishlist} on the wishlist</span>}
         {total && total.spent > 0 && (
@@ -117,20 +112,20 @@ function BrandCard({
             {formatPrice(total.spent)} spent
           </span>
         )}
-      </footer>
+      </CardFooter>
       <Link
         to="/brands/$brandId"
         params={{ brandId: brand.id }}
         aria-label={`All ${brand.name} pieces`}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
-    </article>
+    </Card>
   )
 }
 
 export function MyBrandsGrid({ brands, totals, data, onEdit }: TierProps & { data: ClosetData }) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-5">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-4">
       {brands.map((brand) => (
         <BrandCard
           key={brand.id}
@@ -146,55 +141,50 @@ export function MyBrandsGrid({ brands, totals, data, onEdit }: TierProps & { dat
 
 export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
   return (
-    <table className="w-full table-fixed text-sm">
-      <thead>
-        <tr>
-          <th className={`${headCell} w-52`}>Brand</th>
-          <th className={`${headCell} w-48`}>Tier</th>
-          <th className={`${headCell} w-36`}>Category</th>
-          <th className={`${headCell} w-28`}>Price</th>
-          <th className={headCell}>Known for</th>
-          <th className={`${headCell} w-40`}>Pieces</th>
-          <th className={`${headCell} w-44`}>Website</th>
-          {!readOnly && <th className={`${headCell} w-12`} aria-label="Actions" />}
-        </tr>
-      </thead>
-      <tbody>
+    <table className={tableClass}>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className={`${headCell} w-52`}>Brand</TableHead>
+          <TableHead className={`${headCell} w-48`}>Tier</TableHead>
+          <TableHead className={`${headCell} w-36`}>Category</TableHead>
+          <TableHead className={`${headCell} w-28`}>Price</TableHead>
+          <TableHead className={headCell}>Known for</TableHead>
+          <TableHead className={`${headCell} w-40`}>Pieces</TableHead>
+          <TableHead className={`${headCell} w-44`}>Website</TableHead>
+          {!readOnly && <TableHead className={`${headCell} w-12`} aria-label="Actions" />}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {brands.map((brand) => (
-          <tr
-            key={brand.id}
-            className="group border-t border-border align-top transition-colors first:border-t-0 hover:bg-card"
-          >
-            <td className="py-3 pr-6">
+          <TableRow key={brand.id} className="group align-top">
+            <TableCell>
               <Link
                 to="/brands/$brandId"
                 params={{ brandId: brand.id }}
                 className="group/name flex items-center gap-3"
               >
-                <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
-                <span className="truncate text-sm leading-5 font-medium group-hover/name:underline">
+                <BrandLogo brand={brand} className="size-7 text-[9px]" />
+                <span className="truncate font-medium underline-offset-4 group-hover/name:underline">
                   {brand.name}
                 </span>
               </Link>
-            </td>
-            <td className="py-3 pr-6">
+            </TableCell>
+            <TableCell>
               <TierBadge rank={brand.rank} />
-            </td>
-            <td className="py-3 pr-6 leading-5">
+            </TableCell>
+            <TableCell>
               <CoreTag core={brandCore(brand)} />
-            </td>
-            <td className="py-3 pr-6">
+            </TableCell>
+            <TableCell>
               <PriceBandTag brand={brand} />
-            </td>
-            <td className="py-3 pr-6 text-xs leading-5 text-muted-foreground">
+            </TableCell>
+            <TableCell className="whitespace-normal text-muted-foreground">
               {specialtiesOf(brand).join(' · ')}
-            </td>
-            <td className="py-3 pr-6 text-xs leading-5">{piecesLine(totals.get(brand.id))}</td>
-            <td className="py-3 pr-6 leading-5">
-              {brand.website && <WebsiteLink url={brand.website} />}
-            </td>
+            </TableCell>
+            <TableCell className="whitespace-normal">{piecesLine(totals.get(brand.id))}</TableCell>
+            <TableCell>{brand.website && <WebsiteLink url={brand.website} />}</TableCell>
             {!readOnly && (
-              <td className="py-1.5 text-right">
+              <TableCell className="text-right">
                 <div className={revealOnHover}>
                   <BrandMenu
                     brand={brand}
@@ -202,11 +192,11 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
                     onEdit={() => onEdit(brand)}
                   />
                 </div>
-              </td>
+              </TableCell>
             )}
-          </tr>
+          </TableRow>
         ))}
-      </tbody>
+      </TableBody>
     </table>
   )
 }

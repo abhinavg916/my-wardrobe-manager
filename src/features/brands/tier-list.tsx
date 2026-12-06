@@ -3,6 +3,8 @@ import { ExternalLink } from 'lucide-react'
 import type { Brand, BrandRank } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
 import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
+import { Badge, Card, CardContent, CardFooter, CardTitle } from '@/components/ui/display'
+import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { CoreTag, coreEdge } from './core-tag'
@@ -30,9 +32,9 @@ export function piecesLine(total: BrandTotal | undefined) {
 export function PriceBandTag({ brand }: { brand: Brand }) {
   if (!brand.priceBand) return null
   return (
-    <span className="shrink-0 border border-border px-1.5 text-xs leading-4 text-muted-foreground">
+    <Badge tone="outline" className="shrink-0">
       {priceBandLabels[brand.priceBand]}
-    </span>
+    </Badge>
   )
 }
 
@@ -69,41 +71,37 @@ function BrandTile({
   const core = brandCore(brand)
 
   return (
-    <article
-      className={cn(
-        'group relative flex min-h-24 flex-col gap-1.5 border border-border p-4 transition-colors hover:border-y-foreground hover:border-r-foreground',
-        core && 'border-l-[3px]',
-        coreEdge(core),
-      )}
-    >
-      <div className="flex items-start gap-3">
+    <Card size="sm" className={cn('group relative', core && 'border-l-4', coreEdge(core))}>
+      <CardContent className="flex items-start gap-3">
         <BrandLogo brand={brand} className="size-10" />
-        <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1">
+          <CardTitle className="line-clamp-2">{brand.name}</CardTitle>
           <CoreTag core={core} />
-          <h3 className="line-clamp-2 text-sm leading-5 font-medium">{brand.name}</h3>
         </div>
-      </div>
+      </CardContent>
       {specialties.length > 0 && (
-        <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">
-          {specialties.slice(0, MAX_SPECIALTIES).join(' · ')}
-        </p>
+        <CardContent>
+          <p className="line-clamp-2 text-muted-foreground">
+            {specialties.slice(0, MAX_SPECIALTIES).join(' · ')}
+          </p>
+        </CardContent>
       )}
-      <div className="mt-auto flex min-h-7 items-end gap-2">
+      <CardFooter className="mt-auto gap-2">
         <PriceBandTag brand={brand} />
-        <span className="mr-auto text-[11px] leading-4">{piecesLine(total)}</span>
+        <span className="mr-auto truncate text-xs text-muted-foreground">{piecesLine(total)}</span>
         {!readOnly && (
           <div className={`relative z-10 ${revealOnHover}`}>
             <BrandMenu brand={brand} used={used} onEdit={onEdit} />
           </div>
         )}
-      </div>
+      </CardFooter>
       <Link
         to="/brands/$brandId"
         params={{ brandId: brand.id }}
         aria-label={brand.name}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
-    </article>
+    </Card>
   )
 }
 
@@ -127,9 +125,9 @@ export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
         className="relative z-10 inline-flex max-w-full items-center gap-2 outline-offset-4"
       >
         {rank ? (
-          <span className="grid size-5 shrink-0 place-items-center border border-foreground text-[11px] leading-none">
+          <Badge tone="outline" className="shrink-0">
             {rank}
-          </span>
+          </Badge>
         ) : (
           <span className="shrink-0 text-xs leading-4 text-muted-foreground">Not ranked</span>
         )}
@@ -155,11 +153,16 @@ function TierHeading({
     <Tooltip side="right" content={<TierPoints rank={rank} />}>
       <div tabIndex={0} className="flex flex-col gap-2 outline-offset-4">
         {rank ? (
-          <span className={cn('leading-none font-light', large ? 'text-5xl' : 'text-3xl')}>
+          <span
+            className={cn(
+              'leading-none font-semibold tracking-tight',
+              large ? 'text-4xl' : 'text-2xl',
+            )}
+          >
             {rank}
           </span>
         ) : (
-          <span className="text-sm font-medium pt-1">Not ranked</span>
+          <span className="pt-1 text-sm font-medium">Not ranked</span>
         )}
         <span className="text-xs leading-4 text-foreground underline decoration-muted-foreground/40 decoration-dotted underline-offset-4">
           {note.short}
@@ -176,7 +179,7 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
       {tierRows(brands).map((row) => (
         <section
           key={row.rank ?? 'unranked'}
-          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t border-foreground pt-6"
+          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t pt-6 first:border-t-0 first:pt-0"
         >
           <header>
             <TierHeading rank={row.rank} count={row.brands.length} large />
@@ -199,81 +202,67 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
 }
 
 export const headCell =
-  'sticky top-0 z-10 bg-background pb-3 text-left text-xs font-normal text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-foreground'
+  'sticky top-0 z-10 bg-background after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border'
+
+export const tableClass = 'w-full table-fixed caption-bottom text-sm'
 
 export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
   return (
-    <table className="w-full table-fixed text-sm">
-      <thead>
-        <tr>
-          <th className={`${headCell} w-36`}>Tier</th>
-          <th className={`${headCell} w-60`}>Brand</th>
-          <th className={`${headCell} w-36`}>Category</th>
-          <th className={`${headCell} w-28`}>Price</th>
-          <th className={headCell}>Known for</th>
-          <th className={`${headCell} w-52`}>Pieces</th>
-          <th className={`${headCell} w-56`}>Website</th>
-          {!readOnly && <th className={`${headCell} w-12`} aria-label="Actions" />}
-        </tr>
-      </thead>
+    <table className={tableClass}>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className={`${headCell} w-36`}>Tier</TableHead>
+          <TableHead className={`${headCell} w-60`}>Brand</TableHead>
+          <TableHead className={`${headCell} w-36`}>Category</TableHead>
+          <TableHead className={`${headCell} w-28`}>Price</TableHead>
+          <TableHead className={headCell}>Known for</TableHead>
+          <TableHead className={`${headCell} w-52`}>Pieces</TableHead>
+          <TableHead className={`${headCell} w-56`}>Website</TableHead>
+          {!readOnly && <TableHead className={`${headCell} w-12`} aria-label="Actions" />}
+        </TableRow>
+      </TableHeader>
       {tierRows(brands).map((row) => (
-        <tbody
-          key={row.rank ?? 'unranked'}
-          className="border-t border-foreground first-of-type:border-t-0"
-        >
+        <TableBody key={row.rank ?? 'unranked'} className="border-t first-of-type:border-t-0">
           {row.brands.map((brand, index) => (
-            <tr
-              key={brand.id}
-              className="group border-t border-border align-top transition-colors first:border-t-0 hover:bg-card"
-            >
+            <TableRow key={brand.id} className="group align-top">
               {index === 0 && (
-                <th
+                <TableHead
                   scope="rowgroup"
                   rowSpan={row.brands.length}
-                  className="bg-background py-3 pr-4 text-left font-normal"
+                  className="h-auto bg-background py-2 align-top whitespace-normal"
                 >
                   <div className="sticky top-10">
                     <TierHeading rank={row.rank} count={row.brands.length} large={false} />
                   </div>
-                </th>
+                </TableHead>
               )}
-              <td className="py-3 pr-6">
+              <TableCell>
                 <Link
                   to="/brands/$brandId"
                   params={{ brandId: brand.id }}
                   className="group/name flex items-center gap-3"
                 >
-                  <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
-                  <span className="truncate text-sm leading-5 font-medium group-hover/name:underline">
+                  <BrandLogo brand={brand} className="size-7 text-[9px]" />
+                  <span className="truncate font-medium underline-offset-4 group-hover/name:underline">
                     {brand.name}
                   </span>
                 </Link>
-              </td>
-              <td className="py-3 pr-6">
+              </TableCell>
+              <TableCell>
                 <CoreTag core={brandCore(brand)} />
-              </td>
-              <td className="py-3 pr-6">
+              </TableCell>
+              <TableCell>
                 <PriceBandTag brand={brand} />
-              </td>
-              <td className="py-3 pr-6 text-xs leading-5 text-muted-foreground">
+              </TableCell>
+              <TableCell className="whitespace-normal text-muted-foreground">
                 {specialtiesOf(brand).join(' · ')}
-              </td>
-              <td className="py-3 pr-6 text-xs leading-5">{piecesLine(totals.get(brand.id))}</td>
-              <td className="py-3 pr-6 text-xs leading-5">
-                {brand.website && (
-                  <a
-                    href={brand.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex max-w-full items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
-                  >
-                    <span className="truncate">{hostOf(brand.website)}</span>
-                    <ExternalLink size={11} className="shrink-0" />
-                  </a>
-                )}
-              </td>
+              </TableCell>
+              <TableCell className="whitespace-normal">
+                {piecesLine(totals.get(brand.id))}
+              </TableCell>
+              <TableCell>{brand.website && <WebsiteLink url={brand.website} />}</TableCell>
               {!readOnly && (
-                <td className="py-1.5 text-right">
+                <TableCell className="text-right">
                   <div className={revealOnHover}>
                     <BrandMenu
                       brand={brand}
@@ -281,12 +270,29 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                       onEdit={() => onEdit(brand)}
                     />
                   </div>
-                </td>
+                </TableCell>
               )}
-            </tr>
+            </TableRow>
           ))}
-        </tbody>
+        </TableBody>
       ))}
     </table>
+  )
+}
+
+export function WebsiteLink({ url, className }: { url: string; className?: string }) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className={cn(
+        'inline-flex max-w-full items-center gap-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline',
+        className,
+      )}
+    >
+      <span className="truncate">{hostOf(url)}</span>
+      <ExternalLink className="size-3.5 shrink-0" />
+    </a>
   )
 }

@@ -23,14 +23,14 @@ export function BrandLogo({
         src={thumbnailUrl(brand.logoId)}
         alt=""
         loading="lazy"
-        className={cn('shrink-0 border border-border object-cover', className)}
+        className={cn('shrink-0 rounded-md border object-cover', className)}
       />
     )
   return (
     <span
       aria-hidden
       className={cn(
-        'grid shrink-0 place-items-center border border-border text-xs text-muted-foreground',
+        'grid shrink-0 place-items-center rounded-md border bg-muted text-xs text-muted-foreground',
         className,
       )}
     >
