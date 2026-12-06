@@ -4,13 +4,19 @@
 
 | Command               | What it does                                                          |
 | --------------------- | --------------------------------------------------------------------- |
-| `npm start`           | Builds the app, then serves it on :5173 (`vite preview`) with the API |
+| `npm start`           | Same as `npm run dev`: the app live, every change shows straight away |
 | `npm run dev`         | API on 127.0.0.1:3001 (Node `--watch`) + Vite, via `concurrently`     |
+| `npm run serve`       | Builds once, then serves the build on :5173 (`vite preview`) + API    |
 | `npm run dev:lan`     | Same, but Vite listens on the LAN (`--host`); the API stays localhost |
 | `npm run typecheck`   | `tsc -b` over both tsconfig projects (app + node)                     |
 | `npm run lint`        | ESLint, type-aware                                                    |
 | `npm run format`      | Prettier (`format:check` to verify)                                   |
 | `npm run build:pages` | Read-only static copy in `dist-pages/` (see architecture.md)          |
+
+`npm start` runs live on purpose: the API restarts when server or shared code changes (re-reading
+db.json) and the page hot-reloads. A `serve` build never picks up code changes, and its API keeps
+the data it read at startup, so a save from it after the code (or schema) moved on overwrites
+newer data. Restart `serve` after every change.
 
 Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy reads it too),
 `CLAUDE_BIN` (default `claude`), `RESEARCH_MODEL` (optional model alias for item research) and
