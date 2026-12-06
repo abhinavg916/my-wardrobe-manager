@@ -1,11 +1,24 @@
 /**
  * How to wash, dry, iron and condition each textile so it lasts, for the Laundry tab. Written for
- * the owner's conditions: hard water in Indian cities, strong sun that fades darks, and monsoon
- * damp. Care follows the textile (how the cloth is made) first, because that decides shrinking,
+ * the owner's conditions: hard water in Indian cities, strong sun that fades darks, monsoon damp,
+ * and either a front-loading or a top-loading machine (many Indian top loaders don't heat the
+ * water, so their settings say cold tap water).
+ *
+ * Care follows the textile (how the cloth is made) first, because that decides shrinking,
  * stretching and creasing; fibre notes add what a blend changes (stretch, wool, silk, viscose)
- * and are shown only when the owner's pieces in that cloth contain the fibre.
+ * and are shown only when the owner's pieces in that cloth contain the fibre. Products are real
+ * ones sold in India (checked on BigBasket, Flipkart, Amazon.in, Nykaa and Ubuy in December
+ * 2026), in budget and premium picks; premium imports are marked. No prices: they change weekly.
  */
 import type { Fibre, Textile } from './taxonomy.ts'
+
+export const MACHINES = ['front', 'top'] as const
+export type Machine = (typeof MACHINES)[number]
+
+export const MACHINE_LABELS: Record<Machine, string> = {
+  front: 'Front load',
+  top: 'Top load',
+}
 
 /** How much handling the cloth needs, from the easiest to the most careful. */
 export const CARE_LEVELS = ['machine', 'gentle', 'hand', 'specialist'] as const
@@ -18,103 +31,271 @@ export const CARE_LEVEL_LABELS: Record<CareLevel, string> = {
   specialist: 'No water: specialist care',
 }
 
+/** One machine's settings: the programme, the water and the spin. */
+export type MachineSettings = { cycle: string; water: string; spin: string }
+
+/** How to run the wash, or nothing for cloth that never goes in water. */
+export type WashMethod = Record<Machine, MachineSettings> & {
+  /** How long to soak before the wash, or why not to. */
+  soak: string
+}
+
+export const CARE_NEEDS = [
+  'detergent',
+  'delicates',
+  'conditioner',
+  'activewear',
+  'stains',
+  'leather',
+  'suede',
+  'sneakers',
+] as const
+export type CareNeed = (typeof CARE_NEEDS)[number]
+
+export const CARE_NEED_LABELS: Record<CareNeed, string> = {
+  detergent: 'Everyday detergent',
+  delicates: 'Wool and delicates wash',
+  conditioner: 'Fabric conditioner',
+  activewear: 'Activewear wash',
+  stains: 'Stain and collar pre-treat',
+  leather: 'Leather care',
+  suede: 'Suede care',
+  sneakers: 'Sneaker cleaner',
+}
+
+export type CareProduct = {
+  name: string
+  brand: string
+  tier: 'budget' | 'premium'
+  /** Only for one kind of machine (the Matic detergents come in front- and top-load versions). */
+  machine?: Machine
+  note?: string
+}
+
+export const CARE_PRODUCTS: Record<CareNeed, readonly CareProduct[]> = {
+  detergent: [
+    { brand: 'Ariel', name: 'Matic Liquid Front Load', tier: 'budget', machine: 'front' },
+    { brand: 'Surf Excel', name: 'Matic Liquid Front Load', tier: 'budget', machine: 'front' },
+    { brand: 'Surf Excel', name: 'Matic Liquid Top Load', tier: 'budget', machine: 'top' },
+    { brand: 'Ariel', name: 'Matic Liquid Top & Front Load', tier: 'budget', machine: 'top' },
+    {
+      brand: 'Biokleen',
+      name: 'Laundry Liquid',
+      tier: 'premium',
+      note: 'Imported, plant-based and low-suds, so it suits either machine',
+    },
+  ],
+  delicates: [
+    {
+      brand: 'Godrej Ezee',
+      name: 'Liquid Detergent for Winterwear',
+      tier: 'budget',
+      note: 'Woolmark certified',
+    },
+    { brand: 'Woolite', name: 'Delicates', tier: 'premium', note: 'Imported' },
+  ],
+  conditioner: [
+    { brand: 'Comfort', name: 'After Wash Morning Fresh', tier: 'budget' },
+    {
+      brand: 'Comfort',
+      name: 'After Wash Anti-Bacterial',
+      tier: 'budget',
+      note: 'For the monsoon',
+    },
+    { brand: 'The Laundress', name: 'Fabric Conditioner', tier: 'premium', note: 'Imported' },
+  ],
+  activewear: [
+    {
+      brand: 'Dettol',
+      name: 'After Wash Laundry Sanitiser',
+      tier: 'budget',
+      note: 'In the rinse; or a cup of white vinegar',
+    },
+    { brand: 'The Laundress', name: 'Activewear Detergent', tier: 'premium', note: 'Imported' },
+    { brand: 'Nikwax', name: 'Sports Refresh', tier: 'premium', note: 'Imported' },
+  ],
+  stains: [
+    { brand: 'Vanish', name: 'Oxi Action liquid', tier: 'budget' },
+    {
+      brand: 'Surf Excel',
+      name: 'Matic liquid, rubbed in neat',
+      tier: 'budget',
+      note: 'The detergent you already have',
+    },
+  ],
+  leather: [
+    { brand: 'Cherry Blossom', name: 'Wax shoe polish', tier: 'budget' },
+    { brand: 'Saphir', name: 'Médaille d’Or Rénovateur', tier: 'premium', note: 'Imported' },
+  ],
+  suede: [
+    { brand: 'Cherry Blossom', name: 'Suede & nubuck brush', tier: 'budget' },
+    { brand: 'Crep Protect', name: 'Rain & stain protector spray', tier: 'premium' },
+    { brand: 'Jason Markk', name: 'Repel spray', tier: 'premium' },
+  ],
+  sneakers: [
+    {
+      brand: 'Surf Excel',
+      name: 'Matic liquid with a soft brush',
+      tier: 'budget',
+      note: 'The detergent you already have',
+    },
+    { brand: 'Crep Protect', name: 'Cure cleaning kit', tier: 'premium' },
+    { brand: 'Jason Markk', name: 'Essential cleaning kit', tier: 'premium' },
+  ],
+}
+
+/** The products for a need that suit the machine, budget first. */
+export function productsFor(need: CareNeed, machine: Machine): CareProduct[] {
+  return CARE_PRODUCTS[need]
+    .filter((product) => !product.machine || product.machine === machine)
+    .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'budget' ? -1 : 1))
+}
+
 export type FabricCare = {
   level: CareLevel
+  /** Machine settings; none for cloth that never goes in water. */
+  method?: WashMethod
   wash: string
   dry: string
   /** Ironing, or why to skip it. */
   iron: string
   /** Fabric conditioner (Comfort and the like), or what to use instead. */
   conditioner: string
+  /** What to buy for it, most important first. */
+  needs: readonly CareNeed[]
   /** One habit that adds the most years. */
   tip?: string
 }
 
+const COLD = 'Cold tap water'
+const settings = (
+  front: [cycle: string, water: string, rpm: number | 'no spin'],
+  top: [cycle: string, spin: 'Low' | 'Medium' | 'High' | 'No spin'],
+  soak: string,
+): WashMethod => ({
+  front: {
+    cycle: front[0],
+    water: front[1],
+    spin: front[2] === 'no spin' ? 'No spin' : `${front[2]} rpm`,
+  },
+  top: { cycle: top[0], water: COLD, spin: `${top[1]} spin` },
+  soak,
+})
+
 export const TEXTILE_CARE: Record<Textile, FabricCare> = {
   poplin: {
     level: 'machine',
-    wash: 'Machine at 30 °C on a shirts or gentle cycle, buttons undone, with similar colours.',
+    method: settings(
+      ['Cotton', '30 °C', 800],
+      ['Normal', 'Medium'],
+      '20 min, if the collar is grimy',
+    ),
+    wash: 'Buttons undone, with similar colours. Rub a little liquid detergent or Vanish into the collar and cuffs first.',
     dry: 'On a hanger in the shade; smooth the collar, placket and cuffs while damp.',
     iron: 'Hot with steam while slightly damp: collar, cuffs, sleeves, then the body.',
     conditioner: 'A light dose keeps it soft; skip it if you like a crisp shirt.',
-    tip: 'Rub a little liquid detergent into the collar and cuffs before washing to stop rings.',
+    needs: ['detergent', 'stains', 'conditioner'],
   },
   oxford: {
     level: 'machine',
-    wash: 'Machine at 30 °C on a normal cycle, buttons and collar points undone.',
+    method: settings(
+      ['Cotton', '30 °C', 800],
+      ['Normal', 'Medium'],
+      '20 min, if the collar is grimy',
+    ),
+    wash: 'Buttons and collar points undone, with similar colours.',
     dry: 'On a hanger in the shade, shaken out and smoothed.',
     iron: 'Medium-hot with steam, or not at all: Oxford looks right a little rumpled.',
     conditioner: 'Optional; a light dose softens it without losing its body.',
+    needs: ['detergent', 'stains'],
   },
   linen: {
     level: 'gentle',
-    wash: 'Gentle cycle at 30 °C, inside out, a half load and a low spin (800 or less).',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], '10 min at most'),
+    wash: 'Inside out, in a half load so it can move freely.',
     dry: 'Straight onto a hanger while damp, in the shade. Never tumble: it shrinks and weakens.',
     iron: 'Very hot with plenty of steam while still damp, or wear the soft crumple.',
     conditioner:
       'Skip it: linen softens with every wash. Half a cup of white vinegar in the rinse helps in hard water.',
+    needs: ['detergent'],
     tip: 'The less it spins, the less it creases.',
   },
   seersucker: {
     level: 'gentle',
-    wash: 'Gentle cycle at 30 °C, inside out.',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], 'Not needed'),
+    wash: 'Inside out.',
     dry: 'On a hanger; shake it out and the pucker comes back on its own.',
     iron: 'Never: pressing flattens the pucker that keeps it off the skin.',
     conditioner: 'Skip it.',
+    needs: ['detergent'],
     tip: 'The easiest cloth to travel with: no iron needed.',
   },
   dobby: {
     level: 'gentle',
-    wash: 'Gentle cycle at 30 °C, inside out.',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], '10 min at most'),
+    wash: 'Inside out, with similar colours.',
     dry: 'On a hanger in the shade.',
     iron: 'Medium on the reverse with light steam; don’t press the texture flat.',
     conditioner: 'Optional, a light dose.',
+    needs: ['detergent'],
   },
   fluid: {
     level: 'hand',
-    wash: 'Hand wash or a delicates cycle, cold, with a mild detergent. Don’t wring: it’s weak when wet.',
+    method: settings(['Hand wash', '20 °C', 400], ['Delicate', 'Low'], '5 min at most'),
+    wash: 'In a mesh bag with a mild wash. Don’t wring: it’s weak when wet.',
     dry: 'On a padded hanger or flat, in the shade. Never tumble: it shrinks.',
     iron: 'Low to medium on the reverse while slightly damp, or a steamer.',
     conditioner: 'A light dose is fine.',
+    needs: ['delicates'],
     tip: 'The first wash can shrink it; check the label before the first wash.',
   },
   satin: {
     level: 'hand',
-    wash: 'Hand wash cold with a pH-neutral or silk wash, or a delicates cycle in a mesh bag.',
+    method: settings(['Silk or Hand wash', '20 °C', 400], ['Delicate', 'Low'], '5 min at most'),
+    wash: 'In a mesh bag with a pH-neutral or silk wash, or by hand.',
     dry: 'Flat or on a padded hanger, away from sun and heat.',
     iron: 'Low on the reverse through a cotton cloth.',
     conditioner: 'Skip it; it dulls the sheen.',
+    needs: ['delicates'],
   },
   flannel: {
     level: 'gentle',
-    wash: 'Gentle cycle at 30 °C, inside out, to keep the brushed nap from pilling.',
+    method: settings(['Delicates', '30 °C', 800], ['Delicate', 'Medium'], 'Not needed'),
+    wash: 'Inside out, to keep the brushed nap from pilling.',
     dry: 'On a hanger; a low tumble only if it must dry fast.',
     iron: 'Rarely needed; medium if you do.',
     conditioner: 'Yes, a normal dose keeps the nap soft.',
+    needs: ['detergent', 'conditioner'],
     tip: 'Wash less: air it out between wears.',
   },
   twill: {
     level: 'machine',
-    wash: 'Machine at 30 °C inside out, zipped and buttoned.',
+    method: settings(['Cotton', '30 °C', 800], ['Normal', 'Medium'], '15 min, for grimy hems'),
+    wash: 'Inside out, zipped and buttoned.',
     dry: 'Hang by the waistband in the shade.',
     iron: 'Medium-hot on the reverse, or steam out the creases.',
     conditioner: 'A light dose is fine; skip it for stretch chinos.',
+    needs: ['detergent'],
     tip: 'Spot clean between washes; chinos fade at the seams first.',
   },
   denim: {
     level: 'machine',
-    wash: 'Rarely (every 5–10 wears), cold, inside out and buttoned, with a dark-colour detergent. Wash new dark denim alone at first: the dye bleeds.',
+    method: settings(['Jeans or Cotton', '30 °C', 800], ['Normal', 'Medium'], 'No: the dye bleeds'),
+    wash: 'Rarely (every 5–10 wears), inside out and buttoned. Wash new dark denim alone at first.',
     dry: 'Hang inside out in the shade. Never tumble: it shrinks and kills the stretch.',
     iron: 'Not needed; a quick steam if you want it sharp.',
     conditioner: 'Skip it: it breaks down stretch and dulls the indigo.',
+    needs: ['detergent'],
     tip: 'Air jeans out overnight instead of washing them.',
   },
   corduroy: {
     level: 'gentle',
-    wash: 'Gentle cycle, cold, inside out.',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], 'Not needed'),
+    wash: 'Inside out, so the pile doesn’t rub.',
     dry: 'Hang, and brush the pile in its direction while still damp.',
     iron: 'Avoid; steam from the inside if it creases.',
     conditioner: 'A light dose keeps the pile soft.',
+    needs: ['detergent', 'conditioner'],
   },
   suiting: {
     level: 'specialist',
@@ -122,28 +303,34 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Air it overnight on a shaped hanger before it goes back in the wardrobe.',
     iron: 'Steam, or press through a damp cloth on the wool setting.',
     conditioner: 'None.',
+    needs: [],
     tip: 'Rest it a day between wears and store it in a breathable bag with cedar.',
   },
   canvas: {
     level: 'machine',
-    wash: 'Machine at 30–40 °C inside out. Canvas sneakers: laces out, hand wash with a soft brush.',
+    method: settings(['Cotton', '40 °C', 1000], ['Normal', 'High'], '20 min, for grime'),
+    wash: 'Inside out. Canvas sneakers: laces out, by hand with a soft brush, never in the machine.',
     dry: 'Hang in the shade; stuff sneakers with paper and dry them away from direct sun.',
     iron: 'Not needed; hot if you must.',
     conditioner: 'Skip it.',
+    needs: ['detergent', 'sneakers'],
   },
   shell: {
     level: 'gentle',
-    wash: 'Gentle cycle, cold, zips closed, with a mild or tech wash; no powder.',
+    method: settings(['Synthetics', '30 °C', 600], ['Delicate', 'Low'], 'Not needed'),
+    wash: 'Zips and Velcro closed, with a mild liquid; never powder.',
     dry: 'Hang to dry; a short low tumble revives the water-repellent finish.',
     iron: 'Never: nylon melts.',
     conditioner: 'Never: it clogs the water repellency.',
+    needs: ['delicates'],
   },
   leather: {
     level: 'specialist',
     wash: 'Never in water: wipe with a damp cloth.',
     dry: 'If it gets wet, dry it slowly away from heat; shoes on cedar shoe trees or stuffed with paper.',
     iron: 'Never.',
-    conditioner: 'Leather cream or conditioner every 2–3 months, never fabric conditioner.',
+    conditioner: 'Leather cream or polish every 2–3 months, never fabric conditioner.',
+    needs: ['leather'],
     tip: 'In the monsoon, wipe off any mould and store it with silica gel in a breathable bag.',
   },
   suede: {
@@ -151,76 +338,101 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     wash: 'Never in water: brush with a suede brush and lift marks with a suede eraser.',
     dry: 'If it gets wet, blot it, dry it away from heat, then brush the nap back up.',
     iron: 'Never.',
-    conditioner: 'None; a suede protector spray before the first wear and each season.',
+    conditioner: 'None; a protector spray before the first wear and each season.',
+    needs: ['suede'],
     tip: 'Keep it out of the monsoon.',
   },
   jersey: {
     level: 'machine',
-    wash: 'Machine at 30 °C inside out (it protects prints and slows pilling), with similar colours.',
+    method: settings(
+      ['Cotton', '30 °C', 800],
+      ['Normal', 'Medium'],
+      '15–20 min if sweaty, no longer: colours bleed',
+    ),
+    wash: 'Inside out (it protects prints and slows pilling), with similar colours.',
     dry: 'Fold over a line or dry flat: a hanger stretches the shoulders. Shade, so colours don’t fade.',
     iron: 'Low to medium inside out, never over a print; often not needed.',
-    conditioner: 'A light dose (Comfort or similar) keeps cotton tees soft.',
+    conditioner: 'A light dose keeps cotton tees soft.',
+    needs: ['detergent', 'conditioner'],
     tip: 'Graphic tees: always inside out, never tumbled.',
   },
   pique: {
     level: 'machine',
-    wash: 'Machine at 30 °C inside out, placket buttoned.',
+    method: settings(['Cotton', '30 °C', 800], ['Normal', 'Medium'], '15 min if sweaty'),
+    wash: 'Inside out, placket buttoned.',
     dry: 'Flat or folded over a line, collar laid flat so it doesn’t curl.',
     iron: 'Low on the collar only.',
     conditioner: 'A light dose.',
+    needs: ['detergent', 'conditioner'],
   },
   rib: {
     level: 'gentle',
-    wash: 'Gentle cycle, cold, inside out.',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], 'Not needed'),
+    wash: 'Inside out.',
     dry: 'Flat, reshaped while damp: hanging stretches it.',
     iron: 'Not needed.',
     conditioner: 'A light dose.',
+    needs: ['detergent'],
   },
   waffle: {
     level: 'gentle',
-    wash: 'Gentle cycle at 30 °C.',
+    method: settings(['Delicates', '30 °C', 600], ['Delicate', 'Low'], 'Not needed'),
+    wash: 'Inside out, with other soft clothes.',
     dry: 'Flat or folded over a line.',
     iron: 'Not needed.',
     conditioner: 'Skip it: it flattens the waffle.',
+    needs: ['detergent'],
   },
   'fine-knit': {
     level: 'gentle',
-    wash: 'Cotton knits: gentle or wool cycle, cold, in a mesh bag. Wool or merino: hand wash cold in a wool wash (Ezee or similar), squeeze, don’t wring.',
+    method: settings(['Wool', '20 °C', 400], ['Wool or Delicate', 'Low'], '5 min at most'),
+    wash: 'In a mesh bag. Wool or merino by hand if you prefer: squeeze, don’t wring.',
     dry: 'Flat on a towel, reshaped. Never hang or tumble.',
     iron: 'None; steam out creases.',
     conditioner: 'Cotton knits: a light dose. Wool: a wool-safe conditioner or none.',
+    needs: ['delicates'],
     tip: 'Fold knits, never hang them; comb off pills.',
   },
   'heavy-knit': {
     level: 'hand',
-    wash: 'Rarely; hand wash cold in a wool wash, squeeze out gently in a towel.',
+    method: settings(['Wool or Hand wash', '20 °C', 400], ['Wool', 'No spin'], '10 min, no more'),
+    wash: 'Rarely, ideally by hand; squeeze the water out gently in a towel.',
     dry: 'Flat on a towel for a day or two, reshaped.',
     iron: 'Never.',
     conditioner: 'A wool-safe conditioner or none.',
+    needs: ['delicates'],
     tip: 'Store folded with cedar; air it between wears instead of washing.',
   },
   'open-knit': {
     level: 'hand',
-    wash: 'Hand wash cold, or a delicates cycle in a mesh bag: it snags.',
+    method: settings(['Hand wash', '20 °C', 400], ['Delicate', 'Low'], '5 min at most'),
+    wash: 'In a mesh bag, away from zips and Velcro: it snags.',
     dry: 'Flat, reshaped.',
     iron: 'Not needed.',
     conditioner: 'A light dose.',
-    tip: 'Keep it away from zips and Velcro in the wash.',
+    needs: ['delicates'],
   },
   fleece: {
     level: 'machine',
-    wash: 'Machine at 30 °C inside out, with other soft clothes (not denim or towels: they pill it).',
+    method: settings(['Synthetics', '30 °C', 800], ['Normal', 'Medium'], 'Not needed'),
+    wash: 'Inside out, with other soft clothes (not denim or towels: they pill it).',
     dry: 'Hang, or a low tumble.',
     iron: 'Never.',
     conditioner: 'Skip it: it mats the fleece and makes it pill.',
+    needs: ['detergent'],
   },
   performance: {
     level: 'machine',
-    wash: 'Cold, inside out, soon after the gym (not left sweaty in a bag), with a sports detergent or a splash of white vinegar for odour.',
+    method: settings(
+      ['Sportswear or Synthetics', '30 °C', 800],
+      ['Quick or Delicate', 'Medium'],
+      '30 min with a cup of white vinegar if it smells',
+    ),
+    wash: 'Inside out, soon after the gym (not left sweaty in a bag), apart from cotton and towels.',
     dry: 'Hang in the shade. No tumble: heat breaks the stretch and sets odour.',
     iron: 'Never, or the lowest setting.',
     conditioner: 'Never: it clogs the wicking and traps smell.',
-    tip: 'Wash it apart from cotton and towels, which shed lint into it.',
+    needs: ['activewear'],
   },
 }
 
@@ -240,23 +452,23 @@ export const FIBRE_CARE: Partial<Record<Fibre, string>> = {
 
 export type LaundryBasic = { title: string; text: string }
 
-/** Habits that keep every piece looking new for longer. */
+/** Habits that keep every piece looking new for longer, whatever the machine. */
 export const LAUNDRY_BASICS: readonly LaundryBasic[] = [
   {
-    title: 'Sort first',
-    text: 'Darks, lights and whites apart, and heavy denim away from tees and knits.',
+    title: 'Sort and prep',
+    text: 'Darks, lights and whites apart; prints, darks and knits inside out; zips closed, shirt buttons undone, pockets empty.',
   },
   {
     title: '30 °C is enough',
     text: 'Cold washes clean everyday wear and keep colour and shape. Save 60 °C for whites, innerwear and towels.',
   },
   {
-    title: 'Inside out, closed up',
-    text: 'Turn prints, darks and knits inside out, close zips, undo shirt buttons and empty pockets.',
-  },
-  {
     title: 'Less detergent',
     text: 'Hard water plus too much detergent leaves a residue that stiffens and greys clothes. Measure it, and prefer liquid.',
+  },
+  {
+    title: 'Unload promptly',
+    text: 'Take clothes out within 30 minutes of the cycle ending: left in the drum, they crease and start to smell.',
   },
   {
     title: 'Shade, not sun',
@@ -268,10 +480,34 @@ export const LAUNDRY_BASICS: readonly LaundryBasic[] = [
   },
   {
     title: 'Conditioner, selectively',
-    text: 'Half a dose of Comfort or similar for cotton tees, flannel and shirts; never for denim, dry-fit, fleece, shells or wool.',
+    text: 'Half a dose for cotton tees, flannel and shirts; never for denim, dry-fit, fleece, shells or wool.',
   },
   {
     title: 'Wash less',
     text: 'Air clothes overnight between wears; jeans, knits and suits last years longer washed rarely.',
   },
 ]
+
+/** What changes with the machine. */
+export const MACHINE_BASICS: Record<Machine, readonly LaundryBasic[]> = {
+  front: [
+    {
+      title: 'Front-load detergent',
+      text: 'Use a low-suds “Matic Front Load” liquid in the drawer; hand-wash powders over-foam and leave residue.',
+    },
+    {
+      title: 'Door ajar after',
+      text: 'Leave the door and drawer open after each wash and wipe the rubber seal weekly, or it grows mould.',
+    },
+  ],
+  top: [
+    {
+      title: 'Top-load detergent',
+      text: 'Use a “Matic Top Load” liquid, dissolved in the water before the clothes go in.',
+    },
+    {
+      title: 'Don’t overfill',
+      text: 'Fill the drum about three quarters and choose the water level for the load: clothes need room to turn.',
+    },
+  ],
+}
