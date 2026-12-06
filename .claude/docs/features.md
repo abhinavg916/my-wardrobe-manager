@@ -162,12 +162,16 @@ focus (queries go stale after 30 s).
   chosen machine (cycle, water, spin in rpm on a front load or low / medium / high with cold tap
   water on a top load, and how long to soak), or the care level for cloth that never goes in water;
   then how to wash, dry, iron and condition it, what to use (each need's budget and premium pick for
-  that machine), one habit that adds the most years, and fibre notes (stretch, wool, silk, viscose,
+  that machine, each name linking to where to buy it), one habit that adds the most years, and fibre notes (stretch, wool, silk, viscose,
   polyester) only when the owner's pieces in that cloth list the fibre. The piece count links to the
   closet filtered by that fabric. **Your laundry shelf** lists each need the owner's fabrics have
   (everyday detergent, wool and delicates wash, fabric conditioner, activewear wash, stain
   pre-treat, leather, suede and sneaker care) with two or three products sold in India, tagged
-  budget or premium (imports marked; no prices, they change weekly). **Other fabrics** holds the
+  budget or premium (imports marked; no prices, they change weekly), each with where to buy it:
+  Amazon.in and Flipkart always (the product page when one was checked, otherwise a search for the
+  product, marked with a search icon), then any other shop whose page was checked (BigBasket, Ubuy
+  for imports, the brand's own shop). Product pages are stored on the product (`pages`, product id
+  only, no tracking parameters) and searches are built by `shopLinks`. **Other fabrics** holds the
   remaining textiles behind "All n fabrics". `TEXTILE_CARE` is typed by the textile list in
   `taxonomy.ts`, so a new textile won't compile without its care.
 
