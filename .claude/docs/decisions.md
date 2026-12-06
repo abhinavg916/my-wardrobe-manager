@@ -250,3 +250,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     notices are Alerts, empty states are Empty, and single-share bars are Progress (Table, Item,
     Alert, Empty and Progress were added with the shadcn CLI; no new dependencies). Classes on
     them are for layout only.
+54. **Colour with a job** (2026-12-07). The owner found the app too black and white and asked for
+    colour where it helps. Colour now marks meaning and nothing else, always beside a word or
+    number: scores (green, amber, orange), item status (wishlist violet, laundry blue), brand
+    tiers, gap priority, seasons (five hues validated as a categorical set in light and dark),
+    Stats bars (item colours in their own colour, the rest one blue, the season table as a heat
+    map), distance to a profile target, laundry water temperature. The surfaces and the black
+    primary buttons stay as shadcn ships them; the tones are theme tokens, and badges take them
+    as tints like shadcn's destructive badge. Red stays for errors and destructive actions. This
+    loosens decision 53's "no restyling" for these tones only.

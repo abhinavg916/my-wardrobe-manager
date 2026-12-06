@@ -30,9 +30,25 @@
   components with their default look**: don't restyle them, and build a screen from them (Card,
   Table, Item, Badge, Alert, Empty, Progress, Tabs, ToggleGroup…) rather than from hand-made
   boxes; pass classes only for layout (width, grid placement, spacing). Red is reserved for errors and
-  destructive actions; item colours show only in swatches and photos. The one exception is the
-  brand cores' colour coding (`--color-core-*`, decision 50), shown as small swatches and tile
-  edges beside their word, never as text colour.
+  destructive actions; item colours show only in swatches and photos (and the Stats colour bars).
+- **Colour carries meaning, never decoration (decision 54).** The surfaces stay neutral and
+  primary buttons stay black; colour marks what something _is_, always beside its word or number:
+  - Badge tones `success` (green), `info` (blue), `warning` (amber), `serious` (orange) and
+    `violet` are tinted like shadcn's destructive badge; `overlay` puts a badge on a photo with a
+    solid backing. `toneText` / `toneFill` give the same colours to text and marks.
+  - Scores (`scoreTone` in `common/tones.tsx`): green from 8, amber from 6, orange below, on the
+    number and the breakdown bars.
+  - Item status (`statusTones`): wishlist violet, laundry blue, stored grey, retired outline;
+    Active shows no badge.
+  - Brand tiers (`rankTones`): S green, A blue, B grey, C amber, D orange, E muted. The brand
+    cores keep their own colours (`--color-core-*`, decision 50) as swatches and tile edges.
+  - Seasons (`SeasonDot`, `--color-season-*`): spring aqua, summer yellow, monsoon blue, autumn
+    orange, winter violet, as a dot before the season's name.
+  - Wardrobe gaps: must amber, should blue, could outline. Distance to a target (My profile):
+    on target green, within 10 % amber, further orange. Gains (+1.0) green.
+  - Charts: one series is `chart-1` blue; bars of item colours use the colour itself, outlined
+    when very light; a table of counts can be a `chart-1` heat map.
+    New hues are checked with the dataviz palette validator in light and dark mode.
 - **Rounded corners and subtle shadows**, as shadcn draws them: controls `rounded-lg`, cards
   `rounded-xl` with a `ring-1 ring-foreground/10` edge, popups `shadow-md`, sheets and toasts
   `shadow-lg`. The radius scale comes from `--radius`. Photos inside a Card sit flush at its top
@@ -46,8 +62,9 @@
 - Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
   turned off). Use shadcn's: `background`, `foreground`, `card`, `popover`, `primary`,
   `secondary`, `muted` (+ `-foreground`), `accent` (a light hover grey, not black), `destructive`,
-  `border`, `input`, `ring`, plus the brand cores (`core-*`) and `--figure-fill` (the body
-  figures on My profile). For a line stronger than `border` (dashed drop zones, dotted
+  `border`, `input`, `ring`, plus the semantic tones (`success`, `info`, `warning`, `serious`,
+  `violet`, `chart-1`), the seasons (`season-*`), the brand cores (`core-*`) and `--figure-fill`
+  (the body figures on My profile). For a line stronger than `border` (dashed drop zones, dotted
   underlines) use `muted-foreground/40`.
 - Style Base UI states through data attributes with Tailwind variants (`data-open:`,
   `data-checked:`…; `shadcn/tailwind.css` defines them). Design tokens are CSS variables in
@@ -55,8 +72,8 @@
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
-- Charts are plain bars drawn with shadcn's `Progress` (the bar lists on Stats, score
-  breakdowns); don't hand-draw bars.
+- Charts are plain bars drawn with the `Progress` wrapper (the bar lists on Stats, score
+  breakdowns), which takes a `color`; don't hand-draw bars.
 - Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
   and select options, switches): a base rule in `styles.css` sets it, so don't add
   `cursor-default` to clickable elements.
