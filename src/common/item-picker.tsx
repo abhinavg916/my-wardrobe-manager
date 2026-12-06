@@ -36,6 +36,7 @@ type ItemPickerProps = {
   selected: readonly string[]
   onToggle: (id: string) => void
   showScope?: boolean
+  matchScore?: ReadonlyMap<string, number>
 }
 
 export function ItemPicker({
@@ -44,6 +45,7 @@ export function ItemPicker({
   selected,
   onToggle,
   showScope = false,
+  matchScore,
 }: ItemPickerProps) {
   const [q, setQ] = useState('')
   const [group, setGroup] = useState<CategoryGroup | 'all'>('all')
@@ -60,8 +62,26 @@ export function ItemPicker({
           (item) =>
             group === 'all' || data.lookups.categories.get(item.categoryId)?.group === group,
         )
-        .sort((a, b) => groupRank(a, data) - groupRank(b, data) || a.name.localeCompare(b.name)),
-    [candidates, scope, q, group, data],
+        .sort(
+          (a, b) =>
+            groupRank(a, data) - groupRank(b, data) ||
+            (group === 'all' || !matchScore
+              ? 0
+              : (matchScore.get(b.id) ?? -Infinity) - (matchScore.get(a.id) ?? -Infinity)) ||
+            a.name.localeCompare(b.name),
+        ),
+    [candidates, scope, q, group, data, matchScore],
+  )
+
+  const pickedPerGroup = new Map<CategoryGroup, number>()
+  for (const item of candidates) {
+    const picked = selected.includes(item.id) && data.lookups.categories.get(item.categoryId)?.group
+    if (picked) pickedPerGroup.set(picked, (pickedPerGroup.get(picked) ?? 0) + 1)
+  }
+  const groupChoices = groupOptions.map((option) =>
+    option.value !== 'all' && pickedPerGroup.has(option.value)
+      ? { ...option, count: pickedPerGroup.get(option.value) }
+      : option,
   )
 
   return (
@@ -89,7 +109,7 @@ export function ItemPicker({
       </div>
       <SegmentedControl
         aria-label="Category group"
-        options={groupOptions}
+        options={groupChoices}
         value={group}
         onValueChange={setGroup}
       />

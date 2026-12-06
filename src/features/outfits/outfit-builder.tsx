@@ -1,7 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
-import { ArrowLeft, X } from 'lucide-react'
+import { ArrowLeft, Shirt, X } from 'lucide-react'
+import { useMemo } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import { lookScorer } from '#shared/scores/look-score.ts'
+import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
 import type { Outfit, OutfitInput, OutfitInputData } from '#shared/model/schema.ts'
 import { OutfitInputSchema } from '#shared/model/schema.ts'
 import { Page } from '@/components/layout/page'
@@ -10,14 +15,13 @@ import { MultiCombobox } from '@/components/ui/combobox'
 import { Field, Input, Textarea } from '@/components/ui/field'
 import { RatingInput } from '@/components/ui/rating'
 import { toast } from '@/components/ui/toast'
-import { useSaveOutfit } from '@/lib/api/queries'
+import { feedbackQuery, useSaveOutfit } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
-import { plural } from '@/lib/format'
 import { ItemPicker } from '@/common/item-picker'
 import { ItemVisual } from '@/common/item-visual'
 import { occasionOptions } from '@/common/options'
 import { useClosetData } from '@/common/closet-data'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
 import {
   Item,
   ItemActions,
@@ -27,6 +31,9 @@ import {
   ItemTitle,
 } from '@/components/ui/item'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
+import { ScoreBadge } from '@/common/score-badge'
+import { useStylistContext } from '@/common/stylist-context'
+import { useWearToday } from '@/common/use-wear-today'
 
 function inputOf(outfit: Outfit): OutfitInput {
   const { id: _id, createdAt: _createdAt, ...input } = outfit
@@ -44,6 +51,10 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
   const router = useRouter()
   const canGoBack = useCanGoBack()
   const saveOutfit = useSaveOutfit()
+  const wearToday = useWearToday()
+  const ctx = useStylistContext(data)
+  const { data: feedback } = useSuspenseQuery(feedbackQuery)
+  const scoreLook = useMemo(() => lookScorer(ctx, feedback), [ctx, feedback])
 
   const { control, handleSubmit, setValue, formState } = useForm<
     OutfitInput,
@@ -61,6 +72,19 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
   const candidates = data.items.filter(
     (item) => item.status !== 'retired' || itemIds.includes(item.id),
   )
+  const matchScore = useMemo(() => {
+    const scores = new Map<string, number>()
+    for (const id of itemIds) {
+      for (const pairing of pairsWellWith(ctx, id, ctx.items.length)) {
+        scores.set(pairing.item.id, (scores.get(pairing.item.id) ?? 0) + pairing.score)
+      }
+    }
+    return scores
+  }, [ctx, itemIds])
+  const lookScore = itemIds.length >= 2 ? scoreLook(itemIds, { date: toLocalIsoDate() }) : null
+  const wearable =
+    selectedItems.length > 0 && selectedItems.every((item) => item.status === 'active')
+
   const tagOptions = [...new Set(data.outfits.flatMap((entry) => entry.tags))]
     .sort()
     .map((tag) => ({ value: tag, label: tag }))
@@ -75,24 +99,31 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
     else void navigate({ to: '/stylist' })
   }
 
-  const submit = handleSubmit((input) =>
-    saveOutfit.mutate(
-      { id: outfit?.id, input },
-      {
-        onSuccess: (saved) => {
-          toast.success(
-            outfit ? `Saved “${outfitTitle(saved)}”` : `Created “${outfitTitle(saved)}”`,
-          )
-          void navigate({ to: '/outfits/$outfitId', params: { outfitId: saved.id }, replace: true })
+  const save = (wear: boolean) =>
+    handleSubmit((input) =>
+      saveOutfit.mutate(
+        { id: outfit?.id, input },
+        {
+          onSuccess: (saved) => {
+            if (wear) wearToday(outfitTitle(saved), saved.itemIds, saved.id)
+            else
+              toast.success(
+                outfit ? `Saved “${outfitTitle(saved)}”` : `Created “${outfitTitle(saved)}”`,
+              )
+            void navigate({
+              to: '/outfits/$outfitId',
+              params: { outfitId: saved.id },
+              replace: true,
+            })
+          },
         },
-      },
-    ),
-  )
+      ),
+    )
+  const submit = save(false)
 
   return (
     <Page
       title={outfit ? `Edit ${outfitTitle(outfit)}` : 'New outfit'}
-      subtitle={plural(itemIds.length, 'piece') + ' selected'}
       leading={<IconButton icon={ArrowLeft} label="Back" onClick={goBack} />}
       actions={
         <>
@@ -108,6 +139,11 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             <Link to="/stylist" className={buttonClasses('ghost')}>
               Cancel
             </Link>
+          )}
+          {wearable && (
+            <Button icon={Shirt} disabled={saveOutfit.isPending} onClick={() => void save(true)()}>
+              Save and wear today
+            </Button>
           )}
           <Button
             type="submit"
@@ -128,10 +164,16 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
           selected={itemIds}
           onToggle={toggle}
           showScope
+          matchScore={itemIds.length > 0 ? matchScore : undefined}
         />
         <Card className="sticky top-10 max-h-[calc(100dvh-14rem)]">
           <CardHeader>
             <CardTitle>Your outfit</CardTitle>
+            {lookScore && (
+              <CardAction>
+                <ScoreBadge score={lookScore} label="Look score" subject="For today" />
+              </CardAction>
+            )}
           </CardHeader>
           <CardContent className="min-h-0 overflow-y-auto">
             <form
@@ -141,7 +183,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
               className="flex flex-col gap-5"
             >
               {selectedItems.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No pieces yet.</p>
+                <p className="text-sm text-muted-foreground">Pick pieces on the left.</p>
               ) : (
                 <ItemGroup className="gap-2">
                   {selectedItems.map((item) => (

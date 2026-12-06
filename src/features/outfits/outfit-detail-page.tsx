@@ -1,10 +1,29 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
-import { ArrowLeft, Copy, Ellipsis, Pencil, SearchX, Shirt, Trash2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  Copy,
+  Ellipsis,
+  Pencil,
+  SearchX,
+  Shirt,
+  ShoppingBag,
+  Trash2,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { Badge, Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
+import {
+  Alert,
+  AlertAction,
+  AlertTitle,
+  Badge,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
+import { useItemChanges } from '@/common/item-changes'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Stars } from '@/components/ui/rating'
 import { toast } from '@/components/ui/toast'
@@ -37,6 +56,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
   const saveOutfit = useSaveOutfit()
   const undoableDelete = useUndoableDelete()
   const wearToday = useWearToday()
+  const changes = useItemChanges()
 
   const items = outfitItems(outfit, data)
   const occasions = outfitOccasions(outfit, data.lookups)
@@ -156,6 +176,16 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                   aria-label={item.name}
                   className="absolute inset-0 rounded-xl"
                 />
+                {!readOnly && item.status === 'wishlist' && (
+                  <IconButton
+                    icon={ShoppingBag}
+                    label="Mark as bought"
+                    title="Mark as bought"
+                    variant="soft"
+                    className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                    onClick={() => changes.setStatus([item], 'active')}
+                  />
+                )}
               </Card>
             )
           })}
@@ -187,22 +217,29 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
           )}
 
           {wishlistItems.length > 0 && (
-            <p className="text-sm text-muted-foreground">
-              {plural(wishlistItems.length, 'piece')} in this outfit{' '}
-              {wishlistItems.length === 1 ? 'is' : 'are'} still on your wishlist.
-              {!readOnly &&
-                ` Mark ${wishlistItems.length === 1 ? 'it' : 'them'} as bought to log this outfit.`}
-            </p>
+            <Alert>
+              <ShoppingBag />
+              <AlertTitle>
+                {plural(wishlistItems.length, 'piece')} still on your wishlist
+              </AlertTitle>
+              {!readOnly && (
+                <AlertAction>
+                  <Button
+                    size="sm"
+                    variant="primary"
+                    disabled={changes.isPending}
+                    onClick={() => changes.setStatus(wishlistItems, 'active')}
+                  >
+                    {wishlistItems.length === 1 ? 'Mark as bought' : 'Mark all as bought'}
+                  </Button>
+                </AlertAction>
+              )}
+            </Alert>
           )}
 
-          {(occasions.length > 0 || outfit.tags.length > 0) && (
-            <Section title="Occasions & tags">
+          {outfit.tags.length > 0 && (
+            <Section title="Tags">
               <div className="flex flex-wrap gap-1.5">
-                {occasions.map((occasion) => (
-                  <Badge key={occasion} tone="accent">
-                    {occasion}
-                  </Badge>
-                ))}
                 {outfit.tags.map((tag) => (
                   <Badge key={tag}>{tag}</Badge>
                 ))}
