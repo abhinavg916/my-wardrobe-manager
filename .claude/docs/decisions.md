@@ -265,3 +265,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 /api/trips/:id` with Undo (no schema change). A look's "Pick pieces" edits its own outfit, or
     makes a new one when another look shares it, as applying a better look already did. Decision
     18 still holds: no To buy or packing list; wishlist pieces only carry a badge.
+56. **An outline of the piece instead of one hanger** (2026-12-07). With most pieces still
+    unphotographed, a grid of identical hangers hid what each card was. The placeholder now draws
+    a line outline of the piece's kind, read off its category (a tee, jeans, a boot), with the
+    hanger left for care products and unknown categories. Decision 32 still holds: the outline is
+    generic and stays in the muted text colour, so it can't be mistaken for the piece's photo or
+    colours, and the "No photo" label stays where the card is wide enough.

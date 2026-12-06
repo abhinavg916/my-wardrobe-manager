@@ -57,8 +57,12 @@ focus (queries go stale after 30 s).
   name, article number, price, brand when it matches one, colour family, materials and up to four
   photos, read by the server from the page; retailers that block automated visits say so). The
   purchase, link and notes sections fold under "More". Shortcuts on the closet: `n` adds an item, `/` focuses search, `s` selects.
-- Items without photos show one "No photo" placeholder (a hanger outline, `ItemVisual`), never
-  their colours as bands or another product's photo. Closet cards show the name and
+- Items without photos show a "No photo" placeholder (`ItemVisual`): a line outline of the
+  piece's kind (tee, polo, shirt, knit, kurta, jacket, blazer, trousers, shorts, sneaker, dress
+  shoe, boot, sandal, underwear, vest, socks, cap, sunglasses, bag, belt or watch;
+  `common/garment-outlines.ts`), read off the category name with its group as the fallback, and a
+  hanger for garment care, laundry and anything unknown. It stays in the muted text colour, never
+  the item's colours as bands or another product's photo. Closet cards show the name and
   one muted line: the brand, plus wear count or price only when there is one.
 - Item detail: Wear today (owned items), Create outfit (`/outfits/new?item=…`), previous / next
   piece (arrow keys) in the order of the closet's remembered filters and sort, outfit tiles (only

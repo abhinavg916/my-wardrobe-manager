@@ -44,7 +44,7 @@ src/components/shadcn/  shadcn's components (CLI output). With ui/, the only cod
 src/components/ui/      The app's wrappers, built on shadcn's components and Base UI.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
-                        density, weather-icons, item-visual, item-picker, options, outfit-items,
+                        density, weather-icons, item-visual, garment-outlines, item-picker, options, outfit-items,
                         outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge,
                         tones, facet-filter, item-changes, use-photo-drop, request-item-dialog,
                         command-menu
