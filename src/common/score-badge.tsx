@@ -1,5 +1,6 @@
 import type { Score } from '#shared/scores/score.ts'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { Progress } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
 
 export const formatScore = (value: number) => value.toFixed(1)
@@ -24,12 +25,7 @@ function ScoreBreakdown({ score, wide }: { score: Score; wide: boolean }) {
             <li key={part.key} className="flex flex-col gap-1">
               <div className="grid grid-cols-[10rem_minmax(0,1fr)_2rem] items-center gap-3 text-sm">
                 <span className="truncate">{part.label}</span>
-                <span className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <span
-                    className="block h-full rounded-full bg-foreground"
-                    style={{ width: `${value * 10}%` }}
-                  />
-                </span>
+                <Progress value={value * 10} aria-label={part.label} />
                 <span className="text-right tabular-nums">{formatScore(value)}</span>
               </div>
               {part.note && <p className="text-xs text-muted-foreground">{part.note}</p>}

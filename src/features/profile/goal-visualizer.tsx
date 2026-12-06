@@ -11,6 +11,14 @@ import { Select } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import type { ClosetData } from '@/common/closet-data'
 import type { FigureOutfit } from './body-figure'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { BodyFigure } from './body-figure'
 
 type ProfileValues = z.input<typeof ProfileSchema>
@@ -116,7 +124,7 @@ export function GoalVisualizer({
             { label: 'Target', figure: goal },
           ].map(({ label, figure }) => (
             <figure key={label} className="flex flex-col items-center gap-3">
-              <div className="h-[42rem] w-full border border-border bg-card">
+              <div className="h-[42rem] w-full rounded-lg border">
                 <BodyFigure body={figure} outfit={outfit} label={`${label} physique`} />
               </div>
               <figcaption className="text-sm font-medium text-muted-foreground">{label}</figcaption>
@@ -125,40 +133,40 @@ export function GoalVisualizer({
         </div>
 
         {rows.length > 0 && (
-          <table className="w-full text-[13px] tabular-nums">
-            <thead>
-              <tr className="text-xs text-muted-foreground">
-                <th className="pb-2 text-left font-normal">Proportion</th>
-                <th className="pb-2 text-right font-normal">Now</th>
-                <th className="pb-2 text-right font-normal">Target</th>
-                <th className="pb-2 text-right font-normal">Balanced</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
+          <Table className="tabular-nums">
+            <TableHeader>
+              <TableRow className="text-xs text-muted-foreground">
+                <TableHead>Proportion</TableHead>
+                <TableHead className="text-right">Now</TableHead>
+                <TableHead className="text-right">Target</TableHead>
+                <TableHead className="text-right">Balanced</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {rows.map((row) => (
-                <tr key={row.key}>
-                  <td className="py-2">{row.label}</td>
-                  <td
+                <TableRow key={row.key}>
+                  <TableCell>{row.label}</TableCell>
+                  <TableCell
                     className={cn(
-                      'py-2 text-right',
+                      'text-right',
                       row.now && !row.now.good && 'text-muted-foreground',
                     )}
                   >
                     {row.now?.value ?? '—'}
-                  </td>
-                  <td
+                  </TableCell>
+                  <TableCell
                     className={cn(
-                      'py-2 text-right',
+                      'text-right',
                       row.target && !row.target.good && 'text-muted-foreground',
                     )}
                   >
                     {row.target?.value ?? '—'}
-                  </td>
-                  <td className="py-2 text-right text-muted-foreground">{row.ideal}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell className="text-right text-muted-foreground">{row.ideal}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         )}
       </div>
 

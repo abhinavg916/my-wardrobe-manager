@@ -23,6 +23,17 @@ import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
 import { plural } from '@/lib/format'
+import {
+  Alert,
+  AlertDescription,
+  Badge,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { useClosetData } from '@/common/closet-data'
 
 type OwnedFabric = { textile: Textile; pieces: number; fibres: Set<Fibre> }
@@ -45,14 +56,13 @@ function SectionHeader({ title, aside }: { title: string; aside?: string }) {
   return (
     <header className="flex items-baseline justify-between">
       <h2 className="font-heading text-base font-medium">{title}</h2>
-      {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
+      {aside && <span className="text-sm text-muted-foreground">{aside}</span>}
     </header>
   )
 }
 
 function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) {
-  if (!care.method)
-    return <p className="text-xs text-muted-foreground">{CARE_LEVEL_LABELS[care.level]}</p>
+  if (!care.method) return <p className="text-muted-foreground">{CARE_LEVEL_LABELS[care.level]}</p>
   const settings = care.method[machine]
   const cells = [
     { label: 'Cycle', value: settings.cycle, wide: false },
@@ -61,7 +71,7 @@ function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) 
     { label: 'Soak', value: care.method.soak, wide: true },
   ]
   return (
-    <dl className="grid grid-cols-3 gap-x-3 gap-y-2 border border-border px-3 py-2">
+    <dl className="grid grid-cols-3 gap-x-3 gap-y-2 rounded-lg border p-3">
       {cells.map((cell) => (
         <div key={cell.label} className={cell.wide ? 'col-span-3 flex gap-2' : 'flex flex-col'}>
           <dt className="text-xs leading-4 text-muted-foreground">{cell.label}</dt>
@@ -101,10 +111,10 @@ function ShopLinks({ product }: { product: CareProduct }) {
             target="_blank"
             rel="noreferrer"
             title={link.search ? `Search ${link.label}` : `Open on ${link.label}`}
-            className="inline-flex items-center gap-1 text-[11px] leading-4 text-muted-foreground hover:text-foreground hover:underline"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             {link.label}
-            <Icon size={10} className="shrink-0" />
+            <Icon className="size-3 shrink-0" />
           </a>
         )
       })}
@@ -116,13 +126,15 @@ function ProductEntry({ product, withNote = false }: { product: CareProduct; wit
   return (
     <div className="flex flex-col gap-0.5">
       <span className="flex items-baseline justify-between gap-3">
-        <span className="text-xs leading-5">
+        <span>
           <ProductLink product={product} />
         </span>
-        <span className="shrink-0 text-xs text-muted-foreground">{product.tier}</span>
+        <Badge tone="outline" className="shrink-0">
+          {product.tier}
+        </Badge>
       </span>
       {withNote && product.note && (
-        <span className="text-[11px] leading-4 text-muted-foreground">{product.note}</span>
+        <span className="text-xs text-muted-foreground">{product.note}</span>
       )}
       <ShopLinks product={product} />
     </div>
@@ -139,11 +151,11 @@ function topPicks(need: CareNeed, machine: Machine) {
 
 function CardProducts({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
   return (
-    <section className="flex flex-col gap-4 border-t border-border pt-4">
-      <h4 className="text-xs leading-4 text-muted-foreground">Products</h4>
+    <section className="flex flex-col gap-4 border-t pt-4">
+      <h4 className="font-medium">Products</h4>
       {needs.map((need) => (
         <div key={need} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4">
-          <span className="text-xs leading-5 text-muted-foreground">{CARE_NEED_LABELS[need]}</span>
+          <span className="text-muted-foreground">{CARE_NEED_LABELS[need]}</span>
           <div className="flex flex-col gap-2.5">
             {topPicks(need, machine).map((product) => (
               <ProductEntry key={productName(product)} product={product} />
@@ -172,58 +184,62 @@ function FabricCard({
       })
     : []
   return (
-    <article className="flex flex-col gap-4">
-      <header className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-sm font-medium">{TEXTILE_TRAITS[textile].label}</h3>
-          {care.method && (
-            <span className="text-xs text-muted-foreground">{CARE_LEVEL_LABELS[care.level]}</span>
-          )}
-        </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>{TEXTILE_TRAITS[textile].label}</CardTitle>
+        {care.method && <CardDescription>{CARE_LEVEL_LABELS[care.level]}</CardDescription>}
         {owned && (
-          <Link
-            to="/"
-            search={{ fabric: [textile] }}
-            className="shrink-0 text-xs text-muted-foreground hover:text-foreground hover:underline"
-          >
-            {plural(owned.pieces, 'piece')}
-          </Link>
+          <CardAction>
+            <Link
+              to="/"
+              search={{ fabric: [textile] }}
+              className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              {plural(owned.pieces, 'piece')}
+            </Link>
+          </CardAction>
         )}
-      </header>
-      <MachineLine care={care} machine={machine} />
-      <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-xs leading-5">
-        {CARE_ROWS.map((row) => (
-          <div key={row.key} className="contents">
-            <dt className="text-xs leading-5 text-muted-foreground">{row.label}</dt>
-            <dd>{care[row.key]}</dd>
-          </div>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <MachineLine care={care} machine={machine} />
+        <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2.5">
+          {CARE_ROWS.map((row) => (
+            <div key={row.key} className="contents">
+              <dt className="text-muted-foreground">{row.label}</dt>
+              <dd>{care[row.key]}</dd>
+            </div>
+          ))}
+        </dl>
+        {care.needs.length > 0 && <CardProducts needs={care.needs} machine={machine} />}
+        {care.tip && <p className="text-muted-foreground">{care.tip}</p>}
+        {notes.map((note) => (
+          <Alert key={note}>
+            <AlertDescription>{note}</AlertDescription>
+          </Alert>
         ))}
-      </dl>
-      {care.needs.length > 0 && <CardProducts needs={care.needs} machine={machine} />}
-      {care.tip && <p className="text-xs leading-5 text-muted-foreground">{care.tip}</p>}
-      {notes.map((note) => (
-        <p key={note} className="border-l border-foreground pl-3 text-xs leading-5">
-          {note}
-        </p>
-      ))}
-    </article>
+      </CardContent>
+    </Card>
   )
 }
 
 function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
   return (
-    <div className="grid grid-cols-4 gap-x-8 gap-y-10">
+    <div className="grid grid-cols-4 gap-4">
       {needs.map((need) => (
-        <div key={need} className="flex flex-col gap-3">
-          <span className="text-sm font-medium">{CARE_NEED_LABELS[need]}</span>
-          <ul className="flex flex-col divide-y divide-border border-y border-border">
-            {productsFor(need, machine).map((product) => (
-              <li key={productName(product)} className="py-2">
-                <ProductEntry product={product} withNote />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Card key={need} size="sm">
+          <CardHeader>
+            <CardTitle>{CARE_NEED_LABELS[need]}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col divide-y">
+              {productsFor(need, machine).map((product) => (
+                <li key={productName(product)} className="py-2 first:pt-0 last:pb-0">
+                  <ProductEntry product={product} withNote />
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       ))}
     </div>
   )
@@ -280,14 +296,16 @@ export function LaundryPage() {
       <div className="flex flex-col gap-16">
         <section className="flex flex-col gap-6">
           <SectionHeader title="The basics" aside="Habits that keep every piece looking new" />
-          <ul className="grid grid-cols-5 gap-x-8 gap-y-8">
+          <div className="grid grid-cols-5 gap-4">
             {basics.map((basic) => (
-              <li key={basic.title} className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium">{basic.title}</span>
-                <p className="text-xs leading-5 text-muted-foreground">{basic.text}</p>
-              </li>
+              <Card key={basic.title} size="sm">
+                <CardHeader>
+                  <CardTitle>{basic.title}</CardTitle>
+                  <CardDescription>{basic.text}</CardDescription>
+                </CardHeader>
+              </Card>
             ))}
-          </ul>
+          </div>
         </section>
 
         {owned.length > 0 && (
@@ -296,7 +314,7 @@ export function LaundryPage() {
               title="Your fabrics"
               aside={`${plural(owned.length, 'fabric')} in your closet, the most pieces first`}
             />
-            <div className="grid grid-cols-3 gap-x-10 gap-y-12">
+            <div className="grid grid-cols-3 items-start gap-4">
               {owned.map((entry) => (
                 <FabricCard
                   key={entry.textile}
@@ -323,7 +341,7 @@ export function LaundryPage() {
           <section className="flex flex-col gap-6">
             <SectionHeader title="Other fabrics" aside="For pieces you might buy" />
             {showOthers && (
-              <div className="grid grid-cols-3 gap-x-10 gap-y-12">
+              <div className="grid grid-cols-3 items-start gap-4">
                 {others.map((textile) => (
                   <FabricCard key={textile} textile={textile} machine={machine} />
                 ))}

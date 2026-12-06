@@ -16,6 +16,7 @@ import {
   Grid2x2,
   Grid3x3,
   Heart,
+  Info,
   Pencil,
   Plus,
   Sparkles,
@@ -39,14 +40,45 @@ import {
 } from '@/components/ui/choice'
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
   Badge,
   Card,
+  CardAction,
   CardContent,
+  CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
+  Progress,
   Skeleton,
   Spinner,
 } from '@/components/ui/display'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from '@/components/ui/item'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RatingInput, Stars } from '@/components/ui/rating'
@@ -148,6 +180,7 @@ export function BadgesSection() {
         </Badge>
         <Badge tone="warning">Not worn in 90 days</Badge>
         <Badge tone="danger">Retired</Badge>
+        <Badge tone="outline">Premium</Badge>
       </Row>
       <Row>
         <Spinner />
@@ -397,6 +430,77 @@ export function FormSection() {
   return (
     <Section title="Form (React Hook Form + Zod)">
       <FormDemo />
+    </Section>
+  )
+}
+
+const demoWears = [
+  { date: 'Mon 30 Nov', look: 'White Oxford, grey jeans' },
+  { date: 'Thu 3 Dec', look: 'Navy linen shirt, beige trousers' },
+]
+
+export function SurfacesSection() {
+  return (
+    <Section title="Cards, lists, tables, alerts">
+      <Card size="sm">
+        <CardHeader>
+          <CardTitle>White Oxford shirt</CardTitle>
+          <CardDescription>Zara · worn 4 times</CardDescription>
+          <CardAction>
+            <IconButton icon={Ellipsis} label="More actions" />
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <Progress value={64} aria-label="Share of tops" />
+        </CardContent>
+        <CardFooter>
+          <Button size="sm">Wear today</Button>
+        </CardFooter>
+      </Card>
+      <ItemGroup>
+        <Item variant="outline" size="sm">
+          <ItemContent>
+            <ItemTitle>Linen trousers</ItemTitle>
+            <ItemDescription>Fills the summer gap</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <Badge tone="accent">Must</Badge>
+          </ItemActions>
+        </Item>
+      </ItemGroup>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Date</TableHead>
+            <TableHead>Look</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {demoWears.map((wear) => (
+            <TableRow key={wear.date}>
+              <TableCell>{wear.date}</TableCell>
+              <TableCell>{wear.look}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Alert>
+        <Info />
+        <AlertTitle>Stretch cotton</AlertTitle>
+        <AlertDescription>Skip the dryer: heat wears out the elastane.</AlertDescription>
+      </Alert>
+      <Empty className="border">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Square />
+          </EmptyMedia>
+          <EmptyTitle>No looks yet</EmptyTitle>
+          <EmptyDescription>Pick a few tags to generate outfits.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button size="sm">Generate</Button>
+        </EmptyContent>
+      </Empty>
     </Section>
   )
 }

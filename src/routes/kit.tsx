@@ -6,6 +6,7 @@ import {
   ControlsSection,
   FormSection,
   OverlaysSection,
+  SurfacesSection,
   ToastsSection,
 } from '@/features/kit/sections'
 
@@ -24,7 +25,10 @@ function KitPage() {
           <ControlsSection />
           <BadgesSection />
         </div>
-        <FormSection />
+        <div className="flex flex-col gap-4">
+          <FormSection />
+          <SurfacesSection />
+        </div>
       </div>
     </Page>
   )

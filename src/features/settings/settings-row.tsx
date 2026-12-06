@@ -41,7 +41,7 @@ export function SettingsRow({
   return (
     <li
       className={cn(
-        'group flex h-12 items-center gap-3 border-b border-border pr-1',
+        'group flex h-12 items-center gap-3 border-b border-border pr-1 last:border-b-0',
         nested ? 'pl-8' : 'pl-0',
       )}
     >

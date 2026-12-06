@@ -33,6 +33,15 @@ import { profileQuery, useSaveProfile } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
 import { useClosetData } from '@/common/closet-data'
 import { purchaseMonthOptions } from '@/common/options'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
 import { GoalVisualizer } from './goal-visualizer'
 
 type ProfileValues = z.input<typeof ProfileSchema>
@@ -125,8 +134,6 @@ const CLOTHES_ROWS: readonly {
   { label: 'Foot length', unit: 'cm', size: 'footCm' },
 ]
 
-const headCell = 'pb-2 text-left text-xs font-normal text-muted-foreground'
-
 function Section({
   title,
   aside,
@@ -137,13 +144,13 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section className="flex flex-col gap-6">
-      <header className="flex items-end justify-between gap-6">
-        <h2 className="font-heading text-base font-medium">{title}</h2>
-        {aside && <div className="text-xs text-muted-foreground">{aside}</div>}
-      </header>
-      {children}
-    </section>
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        {aside && <CardDescription>{aside}</CardDescription>}
+      </CardHeader>
+      <CardContent>{children}</CardContent>
+    </Card>
   )
 }
 
@@ -212,91 +219,91 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const shapeTarget = bodyShape(target)
   const shapeNote = (shape: BodyShape | undefined) =>
     shape && (
-      <span className="mt-1 block text-[11px] tracking-normal text-foreground normal-case">
+      <span className="mt-1 block text-xs font-normal text-foreground">
         Body shape · {shapeLabels[shape]}
       </span>
     )
   return (
-    <table className="w-full max-w-4xl table-fixed text-sm">
-      <thead>
-        <tr>
-          <th className={`${headCell} w-48`} />
-          <th className={`${headCell} align-bottom`}>
+    <Table className="w-full max-w-4xl table-fixed text-sm">
+      <TableHeader>
+        <TableRow>
+          <TableHead className="w-48" />
+          <TableHead className="align-bottom">
             Now
             {shapeNote(shapeNow)}
-          </th>
-          <th className={`${headCell} align-bottom`}>
+          </TableHead>
+          <TableHead className="align-bottom">
             Target
             {shapeNote(shapeTarget)}
-          </th>
-          <th className={`${headCell} align-bottom`}>Change</th>
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-border">
+          </TableHead>
+          <TableHead className="align-bottom">Change</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
         {BODY_ROWS.map((row) => {
           const now = body?.[row.key]
           return (
-            <tr key={row.key}>
-              <td className="py-2.5 pr-4">
+            <TableRow key={row.key}>
+              <TableCell>
                 {row.label} <span className="text-muted-foreground">({row.unit})</span>
-              </td>
-              <td className="py-2.5 pr-6">
+              </TableCell>
+              <TableCell>
                 <div className="flex items-center gap-3">
                   <Measure control={control} name={`body.${row.key}`} step={row.step} />
                   {row.key === 'heightCm' && now !== undefined && (
                     <span className="text-xs text-muted-foreground">{feetAndInches(now)}</span>
                   )}
                 </div>
-              </td>
-              <td className="py-2.5 pr-6">
+              </TableCell>
+              <TableCell>
                 {row.fixed ? (
                   <span className="text-xs text-muted-foreground">Stays as is</span>
                 ) : (
                   <Measure control={control} name={`goalBody.${row.key}`} step={row.step} />
                 )}
-              </td>
-              <td className="py-2.5">
+              </TableCell>
+              <TableCell>
                 {!row.fixed && <Change now={now} target={goal?.[row.key]} unit={row.unit} />}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           )
         })}
-        <tr>
-          <td colSpan={4} className="text-sm font-medium pt-10 pb-2 text-muted-foreground">
+        <TableRow>
+          <TableCell colSpan={4} className="pt-6 font-medium text-muted-foreground">
             Composition (smart scale)
-          </td>
-        </tr>
-        <tr>
-          <td className="py-2.5 pr-4">
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>
             Fat mass <span className="text-muted-foreground">(kg)</span>
-          </td>
-          <td className="py-2.5 pr-6 text-sm tabular-nums">
+          </TableCell>
+          <TableCell className="text-sm tabular-nums">
             {fatNow ?? '—'}{' '}
             {fatNow !== undefined && (
               <span className="text-xs text-muted-foreground">weight × body fat</span>
             )}
-          </td>
-          <td className="py-2.5 pr-6 text-sm tabular-nums">{fatTarget ?? '—'}</td>
-          <td className="py-2.5">
+          </TableCell>
+          <TableCell className="text-sm tabular-nums">{fatTarget ?? '—'}</TableCell>
+          <TableCell>
             <Change now={fatNow} target={fatTarget} unit="kg" />
-          </td>
-        </tr>
+          </TableCell>
+        </TableRow>
         {COMPOSITION_FIELDS.map((entry) => {
           const signed = entry.key.endsWith('ControlKg') || entry.key === 'obesityDegreePct'
           return (
-            <tr key={entry.key}>
-              <td className="py-2.5 pr-4">
+            <TableRow key={entry.key}>
+              <TableCell>
                 {entry.label} <span className="text-muted-foreground">({entry.unit})</span>
-              </td>
-              <td className="py-2.5 pr-6">
+              </TableCell>
+              <TableCell>
                 <Measure
                   control={control}
                   name={`composition.${entry.key}`}
                   step={entry.step}
                   signed={signed}
                 />
-              </td>
-              <td className="py-2.5 pr-6">
+              </TableCell>
+              <TableCell>
                 {entry.fixed ? (
                   <span className="text-xs text-muted-foreground">{entry.fixed}</span>
                 ) : (
@@ -307,8 +314,8 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
                     signed={signed}
                   />
                 )}
-              </td>
-              <td className="py-2.5">
+              </TableCell>
+              <TableCell>
                 {!entry.fixed && (
                   <Change
                     now={composition?.[entry.key]}
@@ -316,12 +323,12 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
                     unit={entry.unit}
                   />
                 )}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           )
         })}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   )
 }
 
@@ -362,7 +369,7 @@ function SizeInput({
               className="w-24"
             />
             {kind === 'waistIn' && typeof field.value === 'number' && (
-              <span className="text-[11px] whitespace-nowrap text-muted-foreground">
+              <span className="text-xs whitespace-nowrap text-muted-foreground">
                 {waistLabel(field.value)}
               </span>
             )}
@@ -458,7 +465,7 @@ export function ProfilePage() {
         id="profile-form"
         noValidate
         onSubmit={(event) => void submit(event)}
-        className="flex flex-col gap-16"
+        className="flex flex-col gap-6"
       >
         <Section title="Goals">
           <Controller
@@ -509,25 +516,25 @@ export function ProfilePage() {
         </Section>
 
         <Section title="Clothes that fit" aside="Targets fill in from the target body">
-          <table className="w-full max-w-5xl table-fixed text-sm">
-            <thead>
-              <tr>
-                <th className={`${headCell} w-40`} />
-                <th className={headCell}>Now · measurements</th>
-                <th className={headCell}>Now · size</th>
-                <th className={headCell}>Target · measurements</th>
-                <th className={headCell}>Target · size</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
+          <Table className="w-full max-w-5xl table-fixed text-sm">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-40" />
+                <TableHead>Now · measurements</TableHead>
+                <TableHead>Now · size</TableHead>
+                <TableHead>Target · measurements</TableHead>
+                <TableHead>Target · size</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {CLOTHES_ROWS.map((row) => (
-                <tr key={row.label}>
-                  <td className="py-2.5 pr-4">
+                <TableRow key={row.label}>
+                  <TableCell>
                     {row.label} <span className="text-muted-foreground">({row.unit})</span>
-                  </td>
+                  </TableCell>
                   {(['now', 'target'] as const).map((when) => (
                     <Fragment key={when}>
-                      <td className="py-2.5 pr-4">
+                      <TableCell>
                         {row.fit && (
                           <Measure
                             control={control}
@@ -536,8 +543,8 @@ export function ProfilePage() {
                             narrow
                           />
                         )}
-                      </td>
-                      <td className="py-2.5 pr-4">
+                      </TableCell>
+                      <TableCell>
                         {row.size && (
                           <SizeInput
                             control={control}
@@ -545,13 +552,13 @@ export function ProfilePage() {
                             kind={row.size}
                           />
                         )}
-                      </td>
+                      </TableCell>
                     </Fragment>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Section>
 
         <Section

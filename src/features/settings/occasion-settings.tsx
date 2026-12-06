@@ -15,6 +15,14 @@ import { fieldStateProps } from '@/lib/form'
 import { plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
 import type { ClosetData } from '@/common/closet-data'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { moveWithin, SettingsRow } from './settings-row'
 
 type Editing = { occasion?: Occasion; parentId?: string }
@@ -175,27 +183,31 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
   }
 
   return (
-    <div className="max-w-2xl">
-      <header className="flex items-center justify-between">
-        <h2 className="font-heading text-base font-medium">
+    <Card className="max-w-2xl">
+      <CardHeader>
+        <CardTitle>
           Occasions <span className="text-muted-foreground">· {data.occasions.length}</span>
-        </h2>
-        <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({})}>
-          Add
-        </Button>
-      </header>
-      <ul>
-        {parents.flatMap((parent, index) => {
-          const children = childrenOf(parent.id)
-          return [
-            row(parent, parents, index, false),
-            ...children.map((child, childIndex) => row(child, children, childIndex, true)),
-          ]
-        })}
-      </ul>
-      <p className="mt-4 text-xs text-muted-foreground">
-        Filtering by a top-level occasion includes everything inside it.
-      </p>
+        </CardTitle>
+        <CardDescription>
+          Filtering by a top-level occasion includes everything inside it.
+        </CardDescription>
+        <CardAction>
+          <Button size="sm" icon={Plus} onClick={() => setEditing({})}>
+            Add
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <ul>
+          {parents.flatMap((parent, index) => {
+            const children = childrenOf(parent.id)
+            return [
+              row(parent, parents, index, false),
+              ...children.map((child, childIndex) => row(child, children, childIndex, true)),
+            ]
+          })}
+        </ul>
+      </CardContent>
 
       <Dialog
         open={editing !== null}
@@ -228,6 +240,6 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
           </DialogContent>
         )}
       </Dialog>
-    </div>
+    </Card>
   )
 }

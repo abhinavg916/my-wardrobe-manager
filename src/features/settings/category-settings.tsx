@@ -16,6 +16,7 @@ import { plural } from '@/lib/format'
 import { useUndoableDelete } from '@/lib/undoable-delete'
 import { groupLabels, toOptions } from '@/common/labels'
 import type { ClosetData } from '@/common/closet-data'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
 import { moveWithin, SettingsRow } from './settings-row'
 
 type Editing = { category?: Category; group: CategoryGroup }
@@ -117,54 +118,58 @@ export function CategorySettings({ data }: { data: ClosetData }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-12 gap-y-10">
+    <div className="grid grid-cols-2 items-start gap-4">
       {CATEGORY_GROUPS.map((group) => {
         const categories = byGroup(group)
         return (
-          <section key={group} className="flex flex-col">
-            <header className="flex items-center justify-between">
-              <h2 className="font-heading text-base font-medium">
+          <Card key={group}>
+            <CardHeader>
+              <CardTitle>
                 {groupLabels[group]}{' '}
                 <span className="text-muted-foreground">· {categories.length}</span>
-              </h2>
-              <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({ group })}>
-                Add
-              </Button>
-            </header>
-            {categories.length === 0 ? (
-              <p className="py-3 text-sm text-muted-foreground">No categories.</p>
-            ) : (
-              <ul>
-                {categories.map((category, index) => {
-                  const used = usage.get(category.id) ?? 0
-                  return (
-                    <SettingsRow
-                      key={category.id}
-                      name={category.name}
-                      meta={used > 0 ? used : undefined}
-                      canMoveUp={index > 0}
-                      canMoveDown={index < categories.length - 1}
-                      onMove={(offset) => move(categories, index, offset)}
-                      onEdit={() => setEditing({ category, group })}
-                      deleteBlockedReason={
-                        used > 0
-                          ? `Used by ${plural(used, 'piece')}. Move them to another category first.`
-                          : undefined
-                      }
-                      onDelete={() =>
-                        undoableDelete({
-                          id: category.id,
-                          path: `/categories/${category.id}`,
-                          title: `Deleted “${category.name}”`,
-                          invalidate: [queryKeys.categories],
-                        })
-                      }
-                    />
-                  )
-                })}
-              </ul>
-            )}
-          </section>
+              </CardTitle>
+              <CardAction>
+                <Button size="sm" icon={Plus} onClick={() => setEditing({ group })}>
+                  Add
+                </Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              {categories.length === 0 ? (
+                <p className="text-muted-foreground">No categories.</p>
+              ) : (
+                <ul>
+                  {categories.map((category, index) => {
+                    const used = usage.get(category.id) ?? 0
+                    return (
+                      <SettingsRow
+                        key={category.id}
+                        name={category.name}
+                        meta={used > 0 ? used : undefined}
+                        canMoveUp={index > 0}
+                        canMoveDown={index < categories.length - 1}
+                        onMove={(offset) => move(categories, index, offset)}
+                        onEdit={() => setEditing({ category, group })}
+                        deleteBlockedReason={
+                          used > 0
+                            ? `Used by ${plural(used, 'piece')}. Move them to another category first.`
+                            : undefined
+                        }
+                        onDelete={() =>
+                          undoableDelete({
+                            id: category.id,
+                            path: `/categories/${category.id}`,
+                            title: `Deleted “${category.name}”`,
+                            invalidate: [queryKeys.categories],
+                          })
+                        }
+                      />
+                    )
+                  })}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
         )
       })}
 

@@ -24,6 +24,15 @@ import {
 } from '@/common/labels'
 import { useClosetData } from '@/common/closet-data'
 import { Link } from '@tanstack/react-router'
+import { cn } from '@/lib/utils'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { BarList, ItemRankList, Panel, StatTile } from './stats-parts'
 
 export const statsSearchSchema = z.object({
@@ -119,7 +128,6 @@ export function StatsPage() {
                   label="Wardrobe score"
                   subject={includeWishlist ? 'Owned pieces and the wishlist' : 'Owned pieces'}
                   size="lg"
-                  className="text-[28px] leading-9"
                 />
               }
               hint={`${formatScore(otherScore.value)} ${includeWishlist ? 'owned only' : 'with wishlist'}`}
@@ -139,7 +147,7 @@ export function StatsPage() {
         </div>
       }
     >
-      <div className="grid grid-cols-3 gap-x-12 gap-y-16">
+      <div className="grid grid-cols-3 gap-4">
         <Panel title="Colours" aside={`${Math.round(balance.neutralShare * 100)}% neutral clothes`}>
           <BarList
             limit={LIMIT}
@@ -153,34 +161,32 @@ export function StatsPage() {
         </Panel>
 
         <Panel title="Seasons">
-          <table className="w-full text-[13px] tabular-nums">
-            <thead>
-              <tr className="text-xs text-muted-foreground">
-                <th className="pb-2 text-left font-normal" />
-                <th className="pb-2 text-right font-normal">Tops</th>
-                <th className="pb-2 text-right font-normal">Bottoms</th>
-                <th className="pb-2 text-right font-normal">Shoes</th>
-                <th className="pb-2 text-right font-normal">Layers</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
+          <Table className="tabular-nums">
+            <TableHeader>
+              <TableRow>
+                <TableHead />
+                <TableHead className="text-right">Tops</TableHead>
+                <TableHead className="text-right">Bottoms</TableHead>
+                <TableHead className="text-right">Shoes</TableHead>
+                <TableHead className="text-right">Layers</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {balance.seasons.map((row) => (
-                <tr key={row.season}>
-                  <td className="py-2">{seasonLabels[row.season]}</td>
+                <TableRow key={row.season}>
+                  <TableCell>{seasonLabels[row.season]}</TableCell>
                   {[row.tops, row.bottoms, row.shoes, row.layers].map((count, index) => (
-                    <td
+                    <TableCell
                       key={index}
-                      className={
-                        count === 0 ? 'py-2 text-right text-muted-foreground' : 'py-2 text-right'
-                      }
+                      className={cn('text-right', count === 0 && 'text-muted-foreground')}
                     >
                       {count}
-                    </td>
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </Panel>
 
         <Panel title="Dress level">
@@ -270,7 +276,7 @@ export function StatsPage() {
       </div>
 
       {wear.logged && (
-        <div className="mt-20 grid grid-cols-3 gap-x-12 gap-y-16">
+        <div className="mt-4 grid grid-cols-3 gap-4">
           <Panel title="Most worn">
             <ItemRankList
               data={data}
