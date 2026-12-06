@@ -39,7 +39,10 @@ focus (queries go stale after 30 s).
   the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
   trip page and a brand page keep their cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
-  `ItemInputSchema`). Shortcuts on the closet: `n` adds an item, `/` focuses search, `s` selects.
+  `ItemInputSchema`). A new item can be filled from a product link (`LinkFill`: name, product
+  name, article number, price, brand when it matches one, colour family, materials and up to four
+  photos, read by the server from the page; retailers that block automated visits say so). The
+  purchase, link and notes sections fold under "More". Shortcuts on the closet: `n` adds an item, `/` focuses search, `s` selects.
 - Items without photos show one "No photo" placeholder (a hanger outline, `ItemVisual`), never
   their colours as bands or another product's photo. Closet cards show the name and
   one muted line: the brand, plus wear count or price only when there is one.
@@ -153,9 +156,12 @@ focus (queries go stale after 30 s).
   a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
   page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and
   `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
-  sticky form on the right; outfits can mix owned and wishlist pieces. `/outfits/$outfitId`
-  shows pieces, rating, occasions, tags, notes and wear history, with Wear today, Edit, Duplicate
-  and Delete (Wear today is disabled while any piece is still on the wishlist).
+  sticky form on the right; outfits can mix owned and wishlist pieces. Once a piece is picked,
+  each category tab lists the best matches for the picks first (`pairsWellWith`), the tabs count
+  the picked pieces, the form shows the look score (from two pieces) and, when every piece is
+  active, Save and wear today. `/outfits/$outfitId` shows pieces, rating, tags, notes and wear
+  history, with Wear today, Edit, Duplicate and Delete (Wear today is disabled while any piece is
+  still on the wishlist; Mark all as bought, or Mark as bought on a piece, fixes that).
 - Wears are logged with the Wear today buttons (closet cards, item and outfit pages, generated
   looks) through `useWearToday()`, with an Undo toast; there is no separate log page. Wear count
   for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).

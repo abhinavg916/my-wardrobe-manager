@@ -38,6 +38,7 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
                         wardrobe scores out of 10)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         research/ (runner: item requests via headless Claude Code),
+                        product-page.ts (reads a product page: JSON-LD, then Open Graph),
                         export-static.ts (read-only snapshot)
 src/components/shadcn/  shadcn's components (CLI output). With ui/, the only code that imports Base UI.
 src/components/ui/      The app's wrappers, built on shadcn's components and Base UI.
@@ -79,7 +80,9 @@ REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wea
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
 GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full, and PATCH `/` with `{ changes: [{ id, patch }] }` for bulk actions in one write). Requests also have `POST /:id/retry`, `PATCH
 /:id/suggestions/:sid` (`{ verdict: 'skipped' | null }`) and `POST /:id/suggestions/:sid/add` (creates
-the wishlist item, and its brand when new, in one write). `GET` / `PUT /api/profile` read and
+the wishlist item, and its brand when new, in one write). `POST /api/imports/product` (`{ url }`)
+reads a product page and returns a draft for the item form (photos already saved), or 422
+`unreadable_page`. `GET` / `PUT /api/profile` read and
 replace the single profile. Every body is validated
 with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 `{ error, code?, issues?[{ path, message }] }`. `POST /api/images` takes a multipart `file` field
