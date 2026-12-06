@@ -118,17 +118,48 @@ function ShopLinks({ product }: { product: CareProduct }) {
   )
 }
 
-function NeedLine({ need, machine }: { need: CareNeed; machine: Machine }) {
-  const products = productsFor(need, machine)
-  const budget = products.find((product) => product.tier === 'budget')
-  const premium = products.find((product) => product.tier === 'premium')
+function ProductEntry({ product, withNote = false }: { product: CareProduct; withNote?: boolean }) {
   return (
-    <p>
-      <span className="text-fg-muted">{CARE_NEED_LABELS[need]}: </span>
-      {budget && <ProductLink product={budget} />}
-      {budget && premium && <span className="text-fg-muted"> · premium: </span>}
-      {premium && <ProductLink product={premium} />}
-    </p>
+    <div className="flex flex-col gap-0.5">
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="text-xs leading-5">
+          <ProductLink product={product} />
+        </span>
+        <span className="shrink-0 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
+          {product.tier}
+        </span>
+      </span>
+      {withNote && product.note && (
+        <span className="text-[11px] leading-4 text-fg-muted">{product.note}</span>
+      )}
+      <ShopLinks product={product} />
+    </div>
+  )
+}
+
+function topPicks(need: CareNeed, machine: Machine) {
+  const products = productsFor(need, machine)
+  return (['budget', 'premium'] as const).flatMap((tier) => {
+    const pick = products.find((product) => product.tier === tier)
+    return pick ? [pick] : []
+  })
+}
+
+function CardProducts({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
+  return (
+    <section className="flex flex-col gap-4 border-t border-line pt-4">
+      <h4 className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">Products</h4>
+      {needs.map((need) => (
+        <div key={need} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4">
+          <span className="text-xs leading-5 text-fg-muted">{CARE_NEED_LABELS[need]}</span>
+          <div className="flex flex-col gap-2.5">
+            {topPicks(need, machine).map((product) => (
+              <ProductEntry key={productName(product)} product={product} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
   )
 }
 
@@ -181,19 +212,8 @@ function FabricCard({
             <dd>{care[row.key]}</dd>
           </div>
         ))}
-        {care.needs.length > 0 && (
-          <div className="contents">
-            <dt className="text-[10px] leading-5 tracking-[0.14em] text-fg-subtle uppercase">
-              Use
-            </dt>
-            <dd className="flex flex-col gap-1">
-              {care.needs.map((need) => (
-                <NeedLine key={need} need={need} machine={machine} />
-              ))}
-            </dd>
-          </div>
-        )}
       </dl>
+      {care.needs.length > 0 && <CardProducts needs={care.needs} machine={machine} />}
       {care.tip && <p className="text-xs leading-5 text-fg-muted">{care.tip}</p>}
       {notes.map((note) => (
         <p key={note} className="border-l border-fg pl-3 text-xs leading-5">
@@ -212,17 +232,8 @@ function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machin
           <span className="label-caps">{CARE_NEED_LABELS[need]}</span>
           <ul className="flex flex-col divide-y divide-line border-y border-line">
             {productsFor(need, machine).map((product) => (
-              <li key={productName(product)} className="flex flex-col gap-0.5 py-2">
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-xs leading-5">{productName(product)}</span>
-                  <span className="shrink-0 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-                    {product.tier}
-                  </span>
-                </span>
-                {product.note && (
-                  <span className="text-[11px] leading-4 text-fg-muted">{product.note}</span>
-                )}
-                <ShopLinks product={product} />
+              <li key={productName(product)} className="py-2">
+                <ProductEntry product={product} withNote />
               </li>
             ))}
           </ul>
