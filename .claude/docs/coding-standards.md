@@ -55,8 +55,8 @@
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
-- Charts are plain bars: shadcn's `Progress` where a bar shows one share, otherwise HTML/CSS bars
-  in `primary` on `muted` tracks with rounded ends.
+- Charts are plain bars drawn with shadcn's `Progress` (the bar lists on Stats, score
+  breakdowns); don't hand-draw bars.
 - Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
   and select options, switches): a base rule in `styles.css` sets it, so don't add
   `cursor-default` to clickable elements.
@@ -82,7 +82,8 @@ whether it earns its place, when it should appear and how much of it.
   danger is `destructive`. Decision 27's extra borders went with decision 53.
 - **Room to breathe.** Pages start with generous top space (`Page`), sections are separated by
   `gap-12`–`gap-20`, card grids by `gap-3` / `gap-4` / `gap-6` (compact, default, comfortable
-  density), and stat figures sit on the page without boxes.
+  density), and the headline stat figures sit on the page without boxes (the panels below them
+  are Cards).
 
 ## UI kit (src/components/ui)
 
