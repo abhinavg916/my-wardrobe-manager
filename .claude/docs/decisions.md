@@ -259,3 +259,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     primary buttons stay as shadcn ships them; the tones are theme tokens, and badges take them
     as tints like shadcn's destructive badge. Red stays for errors and destructive actions. This
     loosens decision 53's "no restyling" for these tones only.
+55. **Trips edited in the app** (2026-12-07). Trips were created and changed through the API only
+    (decision 13). The owner asked to streamline every screen, so trips now have New, Edit and
+    Delete, a day editor and a look's outfit picker, all saving the whole trip through `PUT
+/api/trips/:id` with Undo (no schema change). A look's "Pick pieces" edits its own outfit, or
+    makes a new one when another look shares it, as applying a better look already did. Decision
+    18 still holds: no To buy or packing list; wishlist pieces only carry a badge.

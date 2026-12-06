@@ -359,7 +359,8 @@ part.
   pieces: the day page shows "A better look" under the look (pieces, score, In / Out, Use this
   look), day cards show the possible gain (+1.0), and the trip header has Update n looks. Applying
   rewrites the look's outfit (or creates one and points the look at it when the outfit is shared
-  or missing), with Undo. New proposals can follow, since swapped-out tops become free.
+  or missing), with Undo, and rewrites the look's note (it named the old pieces) from the new
+  pieces and the strongest reason. New proposals can follow, since swapped-out tops become free.
 - Clicking a day opens `/trips/$tripId/$date`: **The day** (each row's places, dress code and vibe),
   then **Looks**, one row per look comparing **From your closet** (its collage linking to the
   outfit, pieces with owned in black and wishlist in grey, note, and any better look) with the
@@ -379,9 +380,14 @@ part.
   with no budget).
 - Looks point at saved outfits; edit their pieces in the outfit builder. The Goa trip's 11 outfits
   (tagged `goa`) were deleted with the other seeded outfits on 1 Dec 2026 and recreated the same
-  day from `data/archive/db.backup-v4.json`, one per look, day by day. There's no trip editor yet: trips are
-  created and changed through `/api/trips`. Pieces in prompts are listed as category, brand,
-  product name, article number, colour, fit and fabric (from the fabric map).
+  day from `data/archive/db.backup-v4.json`, one per look, day by day. Trips are edited in the app (`features/trips/trip-edits.ts`, every change with Undo):
+  New trip on the list and Edit trip in the trip page's menu (name, destination, dates, the
+  weather to dress for, notes; dates make one row per day with a Day look, and narrowing them says
+  how many planned days go), Delete trip (its outfits stay), Edit day on a day page (each part's
+  label, dress code, places, vibe and look names; add a part such as Night, or a look), and a
+  look's Change outfit (a saved outfit, or Pick pieces, which edits the look's own outfit or makes
+  one when it's shared). Wishlist pieces in a look carry a Wishlist badge. Pieces in prompts are listed as
+  category, brand, product name, article number, colour, fit and fabric (from the fabric map).
 
 ## Request item (wishlist research by Claude)
 
