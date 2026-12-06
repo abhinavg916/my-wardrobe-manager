@@ -14,7 +14,7 @@ import { BrandMenu } from './brand-menu'
 
 const MAX_SPECIALTIES = 3
 
-const revealOnHover =
+export const revealOnHover =
   'opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100'
 
 export function piecesLine(total: BrandTotal | undefined) {
@@ -35,7 +35,7 @@ export function PriceBandTag({ brand }: { brand: Brand }) {
   )
 }
 
-type TierProps = {
+export type TierProps = {
   brands: readonly Brand[]
   totals: ReadonlyMap<string | undefined, BrandTotal>
   usedBy: ReadonlyMap<string, number>
@@ -103,6 +103,42 @@ function BrandTile({
   )
 }
 
+const tierNote = (rank: BrandRank | undefined) => (rank ? BRAND_RANK_NOTES[rank] : UNRANKED_NOTE)
+
+function TierPoints({ rank }: { rank: BrandRank | undefined }) {
+  return (
+    <ul className="flex flex-col gap-1 py-1 font-normal">
+      {tierNote(rank).points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+  )
+}
+
+export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
+  return (
+    <Tooltip side="bottom" content={<TierPoints rank={rank} />}>
+      <span
+        tabIndex={0}
+        className="relative z-10 inline-flex max-w-full items-center gap-2 outline-offset-4"
+      >
+        {rank ? (
+          <span className="grid size-5 shrink-0 place-items-center border border-fg text-[11px] leading-none">
+            {rank}
+          </span>
+        ) : (
+          <span className="shrink-0 text-[10px] leading-4 tracking-[0.1em] text-fg-muted uppercase">
+            Not ranked
+          </span>
+        )}
+        <span className="truncate text-xs leading-5 text-fg-muted underline decoration-line-strong decoration-dotted underline-offset-4">
+          {tierNote(rank).short}
+        </span>
+      </span>
+    </Tooltip>
+  )
+}
+
 function TierHeading({
   rank,
   count,
@@ -112,18 +148,9 @@ function TierHeading({
   count: number
   large: boolean
 }) {
-  const note = rank ? BRAND_RANK_NOTES[rank] : UNRANKED_NOTE
+  const note = tierNote(rank)
   return (
-    <Tooltip
-      side="right"
-      content={
-        <ul className="flex flex-col gap-1 py-1 font-normal">
-          {note.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      }
-    >
+    <Tooltip side="right" content={<TierPoints rank={rank} />}>
       <div tabIndex={0} className="flex flex-col gap-2 outline-offset-4">
         {rank ? (
           <span className={cx('leading-none font-light', large ? 'text-5xl' : 'text-3xl')}>
@@ -169,7 +196,7 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
   )
 }
 
-const headCell =
+export const headCell =
   'sticky top-0 z-10 bg-canvas pb-3 text-left text-[10px] font-normal tracking-[0.14em] text-fg-muted uppercase after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-fg'
 
 export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
