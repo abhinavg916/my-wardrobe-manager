@@ -43,7 +43,7 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
     <header className="z-20 shrink-0 border-b bg-background">
       <div className="flex h-12 items-center gap-6 px-6">
         <Link to="/" className="flex items-baseline gap-2.5 whitespace-nowrap">
-          <span className="text-base font-semibold tracking-tight">Closetmate</span>
+          <span className="font-heading text-base font-medium">Closetmate</span>
           {readOnly && <span className="text-xs text-muted-foreground">Read-only copy</span>}
         </Link>
         <nav className="flex flex-1 items-center" aria-label="Main">

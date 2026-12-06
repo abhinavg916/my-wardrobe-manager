@@ -24,7 +24,6 @@ type SelectProps<V extends string> = {
   inputRef?: Ref<HTMLInputElement>
   onBlur?: () => void
   disabled?: boolean
-  quiet?: boolean
   className?: string
 }
 
@@ -56,7 +55,6 @@ export function Select<V extends string>({
   inputRef,
   onBlur,
   disabled,
-  quiet = false,
   className,
 }: SelectProps<V>) {
   const items: SelectItemData<V>[] = clearable
@@ -67,7 +65,7 @@ export function Select<V extends string>({
     <SelectItem
       key={item.value ?? '__none__'}
       value={item.value}
-      className={cn('py-1.5', item.value === null && 'text-muted-foreground')}
+      className={cn(item.value === null && 'text-muted-foreground')}
     >
       {item.icon}
       {item.label}
@@ -84,14 +82,7 @@ export function Select<V extends string>({
       disabled={disabled}
     >
       {label && <BaseSelect.Label className={labelClass}>{label}</BaseSelect.Label>}
-      <SelectTrigger
-        onBlur={onBlur}
-        className={cn(
-          'w-full',
-          quiet && 'border-border font-medium hover:bg-muted dark:hover:bg-input/50',
-          className,
-        )}
-      >
+      <SelectTrigger onBlur={onBlur} className={cn('w-full', className)}>
         <SelectValue className="truncate" placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent className="max-h-[min(22rem,var(--available-height))]">

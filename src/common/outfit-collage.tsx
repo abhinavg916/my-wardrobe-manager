@@ -14,7 +14,7 @@ export function OutfitCollage({
   return (
     <div
       className={cn(
-        'grid gap-px bg-border',
+        'grid gap-px overflow-hidden rounded-lg bg-border',
         shown.length > 1 ? 'grid-cols-2' : 'grid-cols-1',
         shown.length > 2 ? 'grid-rows-2' : 'grid-rows-1',
         className,
@@ -29,9 +29,9 @@ export function OutfitCollage({
             shown.length === 3 && index === 0 && 'row-span-2',
           )}
         >
-          <ItemVisual item={item} className="size-full" />
+          <ItemVisual item={item} className="size-full rounded-none" />
           {extra > 0 && index === shown.length - 1 && (
-            <span className="text-sm font-medium absolute inset-0 grid place-items-center bg-black/55 text-white">
+            <span className="absolute inset-0 grid place-items-center bg-black/55 text-sm font-medium text-white">
               +{extra}
             </span>
           )}

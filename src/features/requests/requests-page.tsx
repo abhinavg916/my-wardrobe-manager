@@ -5,7 +5,15 @@ import { useState } from 'react'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
-import { Spinner } from '@/components/ui/display'
+import { Badge, Spinner } from '@/components/ui/display'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from '@/components/ui/item'
 import { requestsQuery } from '@/lib/api/queries'
 import { formatRelativeDay } from '@/lib/format'
 import { usePendingDeletes } from '@/lib/pending-deletes'
@@ -49,42 +57,34 @@ export function RequestsPage() {
           description="Describe a piece you want and Claude researches real products for you to review."
         />
       ) : (
-        <ul className="flex flex-col divide-y divide-border border-y border-border">
+        <ItemGroup>
           {requests.map((request) => {
             const tags = requestTags(request, data)
             const progress = requestProgress(request)
+            const working = request.status === 'queued' || request.status === 'researching'
             return (
-              <li key={request.id}>
-                <Link
-                  to="/requests/$requestId"
-                  params={{ requestId: request.id }}
-                  className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-baseline gap-6 py-5 transition-colors hover:bg-card"
-                >
-                  <span className="text-sm font-medium flex items-center gap-2 pl-2">
-                    {(request.status === 'queued' || request.status === 'researching') && (
-                      <Spinner size={12} />
-                    )}
-                    <span className={request.status === 'failed' ? 'text-destructive' : undefined}>
-                      {statusText[request.status]}
-                    </span>
+              <Item
+                key={request.id}
+                variant="outline"
+                render={<Link to="/requests/$requestId" params={{ requestId: request.id }} />}
+              >
+                <ItemContent>
+                  <ItemTitle>{request.text}</ItemTitle>
+                  {tags.length > 0 && <ItemDescription>{tags.join(' · ')}</ItemDescription>}
+                </ItemContent>
+                <ItemActions>
+                  <span className="text-sm text-muted-foreground">
+                    {progress ?? formatRelativeDay(toLocalIsoDate(new Date(request.createdAt)))}
                   </span>
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span className="truncate text-sm">{request.text}</span>
-                    {tags.length > 0 && (
-                      <span className="truncate text-xs text-muted-foreground">
-                        {tags.join(' · ')}
-                      </span>
-                    )}
-                  </span>
-                  <span className="flex flex-col items-end gap-1 pr-2 text-xs text-muted-foreground">
-                    {progress && <span className="text-foreground">{progress}</span>}
-                    <span>{formatRelativeDay(toLocalIsoDate(new Date(request.createdAt)))}</span>
-                  </span>
-                </Link>
-              </li>
+                  <Badge tone={request.status === 'failed' ? 'danger' : 'neutral'}>
+                    {working && <Spinner size={12} />}
+                    {statusText[request.status]}
+                  </Badge>
+                </ItemActions>
+              </Item>
             )
           })}
-        </ul>
+        </ItemGroup>
       )}
       <RequestItemDialog open={asking} onOpenChange={setAsking} data={data} />
     </Page>

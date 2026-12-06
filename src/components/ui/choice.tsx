@@ -60,13 +60,14 @@ export function SegmentedControl<V extends string>({
   return (
     <ToggleGroup
       aria-label={ariaLabel}
+      variant="outline"
       spacing={0}
       value={[value]}
       onValueChange={(next: string[]) => {
         const picked = optionValues(options, next)[0]
         if (picked) onValueChange(picked)
       }}
-      className={cn('h-8 rounded-lg bg-muted p-[3px]', fullWidth && 'w-full')}
+      className={cn(fullWidth && 'w-full')}
     >
       {options.map((option) => (
         <ToggleGroupItem
@@ -74,12 +75,7 @@ export function SegmentedControl<V extends string>({
           value={option.value}
           aria-label={iconOnly ? option.label : undefined}
           title={iconOnly ? option.label : undefined}
-          className={cn(
-            'h-full rounded-md border border-transparent px-2.5 text-foreground/60 hover:bg-transparent hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm dark:text-muted-foreground dark:aria-pressed:border-input dark:aria-pressed:bg-input/30 dark:aria-pressed:text-foreground',
-            'group-data-[spacing=0]/toggle-group:rounded-md group-data-[spacing=0]/toggle-group:px-2.5',
-            fullWidth && 'flex-1',
-            iconOnly && 'min-w-7 px-1.5',
-          )}
+          className={cn(fullWidth && 'flex-1')}
         >
           {iconOnly ? option.icon : <OptionLabel option={option} />}
         </ToggleGroupItem>
@@ -114,10 +110,7 @@ function WithHint<V extends string>({
   return option.hint ? <Tooltip content={option.hint}>{children}</Tooltip> : children
 }
 
-const pressedChipClass =
-  'gap-1.5 border-border aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/85 dark:aria-pressed:border-primary'
-
-const chipClass = cn(toggleVariants({ variant: 'outline', size: 'sm' }), pressedChipClass)
+const chipClass = toggleVariants({ variant: 'outline', size: 'sm' })
 
 type ChipProps = Omit<ComponentProps<'button'>, 'type'> & {
   pressed?: boolean
@@ -164,7 +157,7 @@ export function ChipGroup<V extends string>({
     >
       {options.map((option) => (
         <WithHint key={option.value} option={option}>
-          <ToggleGroupItem value={option.value} className={pressedChipClass}>
+          <ToggleGroupItem value={option.value}>
             <OptionLabel option={option} />
           </ToggleGroupItem>
         </WithHint>
@@ -191,7 +184,7 @@ export function ChoiceChips<V extends string>({
     >
       {options.map((option) => (
         <WithHint key={option.value} option={option}>
-          <ToggleGroupItem value={option.value} className={pressedChipClass}>
+          <ToggleGroupItem value={option.value}>
             <OptionLabel option={option} />
           </ToggleGroupItem>
         </WithHint>
@@ -210,14 +203,14 @@ export function Tab({
   className,
   ...props
 }: Omit<ComponentProps<typeof TabsTrigger>, 'className'> & { className?: string }) {
-  return <TabsTrigger className={cn('px-2.5', className)} {...props} />
+  return <TabsTrigger className={className} {...props} />
 }
 
 export function TabsPanel({
   className,
   ...props
 }: Omit<ComponentProps<typeof TabsContent>, 'className'> & { className?: string }) {
-  return <TabsContent className={cn('pt-2', className)} {...props} />
+  return <TabsContent className={className} {...props} />
 }
 
 export function Separator({

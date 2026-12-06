@@ -12,7 +12,8 @@ import {
   TIERS,
   WEATHERS,
 } from '#shared/model/schema.ts'
-import { Button } from '@/components/ui/button'
+import { Button, buttonClasses } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { ChipGroup, SegmentedControl, Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet'
@@ -152,12 +153,10 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
 
   return (
     <Sheet>
-      <SheetTrigger
-        render={<Button variant="ghost" animatedIcon={SlidersHorizontalIcon} className="group" />}
-      >
+      <SheetTrigger render={<Button variant="ghost" animatedIcon={SlidersHorizontalIcon} />}>
         Filters
         {count > 0 && (
-          <span className="grid min-w-5 place-items-center bg-foreground px-1 text-[10px] leading-5 text-background group-hover:bg-background group-hover:text-foreground">
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground tabular-nums">
             {count}
           </span>
         )}
@@ -167,12 +166,12 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
         description="Within a group any match counts; across groups, all must match."
         footer={
           <>
-            <Button variant="ghost" onClick={clearFilters} disabled={count === 0}>
-              Clear all
-            </Button>
-            <SheetClose render={<Button variant="primary" className="ml-auto" />}>
+            <SheetClose render={<Button variant="primary" />}>
               Show {resultCount} {resultCount === 1 ? 'item' : 'items'}
             </SheetClose>
+            <Button onClick={clearFilters} disabled={count === 0}>
+              Clear all
+            </Button>
           </>
         }
       >
@@ -312,8 +311,7 @@ export function ActiveFilterChips({
       [filter.key]: (search[filter.key] ?? []).filter((value) => value !== filter.value),
     })
 
-  const chipClass =
-    'text-sm font-medium inline-flex h-7 items-center gap-1.5 border border-foreground pr-2 pl-3 transition-colors hover:bg-foreground hover:text-background'
+  const chipClass = cn(buttonClasses('soft', 'sm'), 'rounded-full pr-2 pl-3')
 
   return (
     <div className="flex flex-wrap items-center gap-2">

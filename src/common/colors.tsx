@@ -46,7 +46,10 @@ export function Swatch({ color, size = 14, className, title }: SwatchProps) {
   return (
     <span
       title={title}
-      className={cn('inline-block shrink-0 ring-1 ring-foreground/15 ring-inset', className)}
+      className={cn(
+        'inline-block shrink-0 rounded-full ring-1 ring-foreground/15 ring-inset',
+        className,
+      )}
       style={{ width: size, height: size, background: swatchBackground(color) }}
     />
   )
@@ -66,7 +69,7 @@ export function ColorDots({ colors, max = 4 }: { colors: readonly Color[]; max?:
         />
       ))}
       {colors.length > max && (
-        <span className="text-[10px] text-muted-foreground">+{colors.length - max}</span>
+        <span className="text-xs text-muted-foreground">+{colors.length - max}</span>
       )}
     </span>
   )

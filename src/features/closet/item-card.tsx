@@ -3,7 +3,14 @@ import { Shirt, ShoppingBag } from 'lucide-react'
 import type { Item } from '#shared/model/schema.ts'
 import { costPerWear, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { IconButton } from '@/components/ui/button'
-import { Badge } from '@/components/ui/display'
+import {
+  Badge,
+  Card,
+  CardAction,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { formatPrice, formatRelativeDay } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { ColorDots } from '@/common/colors'
@@ -43,31 +50,31 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
   const badge = item.status === 'active' || item.status === 'wishlist' ? undefined : item.status
 
   return (
-    <article className="group relative">
+    <Card size="sm" className="group relative pt-0">
       <div className="relative">
-        <ItemVisual item={item} swapOnHover className="aspect-[2/3]" />
+        <ItemVisual item={item} swapOnHover className="aspect-[2/3] rounded-none" />
         {badge && (
           <Badge tone={statusTones[badge]} className="absolute top-2 left-2">
             {statusLabels[badge]}
           </Badge>
         )}
       </div>
-      <div className={compact ? 'mt-2' : 'mt-3 flex flex-col gap-1'}>
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="truncate text-[13px] leading-4">{item.name}</h3>
-          <ColorDots colors={item.colors} />
-        </div>
+      <CardHeader>
+        <CardTitle className="truncate">{item.name}</CardTitle>
         {!compact && (brand || wear) && (
-          <p className="truncate text-[11px] leading-4 text-muted-foreground">
+          <CardDescription className="truncate">
             {[brand, wear].filter(Boolean).join(' · ')}
-          </p>
+          </CardDescription>
         )}
-      </div>
+        <CardAction>
+          <ColorDots colors={item.colors} />
+        </CardAction>
+      </CardHeader>
       <Link
         to="/items/$itemId"
         params={{ itemId: item.id }}
         aria-label={item.name}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
       {!readOnly && (
         <div className="absolute top-2 right-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
@@ -92,6 +99,6 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
           <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} variant="soft" />
         </div>
       )}
-    </article>
+    </Card>
   )
 }

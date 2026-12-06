@@ -199,9 +199,9 @@ export function ClosetPage() {
         !emptyScope && (
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="text-xs text-muted-foreground">{summary}</p>
-              <div className="ml-auto flex items-center gap-1">
-                <div className="mr-3 w-72">
+              <p className="text-sm text-muted-foreground">{summary}</p>
+              <div className="ml-auto flex items-center gap-2">
+                <div className="mr-2 w-72">
                   <Input
                     ref={searchRef}
                     icon={Search}
@@ -239,7 +239,6 @@ export function ClosetPage() {
                 />
                 <div className="w-44">
                   <Select
-                    quiet
                     options={sortOptions}
                     value={search.sort ?? 'recent'}
                     onValueChange={(sort) =>

@@ -140,7 +140,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         <DayHighlights rows={day.rows} />
         <section className="flex flex-col gap-8">
           <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-            <h2 className="text-sm font-medium">Looks</h2>
+            <h2 className="font-heading text-base font-medium">Looks</h2>
             <span className="text-xs text-muted-foreground">
               From your closet, beside a top stylist’s pick with no budget
             </span>
@@ -169,7 +169,7 @@ function DayHighlights({ rows }: { rows: readonly TripDay[] }) {
   return (
     <section className="flex flex-col gap-5">
       <header className="border-b border-foreground pb-2">
-        <h2 className="text-sm font-medium">The day</h2>
+        <h2 className="font-heading text-base font-medium">The day</h2>
       </header>
       <dl className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8 gap-y-5">
         {shown.map((row, index) => (

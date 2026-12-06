@@ -109,7 +109,7 @@ export function ItemPicker({
               >
                 <span
                   className={cn(
-                    'relative block outline-offset-2 transition-[outline-color]',
+                    'relative block rounded-lg outline-offset-2 transition-[outline-color]',
                     isSelected
                       ? 'outline-2 outline-foreground'
                       : 'outline-1 outline-transparent group-hover:outline-muted-foreground/40',
@@ -117,18 +117,18 @@ export function ItemPicker({
                 >
                   <ItemVisual item={item} className="aspect-[2/3]" />
                   {isSelected && (
-                    <span className="absolute top-0 right-0 grid size-6 place-items-center bg-foreground text-background">
-                      <Check size={14} strokeWidth={2.5} />
+                    <span className="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
+                      <Check size={12} strokeWidth={3} />
                     </span>
                   )}
                   {item.status === 'wishlist' && (
-                    <span className="absolute bottom-0 left-0 bg-background px-1.5 py-0.5 text-[11px]">
+                    <span className="absolute bottom-1.5 left-1.5 rounded-md bg-background/90 px-1.5 py-0.5 text-xs font-medium">
                       Wishlist
                     </span>
                   )}
                 </span>
                 <span className="flex flex-col gap-0.5">
-                  <span className="truncate text-[13px] leading-4">{item.name}</span>
+                  <span className="truncate text-sm">{item.name}</span>
                 </span>
               </button>
             )

@@ -67,7 +67,7 @@ function ItemGrid({
   return (
     <section className="flex flex-col gap-6">
       <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-        <h2 className="text-sm font-medium">{title}</h2>
+        <h2 className="font-heading text-base font-medium">{title}</h2>
         <span className="text-xs text-muted-foreground">{plural(items.length, 'piece')}</span>
       </header>
       <div className={cn('grid', densityGrids[density])}>

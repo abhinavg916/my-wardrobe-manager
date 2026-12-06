@@ -1,7 +1,8 @@
 import { Field as BaseField } from '@base-ui/react/field'
-import { Input as BaseInput } from '@base-ui/react/input'
-import { CircleAlert } from 'lucide-react'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ChangeEvent, ComponentProps, ReactNode } from 'react'
+import { Input as ShadcnInput } from '@/components/shadcn/input'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/shadcn/input-group'
+import { Textarea as ShadcnTextarea } from '@/components/shadcn/textarea'
 import { cn } from '@/lib/utils'
 import type { LucideIcon } from './icon'
 
@@ -53,29 +54,31 @@ export function Field({
           {description}
         </BaseField.Description>
       )}
-      <BaseField.Error
-        match={Boolean(error)}
-        className="flex items-center gap-1.5 text-sm text-destructive"
-      >
-        <CircleAlert className="size-4" />
+      <BaseField.Error match={Boolean(error)} className="text-sm text-destructive">
         {error}
       </BaseField.Error>
     </BaseField.Root>
   )
 }
 
-type InputProps = Omit<ComponentProps<typeof BaseInput>, 'className'> & {
-  className?: string
+type InputProps = ComponentProps<typeof ShadcnInput> & {
   icon?: LucideIcon
+  onValueChange?: (value: string) => void
 }
 
-export function Input({ icon: IconComponent, className, ...props }: InputProps) {
-  if (!IconComponent) return <BaseInput className={cn(controlClass, className)} {...props} />
+export function Input({ icon: IconComponent, onValueChange, onChange, ...props }: InputProps) {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    onChange?.(event)
+    onValueChange?.(event.target.value)
+  }
+  if (!IconComponent) return <ShadcnInput onChange={handleChange} {...props} />
   return (
-    <div className="relative">
-      <IconComponent className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-      <BaseInput className={cn(controlClass, 'pl-8', className)} {...props} />
-    </div>
+    <InputGroup>
+      <InputGroupInput onChange={handleChange} {...props} />
+      <InputGroupAddon>
+        <IconComponent />
+      </InputGroupAddon>
+    </InputGroup>
   )
 }
 
@@ -86,11 +89,7 @@ type TextareaProps = Omit<ComponentProps<typeof BaseField.Control>, 'className' 
 
 export function Textarea({ className, rows = 3, ...props }: TextareaProps) {
   return (
-    <BaseField.Control
-      render={<textarea rows={rows} />}
-      className={cn(controlBaseClass, 'min-h-16 resize-y px-2.5 py-2', className)}
-      {...props}
-    />
+    <BaseField.Control render={<ShadcnTextarea rows={rows} />} className={className} {...props} />
   )
 }
 

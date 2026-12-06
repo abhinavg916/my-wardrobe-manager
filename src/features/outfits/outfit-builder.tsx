@@ -126,7 +126,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
           onSubmit={(event) => void submit(event)}
           className="sticky top-10 flex max-h-[calc(100dvh-14rem)] flex-col gap-5 overflow-y-auto border border-border p-6"
         >
-          <h2 className="text-sm font-medium">Your outfit</h2>
+          <h2 className="font-heading text-base font-medium">Your outfit</h2>
           {selectedItems.length === 0 ? (
             <p className="text-sm text-muted-foreground">No pieces yet.</p>
           ) : (

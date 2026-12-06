@@ -1,6 +1,14 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from '@/components/ui/icon'
 import { cn } from '@/lib/utils'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { TopBarActions } from './app-shell'
 
 type PageProps = {
@@ -86,15 +94,15 @@ type EmptyStateProps = {
 
 export function EmptyState({ icon: IconComponent, title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center px-6 py-24 text-center">
-      <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
-        <IconComponent className="size-5" />
-      </div>
-      <h2 className="text-lg font-medium tracking-tight">{title}</h2>
-      {description && (
-        <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">{description}</p>
-      )}
-      {action && <div className="mt-6">{action}</div>}
-    </div>
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <IconComponent />
+        </EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        {description && <EmptyDescription>{description}</EmptyDescription>}
+      </EmptyHeader>
+      {action && <EmptyContent>{action}</EmptyContent>}
+    </Empty>
   )
 }

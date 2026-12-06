@@ -29,8 +29,8 @@ function FamilyGrid({
             aria-pressed={selected === family}
             onClick={() => onPick(family)}
             className={cn(
-              'grid size-7 place-items-center transition-transform hover:scale-110',
-              selected === family && 'outline-1 outline-offset-2 outline-foreground',
+              'grid size-7 place-items-center rounded-full transition-transform hover:scale-110',
+              selected === family && 'ring-2 ring-foreground ring-offset-2 ring-offset-background',
             )}
           >
             <Swatch color={{ family }} size={24} />
@@ -62,7 +62,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
             render={
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-2 border border-border bg-card pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-muted-foreground/40 data-popup-open:border-ring"
+                className="inline-flex h-8 items-center gap-2 rounded-full border bg-card pr-3 pl-1 text-sm font-medium transition-colors hover:bg-muted data-popup-open:bg-muted"
               />
             }
           >
@@ -77,7 +77,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
                 onPick={(family) => update(index, { family, hex: undefined })}
               />
               <div className="grid grid-cols-[1fr_auto] items-end gap-2">
-                <label className="flex flex-col gap-1.5 text-[13px] font-medium">
+                <label className="flex flex-col gap-2 text-sm font-medium">
                   Your name for it
                   <Input
                     value={color.name ?? ''}
@@ -86,10 +86,10 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
                   />
                 </label>
                 <label
-                  className="relative grid size-10 cursor-pointer place-items-center overflow-hidden border border-border"
+                  className="relative grid size-8 cursor-pointer place-items-center overflow-hidden rounded-lg border"
                   title="Exact shade"
                 >
-                  <Swatch color={color} size={40} className="ring-0" />
+                  <Swatch color={color} size={32} className="rounded-none ring-0" />
                   <input
                     type="color"
                     aria-label="Exact shade"

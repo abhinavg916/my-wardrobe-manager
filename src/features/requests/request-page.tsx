@@ -1,11 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, RotateCcw, Search, Trash2 } from 'lucide-react'
+import { ArrowLeft, CircleAlert, RotateCcw, Search, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ItemRequest } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { Spinner } from '@/components/ui/display'
+import { Alert, AlertDescription, AlertTitle, Spinner } from '@/components/ui/display'
 import { queryKeys, requestsQuery, useRetryRequest } from '@/lib/api/queries'
 import { usePendingDeletes } from '@/lib/pending-deletes'
 import { readOnly } from '@/lib/read-only'
@@ -35,12 +35,17 @@ function Progress({ request }: { request: ItemRequest }) {
   if (!working) return null
   const minutes = minutesSince(request.startedAt, now)
   return (
-    <div className="flex items-center gap-3 border border-border px-5 py-4 text-sm">
-      <Spinner size={16} />
-      {request.status === 'queued'
-        ? 'Waiting for Claude to start…'
-        : `Claude is researching${minutes ? ` · ${minutes} min so far` : ''}. It usually takes 3 to 10 minutes; you can leave this page.`}
-    </div>
+    <Alert className="max-w-3xl">
+      <Spinner />
+      <AlertTitle>
+        {request.status === 'queued'
+          ? 'Waiting for Claude to start…'
+          : `Claude is researching${minutes ? ` · ${minutes} min so far` : ''}`}
+      </AlertTitle>
+      <AlertDescription>
+        It usually takes 3 to 10 minutes; you can leave this page.
+      </AlertDescription>
+    </Alert>
   )
 }
 
@@ -124,15 +129,17 @@ export function RequestPage({ requestId }: { requestId: string }) {
       <div className="flex flex-col gap-10">
         <Progress request={request} />
         {request.status === 'failed' && request.error && (
-          <p className="max-w-3xl border border-destructive px-5 py-4 text-sm text-destructive">
-            {request.error}
-          </p>
+          <Alert variant="destructive" className="max-w-3xl">
+            <CircleAlert />
+            <AlertTitle>Research failed</AlertTitle>
+            <AlertDescription>{request.error}</AlertDescription>
+          </Alert>
         )}
         {request.summary && (
           <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{request.summary}</p>
         )}
         {request.suggestions.length > 0 && (
-          <div className="grid grid-cols-4 gap-x-8 gap-y-14">
+          <div className="grid grid-cols-4 gap-4">
             {[...open, ...skipped].map((suggestion) => (
               <SuggestionCard
                 key={suggestion.id}
@@ -143,11 +150,11 @@ export function RequestPage({ requestId }: { requestId: string }) {
             ))}
           </div>
         )}
-        <details className="border-t border-border pt-5">
-          <summary className="text-sm font-medium cursor-pointer text-muted-foreground hover:text-foreground">
+        <details>
+          <summary className="text-sm font-medium text-muted-foreground hover:text-foreground">
             The prompt Claude got
           </summary>
-          <pre className="mt-3 max-h-[28rem] overflow-auto bg-muted p-4 text-[11px] leading-5 whitespace-pre-wrap text-muted-foreground">
+          <pre className="mt-3 max-h-[28rem] overflow-auto rounded-lg bg-muted p-4 text-xs leading-5 whitespace-pre-wrap text-muted-foreground">
             {request.prompt}
           </pre>
         </details>

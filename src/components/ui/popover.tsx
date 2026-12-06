@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import {
   Popover as ShadcnPopover,
   PopoverContent as ShadcnPopoverContent,
+  PopoverHeader,
   PopoverTitle,
   PopoverTrigger as ShadcnPopoverTrigger,
 } from '@/components/shadcn/popover'
@@ -33,13 +34,13 @@ export function PopoverContent({
     <ShadcnPopoverContent
       align={align}
       side={side}
-      sideOffset={6}
-      className={cn(
-        'max-h-(--available-height) max-w-[calc(100vw-1.5rem)] gap-3 overflow-y-auto p-3',
-        widths[width],
-      )}
+      className={cn('max-h-(--available-height) overflow-y-auto', widths[width])}
     >
-      {title && <PopoverTitle>{title}</PopoverTitle>}
+      {title && (
+        <PopoverHeader>
+          <PopoverTitle>{title}</PopoverTitle>
+        </PopoverHeader>
+      )}
       {children}
     </ShadcnPopoverContent>
   )

@@ -38,7 +38,15 @@ import {
   TabsPanel,
 } from '@/components/ui/choice'
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from '@/components/ui/dialog'
-import { Badge, Card, Skeleton, Spinner } from '@/components/ui/display'
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+  Spinner,
+} from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RatingInput, Stars } from '@/components/ui/rating'
@@ -51,9 +59,11 @@ import { FormDemo } from './form-demo'
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card className="flex flex-col gap-4">
-      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
-      {children}
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">{children}</CardContent>
     </Card>
   )
 }
@@ -333,7 +343,7 @@ export function ControlsSection() {
         />
         <Checkbox label="Show retired" checked={showRetired} onCheckedChange={setShowRetired} />
         <div className="w-44">
-          <Select quiet options={sortOptions} value={sort} onValueChange={setSort} />
+          <Select options={sortOptions} value={sort} onValueChange={setSort} />
         </div>
       </Row>
       <ChipGroup

@@ -19,7 +19,7 @@ type MenuContentProps = {
 
 export function MenuContent({ children, align = 'end', side = 'bottom' }: MenuContentProps) {
   return (
-    <DropdownMenuContent align={align} side={side} className="w-auto min-w-48">
+    <DropdownMenuContent align={align} side={side} className="w-auto">
       {children}
     </DropdownMenuContent>
   )
@@ -37,14 +37,8 @@ export function MenuItem({
   ...props
 }: MenuItemProps) {
   return (
-    <DropdownMenuItem
-      variant={tone === 'danger' ? 'destructive' : 'default'}
-      className="gap-2 px-2 py-1.5"
-      {...props}
-    >
-      {IconComponent && (
-        <IconComponent className={tone === 'danger' ? undefined : 'text-muted-foreground'} />
-      )}
+    <DropdownMenuItem variant={tone === 'danger' ? 'destructive' : 'default'} {...props}>
+      {IconComponent && <IconComponent />}
       {children}
     </DropdownMenuItem>
   )

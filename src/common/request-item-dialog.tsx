@@ -59,8 +59,8 @@ const emptyValues: RequestValues = { text: '', filters: { count: 4 } }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t border-border pt-5">
-      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+    <section className="flex flex-col gap-4 border-t pt-5">
+      <h3 className="text-sm font-medium">{title}</h3>
       {children}
     </section>
   )
@@ -226,15 +226,15 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
         />
       </Section>
 
-      <button
-        type="button"
+      <Button
+        size="sm"
+        className="w-fit"
         onClick={() => setMore((open) => !open)}
-        className="text-sm font-medium inline-flex w-fit items-center gap-1.5 border border-muted-foreground/40 px-3 py-2 text-muted-foreground hover:border-foreground hover:text-foreground"
         aria-expanded={more}
       >
-        <ChevronDown size={12} className={cn('transition-transform', more && 'rotate-180')} />
+        <ChevronDown className={cn('transition-transform', more && 'rotate-180')} />
         {more ? 'Fewer details' : 'More details'}
-      </button>
+      </Button>
 
       {more && (
         <Section title="More details">
@@ -360,11 +360,11 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
         </Section>
       )}
 
-      <p className="border-t border-border pt-5 text-xs text-muted-foreground">
+      <p className="border-t pt-5 text-sm text-muted-foreground">
         Claude also gets your body stats, sizes and goals from{' '}
         <Link
           to="/profile"
-          className="text-foreground underline underline-offset-2"
+          className="text-foreground underline underline-offset-4"
           onClick={onDone}
         >
           My profile
@@ -372,11 +372,11 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
         .
       </p>
 
-      <details className="group border-t border-border pt-5">
-        <summary className="text-sm font-medium cursor-pointer text-muted-foreground hover:text-foreground">
+      <details className="border-t pt-5">
+        <summary className="text-sm font-medium text-muted-foreground hover:text-foreground">
           The prompt Claude gets
         </summary>
-        <pre className="mt-4 max-h-80 overflow-auto bg-muted p-4 text-[11px] leading-5 whitespace-pre-wrap text-muted-foreground">
+        <pre className="mt-4 max-h-80 overflow-auto rounded-lg bg-muted p-4 text-xs leading-5 whitespace-pre-wrap text-muted-foreground">
           {preview}
         </pre>
       </details>

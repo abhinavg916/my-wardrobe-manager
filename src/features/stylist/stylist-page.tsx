@@ -218,7 +218,7 @@ export function StylistPage() {
         {shown && (
           <section className="flex flex-col gap-8">
             <header className="flex items-center justify-between gap-6 border-b border-foreground pb-2">
-              <h2 className="text-sm font-medium">
+              <h2 className="font-heading text-base font-medium">
                 {visible.length > 0
                   ? `${plural(visible.length, 'look')} for ${shown.context.title} · ${shown.context.season}`
                   : shown.context.title}
@@ -276,7 +276,7 @@ export function StylistPage() {
         {saved.length > 0 && (
           <section className="flex flex-col gap-6">
             <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-              <h2 className="text-sm font-medium">Saved outfits</h2>
+              <h2 className="font-heading text-base font-medium">Saved outfits</h2>
               <span className="text-xs text-muted-foreground">
                 {plural(saved.length, 'outfit')}
               </span>
@@ -291,7 +291,7 @@ export function StylistPage() {
 
         <section className="flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-            <h2 className="text-sm font-medium">Dressing your build</h2>
+            <h2 className="font-heading text-base font-medium">Dressing your build</h2>
             <span className="text-xs text-muted-foreground">What every look is scored on</span>
           </header>
           <StyleBrief />
@@ -299,7 +299,7 @@ export function StylistPage() {
 
         <section className="flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-            <h2 className="text-sm font-medium">Colour combinations</h2>
+            <h2 className="font-heading text-base font-medium">Colour combinations</h2>
             <span className="text-xs text-muted-foreground">
               Best first, scored for your build and closet
             </span>
@@ -309,7 +309,7 @@ export function StylistPage() {
 
         <section className="flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-foreground pb-2">
-            <h2 className="text-sm font-medium">Wardrobe gaps</h2>
+            <h2 className="font-heading text-base font-medium">Wardrobe gaps</h2>
             <span className="text-xs text-muted-foreground">
               Essentials missing from your closet and wishlist
             </span>

@@ -45,12 +45,7 @@ function Gallery({ item }: { item: Item }) {
   const current = item.imageIds[selected] ?? item.imageIds[0]
   return (
     <div className="flex flex-col gap-3">
-      <ItemVisual
-        item={item}
-        size="full"
-        imageId={current}
-        className="aspect-[2/3] border border-border"
-      />
+      <ItemVisual item={item} size="full" imageId={current} className="aspect-[2/3] rounded-xl" />
       {item.imageIds.length > 1 && (
         <div className="grid grid-cols-5 gap-2">
           {item.imageIds.map((id, index) => (
@@ -61,11 +56,13 @@ function Gallery({ item }: { item: Item }) {
               aria-label={`Show photo ${index + 1}`}
               aria-pressed={id === current}
               className={cn(
-                'overflow-hidden border transition',
-                id === current ? 'border-foreground' : 'border-border opacity-70 hover:opacity-100',
+                'overflow-hidden rounded-md ring-1 transition',
+                id === current
+                  ? 'ring-foreground'
+                  : 'ring-transparent opacity-70 hover:opacity-100',
               )}
             >
-              <ItemVisual item={item} imageId={id} className="aspect-[2/3]" />
+              <ItemVisual item={item} imageId={id} className="aspect-[2/3] rounded-none" />
             </button>
           ))}
         </div>
@@ -77,8 +74,8 @@ function Gallery({ item }: { item: Item }) {
 function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-muted-foreground">{label}</span>
-      <span className="text-2xl font-light tabular-nums">{value}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
     </div>
   )
@@ -148,7 +145,7 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
-      <dt className="text-sm font-medium pt-0.5 text-muted-foreground">{label}</dt>
+      <dt className="pt-0.5 text-sm text-muted-foreground">{label}</dt>
       <dd className="min-w-0 text-sm">{children}</dd>
     </div>
   )
@@ -256,7 +253,7 @@ function Section({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-sm font-medium">{title}</h2>
+        <h2 className="font-heading text-base font-medium">{title}</h2>
         {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
       </div>
       {children}
@@ -272,7 +269,7 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
   if (logs.length === 0) return null
   return (
     <Section title="Wear history">
-      <ul className="divide-y divide-border border border-border bg-card">
+      <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
         {logs.map((log) => {
           const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
           return (
@@ -322,14 +319,12 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
                 className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
               />
               {other.status === 'wishlist' && (
-                <span className="absolute bottom-0 left-0 bg-background px-1.5 py-0.5 text-[11px]">
+                <span className="absolute bottom-1.5 left-1.5 rounded-md bg-background/90 px-1.5 py-0.5 text-xs font-medium">
                   Wishlist
                 </span>
               )}
             </span>
-            <span className="truncate text-[13px] leading-4 group-hover:underline">
-              {other.name}
-            </span>
+            <span className="truncate text-sm group-hover:underline">{other.name}</span>
           </Link>
         ))}
       </div>
@@ -405,13 +400,10 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <Badge tone={statusTones[item.status]}>{statusLabels[item.status]}</Badge>
             {item.tier && <Badge tone="accent">{tierLabels[item.tier]}</Badge>}
             {item.colors.map((color, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center gap-1.5 border border-border bg-card py-0.5 pr-2.5 pl-1 text-xs"
-              >
-                <Swatch color={color} size={16} />
+              <Badge key={index} tone="outline">
+                <Swatch color={color} size={12} />
                 {colorLabel(color)}
-              </span>
+              </Badge>
             ))}
           </div>
 
@@ -421,13 +413,13 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {item.pairsWith && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-sm font-medium text-muted-foreground">Pairs with</span>
+                  <span className="text-sm text-muted-foreground">Pairs with</span>
                   <p className="text-sm whitespace-pre-line">{item.pairsWith}</p>
                 </div>
               )}
               {item.notes && (
                 <div className={cn('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
-                  <span className="text-sm font-medium text-muted-foreground">Notes</span>
+                  <span className="text-sm text-muted-foreground">Notes</span>
                   <p className="text-sm whitespace-pre-line">{item.notes}</p>
                 </div>
               )}
@@ -467,7 +459,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                       items={outfitItems(outfit, data)}
                       className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
                     />
-                    <span className="truncate text-[13px] leading-4 group-hover:underline">
+                    <span className="truncate text-sm group-hover:underline">
                       {outfitTitle(outfit)}
                     </span>
                   </Link>

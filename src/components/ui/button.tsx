@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react'
 import { Button as ShadcnButton, buttonVariants } from '@/components/shadcn/button'
-import { cn } from '@/lib/utils'
 import type { AnimatedIcon, LucideIcon } from './icon'
 import { useIconHover } from './icon'
 
@@ -15,22 +14,11 @@ const shadcnVariants = {
   danger: 'destructive',
 } as const
 
-const borders: Record<ButtonVariant, string> = {
-  primary: '',
-  secondary: '',
-  soft: 'border-border',
-  ghost: 'border-border',
-  danger: 'border-destructive/30',
-}
-
 const shadcnSizes = { sm: 'sm', md: 'default', lg: 'lg' } as const
 const shadcnIconSizes = { sm: 'icon-sm', md: 'icon', lg: 'icon-lg' } as const
 
 export function buttonClasses(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md') {
-  return cn(
-    buttonVariants({ variant: shadcnVariants[variant], size: shadcnSizes[size] }),
-    borders[variant],
-  )
+  return buttonVariants({ variant: shadcnVariants[variant], size: shadcnSizes[size] })
 }
 
 type BaseProps = Omit<ComponentProps<typeof ShadcnButton>, 'className' | 'variant' | 'size'> & {
@@ -78,7 +66,7 @@ export function Button({
     <ShadcnButton
       variant={shadcnVariants[variant]}
       size={shadcnSizes[size]}
-      className={cn(borders[variant], className)}
+      className={className}
       onMouseEnter={chain(onMouseEnter, start)}
       onMouseLeave={chain(onMouseLeave, stop)}
       {...props}
@@ -113,7 +101,7 @@ export function IconButton({
       aria-label={label}
       variant={shadcnVariants[variant]}
       size={shadcnIconSizes[size]}
-      className={cn(borders[variant], className)}
+      className={className}
       onMouseEnter={chain(onMouseEnter, start)}
       onMouseLeave={chain(onMouseLeave, stop)}
       {...props}

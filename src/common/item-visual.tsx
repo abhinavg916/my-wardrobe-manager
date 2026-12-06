@@ -43,7 +43,7 @@ export function ItemVisual({
   const src = (id: string) => (size === 'thumb' ? thumbnailUrl(id) : imageUrl(id))
 
   return (
-    <div className={cn('relative overflow-hidden bg-muted', className)}>
+    <div className={cn('relative overflow-hidden rounded-lg bg-muted', className)}>
       {cover ? (
         <>
           <img
