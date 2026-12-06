@@ -18,6 +18,8 @@ import { useClosetData } from '@/common/closet-data'
 import { BrandDialog } from './brand-dialog'
 import { hostOf, priceBandLabels, segmentsIn } from './brand-labels'
 import { BrandMenu } from './brand-menu'
+import { CoreTag } from './core-tag'
+import { brandCore } from '#shared/brands/tiers.ts'
 import type { BrandsSearch } from './search'
 import { PriceBandTag, TierList, TierTable } from './tier-list'
 
@@ -61,6 +63,7 @@ function BrandCard({
                 {brand.rank}
               </span>
             )}
+            <CoreTag core={brandCore(brand)} />
             <PriceBandTag brand={brand} />
             {brand.website && (
               <a

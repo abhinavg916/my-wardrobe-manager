@@ -13,6 +13,7 @@
  * worn now and aimed for, goals and the goal physique. The owner chose to keep it in the
  * repository (decision 36), so the stored prompt carries it as sent.
  */
+import { BRAND_RANK_NOTES } from '../brands/tiers.ts'
 import { TEXTILE_TRAITS, TEXTILES } from '../fabrics/taxonomy.ts'
 import type {
   BodyStats,
@@ -179,13 +180,17 @@ function brandLines(brands: readonly Brand[]): string[] {
     const ranked = brands
       .filter((brand) => brand.rank === rank)
       .sort((a, b) => a.name.localeCompare(b.name))
-    return ranked.length > 0 ? [`- ${rank}: ${ranked.map(describe).join('; ')}`] : []
+    return ranked.length > 0
+      ? [
+          `- ${rank}, ${BRAND_RANK_NOTES[rank].short.toLowerCase()}: ${ranked.map(describe).join('; ')}`,
+        ]
+      : []
   })
   if (tiers.length === 0) return []
   return [
-    'His own tier list, S best (price band; what each brand is known for):',
+    'His own tier list, S best and E worst (price band; what each brand is known for):',
     ...tiers,
-    'Prefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits. Brands not listed are fine too.',
+    'Prefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.',
   ]
 }
 

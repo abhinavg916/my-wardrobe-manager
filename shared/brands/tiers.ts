@@ -1,0 +1,115 @@
+/**
+ * What each brand tier means and what a brand is at heart, for the Brands tab and the research
+ * prompt. The tiers are the owner's ranking (Claude drafted them; the owner moves brands from the
+ * tier list): the notes say what put a brand in a tier, a short line for under the tier letter
+ * and the points behind it for the hover. A brand's core is stored when curated and otherwise
+ * read off its first "known for" segment, so new brands get one straight away.
+ */
+import type { Brand, BrandCore, BrandRank } from '../model/schema.ts'
+
+export type TierNote = { short: string; points: readonly string[] }
+
+export const BRAND_RANK_NOTES: Record<BrandRank, TierNote> = {
+  S: {
+    short: 'Rebuy without thinking',
+    points: [
+      'Natural fibres and honest compositions',
+      'Fits that stay true wash after wash',
+      'Built to last years, not a season',
+      'Core essentials that suit your style',
+    ],
+  },
+  A: {
+    short: 'Trusted specialists',
+    points: [
+      'Excellent at one thing you wear: linen, knits, ethnic, gym or denim',
+      'Quality worth the price',
+      'Consistent sizing across pieces',
+    ],
+  },
+  B: {
+    short: 'Good for a specific need',
+    points: [
+      'Decent quality, but a narrow range or less your style',
+      'Or pricier than it should be',
+      'Buy a particular piece, not a wardrobe',
+    ],
+  },
+  C: {
+    short: 'Budget and occasional',
+    points: [
+      'Value or fast-fashion labels',
+      'Fine for trends and basics you’ll replace',
+      'Quality varies from piece to piece',
+    ],
+  },
+  D: {
+    short: 'Only if nothing else',
+    points: [
+      'Synthetic-heavy or thin fabrics',
+      'Inconsistent sizing or inflated MRPs',
+      'Merch more than clothing',
+    ],
+  },
+  E: {
+    short: 'Avoid',
+    points: [
+      'Closed or unverifiable stores',
+      'Authenticity concerns',
+      'No reliable way to buy or return',
+    ],
+  },
+}
+
+export const UNRANKED_NOTE: TierNote = {
+  short: 'Waiting for your call',
+  points: ['Not ranked yet: move it to a tier from its menu'],
+}
+
+export const BRAND_CORE_LABELS: Record<BrandCore, string> = {
+  formal: 'Formal',
+  ethnic: 'Ethnic',
+  footwear: 'Footwear',
+  casual: 'Casual',
+  street: 'Street',
+  active: 'Active',
+  smart: 'Smart casual',
+  basics: 'Basics',
+  accessories: 'Accessories',
+}
+
+/** The standard "known for" segments, grouped into the cores. */
+const SEGMENT_CORES: Record<string, BrandCore> = {
+  Ethnicwear: 'ethnic',
+  Officewear: 'formal',
+  'Smart casual': 'smart',
+  Knitwear: 'smart',
+  Linen: 'smart',
+  Partywear: 'smart',
+  Casualwear: 'casual',
+  Denim: 'casual',
+  Basics: 'basics',
+  Innerwear: 'basics',
+  Loungewear: 'basics',
+  Streetwear: 'street',
+  'Graphic tees': 'street',
+  Gymwear: 'active',
+  Sportswear: 'active',
+  Running: 'active',
+  Outdoor: 'active',
+  Travel: 'active',
+  Adventure: 'active',
+  Footwear: 'footwear',
+  Eyewear: 'accessories',
+  Accessories: 'accessories',
+}
+
+/** The brand's core: stored, or read off its first "known for" segment that maps to one. */
+export function brandCore(brand: Pick<Brand, 'core' | 'knownFor'>): BrandCore | undefined {
+  if (brand.core) return brand.core
+  for (const entry of brand.knownFor) {
+    const core = SEGMENT_CORES[entry.segment]
+    if (core) return core
+  }
+  return undefined
+}

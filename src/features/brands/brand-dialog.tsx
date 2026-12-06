@@ -13,7 +13,7 @@ import { toast } from '@/components/ui/toast'
 import { useSaveBrand } from '@/lib/api/queries'
 import { fieldStateProps } from '@/lib/form'
 import { useClosetData } from '@/common/closet-data'
-import { priceBandOptions, rankOptions, SEGMENTS, segmentsIn } from './brand-labels'
+import { coreOptions, priceBandOptions, rankOptions, SEGMENTS, segmentsIn } from './brand-labels'
 
 const brandFormSchema = BrandInputSchema.extend({
   knownFor: z.array(BrandStrengthSchema).max(30),
@@ -25,6 +25,7 @@ function defaultsOf(brand: Brand | undefined): BrandFormValues {
     name: brand?.name ?? '',
     rank: brand?.rank,
     priceBand: brand?.priceBand,
+    core: brand?.core,
     website: brand?.website ?? '',
     notes: brand?.notes ?? '',
     knownFor:
@@ -129,6 +130,21 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
             )}
           />
         </div>
+
+        <Controller
+          name="core"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field label="Core" {...fieldStateProps(fieldState)}>
+              <ChoiceChips
+                aria-label="Core"
+                options={coreOptions}
+                value={field.value ?? null}
+                onValueChange={(next) => field.onChange(next ?? undefined)}
+              />
+            </Field>
+          )}
+        />
 
         <div className="flex flex-col gap-2">
           <p className="label-caps">Known for</p>

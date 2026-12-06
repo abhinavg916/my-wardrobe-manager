@@ -1,4 +1,5 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { BRAND_CORE_LABELS, brandCore } from '#shared/brands/tiers.ts'
 import { ArrowLeft, ExternalLink, Pencil, Stamp } from 'lucide-react'
 import { useState } from 'react'
 import * as z from 'zod'
@@ -123,12 +124,14 @@ export function BrandPage({ brandId }: { brandId: string }) {
   const owned = pieces.filter(isOwned)
   const wishlist = pieces.filter((item) => item.status === 'wishlist')
 
+  const core = brandCore(brand)
   return (
     <Page
       width="full"
       title={brand.name}
       subtitle={[
         brand.rank && `${brand.rank} tier`,
+        core && BRAND_CORE_LABELS[core],
         brand.priceBand && priceBandLabels[brand.priceBand],
         owned.length > 0 && `${owned.length} owned`,
         wishlist.length > 0 && `${wishlist.length} on the wishlist`,

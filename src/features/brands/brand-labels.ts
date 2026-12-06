@@ -1,5 +1,6 @@
-import type { Brand, BrandRank, PriceBand } from '#shared/model/schema.ts'
-import { BRAND_RANKS, PRICE_BANDS } from '#shared/model/schema.ts'
+import type { Brand, BrandCore, BrandRank, PriceBand } from '#shared/model/schema.ts'
+import { BRAND_CORES, BRAND_RANKS, PRICE_BANDS } from '#shared/model/schema.ts'
+import { BRAND_CORE_LABELS } from '#shared/brands/tiers.ts'
 import type { Option } from '@/components/ui/option'
 
 export const priceBandLabels: Record<PriceBand, string> = {
@@ -17,6 +18,11 @@ export const rankOptions: Option<BrandRank>[] = BRAND_RANKS.map((rank) => ({
 export const priceBandOptions: Option<PriceBand>[] = PRICE_BANDS.map((band) => ({
   value: band,
   label: priceBandLabels[band],
+}))
+
+export const coreOptions: Option<BrandCore>[] = BRAND_CORES.map((core) => ({
+  value: core,
+  label: BRAND_CORE_LABELS[core],
 }))
 
 export const SEGMENTS = [

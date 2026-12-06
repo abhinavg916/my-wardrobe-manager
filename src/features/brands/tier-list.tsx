@@ -1,7 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { ExternalLink } from 'lucide-react'
-import type { Brand } from '#shared/model/schema.ts'
+import type { Brand, BrandRank } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
+import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
+import { Tooltip } from '@/components/ui/tooltip'
+import { cx } from '@/lib/cx'
+import { CoreTag, coreEdge } from './core-tag'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
@@ -61,9 +65,17 @@ function BrandTile({
   onEdit: () => void
 }) {
   const specialties = specialtiesOf(brand)
+  const core = brandCore(brand)
 
   return (
-    <article className="group relative flex min-h-24 flex-col gap-1.5 border border-line p-4 transition-colors hover:border-fg">
+    <article
+      className={cx(
+        'group relative flex min-h-24 flex-col gap-1.5 border border-line p-4 transition-colors hover:border-y-fg hover:border-r-fg',
+        core && 'border-l-[3px]',
+        coreEdge(core),
+      )}
+    >
+      <CoreTag core={core} />
       <h3 className="line-clamp-2 text-[13px] leading-5 font-medium tracking-[0.14em] uppercase">
         {brand.name}
       </h3>
@@ -91,21 +103,54 @@ function BrandTile({
   )
 }
 
+function TierHeading({
+  rank,
+  count,
+  large,
+}: {
+  rank: BrandRank | undefined
+  count: number
+  large: boolean
+}) {
+  const note = rank ? BRAND_RANK_NOTES[rank] : UNRANKED_NOTE
+  return (
+    <Tooltip
+      side="right"
+      content={
+        <ul className="flex flex-col gap-1 py-1 font-normal">
+          {note.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      }
+    >
+      <div tabIndex={0} className="flex flex-col gap-2 outline-offset-4">
+        {rank ? (
+          <span className={cx('leading-none font-light', large ? 'text-5xl' : 'text-3xl')}>
+            {rank}
+          </span>
+        ) : (
+          <span className="label-caps pt-1">Not ranked</span>
+        )}
+        <span className="text-xs leading-4 text-fg underline decoration-line-strong decoration-dotted underline-offset-4">
+          {note.short}
+        </span>
+        <span className="text-xs text-fg-muted">{plural(count, 'brand')}</span>
+      </div>
+    </Tooltip>
+  )
+}
+
 export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
   return (
     <div className="flex flex-col gap-12">
       {tierRows(brands).map((row) => (
         <section
           key={row.rank ?? 'unranked'}
-          className="grid grid-cols-[6rem_minmax(0,1fr)] gap-8 border-t border-fg pt-6"
+          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t border-fg pt-6"
         >
-          <header className="flex flex-col gap-2">
-            {row.rank ? (
-              <h2 className="text-5xl leading-none font-light">{row.rank}</h2>
-            ) : (
-              <h2 className="label-caps pt-1">Not ranked</h2>
-            )}
-            <span className="text-xs text-fg-muted">{plural(row.brands.length, 'brand')}</span>
+          <header>
+            <TierHeading rank={row.rank} count={row.brands.length} large />
           </header>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">
             {row.brands.map((brand) => (
@@ -132,8 +177,9 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
     <table className="w-full table-fixed text-sm">
       <thead>
         <tr>
-          <th className={`${headCell} w-28`}>Tier</th>
+          <th className={`${headCell} w-36`}>Tier</th>
           <th className={`${headCell} w-60`}>Brand</th>
+          <th className={`${headCell} w-36`}>Category</th>
           <th className={`${headCell} w-28`}>Price</th>
           <th className={headCell}>Known for</th>
           <th className={`${headCell} w-52`}>Pieces</th>
@@ -155,14 +201,7 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                   className="bg-canvas py-3 pr-4 text-left font-normal"
                 >
                   <div className="sticky top-10">
-                    {row.rank ? (
-                      <span className="text-3xl leading-none font-light">{row.rank}</span>
-                    ) : (
-                      <span className="label-caps">Not ranked</span>
-                    )}
-                    <span className="mt-2 block text-xs text-fg-muted">
-                      {plural(row.brands.length, 'brand')}
-                    </span>
+                    <TierHeading rank={row.rank} count={row.brands.length} large={false} />
                   </div>
                 </th>
               )}
@@ -174,6 +213,9 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                 >
                   {brand.name}
                 </Link>
+              </td>
+              <td className="py-3 pr-6">
+                <CoreTag core={brandCore(brand)} />
               </td>
               <td className="py-3 pr-6">
                 <PriceBandTag brand={brand} />

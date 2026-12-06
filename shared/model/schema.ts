@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 18
+export const SCHEMA_VERSION = 19
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -161,7 +161,7 @@ export const BrandStrengthSchema = z.strictObject({
 export type BrandStrength = z.output<typeof BrandStrengthSchema>
 
 /** The owner's own ranking of a brand, best first (a tier list). */
-export const BRAND_RANKS = ['S', 'A', 'B', 'C'] as const
+export const BRAND_RANKS = ['S', 'A', 'B', 'C', 'D', 'E'] as const
 export type BrandRank = (typeof BRAND_RANKS)[number]
 
 /**
@@ -169,6 +169,20 @@ export type BrandRank = (typeof BRAND_RANKS)[number]
  * under ₹700 or a shirt under ₹1,500; mid up to ₹1,500 / ₹3,000; premium up to ₹4,000 / ₹7,000;
  * luxury above. Footwear and ethnic wear have their own steps (see catalog-curation.md).
  */
+/** What a brand is at heart, in a word or two (Manyavar: ethnic). */
+export const BRAND_CORES = [
+  'formal',
+  'ethnic',
+  'footwear',
+  'casual',
+  'street',
+  'active',
+  'smart',
+  'basics',
+  'accessories',
+] as const
+export type BrandCore = (typeof BRAND_CORES)[number]
+
 export const PRICE_BANDS = ['value', 'mid', 'premium', 'luxury'] as const
 export type PriceBand = (typeof PRICE_BANDS)[number]
 
@@ -176,6 +190,7 @@ export const BrandInputSchema = z.strictObject({
   name: name(80),
   rank: z.enum(BRAND_RANKS).optional(),
   priceBand: z.enum(PRICE_BANDS).optional(),
+  core: z.enum(BRAND_CORES).optional(),
   knownFor: z.array(BrandStrengthSchema).max(30).default([]),
   website: optionalUrl,
   notes: optionalText(2000),
