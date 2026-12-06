@@ -2014,6 +2014,106 @@
       "website": "https://arrow.nnnow.com/",
       "notes": "Arvind Fashions runs it in India; Arrow Sports is the casual line.",
       "id": "cf67756b-7c14-4772-a715-0bd969a0624d"
+    },
+    {
+      "name": "French Crown",
+      "rank": "B",
+      "priceBand": "mid",
+      "knownFor": [
+        {
+          "segment": "Officewear",
+          "specialty": "Formal shirts"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Casual and printed shirts"
+        },
+        {
+          "segment": "Partywear",
+          "specialty": "Festive and party shirts"
+        }
+      ],
+      "website": "https://frenchcrown.in/",
+      "notes": "Surat-based shirt specialist (founded 2016, on Shark Tank India); shirts run up to size 52.",
+      "id": "6d8a4d6f-90aa-4ac6-bc65-59211809e40a"
+    },
+    {
+      "name": "Botnia",
+      "knownFor": [
+        {
+          "segment": "Basics",
+          "specialty": "Minimal natural-fabric essentials"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Co-ord sets"
+        }
+      ],
+      "website": "https://www.botnia.in/",
+      "notes": "Added for “Botina”, the closest brand found: a Delhi label of minimal clothing in natural fabrics. Many cuts are oversized, which the brief avoids. Confirm it’s the one meant, then rank it.",
+      "id": "9a5d21a3-f739-44b5-b75c-d254c83b8b7b"
+    },
+    {
+      "name": "Vincent Chase",
+      "rank": "B",
+      "priceBand": "value",
+      "knownFor": [
+        {
+          "segment": "Eyewear",
+          "specialty": "Polarised sunglasses"
+        },
+        {
+          "segment": "Eyewear",
+          "specialty": "Prescription frames"
+        }
+      ],
+      "website": "https://www.lenskart.com/",
+      "notes": "Lenskart’s own eyewear label, sold through Lenskart stores and its site.",
+      "id": "f45422c8-3876-4e0f-b46e-c9a7bfa36e18"
+    },
+    {
+      "name": "Selected Homme",
+      "rank": "A",
+      "priceBand": "premium",
+      "knownFor": [
+        {
+          "segment": "Smart casual",
+          "specialty": "Minimal shirts and trousers"
+        },
+        {
+          "segment": "Knitwear",
+          "specialty": "Cotton and merino knits"
+        },
+        {
+          "segment": "Officewear",
+          "specialty": "Suits and blazers"
+        }
+      ],
+      "website": "https://www.selectedhomme.in/",
+      "notes": "Bestseller’s Danish label (added for “Select”): clean, minimal cuts that suit the core-essentials brief.",
+      "id": "109083de-0176-44fa-b364-3e5f57f04165"
+    },
+    {
+      "name": "Craft and Glory",
+      "rank": "A",
+      "priceBand": "premium",
+      "knownFor": [
+        {
+          "segment": "Footwear",
+          "specialty": "Goodyear-welted leather boots"
+        },
+        {
+          "segment": "Accessories",
+          "specialty": "Full-grain leather bags and belts"
+        },
+        {
+          "segment": "Denim",
+          "specialty": "Selvedge denim"
+        }
+      ],
+      "website": "https://craftandglory.in/",
+      "notes": "Gurugram heritage leather label (2017): full-grain Indian leather with a vintage, utilitarian look.",
+      "id": "9f815529-59d8-41a6-bc65-cb0689086115"
     }
   ],
   "items": [
