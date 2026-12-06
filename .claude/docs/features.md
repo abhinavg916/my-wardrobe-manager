@@ -220,15 +220,16 @@ focus (queries go stale after 30 s).
     specialists, B good for a specific need, C budget and occasional, D only if nothing else, E
     avoid). Each tile shows the brand's logo (a small square), its core (a colour swatch and a word,
     with the tile's left edge in the same colour), the name, up to three specialities, the price band and the owned / wishlist
-    counts; its ⋯ menu (on hover) edits it, moves it to another tier or deletes it. Price band chips
-    and Known for (segment) chips, with live counts, filter it (`band[]`, `segment[]`). Add brand
+    counts; its ⋯ menu (on hover) edits it, moves it to another tier or deletes it, and in the grid
+    a tile can be dragged onto another tier's row (moves show an Undo toast). Known for and Price
+    dropdowns (`FacetFilter`, live counts) filter it (`segment[]`, `band[]`). Add brand
     sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
     the same rows as a table instead: tier (the same heading and hover, staying in view while its
     rows scroll), brand (logo and name), category (the core), price band, every speciality, pieces, website and the
     ⋯ menu on hover.
   - **My brands**: brands with pieces, most first, each card with its logo, its core (swatch, word and the
-    coloured left edge, as on the tier list), its tier (the letter and its short line; hovering it
-    lists the points behind the tier), price band, website, `knownFor` chips, piece thumbnails,
+    coloured left edge, as on the tier list), then its tier letter (hovering it shows the short
+    line and the points behind the tier), price band and website on one line, `knownFor` chips, piece thumbnails,
     owned / wishlist counts and spend, and the same ⋯ menu. The same Grid / Table switch shows
     them as a table: brand (logo and name), tier (letter, short line, hover), category (the core), price band,
     every speciality (the widest column), pieces, website and the ⋯ menu on hover (spend stays
