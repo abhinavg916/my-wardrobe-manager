@@ -13,8 +13,9 @@ Optimize for simplicity and a fast, polished UI over scalability.
   Verify with `typecheck`, `lint` and by running the app.
 - **No comments in frontend code** (see coding-standards.md). Comments in `server/` and `shared/`
   are fine.
-- **Look:** monochrome editorial, Zara / H&M-like, aesthetic only (no brand assets). Black and
-  white, sharp corners, no shadows. Light and dark mode follow the system.
+- **Look:** shadcn/ui (its base-nova style, built on Base UI), neutral black and white: rounded
+  corners, subtle shadows, Geist, sentence case (decision 52). Aesthetic only, no brand assets.
+  Light and dark mode follow the system.
 - **Icons:** `lucide-react` (static) and `lucide-animated` (animated on hover).
 - **Stack is decided.** Don't substitute libraries; ask before adding any dependency.
 - **Data lives in git:** `data/` (db.json + images) is committed. The repo is **public**, so never

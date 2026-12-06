@@ -12,7 +12,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
 5. **No comments in frontend code** (Nov 2026). Names should explain the code; lint-enforced in
    `src/`. Server and shared code may comment the _why_.
 6. **Monochrome editorial look** (Nov 2026): black and white, sharp corners, no shadows, Helvetica
-   Neue, uppercase tracked labels. Item colours appear only in swatches and photos.
+   Neue, uppercase tracked labels. Item colours appear only in swatches and photos. Replaced by
+   decision 52.
 7. **JSON file store with strict schemas** (Nov 2026). `db.json` is hand-editable, validated on
    startup and before every write, migrated by `schemaVersion`, and never silently fixed.
 8. **Derived stats** (Nov 2026). Wear counts, last worn and cost per wear are computed from wear
@@ -226,3 +227,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     the read-only copy. They were downloaded once from each brand's published icons and reviewed by
     eye; marketplace or parent-store icons (NNNOW, Lenskart) and photos were left out, and a brand
     without a logo shows its initials. The brand dialog uploads, replaces and removes a logo.
+52. **shadcn/ui, all over** (2026-12-06). After comparing Wishlist and Brands mockups in twelve UI
+    libraries on looks and measured performance, the owner chose shadcn/ui and its full look:
+    rounded corners, subtle shadows, Geist and sentence case on neutral black and white. It
+    replaces decision 6's editorial look (sharp corners, no shadows, Helvetica Neue, uppercase
+    tracked labels). shadcn's base-nova style is built on Base UI, so the stack stays; its
+    components are copied into `src/components/shadcn/` by its CLI, and the wrappers in
+    `src/components/ui` keep their APIs and are rebuilt on them, so every page changed at once.
+    New dependencies, approved by the owner: `class-variance-authority`, `cn`, `tw-animate-css`,
+    `@fontsource-variable/geist`, and the `shadcn` CLI as a dev tool. Old token names stay as
+    aliases and the inline uppercase labels became sentence case; a page-by-page polish follows.
+    Every button keeps a border (decision 27), and the brand cores keep their colours.

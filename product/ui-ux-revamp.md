@@ -133,6 +133,10 @@ docs and a decision entry, then a stop for review.
 
 ## UI library
 
+**Settled since:** the app moved to shadcn/ui on Base UI (decision 52), which also brought
+sentence case and larger type, so phase 5's uppercase point no longer applies. The reasoning below
+is kept for the record.
+
 **Keep Base UI with Tailwind.** It gives accessible, unstyled building blocks (focus, keyboard,
 ARIA) with no visual language of its own, which suits a bespoke editorial look, and only
 `components/ui` imports it, so a change would be cheap anyway. MUI, Mantine, Chakra or Ant would
@@ -152,8 +156,8 @@ A command palette can be built from Base UI's own combobox; charts stay plain HT
 
 ## Constraints
 
-Desktop only, monochrome editorial (the brand cores the one exception), sharp corners, no
-shadows, every button bordered, no comments in `src/`, no tests, and calm by default
+Desktop only, shadcn/ui's neutral look (the brand cores the one exception), every button
+bordered, no comments in `src/`, no tests, and calm by default
 (product.md, coding-standards.md). Every edit control stays hidden on the read-only copy.
 
 ## Open questions

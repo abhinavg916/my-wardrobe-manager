@@ -189,8 +189,7 @@ The stylist tag picker and the nav go with revamp phases 4 and 2.
 
 ## Constraints
 
-Desktop only, monochrome editorial, sharp corners, no shadows, every button bordered, no comments
-in `src/`, no tests, calm by default (product.md, coding-standards.md). Migrations map data
+Desktop only, shadcn/ui's neutral look, every button bordered, no comments in `src/`, no tests, calm by default (product.md, coding-standards.md). Migrations map data
 explicitly and back up the old file to `data/archive/`. Nothing is silently fixed (decision 7).
 Removed controls simply disappear from the read-only copy, so there's nothing new to hide.
 

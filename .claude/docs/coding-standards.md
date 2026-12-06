@@ -25,23 +25,28 @@
 
 ## Look and styling
 
-- **Monochrome editorial (Zara / H&M-like), aesthetic only, no brand assets.** Black and white only;
-  red is reserved for errors and destructive actions; item colours show only in swatches and photos.
-  The one exception is the brand cores' colour coding (`--color-core-*`, decision 50), shown as
-  small swatches and tile edges beside their word, never as text colour.
-- **Sharp corners everywhere**: the radius scale is turned off in `@theme`, so never add
-  `rounded-*`. **No shadows** (the shadow scale is off too): use hairline borders, with
-  `border-fg` for popups and dialogs.
-- Type is Helvetica Neue. Labels, nav, buttons, tabs, chips and headings use the `label-caps`
-  utility (11px uppercase, 0.14em tracking) or the same uppercase-tracked style. Inverted elements
-  (`bg-fg text-canvas`) are primary buttons, pressed chips and toasts. Dark mode is the same
-  system inverted and follows the system setting; there is no toggle.
+- **shadcn/ui, neutral (decision 52).** The base-nova style on Base UI with the neutral base
+  colour: black and white, aesthetic only, no brand assets. Red is reserved for errors and
+  destructive actions; item colours show only in swatches and photos. The one exception is the
+  brand cores' colour coding (`--color-core-*`, decision 50), shown as small swatches and tile
+  edges beside their word, never as text colour.
+- **Rounded corners and subtle shadows**, as shadcn draws them: controls `rounded-lg`, cards
+  `rounded-xl` with a `ring-1 ring-foreground/10` edge, popups `shadow-md`, sheets and toasts
+  `shadow-lg`. The radius scale comes from `--radius`.
+- Type is Geist (`@fontsource-variable/geist`), in sentence case: no `uppercase` or wide tracking
+  (hex codes are the one exception). Labels, tabs and buttons are `text-sm font-medium`, small
+  labels `text-xs`, page titles `text-lg font-semibold tracking-tight`. Filled elements
+  (`bg-primary text-primary-foreground`) are primary buttons and pressed chips. Dark mode follows
+  the system setting (`prefers-color-scheme`, Tailwind's default `dark:`); there is no toggle.
 - Colours come only from the theme tokens in `src/styles.css` (Tailwind's default palette is
-  turned off): `canvas`, `surface`, `surface-2/3`, `elevated` (popups), `fg`, `fg-muted`,
-  `fg-subtle`, `line`, `line-strong`, `accent` (+ `-hover`, `-fg`, `-soft`, `-ink`),
-  `danger`/`success`/`info`/`warning` (+ `-soft`), `backdrop`.
-- Style Base UI states through data attributes with Tailwind variants (`data-[open]:`,
-  `data-[checked]:`…). Design tokens are CSS variables in `@theme`.
+  turned off). Use shadcn's: `background`, `foreground`, `card`, `popover`, `primary`,
+  `secondary`, `muted` (+ `-foreground`), `accent` (a light hover grey, not black), `destructive`,
+  `border`, `input`, `ring`. The older names are aliases of them until the pages are polished:
+  `canvas`, `surface`, `surface-2/3`, `elevated`, `fg`, `fg-muted`, `fg-subtle`, `line`,
+  `line-strong`, `danger`/`success`/`info`/`warning` (+ `-soft`).
+- Style Base UI states through data attributes with Tailwind variants (`data-open:`,
+  `data-checked:`…; `shadcn/tailwind.css` defines them). Design tokens are CSS variables in
+  `:root`, mapped in `@theme inline`.
 - **Desktop only.** No breakpoints (`sm:`/`md:`/`lg:`), no phone layouts, no safe-area or touch
   handling. The shell is a fixed top bar + content (min width 960px); the window never scrolls,
   only each page's content does (see architecture.md, App shell).
@@ -67,7 +72,8 @@ whether it earns its place, when it should appear and how much of it.
   or focus; card captions are one or two short lines.
 - **Prefer what's distinctive.** Skip a line every item shares (e.g. a reason all looks have).
 - **Every button has a border**, so it reads as a button: primary is filled, secondary has a
-  dark border, and `ghost`, `soft` and icon buttons a light one (`Select quiet` too). Only links,
+  border (shadcn's `outline`), and `ghost`, `soft` and icon buttons a light one (`Select quiet`
+  too). Only links,
   tabs and the cards-per-row switch (`SegmentedControl iconOnly`) are borderless.
 - **Room to breathe.** Pages start with generous top space (`Page`), sections are separated by
   `gap-12`–`gap-20`, card grids by `gap-x-6 gap-y-12` (default density), and stat figures sit on
@@ -75,6 +81,11 @@ whether it earns its place, when it should appear and how much of it.
 
 ## UI kit (src/components/ui)
 
+- shadcn's components live in `src/components/shadcn/`, as its CLI writes them (`npx shadcn add
+<name>`, configured by `components.json`), with only the comments, `"use client"` and breakpoint
+  classes taken out. The wrappers in `src/components/ui` are built on them and are what the app
+  imports: ESLint keeps `@base-ui/react` and `@/components/shadcn` out of everything else. Merge
+  classes with `cn` (`@/lib/utils`) where a later class must win.
 - Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
   `Dialog`/`DialogContent` (title, description, footer), `Sheet`/`SheetContent` (right-side
   panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
@@ -82,7 +93,7 @@ whether it earns its place, when it should appear and how much of it.
   optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl` (`iconOnly`
   shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,
   deselectable), `Chip` (a single chip button, optionally `pressed`), `Select` (`quiet`: a
-  borderless text trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
+  lighter trigger for toolbars), `Tabs`, `Separator`, `Badge`, `Card`,
   `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
   the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep

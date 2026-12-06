@@ -6,6 +6,10 @@
   ~6.0**: TS 7 is out, but typescript-eslint only supports TypeScript below 6.1.
 - Base UI (`@base-ui/react`, renamed from `@base-ui-components/react`). Check base-ui.com for the
   current API rather than relying on memory.
+- shadcn/ui (style base-nova, neutral, on Base UI; `components.json`): its components are copied
+  into `src/components/shadcn/` by the `shadcn` CLI (a dev dependency), with
+  `class-variance-authority` for variants, `cn` for class merging, `tw-animate-css` for the
+  open and close animations and `@fontsource-variable/geist` for the type.
 - Tailwind CSS v4 via `@tailwindcss/vite`, CSS-first config (`@theme` in CSS, no
   tailwind.config.js).
 - TanStack Router, file-based (`src/routes/`). Search params are validated with Zod schemas. In
@@ -18,7 +22,7 @@
 - Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
 - ESLint (flat config) + Prettier (no semicolons, single quotes, 100 cols).
 - **Not allowed:** Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage for closet
-  data, any UI kit other than Base UI. localStorage only remembers UI preferences (filters, sort,
+  data, any UI kit other than shadcn/ui on Base UI. localStorage only remembers UI preferences (filters, sort,
   cards per row) through `lib/remembered-search.ts`; everything else lives in the URL or the API.
 
 ## Layout
@@ -35,7 +39,8 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
                         research/ (runner: item requests via headless Claude Code),
                         export-static.ts (read-only snapshot)
-src/components/ui/      Thin wrappers around Base UI. The ONLY place that imports @base-ui/react.
+src/components/shadcn/  shadcn's components (CLI output). With ui/, the only code that imports Base UI.
+src/components/ui/      The app's wrappers, built on shadcn's components and Base UI.
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, item-picker, options, outfit-items,
