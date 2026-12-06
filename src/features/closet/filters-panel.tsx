@@ -45,7 +45,7 @@ const statusChoices: Option<StatusChoice>[] = [
 function FilterSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2.5 border-b border-line pb-5 last:border-b-0">
-      <h3 className="label-caps text-fg">{title}</h3>
+      <h3 className="text-sm font-medium text-fg">{title}</h3>
       {children}
     </section>
   )
@@ -313,7 +313,7 @@ export function ActiveFilterChips({
     })
 
   const chipClass =
-    'label-caps inline-flex h-7 items-center gap-1.5 border border-fg pr-2 pl-3 transition-colors hover:bg-fg hover:text-canvas'
+    'text-sm font-medium inline-flex h-7 items-center gap-1.5 border border-fg pr-2 pl-3 transition-colors hover:bg-fg hover:text-canvas'
 
   return (
     <div className="flex flex-wrap items-center gap-2">

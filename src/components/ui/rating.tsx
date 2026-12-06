@@ -26,9 +26,13 @@ export function RatingInput({ value, onValueChange, 'aria-label': ariaLabel }: R
             key={step}
             value={step}
             aria-label={`${step} of 5`}
-            className="grid size-8 place-items-center text-fg-subtle transition-colors hover:text-fg"
+            className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <Star size={18} strokeWidth={1.5} className={cx(filled && 'fill-fg text-fg')} />
+            <Star
+              size={18}
+              strokeWidth={1.5}
+              className={cx(filled && 'fill-foreground text-foreground')}
+            />
           </BaseToggle>
         )
       })}
@@ -45,7 +49,9 @@ export function Stars({ value, size = 12 }: { value: number | undefined; size?: 
           key={step}
           size={size}
           strokeWidth={1.5}
-          className={Number(step) <= value ? 'fill-fg text-fg' : 'text-fg-subtle'}
+          className={
+            Number(step) <= value ? 'fill-foreground text-foreground' : 'text-muted-foreground/60'
+          }
         />
       ))}
     </span>

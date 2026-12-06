@@ -1,9 +1,16 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
-import { Check, ChevronsUpDown } from 'lucide-react'
 import type { ReactNode, Ref } from 'react'
-import { cx } from '@/lib/cx'
-import { controlBaseClass, labelClass } from './field'
-import { popupSurfaceClass } from './menu'
+import {
+  Select as ShadcnSelect,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn/select'
+import { cn } from '@/lib/utils'
+import { labelClass } from './field'
 import type { Option } from './option'
 
 type SelectProps<V extends string> = {
@@ -21,15 +28,15 @@ type SelectProps<V extends string> = {
   className?: string
 }
 
-type SelectItem<V extends string> = {
+type SelectItemData<V extends string> = {
   value: V | null
   label: string
   icon?: ReactNode
   group?: string
 }
 
-function groupItems<V extends string>(items: readonly SelectItem<V>[]) {
-  const groups: { label: string | undefined; items: SelectItem<V>[] }[] = []
+function groupItems<V extends string>(items: readonly SelectItemData<V>[]) {
+  const groups: { label: string | undefined; items: SelectItemData<V>[] }[] = []
   for (const item of items) {
     const last = groups.at(-1)
     if (last && last.label === item.group) last.items.push(item)
@@ -37,9 +44,6 @@ function groupItems<V extends string>(items: readonly SelectItem<V>[]) {
   }
   return groups
 }
-
-export const listItemClass =
-  'flex items-center gap-2.5 px-3 py-2 text-[13px] outline-none select-none data-disabled:opacity-40 data-highlighted:bg-surface-2'
 
 export function Select<V extends string>({
   options,
@@ -55,30 +59,23 @@ export function Select<V extends string>({
   quiet = false,
   className,
 }: SelectProps<V>) {
-  const items: SelectItem<V>[] = clearable
+  const items: SelectItemData<V>[] = clearable
     ? [{ value: null, label: placeholder }, ...options]
     : [...options]
 
-  const renderItem = (item: SelectItem<V>) => (
-    <BaseSelect.Item
+  const renderItem = (item: SelectItemData<V>) => (
+    <SelectItem
       key={item.value ?? '__none__'}
       value={item.value}
-      className={cx(listItemClass, 'pr-2')}
+      className={cn('py-1.5', item.value === null && 'text-muted-foreground')}
     >
       {item.icon}
-      <BaseSelect.ItemText
-        className={cx('flex-1 truncate', item.value === null && 'text-fg-subtle')}
-      >
-        {item.label}
-      </BaseSelect.ItemText>
-      <BaseSelect.ItemIndicator className="text-fg">
-        <Check size={16} />
-      </BaseSelect.ItemIndicator>
-    </BaseSelect.Item>
+      {item.label}
+    </SelectItem>
   )
 
   return (
-    <BaseSelect.Root
+    <ShadcnSelect
       items={items}
       value={value}
       onValueChange={(next: V | null) => onValueChange(next)}
@@ -87,51 +84,28 @@ export function Select<V extends string>({
       disabled={disabled}
     >
       {label && <BaseSelect.Label className={labelClass}>{label}</BaseSelect.Label>}
-      <BaseSelect.Trigger
+      <SelectTrigger
         onBlur={onBlur}
-        className={cx(
-          quiet
-            ? 'label-caps flex h-10 w-full items-center justify-between gap-2 border border-line-strong px-3.5 text-left text-fg transition-colors outline-none select-none hover:border-fg data-popup-open:border-fg'
-            : cx(
-                controlBaseClass,
-                'flex h-10 items-center justify-between gap-2 px-3.5 text-left select-none data-popup-open:border-accent',
-              ),
+        className={cn(
+          'w-full',
+          quiet && 'border-border font-medium hover:bg-muted dark:hover:bg-input/50',
           className,
         )}
       >
-        <BaseSelect.Value
-          className="truncate data-placeholder:text-fg-subtle"
-          placeholder={placeholder}
-        />
-        <BaseSelect.Icon className="shrink-0 text-fg-subtle">
-          <ChevronsUpDown size={16} />
-        </BaseSelect.Icon>
-      </BaseSelect.Trigger>
-      <BaseSelect.Portal>
-        <BaseSelect.Positioner
-          sideOffset={6}
-          alignItemWithTrigger={false}
-          collisionPadding={12}
-          className="outline-none"
-        >
-          <BaseSelect.Popup className={cx(popupSurfaceClass, 'min-w-(--anchor-width)')}>
-            <BaseSelect.List className="max-h-[min(22rem,var(--available-height))] scroll-py-1 overflow-y-auto p-1">
-              {groupItems(items).map((group, index) =>
-                group.label ? (
-                  <BaseSelect.Group key={`${group.label}-${index}`} className="py-0.5">
-                    <BaseSelect.GroupLabel className="label-caps px-3 pt-2.5 pb-1 text-fg-subtle">
-                      {group.label}
-                    </BaseSelect.GroupLabel>
-                    {group.items.map(renderItem)}
-                  </BaseSelect.Group>
-                ) : (
-                  group.items.map(renderItem)
-                ),
-              )}
-            </BaseSelect.List>
-          </BaseSelect.Popup>
-        </BaseSelect.Positioner>
-      </BaseSelect.Portal>
-    </BaseSelect.Root>
+        <SelectValue className="truncate" placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent className="max-h-[min(22rem,var(--available-height))]">
+        {groupItems(items).map((group, index) =>
+          group.label ? (
+            <SelectGroup key={`${group.label}-${index}`}>
+              <SelectLabel>{group.label}</SelectLabel>
+              {group.items.map(renderItem)}
+            </SelectGroup>
+          ) : (
+            <SelectGroup key={`group-${index}`}>{group.items.map(renderItem)}</SelectGroup>
+          ),
+        )}
+      </SelectContent>
+    </ShadcnSelect>
   )
 }

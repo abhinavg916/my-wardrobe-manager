@@ -93,7 +93,7 @@ function TripView({
       actions={
         <>
           <span className="mr-4 flex items-baseline gap-3">
-            <span className="label-caps text-fg-muted">Trip score</span>
+            <span className="text-sm font-medium text-fg-muted">Trip score</span>
             <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
           </span>
           {!readOnly && upgrades.count > 0 && (
@@ -138,7 +138,7 @@ function TripView({
         <Itinerary trip={trip} />
         <section className="flex flex-col gap-6">
           <header className="flex items-baseline justify-between border-b border-fg pb-2">
-            <h2 className="label-caps">Day by day</h2>
+            <h2 className="text-sm font-medium">Day by day</h2>
             <span className="text-xs text-fg-muted">
               Open a day to compare your looks with a stylist’s
             </span>
@@ -168,7 +168,7 @@ function Itinerary({ trip }: { trip: Trip }) {
   return (
     <section className="flex flex-col gap-5">
       <header className="border-b border-fg pb-2">
-        <h2 className="label-caps">Itinerary</h2>
+        <h2 className="text-sm font-medium">Itinerary</h2>
       </header>
       {trip.notes && <p className="max-w-4xl text-xs leading-5 text-fg-muted">{trip.notes}</p>}
       {rows.length > 0 && (
@@ -181,7 +181,7 @@ function Itinerary({ trip }: { trip: Trip }) {
               <Link
                 to="/trips/$tripId/$date"
                 params={{ tripId: trip.id, date: row.date }}
-                className="flex flex-col text-[11px] leading-5 tracking-[0.12em] uppercase hover:underline"
+                className="flex flex-col text-[13px] leading-5 hover:underline"
               >
                 <span>
                   {formatWeekday(row.date)} {formatShortDate(row.date)}
@@ -190,9 +190,7 @@ function Itinerary({ trip }: { trip: Trip }) {
               </Link>
               <p className="text-sm leading-6">{row.places}</p>
               <p className="text-xs leading-5 text-fg-muted">
-                {row.dressCode && (
-                  <span className="block tracking-[0.1em] text-fg uppercase">{row.dressCode}</span>
-                )}
+                {row.dressCode && <span className="block text-fg">{row.dressCode}</span>}
                 {row.vibe}
               </p>
             </li>
@@ -229,7 +227,7 @@ function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
         items={dayCover(day, data)}
         className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
       />
-      <p className="flex items-baseline justify-between gap-2 text-[10px] leading-4 tracking-[0.12em] uppercase">
+      <p className="flex items-baseline justify-between gap-2 text-xs leading-4">
         <span className="truncate">
           {formatWeekday(day.date)} {formatShortDate(day.date)}
         </span>

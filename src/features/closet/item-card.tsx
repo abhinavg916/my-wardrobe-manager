@@ -54,9 +54,7 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
       </div>
       <div className={compact ? 'mt-2' : 'mt-3 flex flex-col gap-1'}>
         <div className="flex items-start justify-between gap-2">
-          <h3 className="truncate text-[11px] leading-4 tracking-[0.08em] uppercase">
-            {item.name}
-          </h3>
+          <h3 className="truncate text-[13px] leading-4">{item.name}</h3>
           <ColorDots colors={item.colors} />
         </div>
         {!compact && (brand || wear) && (

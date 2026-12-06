@@ -60,7 +60,7 @@ export function RequestsPage() {
                   params={{ requestId: request.id }}
                   className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-baseline gap-6 py-5 transition-colors hover:bg-surface"
                 >
-                  <span className="label-caps flex items-center gap-2 pl-2">
+                  <span className="text-sm font-medium flex items-center gap-2 pl-2">
                     {(request.status === 'queued' || request.status === 'researching') && (
                       <Spinner size={12} />
                     )}

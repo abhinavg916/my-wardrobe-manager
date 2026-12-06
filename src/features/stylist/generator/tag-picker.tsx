@@ -28,7 +28,7 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
     <div className="flex flex-col gap-5">
       {selected.length > 0 && (
         <div className="flex flex-col gap-2">
-          <span className="label-caps text-fg-muted">Your picks</span>
+          <span className="text-sm font-medium text-fg-muted">Your picks</span>
           <div className="flex flex-wrap items-center gap-2">
             {selected.map((tag) => (
               <Chip
@@ -48,7 +48,7 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
         </div>
       )}
       <div className="flex flex-col gap-2">
-        <span className="label-caps text-fg-muted">
+        <span className="text-sm font-medium text-fg-muted">
           {selected.length > 0 ? 'Suggested next' : 'Start with the occasion'}
         </span>
         {suggestions.length > 0 ? (
@@ -74,7 +74,7 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
         <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-6 gap-y-4 border-t border-line pt-5">
           {groups.map((group) => (
             <div key={group.kind} className="contents">
-              <span className="label-caps pt-2 text-fg-muted">
+              <span className="text-sm font-medium pt-2 text-fg-muted">
                 {IDEA_TAG_KIND_LABELS[group.kind]}
               </span>
               <div className="flex flex-wrap gap-2">

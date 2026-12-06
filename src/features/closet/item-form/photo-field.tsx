@@ -78,7 +78,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
         <div key={id} className={cx(tileClass, 'group')}>
           <img src={thumbnailUrl(id)} alt="" className="size-full object-cover" />
           {index === 0 && (
-            <span className="absolute bottom-0 left-0 bg-black px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-white uppercase">
+            <span className="absolute bottom-0 left-0 bg-black px-1.5 py-0.5 text-[11px] text-white">
               Cover
             </span>
           )}
@@ -117,7 +117,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
         onClick={() => inputRef.current?.click()}
         className={cx(
           tileClass,
-          'flex flex-col items-center justify-center gap-1.5 border-dashed border-line-strong label-caps text-fg-muted transition-colors hover:border-fg hover:text-fg',
+          'flex flex-col items-center justify-center gap-1.5 border-dashed border-line-strong text-sm font-medium text-fg-muted transition-colors hover:border-fg hover:text-fg',
         )}
       >
         <ImagePlus size={20} />

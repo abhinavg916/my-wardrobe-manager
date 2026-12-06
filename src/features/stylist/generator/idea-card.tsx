@@ -102,7 +102,7 @@ export function IdeaCard({
   return (
     <article className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="label-caps">Look {index + 1}</span>
+        <span className="text-sm font-medium">Look {index + 1}</span>
         <IconButton
           icon={WandSparkles}
           size="sm"

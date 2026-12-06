@@ -177,7 +177,7 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
   return (
     <div className="max-w-2xl">
       <header className="flex items-center justify-between border-b border-fg pb-2">
-        <h2 className="label-caps">
+        <h2 className="text-sm font-medium">
           Occasions <span className="text-fg-subtle">· {data.occasions.length}</span>
         </h2>
         <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({})}>

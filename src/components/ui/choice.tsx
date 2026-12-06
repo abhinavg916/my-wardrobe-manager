@@ -1,48 +1,40 @@
-import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
-import { Separator as BaseSeparator } from '@base-ui/react/separator'
-import { Switch as BaseSwitch } from '@base-ui/react/switch'
-import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { Toggle as BaseToggle } from '@base-ui/react/toggle'
-import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
-import { Check } from 'lucide-react'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { cx } from '@/lib/cx'
+import { Checkbox as ShadcnCheckbox } from '@/components/shadcn/checkbox'
+import { Separator as ShadcnSeparator } from '@/components/shadcn/separator'
+import { Switch as ShadcnSwitch } from '@/components/shadcn/switch'
+import {
+  Tabs as ShadcnTabs,
+  TabsContent,
+  TabsList as ShadcnTabsList,
+  TabsTrigger,
+} from '@/components/shadcn/tabs'
+import { toggleVariants } from '@/components/shadcn/toggle'
+import { ToggleGroup, ToggleGroupItem } from '@/components/shadcn/toggle-group'
+import { cn } from '@/lib/utils'
 import type { Option } from './option'
 import { Tooltip } from './tooltip'
 
-type CheckboxProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className' | 'children'> & {
+type CheckboxProps = Omit<ComponentProps<typeof ShadcnCheckbox>, 'className' | 'children'> & {
   label?: ReactNode
 }
 
 export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] text-fg select-none">
-      <BaseCheckbox.Root
-        className="grid size-4 shrink-0 place-items-center border border-fg text-canvas transition-colors outline-offset-2 data-checked:bg-fg data-disabled:opacity-40"
-        {...props}
-      >
-        <BaseCheckbox.Indicator className="flex data-unchecked:hidden">
-          <Check size={12} strokeWidth={3} />
-        </BaseCheckbox.Indicator>
-      </BaseCheckbox.Root>
+    <label className="inline-flex items-center gap-2 text-sm text-foreground select-none">
+      <ShadcnCheckbox {...props} />
       {label}
     </label>
   )
 }
 
-type SwitchProps = Omit<ComponentProps<typeof BaseSwitch.Root>, 'className' | 'children'> & {
+type SwitchProps = Omit<ComponentProps<typeof ShadcnSwitch>, 'className' | 'children'> & {
   label?: ReactNode
 }
 
 export function Switch({ label, ...props }: SwitchProps) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-3 text-[13px] text-fg select-none">
-      <BaseSwitch.Root
-        className="flex h-5 w-9 shrink-0 items-center border border-fg p-0.5 transition-colors outline-offset-2 data-checked:bg-fg data-disabled:opacity-40"
-        {...props}
-      >
-        <BaseSwitch.Thumb className="size-3.5 bg-fg transition-[translate,background-color] duration-200 ease-out-soft data-checked:translate-x-4 data-checked:bg-canvas" />
-      </BaseSwitch.Root>
+    <label className="inline-flex items-center gap-2 text-sm text-foreground select-none">
+      <ShadcnSwitch {...props} />
       {label}
     </label>
   )
@@ -66,32 +58,38 @@ export function SegmentedControl<V extends string>({
   'aria-label': ariaLabel,
 }: SegmentedControlProps<V>) {
   return (
-    <BaseToggleGroup
+    <ToggleGroup
       aria-label={ariaLabel}
+      spacing={0}
       value={[value]}
-      onValueChange={(next: V[]) => {
-        const picked = next[0]
+      onValueChange={(next: string[]) => {
+        const picked = optionValues(options, next)[0]
         if (picked) onValueChange(picked)
       }}
-      className={cx('gap-6 border-b border-line', fullWidth ? 'flex w-full' : 'inline-flex')}
+      className={cn('h-8 rounded-lg bg-muted p-[3px]', fullWidth && 'w-full')}
     >
       {options.map((option) => (
-        <BaseToggle
+        <ToggleGroupItem
           key={option.value}
           value={option.value}
           aria-label={iconOnly ? option.label : undefined}
           title={iconOnly ? option.label : undefined}
-          className={cx(
-            'label-caps -mb-px inline-flex h-10 items-center justify-center gap-1.5 border-b border-transparent whitespace-nowrap text-fg-subtle transition-colors hover:text-fg data-pressed:border-fg data-pressed:text-fg',
+          className={cn(
+            'h-full rounded-md border border-transparent px-2.5 text-foreground/60 hover:bg-transparent hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm dark:text-muted-foreground dark:aria-pressed:border-input dark:aria-pressed:bg-input/30 dark:aria-pressed:text-foreground',
+            'group-data-[spacing=0]/toggle-group:rounded-md group-data-[spacing=0]/toggle-group:px-2.5',
             fullWidth && 'flex-1',
-            iconOnly && 'min-w-6',
+            iconOnly && 'min-w-7 px-1.5',
           )}
         >
           {iconOnly ? option.icon : <OptionLabel option={option} />}
-        </BaseToggle>
+        </ToggleGroupItem>
       ))}
-    </BaseToggleGroup>
+    </ToggleGroup>
   )
+}
+
+function optionValues<V extends string>(options: readonly Option<V>[], picked: string[]): V[] {
+  return picked.filter((value): value is V => options.some((option) => option.value === value))
 }
 
 function OptionLabel<V extends string>({ option }: { option: Option<V> }) {
@@ -100,7 +98,7 @@ function OptionLabel<V extends string>({ option }: { option: Option<V> }) {
       {option.icon}
       {option.label}
       {option.count !== undefined && (
-        <span className="tabular-nums opacity-55">{option.count}</span>
+        <span className="tabular-nums opacity-60">{option.count}</span>
       )}
     </>
   )
@@ -116,8 +114,10 @@ function WithHint<V extends string>({
   return option.hint ? <Tooltip content={option.hint}>{children}</Tooltip> : children
 }
 
-const chipClass =
-  'label-caps inline-flex h-8 items-center gap-1.5 border border-line-strong px-3 whitespace-nowrap text-fg transition-colors select-none hover:border-fg data-pressed:border-fg data-pressed:bg-fg data-pressed:text-canvas data-disabled:opacity-40'
+const pressedChipClass =
+  'gap-1.5 border-border aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/85 dark:aria-pressed:border-primary'
+
+const chipClass = cn(toggleVariants({ variant: 'outline', size: 'sm' }), pressedChipClass)
 
 type ChipProps = Omit<ComponentProps<'button'>, 'type'> & {
   pressed?: boolean
@@ -130,7 +130,7 @@ export function Chip({ pressed, icon, className, children, ...props }: ChipProps
       type="button"
       aria-pressed={pressed}
       data-pressed={pressed ? '' : undefined}
-      className={cx(chipClass, className)}
+      className={cn(chipClass, className)}
       {...props}
     >
       {icon}
@@ -153,21 +153,23 @@ export function ChipGroup<V extends string>({
   className,
 }: ChipGroupProps<V> & { value: readonly V[]; onValueChange: (value: V[]) => void }) {
   return (
-    <BaseToggleGroup
+    <ToggleGroup
       multiple
+      variant="outline"
+      size="sm"
       aria-label={ariaLabel}
-      value={value}
-      onValueChange={(next: V[]) => onValueChange(next)}
-      className={cx('flex flex-wrap gap-2', className)}
+      value={[...value]}
+      onValueChange={(next: string[]) => onValueChange(optionValues(options, next))}
+      className={cn('flex-wrap', className)}
     >
       {options.map((option) => (
         <WithHint key={option.value} option={option}>
-          <BaseToggle value={option.value} className={chipClass}>
+          <ToggleGroupItem value={option.value} className={pressedChipClass}>
             <OptionLabel option={option} />
-          </BaseToggle>
+          </ToggleGroupItem>
         </WithHint>
       ))}
-    </BaseToggleGroup>
+    </ToggleGroup>
   )
 }
 
@@ -179,54 +181,43 @@ export function ChoiceChips<V extends string>({
   className,
 }: ChipGroupProps<V> & { value: V | null; onValueChange: (value: V | null) => void }) {
   return (
-    <BaseToggleGroup
+    <ToggleGroup
+      variant="outline"
+      size="sm"
       aria-label={ariaLabel}
       value={value === null ? [] : [value]}
-      onValueChange={(next: V[]) => onValueChange(next[0] ?? null)}
-      className={cx('flex flex-wrap gap-2', className)}
+      onValueChange={(next: string[]) => onValueChange(optionValues(options, next)[0] ?? null)}
+      className={cn('flex-wrap', className)}
     >
       {options.map((option) => (
         <WithHint key={option.value} option={option}>
-          <BaseToggle value={option.value} className={chipClass}>
+          <ToggleGroupItem value={option.value} className={pressedChipClass}>
             <OptionLabel option={option} />
-          </BaseToggle>
+          </ToggleGroupItem>
         </WithHint>
       ))}
-    </BaseToggleGroup>
+    </ToggleGroup>
   )
 }
 
-export const Tabs = BaseTabs.Root
+export const Tabs = ShadcnTabs
 
 export function TabsList({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <BaseTabs.List className={cx('relative z-0 flex gap-6 border-b border-line', className)}>
-      {children}
-      <BaseTabs.Indicator className="absolute bottom-[-1px] left-0 h-px w-(--active-tab-width) translate-x-(--active-tab-left) bg-fg transition-[translate,width] duration-200 ease-out-soft" />
-    </BaseTabs.List>
-  )
+  return <ShadcnTabsList className={className}>{children}</ShadcnTabsList>
 }
 
 export function Tab({
   className,
   ...props
-}: Omit<ComponentProps<typeof BaseTabs.Tab>, 'className'> & { className?: string }) {
-  return (
-    <BaseTabs.Tab
-      className={cx(
-        'label-caps h-10 whitespace-nowrap text-fg-subtle transition-colors hover:text-fg data-active:text-fg',
-        className,
-      )}
-      {...props}
-    />
-  )
+}: Omit<ComponentProps<typeof TabsTrigger>, 'className'> & { className?: string }) {
+  return <TabsTrigger className={cn('px-2.5', className)} {...props} />
 }
 
 export function TabsPanel({
   className,
   ...props
-}: Omit<ComponentProps<typeof BaseTabs.Panel>, 'className'> & { className?: string }) {
-  return <BaseTabs.Panel className={cx('pt-4 outline-none', className)} {...props} />
+}: Omit<ComponentProps<typeof TabsContent>, 'className'> & { className?: string }) {
+  return <TabsContent className={cn('pt-2', className)} {...props} />
 }
 
 export function Separator({
@@ -234,10 +225,5 @@ export function Separator({
 }: {
   orientation?: 'horizontal' | 'vertical'
 }) {
-  return (
-    <BaseSeparator
-      orientation={orientation}
-      className="shrink-0 bg-line data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch"
-    />
-  )
+  return <ShadcnSeparator orientation={orientation} />
 }

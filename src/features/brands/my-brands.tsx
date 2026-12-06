@@ -65,9 +65,7 @@ function BrandCard({
         <BrandLogo brand={brand} className="size-14 text-xs" />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <CoreTag core={core} />
-          <h2 className="truncate text-[15px] font-medium tracking-[0.18em] uppercase">
-            {brand.name}
-          </h2>
+          <h2 className="truncate text-base font-medium">{brand.name}</h2>
           <TierBadge rank={brand.rank} />
           <div className="flex items-center gap-3">
             <PriceBandTag brand={brand} />
@@ -88,7 +86,7 @@ function BrandCard({
               key={`${strength.segment}-${index}`}
               className="border border-line px-2 py-1 text-[11px] leading-4"
             >
-              <span className="tracking-[0.08em] uppercase">{strength.segment}</span>
+              <span>{strength.segment}</span>
               {strength.specialty && <span className="text-fg-muted"> · {strength.specialty}</span>}
             </li>
           ))}
@@ -170,7 +168,7 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
                 className="group/name flex items-center gap-3"
               >
                 <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
-                <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
+                <span className="truncate text-sm leading-5 font-medium group-hover/name:underline">
                   {brand.name}
                 </span>
               </Link>

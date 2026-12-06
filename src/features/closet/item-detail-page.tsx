@@ -77,7 +77,7 @@ function Gallery({ item }: { item: Item }) {
 function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="label-caps text-fg-muted">{label}</span>
+      <span className="text-sm font-medium text-fg-muted">{label}</span>
       <span className="text-2xl font-light tabular-nums">{value}</span>
       {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
     </div>
@@ -148,7 +148,7 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
-      <dt className="label-caps pt-0.5 text-fg-muted">{label}</dt>
+      <dt className="text-sm font-medium pt-0.5 text-fg-muted">{label}</dt>
       <dd className="min-w-0 text-sm">{children}</dd>
     </div>
   )
@@ -256,7 +256,7 @@ function Section({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="label-caps">{title}</h2>
+        <h2 className="text-sm font-medium">{title}</h2>
         {aside && <span className="text-xs text-fg-subtle">{aside}</span>}
       </div>
       {children}
@@ -322,12 +322,12 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
                 className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
               />
               {other.status === 'wishlist' && (
-                <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[9px] tracking-[0.12em] uppercase">
+                <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[11px]">
                   Wishlist
                 </span>
               )}
             </span>
-            <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
+            <span className="truncate text-[13px] leading-4 group-hover:underline">
               {other.name}
             </span>
           </Link>
@@ -421,13 +421,13 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {item.pairsWith && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="label-caps text-fg-muted">Pairs with</span>
+                  <span className="text-sm font-medium text-fg-muted">Pairs with</span>
                   <p className="text-sm whitespace-pre-line">{item.pairsWith}</p>
                 </div>
               )}
               {item.notes && (
                 <div className={cx('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
-                  <span className="label-caps text-fg-muted">Notes</span>
+                  <span className="text-sm font-medium text-fg-muted">Notes</span>
                   <p className="text-sm whitespace-pre-line">{item.notes}</p>
                 </div>
               )}
@@ -446,7 +446,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                 <Link
                   to="/outfits/new"
                   search={{ item: item.id }}
-                  className="label-caps inline-flex items-center gap-1 text-fg hover:underline"
+                  className="text-sm font-medium inline-flex items-center gap-1 text-fg hover:underline"
                 >
                   <Plus size={13} />
                   Create outfit
@@ -467,7 +467,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                       items={outfitItems(outfit, data)}
                       className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
                     />
-                    <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
+                    <span className="truncate text-[13px] leading-4 group-hover:underline">
                       {outfitTitle(outfit)}
                     </span>
                   </Link>
@@ -498,7 +498,7 @@ export function ItemDetailPage({ itemId }: { itemId: string }) {
           title="This item doesn't exist"
           description="It may have been deleted."
           action={
-            <Link to="/" className="label-caps underline decoration-1 underline-offset-4">
+            <Link to="/" className="text-sm font-medium underline decoration-1 underline-offset-4">
               Back to your closet
             </Link>
           }

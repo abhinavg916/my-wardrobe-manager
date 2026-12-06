@@ -18,7 +18,7 @@ function MissingPhoto() {
         <path d="M10 5a2 2 0 1 1 2.8 1.83c-.5.22-.8.7-.8 1.24V9" />
         <path d="M12 9 3.6 15.1c-.6.44-.3 1.4.45 1.4h15.9c.75 0 1.05-.96.45-1.4L12 9Z" />
       </svg>
-      <span className="hidden text-[10px] tracking-[0.14em] uppercase @[9rem]:block">No photo</span>
+      <span className="hidden text-xs @[9rem]:block">No photo</span>
     </div>
   )
 }

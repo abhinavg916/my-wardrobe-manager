@@ -17,9 +17,9 @@ function NavLink({ destination, location }: { destination: Destination; location
       data-current={isActive(location) || undefined}
       onMouseEnter={start}
       onMouseLeave={stop}
-      className="label-caps -mb-px flex h-12 items-center gap-2 border-b border-transparent px-2.5 text-fg-subtle transition-colors hover:text-fg data-current:border-fg data-current:text-fg"
+      className="relative flex h-12 items-center gap-1.5 px-2.5 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground data-current:text-foreground data-current:after:opacity-100"
     >
-      <AnimatedIcon ref={iconRef} size={14} className="flex" />
+      <AnimatedIcon ref={iconRef} size={16} className="flex" />
       {label}
     </Link>
   )
@@ -40,15 +40,11 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
   }
 
   return (
-    <header className="z-20 shrink-0 border-b border-line bg-canvas">
+    <header className="z-20 shrink-0 border-b bg-background">
       <div className="flex h-12 items-center gap-6 px-6">
-        <Link to="/" className="flex items-baseline gap-3 whitespace-nowrap">
-          <span className="text-[15px] font-semibold tracking-[0.3em] uppercase">Closetmate</span>
-          {readOnly && (
-            <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-              Read-only copy
-            </span>
-          )}
+        <Link to="/" className="flex items-baseline gap-2.5 whitespace-nowrap">
+          <span className="text-base font-semibold tracking-tight">Closetmate</span>
+          {readOnly && <span className="text-xs text-muted-foreground">Read-only copy</span>}
         </Link>
         <nav className="flex flex-1 items-center" aria-label="Main">
           {destinations.map((destination) => (

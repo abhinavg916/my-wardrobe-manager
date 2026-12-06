@@ -60,7 +60,7 @@ const emptyValues: RequestValues = { text: '', filters: { count: 4 } }
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4 border-t border-line pt-5">
-      <h3 className="label-caps text-fg-muted">{title}</h3>
+      <h3 className="text-sm font-medium text-fg-muted">{title}</h3>
       {children}
     </section>
   )
@@ -229,7 +229,7 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
       <button
         type="button"
         onClick={() => setMore((open) => !open)}
-        className="label-caps inline-flex w-fit items-center gap-1.5 border border-line-strong px-3 py-2 text-fg-muted hover:border-fg hover:text-fg"
+        className="text-sm font-medium inline-flex w-fit items-center gap-1.5 border border-line-strong px-3 py-2 text-fg-muted hover:border-fg hover:text-fg"
         aria-expanded={more}
       >
         <ChevronDown size={12} className={cx('transition-transform', more && 'rotate-180')} />
@@ -369,7 +369,7 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
       </p>
 
       <details className="group border-t border-line pt-5">
-        <summary className="label-caps cursor-pointer text-fg-muted hover:text-fg">
+        <summary className="text-sm font-medium cursor-pointer text-fg-muted hover:text-fg">
           The prompt Claude gets
         </summary>
         <pre className="mt-4 max-h-80 overflow-auto bg-surface-2 p-4 text-[11px] leading-5 whitespace-pre-wrap text-fg-muted">

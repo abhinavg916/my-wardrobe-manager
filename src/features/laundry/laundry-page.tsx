@@ -44,19 +44,14 @@ const productName = (product: CareProduct) => `${product.brand} ${product.name}`
 function SectionHeader({ title, aside }: { title: string; aside?: string }) {
   return (
     <header className="flex items-baseline justify-between border-b border-fg pb-2">
-      <h2 className="label-caps">{title}</h2>
+      <h2 className="text-sm font-medium">{title}</h2>
       {aside && <span className="text-xs text-fg-muted">{aside}</span>}
     </header>
   )
 }
 
 function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) {
-  if (!care.method)
-    return (
-      <p className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-        {CARE_LEVEL_LABELS[care.level]}
-      </p>
-    )
+  if (!care.method) return <p className="text-xs text-fg-subtle">{CARE_LEVEL_LABELS[care.level]}</p>
   const settings = care.method[machine]
   const cells = [
     { label: 'Cycle', value: settings.cycle, wide: false },
@@ -68,9 +63,7 @@ function MachineLine({ care, machine }: { care: FabricCare; machine: Machine }) 
     <dl className="grid grid-cols-3 gap-x-3 gap-y-2 border border-line px-3 py-2">
       {cells.map((cell) => (
         <div key={cell.label} className={cell.wide ? 'col-span-3 flex gap-2' : 'flex flex-col'}>
-          <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
-            {cell.label}
-          </dt>
+          <dt className="text-xs leading-4 text-fg-subtle">{cell.label}</dt>
           <dd className="text-xs leading-4">{cell.value}</dd>
         </div>
       ))}
@@ -125,9 +118,7 @@ function ProductEntry({ product, withNote = false }: { product: CareProduct; wit
         <span className="text-xs leading-5">
           <ProductLink product={product} />
         </span>
-        <span className="shrink-0 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-          {product.tier}
-        </span>
+        <span className="shrink-0 text-xs text-fg-subtle">{product.tier}</span>
       </span>
       {withNote && product.note && (
         <span className="text-[11px] leading-4 text-fg-muted">{product.note}</span>
@@ -148,7 +139,7 @@ function topPicks(need: CareNeed, machine: Machine) {
 function CardProducts({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
   return (
     <section className="flex flex-col gap-4 border-t border-line pt-4">
-      <h4 className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">Products</h4>
+      <h4 className="text-xs leading-4 text-fg-subtle">Products</h4>
       {needs.map((need) => (
         <div key={need} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4">
           <span className="text-xs leading-5 text-fg-muted">{CARE_NEED_LABELS[need]}</span>
@@ -183,13 +174,9 @@ function FabricCard({
     <article className="flex flex-col gap-4">
       <header className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
         <div className="flex flex-col gap-1">
-          <h3 className="text-[13px] font-medium tracking-[0.14em] uppercase">
-            {TEXTILE_TRAITS[textile].label}
-          </h3>
+          <h3 className="text-sm font-medium">{TEXTILE_TRAITS[textile].label}</h3>
           {care.method && (
-            <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-              {CARE_LEVEL_LABELS[care.level]}
-            </span>
+            <span className="text-xs text-fg-subtle">{CARE_LEVEL_LABELS[care.level]}</span>
           )}
         </div>
         {owned && (
@@ -206,9 +193,7 @@ function FabricCard({
       <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-xs leading-5">
         {CARE_ROWS.map((row) => (
           <div key={row.key} className="contents">
-            <dt className="text-[10px] leading-5 tracking-[0.14em] text-fg-subtle uppercase">
-              {row.label}
-            </dt>
+            <dt className="text-xs leading-5 text-fg-subtle">{row.label}</dt>
             <dd>{care[row.key]}</dd>
           </div>
         ))}
@@ -229,7 +214,7 @@ function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machin
     <div className="grid grid-cols-4 gap-x-8 gap-y-10">
       {needs.map((need) => (
         <div key={need} className="flex flex-col gap-3">
-          <span className="label-caps">{CARE_NEED_LABELS[need]}</span>
+          <span className="text-sm font-medium">{CARE_NEED_LABELS[need]}</span>
           <ul className="flex flex-col divide-y divide-line border-y border-line">
             {productsFor(need, machine).map((product) => (
               <li key={productName(product)} className="py-2">
@@ -297,7 +282,7 @@ export function LaundryPage() {
           <ul className="grid grid-cols-5 gap-x-8 gap-y-8">
             {basics.map((basic) => (
               <li key={basic.title} className="flex flex-col gap-1.5">
-                <span className="label-caps">{basic.title}</span>
+                <span className="text-sm font-medium">{basic.title}</span>
                 <p className="text-xs leading-5 text-fg-muted">{basic.text}</p>
               </li>
             ))}

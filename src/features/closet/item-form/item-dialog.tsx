@@ -106,7 +106,7 @@ function blankItem(status: ItemStatus): ItemInput {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
-      <h3 className="label-caps text-fg-subtle">{title}</h3>
+      <h3 className="text-sm font-medium text-fg-subtle">{title}</h3>
       {children}
     </section>
   )

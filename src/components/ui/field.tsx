@@ -2,15 +2,15 @@ import { Field as BaseField } from '@base-ui/react/field'
 import { Input as BaseInput } from '@base-ui/react/input'
 import { CircleAlert } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import type { LucideIcon } from './icon'
 
-export const labelClass = 'label-caps text-fg'
+export const labelClass = 'text-sm leading-none font-medium text-foreground select-none'
 
 export const controlBaseClass =
-  'w-full border border-line-strong bg-transparent text-sm text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-fg-muted focus:border-fg data-invalid:border-danger data-disabled:opacity-50'
+  'w-full min-w-0 rounded-lg border border-input bg-transparent text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-disabled:opacity-50 disabled:opacity-50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40'
 
-export const controlClass = cx(controlBaseClass, 'h-10 px-3.5')
+export const controlClass = cn(controlBaseClass, 'h-8 px-2.5 py-1')
 
 type FieldProps = {
   label?: ReactNode
@@ -44,20 +44,20 @@ export function Field({
       touched={touched}
       dirty={dirty}
       disabled={disabled}
-      className={cx('flex min-w-0 flex-col gap-1.5', className)}
+      className={cn('flex min-w-0 flex-col gap-2', className)}
     >
       {label && <BaseField.Label className={labelClass}>{label}</BaseField.Label>}
       {children}
       {description && !error && (
-        <BaseField.Description className="text-xs text-fg-muted">
+        <BaseField.Description className="text-sm text-muted-foreground">
           {description}
         </BaseField.Description>
       )}
       <BaseField.Error
         match={Boolean(error)}
-        className="flex items-center gap-1 text-xs text-danger"
+        className="flex items-center gap-1.5 text-sm text-destructive"
       >
-        <CircleAlert size={14} />
+        <CircleAlert className="size-4" />
         {error}
       </BaseField.Error>
     </BaseField.Root>
@@ -70,14 +70,11 @@ type InputProps = Omit<ComponentProps<typeof BaseInput>, 'className'> & {
 }
 
 export function Input({ icon: IconComponent, className, ...props }: InputProps) {
-  if (!IconComponent) return <BaseInput className={cx(controlClass, className)} {...props} />
+  if (!IconComponent) return <BaseInput className={cn(controlClass, className)} {...props} />
   return (
     <div className="relative">
-      <IconComponent
-        size={16}
-        className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-fg-muted"
-      />
-      <BaseInput className={cx(controlBaseClass, 'h-10 pr-3.5 pl-10', className)} {...props} />
+      <IconComponent className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      <BaseInput className={cn(controlClass, 'pl-8', className)} {...props} />
     </div>
   )
 }
@@ -91,12 +88,12 @@ export function Textarea({ className, rows = 3, ...props }: TextareaProps) {
   return (
     <BaseField.Control
       render={<textarea rows={rows} />}
-      className={cx(controlBaseClass, 'min-h-20 resize-y px-3.5 py-2.5 leading-relaxed', className)}
+      className={cn(controlBaseClass, 'min-h-16 resize-y px-2.5 py-2', className)}
       {...props}
     />
   )
 }
 
 export function FormGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('grid grid-cols-2 gap-x-5 gap-y-4', className)}>{children}</div>
+  return <div className={cn('grid grid-cols-2 gap-x-4 gap-y-5', className)}>{children}</div>
 }

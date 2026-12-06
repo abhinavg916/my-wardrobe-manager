@@ -40,9 +40,9 @@ export function Page({
       <div className={frame}>
         {actions && <TopBarActions>{actions}</TopBarActions>}
         {locked && (
-          <div className={cx('shrink-0', Boolean(toolbar) && 'border-b border-line')}>
-            <div className={cx(container, 'flex flex-col gap-6 pt-8 pb-6')}>
-              {subtitle && <p className="text-xs text-fg-muted">{subtitle}</p>}
+          <div className={cx('shrink-0', Boolean(toolbar) && 'border-b')}>
+            <div className={cx(container, 'flex flex-col gap-5 pt-6 pb-5')}>
+              {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
               {toolbar}
             </div>
           </div>
@@ -55,20 +55,18 @@ export function Page({
   }
   return (
     <div className={frame}>
-      <header className="shrink-0 border-b border-line bg-canvas">
+      <header className="shrink-0 border-b bg-background">
         <div className={cx(container, 'flex h-16 items-center gap-3')}>
           {leading}
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[15px] font-medium tracking-[0.22em] uppercase">
-              {title}
-            </h1>
-            {subtitle && <p className="mt-0.5 truncate text-xs text-fg-muted">{subtitle}</p>}
+            <h1 className="truncate text-lg font-semibold tracking-tight">{title}</h1>
+            {subtitle && <p className="truncate text-sm text-muted-foreground">{subtitle}</p>}
           </div>
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </div>
       </header>
       {toolbar && (
-        <div className="shrink-0 border-b border-line">
+        <div className="shrink-0 border-b">
           <div className={cx(container, 'py-5')}>{toolbar}</div>
         </div>
       )}
@@ -89,10 +87,14 @@ type EmptyStateProps = {
 export function EmptyState({ icon: IconComponent, title, description, action }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center px-6 py-24 text-center">
-      <IconComponent size={30} strokeWidth={1.25} className="mb-6 text-fg" />
-      <h2 className="text-[13px] font-medium tracking-[0.18em] uppercase">{title}</h2>
-      {description && <p className="mt-2.5 max-w-sm text-sm text-fg-muted">{description}</p>}
-      {action && <div className="mt-8">{action}</div>}
+      <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
+        <IconComponent className="size-5" />
+      </div>
+      <h2 className="text-lg font-medium tracking-tight">{title}</h2>
+      {description && (
+        <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">{description}</p>
+      )}
+      {action && <div className="mt-6">{action}</div>}
     </div>
   )
 }

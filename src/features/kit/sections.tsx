@@ -52,7 +52,7 @@ import { FormDemo } from './form-demo'
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="label-caps text-fg-muted">{title}</h2>
+      <h2 className="text-sm font-medium text-fg-muted">{title}</h2>
       {children}
     </Card>
   )
@@ -63,20 +63,19 @@ export function Row({ children }: { children: ReactNode }) {
 }
 
 const tokenSwatches = [
-  'bg-canvas',
-  'bg-surface',
-  'bg-surface-2',
-  'bg-surface-3',
-  'bg-elevated',
-  'bg-fg',
-  'bg-fg-muted',
-  'bg-line-strong',
+  'bg-background',
+  'bg-card',
+  'bg-muted',
   'bg-accent',
-  'bg-accent-soft',
-  'bg-success',
-  'bg-info',
-  'bg-warning',
-  'bg-danger',
+  'bg-secondary',
+  'bg-popover',
+  'bg-primary',
+  'bg-foreground',
+  'bg-muted-foreground',
+  'bg-border',
+  'bg-input',
+  'bg-ring',
+  'bg-destructive',
 ]
 
 export function ButtonsSection() {
@@ -147,7 +146,7 @@ export function BadgesSection() {
       </Row>
       <div className="grid grid-cols-14 gap-2">
         {tokenSwatches.map((swatch) => (
-          <div key={swatch} title={swatch} className={`h-8 border border-line ${swatch}`} />
+          <div key={swatch} title={swatch} className={`h-8 rounded-md border ${swatch}`} />
         ))}
       </div>
     </Section>

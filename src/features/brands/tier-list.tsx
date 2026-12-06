@@ -30,7 +30,7 @@ export function piecesLine(total: BrandTotal | undefined) {
 export function PriceBandTag({ brand }: { brand: Brand }) {
   if (!brand.priceBand) return null
   return (
-    <span className="shrink-0 border border-line px-1.5 text-[10px] leading-4 tracking-[0.1em] text-fg-muted uppercase">
+    <span className="shrink-0 border border-line px-1.5 text-xs leading-4 text-fg-muted">
       {priceBandLabels[brand.priceBand]}
     </span>
   )
@@ -80,9 +80,7 @@ function BrandTile({
         <BrandLogo brand={brand} className="size-10" />
         <div className="flex min-w-0 flex-col gap-1.5">
           <CoreTag core={core} />
-          <h3 className="line-clamp-2 text-[13px] leading-5 font-medium tracking-[0.14em] uppercase">
-            {brand.name}
-          </h3>
+          <h3 className="line-clamp-2 text-sm leading-5 font-medium">{brand.name}</h3>
         </div>
       </div>
       {specialties.length > 0 && (
@@ -133,9 +131,7 @@ export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
             {rank}
           </span>
         ) : (
-          <span className="shrink-0 text-[10px] leading-4 tracking-[0.1em] text-fg-muted uppercase">
-            Not ranked
-          </span>
+          <span className="shrink-0 text-xs leading-4 text-fg-muted">Not ranked</span>
         )}
         <span className="truncate text-xs leading-5 text-fg-muted underline decoration-line-strong decoration-dotted underline-offset-4">
           {tierNote(rank).short}
@@ -163,7 +159,7 @@ function TierHeading({
             {rank}
           </span>
         ) : (
-          <span className="label-caps pt-1">Not ranked</span>
+          <span className="text-sm font-medium pt-1">Not ranked</span>
         )}
         <span className="text-xs leading-4 text-fg underline decoration-line-strong decoration-dotted underline-offset-4">
           {note.short}
@@ -203,7 +199,7 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
 }
 
 export const headCell =
-  'sticky top-0 z-10 bg-canvas pb-3 text-left text-[10px] font-normal tracking-[0.14em] text-fg-muted uppercase after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-fg'
+  'sticky top-0 z-10 bg-canvas pb-3 text-left text-xs font-normal text-fg-muted after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-fg'
 
 export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
   return (
@@ -245,7 +241,7 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                   className="group/name flex items-center gap-3"
                 >
                   <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
-                  <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
+                  <span className="truncate text-sm leading-5 font-medium group-hover/name:underline">
                     {brand.name}
                   </span>
                 </Link>

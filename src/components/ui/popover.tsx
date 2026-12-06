@@ -1,10 +1,15 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import type { ReactNode } from 'react'
-import { cx } from '@/lib/cx'
-import { popupSurfaceClass } from './menu'
+import {
+  Popover as ShadcnPopover,
+  PopoverContent as ShadcnPopoverContent,
+  PopoverTitle,
+  PopoverTrigger as ShadcnPopoverTrigger,
+} from '@/components/shadcn/popover'
+import { cn } from '@/lib/utils'
 
-export const Popover = BasePopover.Root
-export const PopoverTrigger = BasePopover.Trigger
+export const Popover = ShadcnPopover
+export const PopoverTrigger = ShadcnPopoverTrigger
 export const PopoverClose = BasePopover.Close
 
 type PopoverContentProps = {
@@ -15,7 +20,7 @@ type PopoverContentProps = {
   width?: 'auto' | 'sm' | 'md'
 }
 
-const widths = { auto: '', sm: 'w-64', md: 'w-80' }
+const widths = { auto: 'w-auto', sm: 'w-64', md: 'w-80' }
 
 export function PopoverContent({
   children,
@@ -25,19 +30,17 @@ export function PopoverContent({
   width = 'auto',
 }: PopoverContentProps) {
   return (
-    <BasePopover.Portal>
-      <BasePopover.Positioner sideOffset={8} align={align} side={side} collisionPadding={12}>
-        <BasePopover.Popup
-          className={cx(
-            popupSurfaceClass,
-            'max-h-(--available-height) max-w-[calc(100vw-1.5rem)] overflow-y-auto p-4',
-            widths[width],
-          )}
-        >
-          {title && <BasePopover.Title className="label-caps mb-3">{title}</BasePopover.Title>}
-          {children}
-        </BasePopover.Popup>
-      </BasePopover.Positioner>
-    </BasePopover.Portal>
+    <ShadcnPopoverContent
+      align={align}
+      side={side}
+      sideOffset={6}
+      className={cn(
+        'max-h-(--available-height) max-w-[calc(100vw-1.5rem)] gap-3 overflow-y-auto p-3',
+        widths[width],
+      )}
+    >
+      {title && <PopoverTitle>{title}</PopoverTitle>}
+      {children}
+    </ShadcnPopoverContent>
   )
 }

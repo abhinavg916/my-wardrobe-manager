@@ -55,12 +55,8 @@ function PaletteCard({
     <article className="flex flex-col gap-4">
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <h3 className="truncate text-[13px] font-medium tracking-[0.14em] uppercase">
-            {palette.name}
-          </h3>
-          <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">
-            {palette.occasion}
-          </span>
+          <h3 className="truncate text-sm font-medium">{palette.name}</h3>
+          <span className="text-xs text-fg-subtle">{palette.occasion}</span>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <ScoreBadge score={score} label="Palette score" subject={palette.name} />
@@ -95,16 +91,14 @@ function PaletteCard({
             if (!colour)
               return (
                 <div key={slot} className="flex h-11 flex-col justify-center">
-                  <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
-                    {slotLabels[slot]}
-                  </dt>
+                  <dt className="text-xs leading-4 text-fg-subtle">{slotLabels[slot]}</dt>
                   <dd className="text-xs leading-5 text-fg-muted">No layer: too hot for one</dd>
                 </div>
               )
             return (
               <div key={slot} className="flex h-11 items-center gap-3">
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <dt className="text-[10px] leading-4 tracking-[0.14em] text-fg-subtle uppercase">
+                  <dt className="text-xs leading-4 text-fg-subtle">
                     {slotLabels[slot]}
                     <span className="text-fg-muted"> · {colour.brand}</span>
                   </dt>
@@ -136,7 +130,7 @@ function StyleHint({ style }: { style: PaletteStyle }) {
       <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-2 gap-y-1 leading-4">
         {rows.map(([label, text]) => (
           <div key={label} className="contents">
-            <dt className="text-[10px] tracking-[0.14em] text-canvas/60 uppercase">{label}</dt>
+            <dt className="text-xs text-canvas/60">{label}</dt>
             <dd>{text}</dd>
           </div>
         ))}
@@ -145,7 +139,7 @@ function StyleHint({ style }: { style: PaletteStyle }) {
   )
 }
 
-const filterLabel = 'text-[10px] leading-8 tracking-[0.14em] text-fg-subtle uppercase'
+const filterLabel = 'text-xs leading-8 text-fg-subtle'
 
 export function ColourPalettes() {
   const { data: profile } = useSuspenseQuery(profileQuery)

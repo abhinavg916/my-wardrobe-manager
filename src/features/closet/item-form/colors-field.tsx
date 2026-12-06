@@ -62,7 +62,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
             render={
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-2 border border-line bg-surface pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-line-strong data-popup-open:border-accent"
+                className="inline-flex h-9 items-center gap-2 border border-line bg-surface pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-line-strong data-popup-open:border-ring"
               />
             }
           >

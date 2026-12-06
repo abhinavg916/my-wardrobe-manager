@@ -14,7 +14,7 @@ function TipList({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="text-[10px] tracking-[0.14em] text-fg-subtle uppercase">{label}</span>
+      <span className="text-xs text-fg-subtle">{label}</span>
       <ul
         className={cx(
           'flex flex-col gap-1.5 text-xs leading-5',
@@ -40,7 +40,7 @@ function Cloths({
 }) {
   return (
     <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-5">
-      <span className="w-12 text-[10px] tracking-[0.14em] text-fg-subtle uppercase">{label}</span>
+      <span className="w-12 text-xs text-fg-subtle">{label}</span>
       {tips.map((tip) => (
         <Tooltip key={tip.textile} content={tip.text}>
           <span
@@ -61,7 +61,7 @@ function ClothRow({ title, where }: { title: string; where: 'upper' | 'lower' })
   const { best, worst } = clothTips(where)
   return (
     <div className="flex flex-col gap-2">
-      <span className="label-caps text-fg-muted">{title}</span>
+      <span className="text-sm font-medium text-fg-muted">{title}</span>
       <Cloths label="Wear" tips={best} />
       <Cloths label="Skip" tips={worst} muted />
     </div>
@@ -75,7 +75,7 @@ export function StyleBrief() {
         {STYLE_BRIEF.map((entry) => (
           <article key={entry.id} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <span className="label-caps text-fg-muted">{entry.area}</span>
+              <span className="text-sm font-medium text-fg-muted">{entry.area}</span>
               <h3 className="text-[15px] leading-6">{entry.aim}</h3>
             </div>
             <TipList label="Wear" tips={entry.wear} />

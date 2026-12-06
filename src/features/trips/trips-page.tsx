@@ -48,7 +48,7 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
   return (
     <article className="group relative grid grid-cols-[15rem_minmax(0,1fr)] gap-8 border border-line p-6 transition-colors hover:border-fg">
       <div className="flex flex-col gap-2">
-        <h2 className="text-[13px] font-medium tracking-[0.18em] uppercase">{trip.name}</h2>
+        <h2 className="text-sm font-medium">{trip.name}</h2>
         <p className="text-xs text-fg-muted">
           {[trip.destination, start && end ? formatDateRange(start, end) : null]
             .filter(Boolean)

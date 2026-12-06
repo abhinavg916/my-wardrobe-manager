@@ -11,8 +11,9 @@ const noServerImports = {
 }
 
 const noBaseUiImports = {
-  group: ['@base-ui/react', '@base-ui/react/*'],
-  message: 'Feature code uses the wrappers in @/components/ui, never Base UI directly.',
+  group: ['@base-ui/react', '@base-ui/react/*', '@/components/shadcn/*'],
+  message:
+    'App code uses the wrappers in @/components/ui, never Base UI or the shadcn components directly.',
 }
 
 // Pages in src/features/ don't import each other: what several of them need lives in src/common/.
@@ -105,8 +106,9 @@ export default defineConfig([
     },
   },
   {
-    // The one place allowed to import Base UI.
-    files: ['src/components/ui/**/*.{ts,tsx}'],
+    // The only places allowed to import Base UI: shadcn's components (kept as the shadcn CLI
+    // writes them) and the wrappers built on them.
+    files: ['src/components/ui/**/*.{ts,tsx}', 'src/components/shadcn/**/*.{ts,tsx}'],
     rules: { 'no-restricted-imports': ['error', { patterns: [noServerImports] }] },
   },
   {

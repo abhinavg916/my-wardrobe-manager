@@ -119,7 +119,7 @@ export function GoalVisualizer({
               <div className="h-[42rem] w-full border border-line bg-surface">
                 <BodyFigure body={figure} outfit={outfit} label={`${label} physique`} />
               </div>
-              <figcaption className="label-caps text-fg-muted">{label}</figcaption>
+              <figcaption className="text-sm font-medium text-fg-muted">{label}</figcaption>
             </figure>
           ))}
         </div>
@@ -127,7 +127,7 @@ export function GoalVisualizer({
         {rows.length > 0 && (
           <table className="w-full text-[13px] tabular-nums">
             <thead>
-              <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
+              <tr className="text-xs text-fg-muted">
                 <th className="pb-2 text-left font-normal">Proportion</th>
                 <th className="pb-2 text-right font-normal">Now</th>
                 <th className="pb-2 text-right font-normal">Target</th>

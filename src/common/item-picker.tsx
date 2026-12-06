@@ -122,15 +122,13 @@ export function ItemPicker({
                     </span>
                   )}
                   {item.status === 'wishlist' && (
-                    <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[9px] tracking-[0.12em] uppercase">
+                    <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[11px]">
                       Wishlist
                     </span>
                   )}
                 </span>
                 <span className="flex flex-col gap-0.5">
-                  <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase">
-                    {item.name}
-                  </span>
+                  <span className="truncate text-[13px] leading-4">{item.name}</span>
                 </span>
               </button>
             )

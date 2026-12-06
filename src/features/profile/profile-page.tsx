@@ -125,7 +125,7 @@ const CLOTHES_ROWS: readonly {
   { label: 'Foot length', unit: 'cm', size: 'footCm' },
 ]
 
-const headCell = 'pb-2 text-left text-[10px] font-normal tracking-[0.14em] text-fg-muted uppercase'
+const headCell = 'pb-2 text-left text-xs font-normal text-fg-muted'
 
 function Section({
   title,
@@ -139,7 +139,7 @@ function Section({
   return (
     <section className="flex flex-col gap-6">
       <header className="flex items-end justify-between gap-6 border-b border-fg pb-2">
-        <h2 className="label-caps">{title}</h2>
+        <h2 className="text-sm font-medium">{title}</h2>
         {aside && <div className="text-xs text-fg-muted">{aside}</div>}
       </header>
       {children}
@@ -262,7 +262,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           )
         })}
         <tr>
-          <td colSpan={4} className="label-caps pt-10 pb-2 text-fg-muted">
+          <td colSpan={4} className="text-sm font-medium pt-10 pb-2 text-fg-muted">
             Composition (smart scale)
           </td>
         </tr>

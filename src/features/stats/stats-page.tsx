@@ -155,7 +155,7 @@ export function StatsPage() {
         <Panel title="Seasons">
           <table className="w-full text-[13px] tabular-nums">
             <thead>
-              <tr className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
+              <tr className="text-xs text-fg-muted">
                 <th className="pb-2 text-left font-normal" />
                 <th className="pb-2 text-right font-normal">Tops</th>
                 <th className="pb-2 text-right font-normal">Bottoms</th>
@@ -195,7 +195,7 @@ export function StatsPage() {
           <div className="flex flex-col gap-6">
             {categoryGroups.map(({ group, rows }) => (
               <div key={group} className="flex flex-col gap-2.5">
-                <h3 className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
+                <h3 className="text-xs text-fg-muted">
                   {groupLabels[group]} · {rows.reduce((sum, row) => sum + row.count, 0)}
                 </h3>
                 <BarList

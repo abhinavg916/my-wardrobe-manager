@@ -47,12 +47,12 @@ function GapRow({ gap, data }: { gap: WardrobeGap; data: ClosetData }) {
   }
   return (
     <li className="grid grid-cols-[5rem_9rem_minmax(0,1fr)_auto] items-center gap-6 py-5">
-      <span className={cx('label-caps', gap.priority === 'must' ? 'text-fg' : 'text-fg-muted')}>
+      <span
+        className={cx('text-sm font-medium', gap.priority === 'must' ? 'text-fg' : 'text-fg-muted')}
+      >
         {priorityLabels[gap.priority]}
       </span>
-      <span className="text-[10px] tracking-[0.14em] text-fg-muted uppercase">
-        {areaLabels[gap.area]}
-      </span>
+      <span className="text-xs text-fg-muted">{areaLabels[gap.area]}</span>
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-sm">{gap.title}</span>
         <span className="text-xs text-fg-muted">{gap.tip}</span>

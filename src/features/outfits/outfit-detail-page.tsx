@@ -23,7 +23,7 @@ import { outfitItems, outfitOccasions, outfitTitle, outfitWear } from '@/common/
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="label-caps">{title}</h2>
+      <h2 className="text-sm font-medium">{title}</h2>
       {children}
     </section>
   )
@@ -151,7 +151,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                   )}
                 </span>
                 <span className="flex flex-col gap-1">
-                  <span className="truncate text-[11px] leading-4 tracking-[0.08em] uppercase group-hover:underline">
+                  <span className="truncate text-[13px] leading-4 group-hover:underline">
                     {item.name}
                   </span>
                   {brand && (
@@ -168,7 +168,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {wear.count > 0 && (
                 <div className="flex flex-col gap-1">
-                  <span className="label-caps text-fg-muted">Worn</span>
+                  <span className="text-sm font-medium text-fg-muted">Worn</span>
                   <span className="text-2xl font-light">{wear.count}×</span>
                   {wear.lastWorn && (
                     <span className="text-xs text-fg-subtle">
@@ -179,7 +179,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
               )}
               {outfit.rating && (
                 <div className="flex flex-col gap-1">
-                  <span className="label-caps text-fg-muted">Rating</span>
+                  <span className="text-sm font-medium text-fg-muted">Rating</span>
                   <span className="pt-2">
                     <Stars value={outfit.rating} size={16} />
                   </span>

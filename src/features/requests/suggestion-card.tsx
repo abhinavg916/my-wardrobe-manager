@@ -35,7 +35,7 @@ export function SuggestionCard({
       <ItemVisual item={suggestion} swapOnHover className="aspect-[2/3]" />
       <div className="flex flex-col gap-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[11px] leading-4 tracking-[0.08em] uppercase">{suggestion.name}</h3>
+          <h3 className="text-[13px] leading-4">{suggestion.name}</h3>
           <ColorDots colors={suggestion.colors} />
         </div>
         <p className="truncate text-[11px] leading-4 text-fg-muted">
@@ -61,13 +61,13 @@ export function SuggestionCard({
           <Link
             to="/items/$itemId"
             params={{ itemId: item.id }}
-            className="label-caps inline-flex w-fit items-center gap-1.5 text-fg hover:underline"
+            className="text-sm font-medium inline-flex w-fit items-center gap-1.5 text-fg hover:underline"
           >
             <Heart size={12} />
             On your wishlist
           </Link>
         ) : (
-          <span className="label-caps text-fg-muted">Added, since removed</span>
+          <span className="text-sm font-medium text-fg-muted">Added, since removed</span>
         )
       ) : (
         !readOnly && (

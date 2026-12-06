@@ -1,6 +1,6 @@
-import { Slider as BaseSlider } from '@base-ui/react/slider'
 import type { ReactNode } from 'react'
-import { cx } from '@/lib/cx'
+import { Slider as ShadcnSlider } from '@/components/shadcn/slider'
+import { cn } from '@/lib/utils'
 
 type SliderProps = {
   value: number
@@ -27,30 +27,26 @@ export function Slider({
 }: SliderProps) {
   const text = format ? format(value) : String(value)
   return (
-    <BaseSlider.Root<number>
-      value={value}
-      onValueChange={onValueChange}
-      min={min}
-      max={max}
-      step={step}
-      disabled={disabled}
-      className={cx('flex flex-col gap-2 data-disabled:opacity-40', className)}
-    >
+    <div className={cn('flex flex-col gap-3', disabled && 'opacity-50', className)}>
       {label && (
-        <div className="flex items-baseline justify-between gap-3 text-xs">
-          <span className="label-caps text-fg-muted">{label}</span>
-          <span className="tabular-nums">{text}</span>
+        <div className="flex items-baseline justify-between gap-3 text-sm">
+          <span className="font-medium">{label}</span>
+          <span className="text-muted-foreground tabular-nums">{text}</span>
         </div>
       )}
-      <BaseSlider.Control className="flex h-5 w-full items-center">
-        <BaseSlider.Track className="relative h-px w-full bg-line-strong">
-          <BaseSlider.Indicator className="h-px bg-fg" />
-          <BaseSlider.Thumb
-            getAriaLabel={() => (typeof label === 'string' ? label : 'Value')}
-            className="size-3 border border-fg bg-canvas outline-offset-2 focus-visible:outline-1 focus-visible:outline-fg data-dragging:bg-fg"
-          />
-        </BaseSlider.Track>
-      </BaseSlider.Control>
-    </BaseSlider.Root>
+      <ShadcnSlider
+        value={[value]}
+        onValueChange={(next: number | readonly number[]) => {
+          const picked = typeof next === 'number' ? next : next[0]
+          if (typeof picked === 'number') onValueChange(picked)
+        }}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        thumbAlignment="edge"
+        aria-label={typeof label === 'string' ? label : 'Value'}
+      />
+    </div>
   )
 }

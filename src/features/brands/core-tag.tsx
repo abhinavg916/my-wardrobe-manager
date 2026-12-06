@@ -35,7 +35,7 @@ export function CoreSwatch({ core, className }: { core: BrandCore; className?: s
 export function CoreTag({ core }: { core: BrandCore | undefined }) {
   if (!core) return null
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] leading-4 tracking-[0.1em] text-fg-muted uppercase">
+    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs leading-4 text-fg-muted">
       <CoreSwatch core={core} />
       {BRAND_CORE_LABELS[core]}
     </span>

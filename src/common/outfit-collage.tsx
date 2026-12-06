@@ -31,7 +31,7 @@ export function OutfitCollage({
         >
           <ItemVisual item={item} className="size-full" />
           {extra > 0 && index === shown.length - 1 && (
-            <span className="label-caps absolute inset-0 grid place-items-center bg-black/55 text-white">
+            <span className="text-sm font-medium absolute inset-0 grid place-items-center bg-black/55 text-white">
               +{extra}
             </span>
           )}

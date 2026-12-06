@@ -13,7 +13,7 @@ function Pieces({ label, items }: { label: string; items: readonly Item[] }) {
   if (items.length === 0) return null
   return (
     <p className="flex gap-3 text-[11px] leading-4">
-      <span className="w-6 shrink-0 tracking-[0.14em] text-fg-subtle uppercase">{label}</span>
+      <span className="w-6 shrink-0 text-fg-subtle">{label}</span>
       <span className="text-fg-muted">{items.map((item) => item.name).join(', ')}</span>
     </p>
   )
@@ -41,7 +41,9 @@ export function LookUpgradePanel({
   return (
     <div className="flex flex-col gap-3 border border-line p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="label-caps">{upgrade.from ? 'A better look' : 'A look for this'}</span>
+        <span className="text-sm font-medium">
+          {upgrade.from ? 'A better look' : 'A look for this'}
+        </span>
         <span className="flex items-baseline gap-2">
           <ScoreBadge score={upgrade.to} label="Better look" subject={subject} />
           {upgrade.from && (

@@ -30,7 +30,7 @@ export function BrandLogo({
     <span
       aria-hidden
       className={cx(
-        'grid shrink-0 place-items-center border border-line text-[10px] tracking-[0.1em] text-fg-subtle',
+        'grid shrink-0 place-items-center border border-line text-xs text-fg-subtle',
         className,
       )}
     >

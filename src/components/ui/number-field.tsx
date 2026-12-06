@@ -1,7 +1,8 @@
 import { NumberField as BaseNumberField } from '@base-ui/react/number-field'
 import { Minus, Plus } from 'lucide-react'
 import type { Ref } from 'react'
-import { cx } from '@/lib/cx'
+import { buttonVariants } from '@/components/shadcn/button'
+import { cn } from '@/lib/utils'
 import { controlBaseClass, controlClass } from './field'
 
 type NumberFieldProps = {
@@ -22,8 +23,10 @@ type NumberFieldProps = {
   className?: string
 }
 
-const stepperClass =
-  'grid size-10 shrink-0 place-items-center border border-line-strong text-fg transition-colors select-none hover:bg-surface-2 data-disabled:opacity-30'
+const stepperClass = cn(
+  buttonVariants({ variant: 'outline', size: 'icon' }),
+  'border-input data-disabled:opacity-50',
+)
 
 export function NumberField({
   value,
@@ -42,13 +45,13 @@ export function NumberField({
       onValueChange={(next: number | null) => onValueChange(next)}
       {...rootProps}
     >
-      <BaseNumberField.Group className={cx('flex', className)}>
+      <BaseNumberField.Group className={cn('flex', className)}>
         {steppers && (
           <BaseNumberField.Decrement
             aria-label="Decrease"
-            className={cx(stepperClass, 'border-r-0')}
+            className={cn(stepperClass, 'rounded-r-none border-r-0')}
           >
-            <Minus size={16} />
+            <Minus />
           </BaseNumberField.Decrement>
         )}
         <BaseNumberField.Input
@@ -58,16 +61,16 @@ export function NumberField({
           placeholder={placeholder}
           className={
             steppers
-              ? cx(controlBaseClass, 'h-10 w-16 text-center tabular-nums')
-              : cx(controlClass, 'tabular-nums')
+              ? cn(controlBaseClass, 'h-8 w-16 rounded-none text-center tabular-nums')
+              : cn(controlClass, 'tabular-nums')
           }
         />
         {steppers && (
           <BaseNumberField.Increment
             aria-label="Increase"
-            className={cx(stepperClass, 'border-l-0')}
+            className={cn(stepperClass, 'rounded-l-none border-l-0')}
           >
-            <Plus size={16} />
+            <Plus />
           </BaseNumberField.Increment>
         )}
       </BaseNumberField.Group>

@@ -1,12 +1,19 @@
-import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
-import { Check, ChevronsUpDown, Plus, X } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import type { Ref } from 'react'
 import { useState } from 'react'
-import { cx } from '@/lib/cx'
-import { controlBaseClass, controlClass } from './field'
-import { popupSurfaceClass } from './menu'
+import {
+  Combobox as ShadcnCombobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  useComboboxAnchor,
+} from '@/components/shadcn/combobox'
 import type { Option } from './option'
-import { listItemClass } from './select'
 
 type ComboItem = Option & { create?: string }
 
@@ -30,44 +37,36 @@ function keepValueOnEscape(details: ChangeDetails) {
   return true
 }
 
-const iconButtonClass =
-  'grid size-7 place-items-center text-fg-subtle transition-colors hover:bg-surface-2 hover:text-fg'
-
-function ComboPopup({ emptyText }: { emptyText: string }) {
+function ComboPopup({
+  emptyText,
+  anchor,
+}: {
+  emptyText: string
+  anchor?: ReturnType<typeof useComboboxAnchor>
+}) {
   return (
-    <BaseCombobox.Portal>
-      <BaseCombobox.Positioner sideOffset={6} collisionPadding={12} className="outline-none">
-        <BaseCombobox.Popup
-          className={cx(popupSurfaceClass, 'w-(--anchor-width) max-w-(--available-width)')}
-        >
-          <BaseCombobox.Empty className="px-3 py-2.5 text-sm text-fg-muted empty:p-0">
-            {emptyText}
-          </BaseCombobox.Empty>
-          <BaseCombobox.List className="max-h-[min(20rem,var(--available-height))] scroll-py-1 overflow-y-auto p-1 data-empty:p-0">
-            {(item: ComboItem) => (
-              <BaseCombobox.Item key={item.value} value={item} className={listItemClass}>
-                {item.create ? (
-                  <>
-                    <Plus size={15} className="text-fg" />
-                    <span className="flex-1 truncate">
-                      Add <span className="font-medium">“{item.create}”</span>
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {item.icon}
-                    <span className="flex-1 truncate">{item.label}</span>
-                    <BaseCombobox.ItemIndicator className="text-fg">
-                      <Check size={16} />
-                    </BaseCombobox.ItemIndicator>
-                  </>
-                )}
-              </BaseCombobox.Item>
+    <ComboboxContent anchor={anchor}>
+      <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+      <ComboboxList>
+        {(item: ComboItem) => (
+          <ComboboxItem key={item.value} value={item}>
+            {item.create ? (
+              <>
+                <Plus />
+                <span className="flex-1 truncate">
+                  Add <span className="font-medium">“{item.create}”</span>
+                </span>
+              </>
+            ) : (
+              <>
+                {item.icon}
+                <span className="flex-1 truncate">{item.label}</span>
+              </>
             )}
-          </BaseCombobox.List>
-        </BaseCombobox.Popup>
-      </BaseCombobox.Positioner>
-    </BaseCombobox.Portal>
+          </ComboboxItem>
+        )}
+      </ComboboxList>
+    </ComboboxContent>
   )
 }
 
@@ -101,7 +100,7 @@ export function Combobox({
   const items = withCreateItem(options, query, Boolean(onCreate))
 
   return (
-    <BaseCombobox.Root
+    <ShadcnCombobox
       items={items}
       value={selected}
       onValueChange={(item: ComboItem | null, details: ChangeDetails) => {
@@ -116,25 +115,17 @@ export function Combobox({
       autoHighlight
       disabled={disabled}
     >
-      <div className="relative">
-        <BaseCombobox.Input
-          ref={ref}
-          id={id}
-          onBlur={onBlur}
-          placeholder={placeholder}
-          className={cx(controlClass, 'pr-16')}
-        />
-        <div className="absolute inset-y-0 right-1.5 flex items-center">
-          <BaseCombobox.Clear aria-label="Clear" className={iconButtonClass}>
-            <X size={15} />
-          </BaseCombobox.Clear>
-          <BaseCombobox.Trigger aria-label="Show options" className={iconButtonClass}>
-            <ChevronsUpDown size={16} />
-          </BaseCombobox.Trigger>
-        </div>
-      </div>
+      <ComboboxInput
+        ref={ref}
+        id={id}
+        onBlur={onBlur}
+        placeholder={placeholder}
+        disabled={disabled}
+        showClear={selected !== null}
+        className="w-full"
+      />
       <ComboPopup emptyText={emptyText} />
-    </BaseCombobox.Root>
+    </ShadcnCombobox>
   )
 }
 
@@ -164,6 +155,7 @@ export function MultiCombobox({
   disabled,
 }: MultiComboboxProps) {
   const [query, setQuery] = useState('')
+  const anchor = useComboboxAnchor()
   const selected: ComboItem[] = value.map(
     (current) =>
       options.find((option) => option.value === current) ?? { value: current, label: current },
@@ -171,7 +163,7 @@ export function MultiCombobox({
   const items = withCreateItem(options, query, Boolean(onCreate))
 
   return (
-    <BaseCombobox.Root
+    <ShadcnCombobox
       multiple
       items={items}
       value={selected}
@@ -193,38 +185,21 @@ export function MultiCombobox({
       autoHighlight
       disabled={disabled}
     >
-      <BaseCombobox.InputGroup
-        className={cx(
-          controlBaseClass,
-          'flex min-h-10 flex-wrap items-center gap-1.5 px-2 py-1.5 focus-within:border-accent',
-        )}
-      >
-        <BaseCombobox.Chips className="contents">
-          {selected.map((item) => (
-            <BaseCombobox.Chip
-              key={item.value}
-              aria-label={item.label}
-              className="label-caps flex h-7 items-center gap-1 bg-fg pr-1 pl-2.5 text-canvas outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-fg"
-            >
-              {item.label}
-              <BaseCombobox.ChipRemove
-                aria-label={`Remove ${item.label}`}
-                className="grid size-5 place-items-center text-canvas/70 hover:text-canvas"
-              >
-                <X size={13} />
-              </BaseCombobox.ChipRemove>
-            </BaseCombobox.Chip>
-          ))}
-        </BaseCombobox.Chips>
-        <BaseCombobox.Input
+      <ComboboxChips ref={anchor} className="w-full">
+        {selected.map((item) => (
+          <ComboboxChip key={item.value} aria-label={item.label}>
+            {item.label}
+          </ComboboxChip>
+        ))}
+        <ComboboxChipsInput
           ref={ref}
           id={id}
           onBlur={onBlur}
           placeholder={selected.length > 0 ? '' : placeholder}
-          className="h-7 min-w-20 flex-1 bg-transparent px-1.5 text-sm text-fg outline-none placeholder:text-fg-subtle"
+          className="h-6 bg-transparent placeholder:text-muted-foreground"
         />
-      </BaseCombobox.InputGroup>
-      <ComboPopup emptyText={emptyText} />
-    </BaseCombobox.Root>
+      </ComboboxChips>
+      <ComboPopup emptyText={emptyText} anchor={anchor} />
+    </ShadcnCombobox>
   )
 }

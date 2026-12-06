@@ -123,7 +123,7 @@ export function CategorySettings({ data }: { data: ClosetData }) {
         return (
           <section key={group} className="flex flex-col">
             <header className="flex items-center justify-between border-b border-fg pb-2">
-              <h2 className="label-caps">
+              <h2 className="text-sm font-medium">
                 {groupLabels[group]} <span className="text-fg-subtle">· {categories.length}</span>
               </h2>
               <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({ group })}>

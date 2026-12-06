@@ -66,7 +66,7 @@ function LogoField({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="label-caps">Logo</p>
+      <p className="text-sm font-medium">Logo</p>
       <div className="flex items-center gap-4">
         <BrandLogo brand={{ name, logoId: value }} className="size-16 text-sm" />
         <input
@@ -219,7 +219,7 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
         />
 
         <div className="flex flex-col gap-2">
-          <p className="label-caps">Known for</p>
+          <p className="text-sm font-medium">Known for</p>
           <p className="text-xs text-fg-muted">
             What you&apos;d go to this brand for: a segment, and what it&apos;s best at there.
           </p>

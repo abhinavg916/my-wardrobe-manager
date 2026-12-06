@@ -144,7 +144,7 @@ export function RequestPage({ requestId }: { requestId: string }) {
           </div>
         )}
         <details className="border-t border-line pt-5">
-          <summary className="label-caps cursor-pointer text-fg-muted hover:text-fg">
+          <summary className="text-sm font-medium cursor-pointer text-fg-muted hover:text-fg">
             The prompt Claude got
           </summary>
           <pre className="mt-3 max-h-[28rem] overflow-auto bg-surface-2 p-4 text-[11px] leading-5 whitespace-pre-wrap text-fg-muted">

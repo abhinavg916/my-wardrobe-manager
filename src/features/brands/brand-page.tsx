@@ -35,9 +35,7 @@ function BrandItem({ item, data, compact }: { item: Item; data: ClosetData; comp
       />
       <div className={compact ? 'mt-2' : 'mt-3 flex flex-col gap-1'}>
         <div className="flex items-start justify-between gap-2">
-          <h3 className="truncate text-[11px] leading-4 tracking-[0.08em] uppercase">
-            {item.name}
-          </h3>
+          <h3 className="truncate text-[13px] leading-4">{item.name}</h3>
           <ColorDots colors={item.colors} />
         </div>
         {!compact && category && (
@@ -69,7 +67,7 @@ function ItemGrid({
   return (
     <section className="flex flex-col gap-6">
       <header className="flex items-baseline justify-between border-b border-fg pb-2">
-        <h2 className="label-caps">{title}</h2>
+        <h2 className="text-sm font-medium">{title}</h2>
         <span className="text-xs text-fg-muted">{plural(items.length, 'piece')}</span>
       </header>
       <div className={cx('grid', densityGrids[density])}>
@@ -182,7 +180,7 @@ export function BrandPage({ brandId }: { brandId: string }) {
                     key={`${strength.segment}-${index}`}
                     className="border border-line px-2 py-1 text-[11px] leading-4"
                   >
-                    <span className="tracking-[0.08em] uppercase">{strength.segment}</span>
+                    <span>{strength.segment}</span>
                     {strength.specialty && (
                       <span className="text-fg-muted"> · {strength.specialty}</span>
                     )}

@@ -96,7 +96,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         <>
           {dayScore && (
             <span className="mr-4 flex items-baseline gap-3">
-              <span className="label-caps text-fg-muted">Day score</span>
+              <span className="text-sm font-medium text-fg-muted">Day score</span>
               <ScoreBadge
                 score={dayScore}
                 label="Day score"
@@ -140,7 +140,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         <DayHighlights rows={day.rows} />
         <section className="flex flex-col gap-8">
           <header className="flex items-baseline justify-between border-b border-fg pb-2">
-            <h2 className="label-caps">Looks</h2>
+            <h2 className="text-sm font-medium">Looks</h2>
             <span className="text-xs text-fg-muted">
               From your closet, beside a top stylist’s pick with no budget
             </span>
@@ -169,19 +169,17 @@ function DayHighlights({ rows }: { rows: readonly TripDay[] }) {
   return (
     <section className="flex flex-col gap-5">
       <header className="border-b border-fg pb-2">
-        <h2 className="label-caps">The day</h2>
+        <h2 className="text-sm font-medium">The day</h2>
       </header>
       <dl className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8 gap-y-5">
         {shown.map((row, index) => (
           <div key={`${row.label ?? ''}-${index}`} className="contents">
-            <dt className="label-caps pt-0.5 text-fg-muted">{row.label ?? 'All day'}</dt>
+            <dt className="text-sm font-medium pt-0.5 text-fg-muted">{row.label ?? 'All day'}</dt>
             <dd className="flex flex-col gap-1">
               {row.places && <p className="text-sm leading-6">{row.places}</p>}
               {(row.dressCode || row.vibe) && (
                 <p className="text-xs leading-5 text-fg-muted">
-                  {row.dressCode && (
-                    <span className="tracking-[0.1em] text-fg uppercase">{row.dressCode}</span>
-                  )}
+                  {row.dressCode && <span className="text-fg">{row.dressCode}</span>}
                   {row.dressCode && row.vibe && ' · '}
                   {row.vibe}
                 </p>
@@ -237,7 +235,7 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
 function SideHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex items-center gap-3 border-b border-line pb-2">
-      <span className="label-caps">{title}</span>
+      <span className="text-sm font-medium">{title}</span>
       <span className="ml-auto" />
       {children}
     </div>
@@ -292,9 +290,7 @@ function StylistLook({
                   style={{ backgroundColor: colour?.hex }}
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase">
-                    {piece.name}
-                  </span>
+                  <span className="truncate text-[13px] leading-4">{piece.name}</span>
                   <span className="truncate text-[11px] leading-4 text-fg-muted">
                     {piece.brand}
                     {piece.materials.length > 0 && ` · ${piece.materials.join(', ')}`}
@@ -381,7 +377,7 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
                       item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
                     }
                     className={cx(
-                      'block truncate py-1.5 text-[11px] leading-4 tracking-[0.06em] uppercase hover:underline',
+                      'block truncate py-1.5 text-[13px] leading-4 hover:underline',
                       item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
                     )}
                   >

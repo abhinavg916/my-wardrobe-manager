@@ -18,7 +18,7 @@ export function StatTile({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="label-caps text-fg-muted">{label}</span>
+      <span className="text-sm font-medium text-fg-muted">{label}</span>
       <span className="text-[28px] leading-9 font-light tabular-nums">{value}</span>
       {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
     </div>
@@ -39,7 +39,7 @@ export function Panel({
   return (
     <section className={cx('flex min-w-0 flex-col gap-4', className)}>
       <header className="flex items-baseline justify-between gap-3 border-b border-fg pb-2">
-        <h2 className="label-caps">{title}</h2>
+        <h2 className="text-sm font-medium">{title}</h2>
         {aside && <span className="text-xs text-fg-muted">{aside}</span>}
       </header>
       {children}
@@ -123,7 +123,7 @@ export function ItemRankList({
             >
               <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0" />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="truncate text-[11px] leading-4 tracking-[0.06em] uppercase group-hover:underline">
+                <span className="truncate text-[13px] leading-4 group-hover:underline">
                   {item.name}
                 </span>
                 <span className="truncate text-[11px] leading-4 text-fg-muted">

@@ -126,7 +126,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
           onSubmit={(event) => void submit(event)}
           className="sticky top-10 flex max-h-[calc(100dvh-14rem)] flex-col gap-5 overflow-y-auto border border-line p-6"
         >
-          <h2 className="label-caps">Your outfit</h2>
+          <h2 className="text-sm font-medium">Your outfit</h2>
           {selectedItems.length === 0 ? (
             <p className="text-sm text-fg-subtle">No pieces yet.</p>
           ) : (
@@ -134,9 +134,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
               {selectedItems.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 py-2">
                   <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0" />
-                  <span className="min-w-0 flex-1 truncate text-[11px] tracking-[0.06em] uppercase">
-                    {item.name}
-                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px]">{item.name}</span>
                   <IconButton
                     icon={X}
                     size="sm"
