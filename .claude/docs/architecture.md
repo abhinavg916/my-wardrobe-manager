@@ -63,7 +63,9 @@ product/                Future feature stories in Markdown (README.md lists them
   writer; last write wins.
 - Images are never stored in the JSON: `DATA_DIR/images/{id}.webp` (max 1200px) and
   `{id}-thumb.webp` (max 300px). Uploads are auto-rotated, stripped of metadata and converted to
-  webp. Unreferenced image files older than 24h are removed on startup.
+  webp. Unreferenced image files older than 24h are removed on startup. Brand logos are images
+  too (`brands[].logoId`): uploaded with `kind=logo`, they're first made an opaque 256px square on
+  white (`squareLogo`), so they read the same in light and dark mode.
 
 ## API
 
@@ -76,7 +78,7 @@ the wishlist item, and its brand when new, in one write). `GET` / `PUT /api/prof
 replace the single profile. Every body is validated
 with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 `{ error, code?, issues?[{ path, message }] }`. `POST /api/images` takes a multipart `file` field
-and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
+(plus `kind=logo` for a brand logo) and returns `{ id }`. `GET /images/{id}.webp` and `/images/{id}-thumb.webp` are served with
 `immutable` caching.
 
 ## App shell

@@ -195,19 +195,19 @@ focus (queries go stale after 30 s).
     what the tier means and the brand count; hovering it lists the points behind it
     (`BRAND_RANK_NOTES` in `shared/brands/tiers.ts`: S rebuy without thinking, A trusted
     specialists, B good for a specific need, C budget and occasional, D only if nothing else, E
-    avoid). Each tile shows the brand's core (a colour swatch and a word, with the tile's left edge
-    in the same colour), the name, up to three specialities, the price band and the owned / wishlist
+    avoid). Each tile shows the brand's logo (a small square), its core (a colour swatch and a word,
+    with the tile's left edge in the same colour), the name, up to three specialities, the price band and the owned / wishlist
     counts; its ⋯ menu (on hover) edits it, moves it to another tier or deletes it. Price band chips
     and Known for (segment) chips, with live counts, filter it (`band[]`, `segment[]`). Add brand
     sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
     the same rows as a table instead: tier (the same heading and hover, staying in view while its
-    rows scroll), brand, category (the core), price band, every speciality, pieces, website and the
+    rows scroll), brand (logo and name), category (the core), price band, every speciality, pieces, website and the
     ⋯ menu on hover.
-  - **My brands**: brands with pieces, most first, each card with its core (swatch, word and the
+  - **My brands**: brands with pieces, most first, each card with its logo, its core (swatch, word and the
     coloured left edge, as on the tier list), its tier (the letter and its short line; hovering it
     lists the points behind the tier), price band, website, `knownFor` chips, piece thumbnails,
     owned / wishlist counts and spend, and the same ⋯ menu. The same Grid / Table switch shows
-    them as a table: brand, tier (letter, short line, hover), category (the core), price band,
+    them as a table: brand (logo and name), tier (letter, short line, hover), category (the core), price band,
     every speciality, pieces, spend, website and the ⋯ menu on hover.
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
@@ -216,7 +216,11 @@ focus (queries go stale after 30 s).
     dark): seven hues from the validated categorical palette (red left out, since red means errors)
     and grey for basics; accessories show an outlined square. The colours are checked with the
     dataviz validator and always sit beside their word.
-  - Brands are edited in `BrandDialog` (name, website, tier, price band, core, known for, notes);
+  - A brand's **logo** is a small square kept in the repository with the photos (`logoId`, see
+    architecture.md); a brand without one shows its initials in the same square. Logos were
+    downloaded once from the icons each brand publishes (its site's app icon or favicon, or its
+    iPhone app's icon), never linked to the brand's site, and checked by eye.
+  - Brands are edited in `BrandDialog` (name, website, logo, tier, price band, core, known for, notes);
     the segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those
     in use. Brands used by any item can't be deleted.
 - Clicking a brand opens `/brands/$brandId`: tier, core, price band and counts in the header, the

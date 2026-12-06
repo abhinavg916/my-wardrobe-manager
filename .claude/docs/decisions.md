@@ -217,3 +217,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     monochrome rule on purpose and only as swatches and tile edges: seven hues from the validated
     categorical palette (no red, which means errors) plus grey, nine cores at most so the colours
     stay distinguishable, each always beside its word.
+51. **Brand logos, kept in the repository** (2026-12-06). The owner wanted small square logos on the
+    Brands tab (tier list and My brands, grid and table) to tell brands apart at a glance, kept in
+    the repository rather than loaded from elsewhere. A logo is the brand's own content, like a
+    product photo, so it doesn't break "no brand assets", which is about the app's own look. Brands
+    gained `logoId` (schema v20): the logo is stored like item photos, uploaded with `kind=logo` to
+    become an opaque square on white (so dark mode doesn't swallow a black mark) and exported with
+    the read-only copy. They were downloaded once from each brand's published icons and reviewed by
+    eye; marketplace or parent-store icons (NNNOW, Lenskart) and photos were left out, and a brand
+    without a logo shows its initials. The brand dialog uploads, replaces and removes a logo.

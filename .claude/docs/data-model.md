@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **19**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **20**.
 
 ## db.json
 
@@ -23,7 +23,8 @@ requests, profile }`.
 - **Brand**: `name`, `rank?` (the owner's tier list: S | A | B | C | D | E), `priceBand?` (value |
   mid | premium | luxury; see catalog-curation.md), `core?` (formal | ethnic | footwear | casual |
   street | active | smart | basics | accessories: what the brand is at heart), `knownFor[{ segment,
-specialty? }]`, website, notes. Doubles as a shopping guide.
+specialty? }]`, website, notes, `logoId?` (a square logo stored with the photos in
+  `DATA_DIR/images`). Doubles as a shopping guide.
 - **Item**: name, categoryId, brandId, productName, articleNo, link,
   `colors[{ family, name?, hex? }]` (the first is the main colour), pattern, materials, fit,
   sleeve, size (free text), tier (plain|comfort|premium), occasionIds, weather, seasons, tags,
@@ -105,3 +106,4 @@ which is committed for history; the app never reads the archive.
 | 17      | Brand `rank` and `priceBand` (optional)                |
 | 18      | Trip looks' `ideal` (optional)                         |
 | 19      | Brand tiers D and E; brand `core` (optional)           |
+| 20      | Brand `logoId` (optional)                              |
