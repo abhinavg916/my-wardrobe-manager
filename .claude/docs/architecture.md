@@ -45,7 +45,8 @@ src/components/ui/      The app's wrappers, built on shadcn's components and Bas
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, item-picker, options, outfit-items,
-                        outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge
+                        outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge,
+                        tones, facet-filter, item-changes, use-photo-drop, request-item-dialog
 src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.

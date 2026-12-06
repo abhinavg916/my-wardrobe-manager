@@ -77,16 +77,18 @@ focus (queries go stale after 30 s).
 
 ## Stylist: outfit generator, saved outfits and wardrobe gaps
 
-- `/stylist` is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
+- `/stylist` has five views in its toolbar (`?view=`): **Looks** (the default), **Saved**,
+  **Colours**, **Gaps** and **Your build**, each with its own controls beside the switch.
+- **Looks** is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
   `/outfits` address redirects here). The owner picks tags: an occasion (Everyday, Street, Date
   night, Party, Office, Smart casual, Weekend, Travel, Beach, Event), a season or weather, moods
   (Resort, Minimal, Layered, Tonal, Light and airy, Dark palette, Smart, Relaxed, Textured, One
   print), pieces (categories), colours and fabrics. With no picks it starts with the occasions;
   after each pick it suggests the five tags most worth adding next, judged on the best looks the
   closet can make for the current picks (a tag about half of them answer narrows the choice
-  without emptying it). "All tags" lists every tag by kind; a second occasion replaces the first,
+  without emptying it). Picks and suggestions share one row. "All tags" lists every tag by kind; a second occasion replaces the first,
   a season replaces a weather, and conflicting moods drop out.
-- Generate outfits (`exploreIdeas`) builds looks with the stylist's scoring (`searchLooks` in
+- Looks show at once and follow every pick (`exploreIdeas`, already run for the suggestions). It builds looks with the stylist's scoring (`searchLooks` in
   `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
   hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
   the limits loosen). Six looks show, each with its collage, pieces, two distinctive reasons and
@@ -101,24 +103,23 @@ focus (queries go stale after 30 s).
   look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
   skipped looks lower ("You've liked … with … before"). Fitting the parameter weights to it is the
   next step (product/learning-suggestions.md). Search params (`outfitIdeasSearchSchema`):
-  `tags[]`, `go`, `seed`, `wishlist`.
-- **Wardrobe gaps** (`shared/wardrobe/gaps.ts` → `wardrobeGaps`) follow the looks: only core
+  `view`, `tags[]`, `seed`, `wishlist`.
+- **Gaps** (`shared/wardrobe/gaps.ts` → `wardrobeGaps`): only core
   essentials that get most occasions dressed (headwear, upper and lower wear, footwear, innerwear,
   everyday accessories, garment care, cleaning and laundry), judged on the closet **plus the
   wishlist** (a wishlist piece will be bought soon, so it fills its gap). Each gap is ranked must,
   should or could, sorted that way, and carries a tip; care checks only apply when relevant
   (shoe trees once there are leather shoes, suede care once there's suede), and innerwear counts
   quantities (a week of underwear and socks). Five show at first; "Add to wishlist" files the
-  suggested piece in the right category. Care and laundry pieces live in the Accessories
+  suggested piece in the right category, and Find opens Request item prefilled with it. Care and laundry pieces live in the Accessories
   categories "Garment care" and "Laundry & cleaning".
-- **Dressing your build** sits before the wardrobe gaps: the owner's styling brief as tips to
+- **Your build** (Dressing your build): the owner's styling brief as tips to
   recall (`shared/wardrobe/style-brief.ts`): shoulders, chest, waist, legs, footwear and mood, each with
   its aim, what to wear and what to skip, then the best and worst cloths on top and below,
   read off the fabric map (the best kept to casual and smart cloth; hover a cloth for why). Aims
   only (the numbers live on My profile). Keep the tips in step with `stylist/scoring.ts` and
   `stylist/shoes.ts`.
-- **Colour combinations** is its own section after Dressing your build
-  (`features/stylist/colour-palettes.tsx`): 119 palettes (`shared/wardrobe/colour-palettes.ts`),
+- **Colours** (colour combinations, `features/stylist/colour-palettes.tsx`): 119 palettes (`shared/wardrobe/colour-palettes.ts`),
   each one colour for outerwear (left out on days too hot for a layer; the card then shows "No
   layer"), upper, lower and footwear with its hex code and a brand the owner shops for that piece
   and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango, Deployed; Massimo Dutti for old-money
@@ -127,11 +128,11 @@ focus (queries go stale after 30 s).
   not a product), the occasion and why it works. Some are built around what the owner owns most
   (black tees, white sneakers, grey and black jeans, beige suede boots, white shirts) and reuse
   those pieces' hex codes. Each card has a score out of 10 (`shared/scores/palette-score.ts`, see
-  Scores) and palettes are listed best first. Three chip rows filter them, each with live counts
-  given the others and hidden when empty: Style (several: suits, old money, streetwear, printed
+  Scores) and palettes are listed best first. Three dropdowns in the toolbar filter them
+  (`FacetFilter`), each option with a live count given the others and hidden when empty: Style (several: suits, old money, streetwear, printed
   shirts, ethnic, pastels, Indo-western, athleisure, preppy and smart sporty as tagged; monochrome,
   denim and linen read off the pieces by `paletteStyles`; hovering a style shows what it is, how it
-  looks, what it emphasises and when to wear it, from `PALETTE_STYLE_NOTES`), Colour (one of red,
+  looks, what it emphasises and when to wear it, from `PALETTE_STYLE_NOTES`), Colour (any of red,
   maroon, butter and mustard, lavender, pink, off-white, blues, blacks, olive greens, teal and
   emerald, peach and coral, greys, earth tones) and Occasion (several groups by `occasionGroup`:
   casual for everyday, weekend and street; work for office, conference, interview and smart casual;
@@ -139,7 +140,11 @@ focus (queries go stale after 30 s).
   ceremony) and festive; holiday and travel for resort, beach and travel; monsoon and winter; sport
   for gym (eight palettes, a six-day week with spares), running and trek; hovering a group lists
   what it holds). The card keeps the specific occasion, and the prompt and score use it. With
-  nothing picked four show, the rest under "All". Every palette must pass what the stylist
+  nothing picked four show, the rest under "All". Each card's footer counts the slots the closet
+  already answers (`palettePieces`: the same kind of piece in that colour, owned before wishlist),
+  with **Build** (the outfit builder with those pieces, from two) and **Find** (Request item
+  prefilled for the first missing piece: its name, hex, category, colour family and the pieces it
+  goes with). Every palette must pass what the stylist
   penalises: at most one accent, never a dark top over light bottoms, a hard light–dark break at the
   waist only under a darker layer that bridges it, shoes that never cut the leg and no brown under
   black, and evenings not very light. What the stylist only rewards is graded by the score instead
@@ -152,9 +157,8 @@ focus (queries go stale after 30 s).
   idealised), with his sizes and fit rules, how each piece sits, the occasion's setting, the styling
   aims and the exact hex codes (and says when there's no layer); an attached photo keeps his face.
   Keep the palettes and their score in step with `stylist/scoring.ts`.
-- **Saved outfits** follow the generated looks: outfits made with Build your own (or saved from
-  a generated look), newest first; outfits used by a trip stay with their trip. Sections on the
-  page sit `gap-14` apart. `/outfits/new` (`?item=` preselects a piece) and
+- **Saved**: outfits made with Build your own (or saved from a generated look), newest first;
+  outfits used by a trip stay with their trip. `/outfits/new` (`?item=` preselects a piece) and
   `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
   sticky form on the right; outfits can mix owned and wishlist pieces. Once a piece is picked,
   each category tab lists the best matches for the picks first (`pairsWellWith`), the tabs count
