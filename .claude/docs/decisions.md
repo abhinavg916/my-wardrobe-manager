@@ -209,3 +209,11 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     textile (top loaders get cold tap water, since many in India don't heat), the machine is a
     remembered switch rather than a profile field, and products are real ones checked on Indian
     retailers, named by brand with imports marked and no prices.
+50. **Six brand tiers with their reasons, and colour-coded cores** (2026-12-06). The owner wanted a
+    one-word category per brand with colours to read the tier list at a glance, tiers S to E, and
+    the points behind each tier under its letter with the detail on hover. Tiers D and E split the
+    old C (D: only if nothing else; E: avoid) and brands gained an optional `core` (schema v19),
+    curated for all and otherwise read off the first known-for segment. The cores break the
+    monochrome rule on purpose and only as swatches and tile edges: seven hues from the validated
+    categorical palette (no red, which means errors) plus grey, nine cores at most so the colours
+    stay distinguishable, each always beside its word.

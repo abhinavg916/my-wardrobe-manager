@@ -62,9 +62,17 @@ Pick by fabric first, then garment type; several seasons are normal.
 
 ## Brands
 
-- **Tier** (`rank`) is the owner's own ranking, S best. The first ranks were drafted by Claude
-  from each brand's reputation and the owner's style (natural fibres, regular fits, core
-  essentials); the owner moves brands from the tier list's menu.
+- **Tier** (`rank`) is the owner's own ranking, S best and E worst: S rebuy without thinking
+  (natural fibres, fits that stay true, built to last, core essentials), A trusted specialists
+  (excellent at one thing, worth the price, consistent sizing), B good for a specific need, C budget
+  and occasional, D only if nothing else (synthetic-heavy, inconsistent sizing, inflated MRPs,
+  merch) and E avoid (closed or unverifiable stores, authenticity concerns). The points live in
+  `shared/brands/tiers.ts` and show on hover. The first ranks were drafted by Claude from each
+  brand's reputation and the owner's style; the owner moves brands from the tier list's menu.
+- **Core** (`core`): the one or two words the brand is at heart, from a fixed list (formal, ethnic,
+  footwear, casual, street, active, smart casual, basics, accessories); denim counts as casual,
+  outdoor as active, linen as smart casual, innerwear as basics. Left empty, it's read off the first
+  "known for" segment.
 - **Price band**, from the core men's range at full price in India:
 
   | Band    | Tees / shirts               | Footwear      | Ethnic sets   |

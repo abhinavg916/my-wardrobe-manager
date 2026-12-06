@@ -25,9 +25,10 @@
 
 ## Look and styling
 
-- **Monochrome editorial (Zara / H&M-like), aesthetic only, no brand assets.** Black and white
-  only; red is reserved for errors and destructive actions; item colours show only in swatches
-  and photos.
+- **Monochrome editorial (Zara / H&M-like), aesthetic only, no brand assets.** Black and white only;
+  red is reserved for errors and destructive actions; item colours show only in swatches and photos.
+  The one exception is the brand cores' colour coding (`--color-core-*`, decision 50), shown as
+  small swatches and tile edges beside their word, never as text colour.
 - **Sharp corners everywhere**: the radius scale is turned off in `@theme`, so never add
   `rounded-*`. **No shadows** (the shadow scale is off too): use hairline borders, with
   `border-fg` for popups and dialogs.

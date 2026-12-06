@@ -13,6 +13,7 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `stylist/`      | The styling engine (see below)                                                                                                                                                       |
 | `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)                                                                                           |
 | `wardrobe/`     | `gaps.ts` (missing essentials), `balance.ts` (colours, types…), `style-brief.ts` (build tips), `colour-palettes.ts` (colour combinations), `palette-prompt.ts` (their image prompts) |
+| `brands/`       | `tiers.ts`: what each brand tier means, brand cores and `brandCore`                                                                                                                  |
 | `requests/`     | Item requests: `prompt.ts` (the research brief), `research.ts` (answer schema, clean links)                                                                                          |
 | `profile/`      | `sizes.ts` (sizes from measurements), `proportions.ts` (BMI, ratios and balanced ranges)                                                                                             |
 | `scores/`       | Scores out of 10 with their breakdown: look, trip day, trip and wardrobe (see below)                                                                                                 |

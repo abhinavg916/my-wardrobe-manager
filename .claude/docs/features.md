@@ -185,20 +185,32 @@ focus (queries go stale after 30 s).
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
 - `/brands` (the second tab, after Stylist) has two views (`?view=`, remembered with the filters):
-  - **Tier list** (the default): every brand in rows by the owner's ranking (S, A, B, C, then Not
-    ranked), alphabetical within a row. Each tile shows the name, the price band, up to three
-    specialities and the owned / wishlist counts; its ⋯ menu (on hover) edits it, moves it to
-    another tier or deletes it. Price band chips and Known for (segment) chips, with live counts,
-    filter it (`band[]`, `segment[]`). Add brand sits in the top bar. A Grid / Table switch
-    (`layout=table`, remembered with the filters) shows the same rows as a table instead: tier
-    (it stays in view while its rows scroll), brand, price band, every speciality, pieces,
-    website and the ⋯ menu on hover.
-  - **My brands**: brands with pieces, most first, each card with its tier, price band,
+  - **Tier list** (the default): every brand in rows by the owner's ranking (S, A, B, C, D, E, then
+    Not ranked), alphabetical within a row. Each row's heading shows the letter, a short line on
+    what the tier means and the brand count; hovering it lists the points behind it
+    (`BRAND_RANK_NOTES` in `shared/brands/tiers.ts`: S rebuy without thinking, A trusted
+    specialists, B good for a specific need, C budget and occasional, D only if nothing else, E
+    avoid). Each tile shows the brand's core (a colour swatch and a word, with the tile's left edge
+    in the same colour), the name, up to three specialities, the price band and the owned / wishlist
+    counts; its ⋯ menu (on hover) edits it, moves it to another tier or deletes it. Price band chips
+    and Known for (segment) chips, with live counts, filter it (`band[]`, `segment[]`). Add brand
+    sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
+    the same rows as a table instead: tier (the same heading and hover, staying in view while its
+    rows scroll), brand, category (the core), price band, every speciality, pieces, website and the
+    ⋯ menu on hover.
+  - **My brands**: brands with pieces, most first, each card with its tier, core, price band,
     `knownFor` chips, piece thumbnails, owned / wishlist counts and spend, and the same ⋯ menu.
-  - Brands are edited in `BrandDialog` (name, website, tier, price band, known for, notes); the
-    segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those in
-    use. Brands used by any item can't be deleted.
-- Clicking a brand opens `/brands/$brandId`: tier, price band and counts in the header, the
+  - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
+    footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
+    (with innerwear) or accessories. It's stored when curated and otherwise read off the first
+    "known for" segment. Each core has a colour token (`--color-core-*` in `styles.css`, light and
+    dark): seven hues from the validated categorical palette (red left out, since red means errors)
+    and grey for basics; accessories show an outlined square. The colours are checked with the
+    dataviz validator and always sit beside their word.
+  - Brands are edited in `BrandDialog` (name, website, tier, price band, core, known for, notes);
+    the segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those
+    in use. Brands used by any item can't be deleted.
+- Clicking a brand opens `/brands/$brandId`: tier, core, price band and counts in the header, the
   known-for chips and notes, then every piece of the brand in a grid, owned first and then the
   wishlist (each in category order), with the shared cards-per-row switch (`?density=`), the
   website link and Edit.
