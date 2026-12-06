@@ -23,6 +23,15 @@ import { tripPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDates, tripDays, tripLooks } from './trip-utils'
 import { useTripScores } from './use-trip-scores'
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { useTripUpgrades } from './use-trip-upgrades'
 
 export function TripPage({ tripId }: { tripId: string }) {
@@ -170,34 +179,40 @@ function Itinerary({ trip }: { trip: Trip }) {
       <header>
         <h2 className="font-heading text-base font-medium">Itinerary</h2>
       </header>
-      {trip.notes && (
-        <p className="max-w-4xl text-xs leading-5 text-muted-foreground">{trip.notes}</p>
-      )}
+      {trip.notes && <p className="max-w-4xl text-sm text-muted-foreground">{trip.notes}</p>}
       {rows.length > 0 && (
-        <ol className="flex flex-col divide-y divide-border border-y border-border">
-          {rows.map((row, index) => (
-            <li
-              key={`${row.date}-${row.label ?? ''}-${index}`}
-              className="grid grid-cols-[9rem_minmax(0,3fr)_minmax(0,2fr)] gap-8 py-3"
-            >
-              <Link
-                to="/trips/$tripId/$date"
-                params={{ tripId: trip.id, date: row.date }}
-                className="flex flex-col text-[13px] leading-5 hover:underline"
-              >
-                <span>
-                  {formatWeekday(row.date)} {formatShortDate(row.date)}
-                </span>
-                {row.label && <span className="text-muted-foreground">{row.label}</span>}
-              </Link>
-              <p className="text-sm leading-6">{row.places}</p>
-              <p className="text-xs leading-5 text-muted-foreground">
-                {row.dressCode && <span className="block text-foreground">{row.dressCode}</span>}
-                {row.vibe}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <Table className="table-fixed">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-40">Day</TableHead>
+              <TableHead>Places</TableHead>
+              <TableHead className="w-2/5">Dress code and vibe</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row, index) => (
+              <TableRow key={`${row.date}-${row.label ?? ''}-${index}`} className="align-top">
+                <TableCell className="align-top">
+                  <Link
+                    to="/trips/$tripId/$date"
+                    params={{ tripId: trip.id, date: row.date }}
+                    className="flex flex-col underline-offset-4 hover:underline"
+                  >
+                    <span>
+                      {formatWeekday(row.date)} {formatShortDate(row.date)}
+                    </span>
+                    {row.label && <span className="text-muted-foreground">{row.label}</span>}
+                  </Link>
+                </TableCell>
+                <TableCell className="align-top whitespace-normal">{row.places}</TableCell>
+                <TableCell className="align-top whitespace-normal text-muted-foreground">
+                  {row.dressCode && <span className="block text-foreground">{row.dressCode}</span>}
+                  {row.vibe}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
     </section>
   )
@@ -224,51 +239,48 @@ type DayCardProps = {
 function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
   return (
-    <article className="group relative flex flex-col gap-2">
-      <OutfitCollage
-        items={dayCover(day, data)}
-        className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
-      />
-      <p className="flex items-baseline justify-between gap-2 text-xs leading-4">
-        <span className="truncate">
+    <Card size="sm" className="relative pt-0">
+      <OutfitCollage items={dayCover(day, data)} className="aspect-[4/5] rounded-none" />
+      <CardHeader>
+        <CardTitle className="truncate">
           {formatWeekday(day.date)} {formatShortDate(day.date)}
-        </span>
-        <span className="flex shrink-0 items-baseline gap-3">
-          <span className="text-muted-foreground">{plural(day.looks.length, 'look')}</span>
-          {score && (
-            <ScoreBadge
-              score={score}
-              label="Day score"
-              subject={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
-              className="relative z-10 tracking-normal normal-case"
-            />
-          )}
-          {gain > 0 && (
-            <span
-              title="A better look is waiting on this day"
-              className="tracking-normal text-muted-foreground normal-case tabular-nums"
-            >
-              +{formatScore(gain)}
-            </span>
-          )}
-        </span>
-      </p>
-      {density !== 'compact' && dressCodes.length > 0 && (
-        <p className="-mt-1.5 truncate text-[11px] text-muted-foreground">
-          {dressCodes.join(' / ')}
-        </p>
-      )}
-      {density === 'comfortable' && (
-        <p className="-mt-1 truncate text-[11px] text-foreground">
-          {day.looks.map(({ look }) => look.label).join(' · ')}
-        </p>
-      )}
+        </CardTitle>
+        <CardDescription className="truncate">
+          {[plural(day.looks.length, 'look'), density !== 'compact' && dressCodes.join(' / ')]
+            .filter(Boolean)
+            .join(' · ')}
+        </CardDescription>
+        {density === 'comfortable' && (
+          <CardDescription className="truncate text-foreground">
+            {day.looks.map(({ look }) => look.label).join(' · ')}
+          </CardDescription>
+        )}
+        {(score || gain > 0) && (
+          <CardAction className="relative z-10 flex items-center gap-2">
+            {score && (
+              <ScoreBadge
+                score={score}
+                label="Day score"
+                subject={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
+              />
+            )}
+            {gain > 0 && (
+              <span
+                title="A better look is waiting on this day"
+                className="text-xs text-muted-foreground tabular-nums"
+              >
+                +{formatScore(gain)}
+              </span>
+            )}
+          </CardAction>
+        )}
+      </CardHeader>
       <Link
         to="/trips/$tripId/$date"
         params={{ tripId, date: day.date }}
         aria-label={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
-    </article>
+    </Card>
   )
 }

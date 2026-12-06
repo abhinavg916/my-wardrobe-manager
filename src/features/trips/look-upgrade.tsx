@@ -3,6 +3,14 @@ import { useState } from 'react'
 import type { Item } from '#shared/model/schema.ts'
 import type { LookUpgrade } from '#shared/scores/trip-upgrades.ts'
 import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
 import { ItemVisual } from '@/common/item-visual'
@@ -12,7 +20,7 @@ import { formatScore, ScoreBadge } from '@/common/score-badge'
 function Pieces({ label, items }: { label: string; items: readonly Item[] }) {
   if (items.length === 0) return null
   return (
-    <p className="flex gap-3 text-[11px] leading-4">
+    <p className="flex gap-3">
       <span className="w-6 shrink-0 text-muted-foreground">{label}</span>
       <span className="text-muted-foreground">{items.map((item) => item.name).join(', ')}</span>
     </p>
@@ -39,49 +47,51 @@ export function LookUpgradePanel({
   const outgoing = current.filter((item) => !upgrade.itemIds.includes(item.id))
 
   return (
-    <div className="flex flex-col gap-3 border border-border p-4">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm font-medium">
-          {upgrade.from ? 'A better look' : 'A look for this'}
-        </span>
-        <span className="flex items-baseline gap-2">
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle>{upgrade.from ? 'A better look' : 'A look for this'}</CardTitle>
+        <CardAction className="flex items-center gap-2">
           <ScoreBadge score={upgrade.to} label="Better look" subject={subject} />
           {upgrade.from && (
-            <span className="text-[11px] text-muted-foreground tabular-nums">
+            <span className="text-xs text-muted-foreground tabular-nums">
               +{formatScore(upgrade.gain)}
             </span>
           )}
-        </span>
-      </div>
-      <div className="grid grid-cols-4 gap-1.5">
-        {proposed.map((item) => (
-          <Link
-            key={item.id}
-            to="/items/$itemId"
-            params={{ itemId: item.id }}
-            title={item.name}
-            className="outline-offset-1 hover:outline-1 hover:outline-foreground"
-          >
-            <ItemVisual item={item} className="aspect-[3/4]" />
-          </Link>
-        ))}
-      </div>
-      <div className="flex flex-col gap-1">
-        <Pieces label="In" items={incoming} />
-        <Pieces label="Out" items={outgoing} />
-      </div>
+        </CardAction>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">
+        <div className="grid grid-cols-4 gap-1.5">
+          {proposed.map((item) => (
+            <Link
+              key={item.id}
+              to="/items/$itemId"
+              params={{ itemId: item.id }}
+              title={item.name}
+              className="rounded-lg"
+            >
+              <ItemVisual item={item} className="aspect-[3/4]" />
+            </Link>
+          ))}
+        </div>
+        <div className="flex flex-col gap-1">
+          <Pieces label="In" items={incoming} />
+          <Pieces label="Out" items={outgoing} />
+        </div>
+      </CardContent>
       {!readOnly && (
-        <Button
-          size="sm"
-          disabled={applying}
-          onClick={() => {
-            setApplying(true)
-            void onApply().finally(() => setApplying(false))
-          }}
-        >
-          Use this look
-        </Button>
+        <CardFooter>
+          <Button
+            size="sm"
+            disabled={applying}
+            onClick={() => {
+              setApplying(true)
+              void onApply().finally(() => setApplying(false))
+            }}
+          >
+            Use this look
+          </Button>
+        </CardFooter>
       )}
-    </div>
+    </Card>
   )
 }

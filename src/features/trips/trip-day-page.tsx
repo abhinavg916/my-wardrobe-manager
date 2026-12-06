@@ -23,6 +23,7 @@ import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
 import { LookUpgradePanel } from './look-upgrade'
 import type { IdealLookView } from './use-ideal-looks'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
 import { useIdealLooks } from './use-ideal-looks'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
@@ -209,9 +210,9 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
     .filter(Boolean)
     .join(' · ')
   return (
-    <article className="flex flex-col gap-5 border-t border-border pt-8 first-of-type:border-t-0 first-of-type:pt-0">
-      <h3 className="text-[15px] leading-6">{lookName}</h3>
-      <div className="grid grid-cols-2 gap-14">
+    <article className="flex flex-col gap-4 border-t pt-8 first-of-type:border-t-0 first-of-type:pt-0">
+      <h3 className="font-heading text-base font-medium">{lookName}</h3>
+      <div className="grid grid-cols-2 items-start gap-6">
         <ClosetLook
           trip={trip}
           row={row}
@@ -236,11 +237,10 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
 
 function SideHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 border-b border-border pb-2">
-      <span className="text-sm font-medium">{title}</span>
-      <span className="ml-auto" />
-      {children}
-    </div>
+    <CardHeader>
+      <CardTitle>{title}</CardTitle>
+      <CardAction className="flex items-center gap-2">{children}</CardAction>
+    </CardHeader>
   )
 }
 
@@ -261,7 +261,7 @@ function StylistLook({
 }) {
   const pieces = look.ideal?.pieces ?? []
   return (
-    <div className="flex flex-col gap-4">
+    <Card>
       <SideHeader title="Stylist’s pick">
         {ideal && <ScoreBadge score={ideal.score} label="Stylist’s pick" subject={lookName} />}
         {ideal && (
@@ -280,40 +280,40 @@ function StylistLook({
           />
         )}
       </SideHeader>
-      {pieces.length > 0 ? (
-        <ul className="flex flex-col divide-y divide-border border-b border-border">
-          {pieces.map((piece, index) => {
-            const colour = piece.colors[0]
-            return (
-              <li key={`${piece.name}-${index}`} className="flex items-center gap-4 py-2">
-                <span
-                  aria-hidden
-                  className="size-10 shrink-0 border border-border"
-                  style={{ backgroundColor: colour?.hex }}
-                />
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-[13px] leading-4">{piece.name}</span>
-                  <span className="truncate text-[11px] leading-4 text-muted-foreground">
-                    {piece.brand}
-                    {piece.materials.length > 0 && ` · ${piece.materials.join(', ')}`}
-                  </span>
-                </div>
-                {colour?.hex && (
-                  <span className="shrink-0 text-[11px] text-muted-foreground uppercase tabular-nums select-all">
-                    {colour.hex}
-                  </span>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      ) : (
-        <p className="text-xs text-muted-foreground">No stylist’s pick for this look yet.</p>
-      )}
-      {look.ideal?.notes && (
-        <p className="text-xs leading-5 text-muted-foreground">{look.ideal.notes}</p>
-      )}
-    </div>
+      <CardContent className="flex flex-col gap-4">
+        {pieces.length > 0 ? (
+          <ul className="flex flex-col divide-y">
+            {pieces.map((piece, index) => {
+              const colour = piece.colors[0]
+              return (
+                <li key={`${piece.name}-${index}`} className="flex items-center gap-4 py-2">
+                  <span
+                    aria-hidden
+                    className="size-10 shrink-0 rounded-md border"
+                    style={{ backgroundColor: colour?.hex }}
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate">{piece.name}</span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {piece.brand}
+                      {piece.materials.length > 0 && ` · ${piece.materials.join(', ')}`}
+                    </span>
+                  </div>
+                  {colour?.hex && (
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground uppercase select-all">
+                      {colour.hex}
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="text-muted-foreground">No stylist’s pick for this look yet.</p>
+        )}
+        {look.ideal?.notes && <p className="text-muted-foreground">{look.ideal.notes}</p>}
+      </CardContent>
+    </Card>
   )
 }
 
@@ -333,67 +333,66 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
   const upgrade = upgrades.of(look)
   return (
     <div className="flex flex-col gap-4">
-      <SideHeader title="From your closet">
-        {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
-        {outfit && (
-          <IconButton
-            icon={WandSparkles}
-            size="sm"
-            label={`Copy an image prompt for ${look.label}`}
-            title="Copy an image prompt for ChatGPT"
-            onClick={() =>
-              void copyPrompt(
-                lookPrompt({ trip, day: row, look, outfit, data }),
-                'Image prompt copied',
-                'Paste it into ChatGPT to picture this look.',
-              )
-            }
-          />
-        )}
-      </SideHeader>
-      <div className="grid grid-cols-[13rem_minmax(0,1fr)] gap-5">
-        {outfit ? (
-          <Link
-            to="/outfits/$outfitId"
-            params={{ outfitId: outfit.id }}
-            aria-label={outfitTitle(outfit)}
-            className="group block outline-offset-4"
-          >
-            <OutfitCollage
-              items={items}
-              className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
+      <Card>
+        <SideHeader title="From your closet">
+          {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
+          {outfit && (
+            <IconButton
+              icon={WandSparkles}
+              size="sm"
+              label={`Copy an image prompt for ${look.label}`}
+              title="Copy an image prompt for ChatGPT"
+              onClick={() =>
+                void copyPrompt(
+                  lookPrompt({ trip, day: row, look, outfit, data }),
+                  'Image prompt copied',
+                  'Paste it into ChatGPT to picture this look.',
+                )
+              }
             />
-          </Link>
-        ) : (
-          <div className="grid aspect-[4/5] place-items-center border border-dashed border-muted-foreground/40 text-xs text-muted-foreground">
-            No outfit picked
-          </div>
-        )}
-        <div className="flex min-w-0 flex-col gap-3">
-          {items.length > 0 && (
-            <ul className="flex flex-col divide-y divide-border border-b border-border">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    to="/items/$itemId"
-                    params={{ itemId: item.id }}
-                    title={
-                      item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
-                    }
-                    className={cn(
-                      'block truncate py-1.5 text-[13px] leading-4 hover:underline',
-                      item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
-                    )}
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           )}
-          {look.notes && <p className="text-xs leading-5 text-muted-foreground">{look.notes}</p>}
-        </div>
-      </div>
+        </SideHeader>
+        <CardContent className="grid grid-cols-[13rem_minmax(0,1fr)] gap-5">
+          {outfit ? (
+            <Link
+              to="/outfits/$outfitId"
+              params={{ outfitId: outfit.id }}
+              aria-label={outfitTitle(outfit)}
+              className="block rounded-lg"
+            >
+              <OutfitCollage items={items} className="aspect-[4/5]" />
+            </Link>
+          ) : (
+            <div className="grid aspect-[4/5] place-items-center rounded-lg border border-dashed text-muted-foreground">
+              No outfit picked
+            </div>
+          )}
+          <div className="flex min-w-0 flex-col gap-3">
+            {items.length > 0 && (
+              <ul className="flex flex-col divide-y">
+                {items.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      to="/items/$itemId"
+                      params={{ itemId: item.id }}
+                      title={
+                        item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
+                      }
+                      className={cn(
+                        'block truncate py-1.5 underline-offset-4 hover:underline',
+                        item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {look.notes && <p className="text-muted-foreground">{look.notes}</p>}
+          </div>
+        </CardContent>
+      </Card>
       {upgrade && (
         <LookUpgradePanel
           upgrade={upgrade}

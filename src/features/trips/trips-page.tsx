@@ -11,9 +11,17 @@ import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { ScoreBadge } from '@/common/score-badge'
 import { tripDates, tripLooks, tripOutfits } from './trip-utils'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { useTripScores } from './use-trip-scores'
 
-const PREVIEW_LOOKS = 6
+const PREVIEW_LOOKS = 8
 
 export function TripsPage() {
   const data = useClosetData()
@@ -46,22 +54,24 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
   const outfits = tripOutfits(trip, data)
   const scores = useTripScores(trip, data)
   return (
-    <article className="group relative grid grid-cols-[15rem_minmax(0,1fr)] gap-8 border border-border p-6 transition-colors hover:border-foreground">
-      <div className="flex flex-col gap-2">
-        <h2 className="font-heading text-base font-medium">{trip.name}</h2>
-        <p className="text-xs text-muted-foreground">
-          {[trip.destination, start && end ? formatDateRange(start, end) : null]
+    <Card className="relative">
+      <CardHeader>
+        <CardTitle>{trip.name}</CardTitle>
+        <CardDescription>
+          {[
+            trip.destination,
+            start && end ? formatDateRange(start, end) : null,
+            plural(count, 'day'),
+            plural(tripLooks(trip).length, 'look'),
+          ]
             .filter(Boolean)
             .join(' · ')}
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {plural(count, 'day')} · {plural(tripLooks(trip).length, 'look')}
-        </p>
-        <div className="relative z-10 mt-auto w-fit pt-4">
+        </CardDescription>
+        <CardAction className="relative z-10">
           <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
-        </div>
-      </div>
-      <div className="grid grid-cols-6 gap-2">
+        </CardAction>
+      </CardHeader>
+      <CardContent className="grid grid-cols-8 gap-2">
         {outfits.slice(0, PREVIEW_LOOKS).map((outfit) => (
           <OutfitCollage
             key={outfit.id}
@@ -69,13 +79,13 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
             className="aspect-[4/5]"
           />
         ))}
-      </div>
+      </CardContent>
       <Link
         to="/trips/$tripId"
         params={{ tripId: trip.id }}
         aria-label={trip.name}
-        className="absolute inset-0 outline-offset-4"
+        className="absolute inset-0 rounded-xl"
       />
-    </article>
+    </Card>
   )
 }
