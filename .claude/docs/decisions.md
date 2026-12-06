@@ -203,3 +203,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     add fibre notes. The tab leads with the fabrics the owner actually owns, read off the pieces
     with the same `fabricOf` the closet filter uses, and is written for Indian conditions: hard
     water, strong sun and the monsoon.
+49. **Laundry per machine, with products** (2026-12-06). The owner asked for the method itself
+    (cycle, spin, water temperature, how long to soak) for both front- and top-loading machines, and
+    two or three products per need in budget and premium. Settings are stored per machine for each
+    textile (top loaders get cold tap water, since many in India don't heat), the machine is a
+    remembered switch rather than a profile field, and products are real ones checked on Indian
+    retailers, named by brand with imports marked and no prices.

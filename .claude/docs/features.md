@@ -152,16 +152,24 @@ focus (queries go stale after 30 s).
 ## Laundry
 
 - `/laundry` (a tab after Stats, kept on the read-only copy) is a care guide for long-term quality
-  (`shared/fabrics/care.ts`). **The basics** are eight habits written for the owner's conditions
-  (sort first, 30 °C, inside out, less detergent in hard water, shade rather than sun, monsoon
-  drying, conditioner selectively, wash less). **Your fabrics** reads every owned piece's textile
-  with `fabricOf` and shows one card per textile, the most pieces first: its care level (machine,
-  gentle, hand, or no water), how to wash, dry, iron and condition it (Comfort or similar, a
-  wool-safe conditioner, leather cream, or none), one habit that adds the most years, and fibre
-  notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in that cloth list
-  the fibre. The piece count links to the closet filtered by that fabric. **Other fabrics** holds
-  the remaining textiles behind "All n fabrics". Keep the care in step with the textile list in
-  `taxonomy.ts`: `TEXTILE_CARE` is typed by it, so a new textile won't compile without its care.
+  (`shared/fabrics/care.ts`). A Front load / Top load switch in the toolbar (`?machine=`, remembered
+  like filters; front by default) sets every machine instruction. **The basics** are two machine
+  habits (the right Matic detergent; door ajar after a front-load wash, or don't overfill a top
+  loader) and eight general ones written for the owner's conditions (sort and prep, 30 °C, less
+  detergent in hard water, unload within 30 minutes, shade rather than sun, monsoon drying,
+  conditioner selectively, wash less). **Your fabrics** reads every owned piece's textile with
+  `fabricOf` and shows one card per textile, the most pieces first: the machine settings for the
+  chosen machine (cycle, water, spin in rpm on a front load or low / medium / high with cold tap
+  water on a top load, and how long to soak), or the care level for cloth that never goes in water;
+  then how to wash, dry, iron and condition it, what to use (each need's budget and premium pick for
+  that machine), one habit that adds the most years, and fibre notes (stretch, wool, silk, viscose,
+  polyester) only when the owner's pieces in that cloth list the fibre. The piece count links to the
+  closet filtered by that fabric. **Your laundry shelf** lists each need the owner's fabrics have
+  (everyday detergent, wool and delicates wash, fabric conditioner, activewear wash, stain
+  pre-treat, leather, suede and sneaker care) with two or three products sold in India, tagged
+  budget or premium (imports marked; no prices, they change weekly). **Other fabrics** holds the
+  remaining textiles behind "All n fabrics". `TEXTILE_CARE` is typed by the textile list in
+  `taxonomy.ts`, so a new textile won't compile without its care.
 
 ## Stats, settings, brands
 
