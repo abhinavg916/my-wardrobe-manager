@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-animated'
 import { MapPin } from 'lucide-react'
 import { useState } from 'react'
@@ -34,6 +34,13 @@ export function TripsPage() {
   const { data: allTrips } = useSuspenseQuery(tripsQuery)
   const pending = usePendingDeletes()
   const [creating, setCreating] = useState(false)
+  const search = useSearch({ from: '/trips/' })
+  const navigate = useNavigate({ from: '/trips/' })
+  const dialogOpen = creating || (search.open === 'new' && !readOnly)
+  const setDialogOpen = (open: boolean) => {
+    setCreating(open)
+    if (!open && search.open) void navigate({ search: {}, replace: true })
+  }
   const trips = allTrips.filter((trip) => !pending.has(trip.id))
   const sorted = [...trips].sort((a, b) =>
     (tripDates(b).start ?? '').localeCompare(tripDates(a).start ?? ''),
@@ -77,7 +84,7 @@ export function TripsPage() {
           ))}
         </div>
       )}
-      <TripDialog open={creating} onOpenChange={setCreating} />
+      <TripDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </Page>
   )
 }

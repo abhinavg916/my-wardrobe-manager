@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { ToastProvider } from '@/components/ui/toast'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { errorMessage } from '@/lib/api/client'
+import { CommandMenu } from '@/common/command-menu'
 
 export type RouterContext = { queryClient: QueryClient }
 
@@ -23,7 +24,7 @@ function RootLayout() {
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <TooltipProvider>
-          <AppShell>
+          <AppShell search={<CommandMenu />}>
             <Outlet />
           </AppShell>
         </TooltipProvider>

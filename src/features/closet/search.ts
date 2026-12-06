@@ -57,6 +57,7 @@ export const closetSearchSchema = z.object({
   incomplete: z.boolean().optional().catch(undefined),
   sort: z.enum(CLOSET_SORTS).optional().catch(undefined),
   density: DensityParamSchema,
+  open: z.enum(['add', 'request']).optional().catch(undefined),
 })
 
 export type ClosetSearch = z.infer<typeof closetSearchSchema>

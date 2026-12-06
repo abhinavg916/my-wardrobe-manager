@@ -32,7 +32,13 @@ export function TopBarActions({ children }: { children: ReactNode }) {
   return slot ? createPortal(children, slot) : null
 }
 
-function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) => void }) {
+function TopBar({
+  actionsRef,
+  search,
+}: {
+  actionsRef: (element: HTMLDivElement | null) => void
+  search?: ReactNode
+}) {
   const routerLocation = useLocation()
   const location: NavLocation = {
     pathname: routerLocation.pathname,
@@ -52,17 +58,18 @@ function TopBar({ actionsRef }: { actionsRef: (element: HTMLDivElement | null) =
           ))}
         </nav>
         <div ref={actionsRef} className="flex items-center gap-2 empty:hidden" />
+        {search}
       </div>
     </header>
   )
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, search }: { children: ReactNode; search?: ReactNode }) {
   const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null)
   return (
     <TopBarSlotContext.Provider value={actionsSlot}>
       <div className="flex h-dvh min-w-[960px] flex-col overflow-hidden">
-        <TopBar actionsRef={setActionsSlot} />
+        <TopBar actionsRef={setActionsSlot} search={search} />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
       </div>
     </TopBarSlotContext.Provider>

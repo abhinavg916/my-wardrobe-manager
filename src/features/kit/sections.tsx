@@ -27,6 +27,8 @@ import {
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button, IconButton } from '@/components/ui/button'
+import type { Command } from '@/components/ui/command'
+import { CommandPalette } from '@/components/ui/command'
 import {
   Checkbox,
   Chip,
@@ -198,11 +200,31 @@ export function BadgesSection() {
   )
 }
 
+const sampleCommands: Command[] = [
+  { id: 'a', group: 'Actions', label: 'Add an item', run: () => toast.success('Add an item') },
+  { id: 'b', group: 'Go to', label: 'Closet', run: () => toast.success('Closet') },
+  {
+    id: 'c',
+    group: 'Pieces',
+    label: 'White Oxford shirt',
+    hint: 'Zara',
+    run: () => toast.success('White Oxford shirt'),
+  },
+]
+
 export function OverlaysSection() {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [paletteOpen, setPaletteOpen] = useState(false)
   return (
     <Section title="Overlays">
       <Row>
+        <Button onClick={() => setPaletteOpen(true)}>Command palette</Button>
+        <CommandPalette
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          commands={sampleCommands}
+          alwaysShown={['Actions', 'Go to']}
+        />
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger render={<Button icon={Pencil} />}>Dialog</DialogTrigger>
           <DialogContent

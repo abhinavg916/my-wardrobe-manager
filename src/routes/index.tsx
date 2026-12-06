@@ -8,7 +8,7 @@ import { rememberSearch } from '@/lib/remembered-search'
 
 const rememberFilters = rememberSearch<ClosetSearch>({
   scope: (search) => (search.status === 'wishlist' ? 'wishlist-filters' : 'closet-filters'),
-  pick: ({ q: _q, status, ...filters }) =>
+  pick: ({ q: _q, open: _open, status, ...filters }) =>
     status === 'wishlist' ? filters : { ...filters, status },
   parse: (value) => closetSearchSchema.safeParse(value).data,
 })

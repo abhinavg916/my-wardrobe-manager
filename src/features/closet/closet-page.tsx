@@ -217,6 +217,12 @@ export function ClosetPage() {
 
   const filtering = countFilters(search) > 0 || Boolean(search.q) || Boolean(search.group)
 
+  const dialogOpen = dialog.open || (search.open === 'add' && !readOnly)
+  const requestOpen = requesting || (search.open === 'request' && isWishlist && !readOnly)
+  const closeFromUrl = () => {
+    if (search.open) update({ open: undefined })
+  }
+
   const openAdd = () => setDialog({ open: true })
   const openEdit = (item: Item) => setDialog({ open: true, item })
 
@@ -517,11 +523,21 @@ export function ClosetPage() {
       )}
 
       {isWishlist && (
-        <RequestItemDialog open={requesting} onOpenChange={setRequesting} data={data} />
+        <RequestItemDialog
+          open={requestOpen}
+          onOpenChange={(open) => {
+            setRequesting(open)
+            if (!open) closeFromUrl()
+          }}
+          data={data}
+        />
       )}
       <ItemDialog
-        open={dialog.open}
-        onOpenChange={(open) => setDialog((current) => ({ ...current, open }))}
+        open={dialogOpen}
+        onOpenChange={(open) => {
+          setDialog((current) => ({ ...current, open }))
+          if (!open) closeFromUrl()
+        }}
         item={dialog.item}
         defaultStatus={isWishlist ? 'wishlist' : 'active'}
         data={data}

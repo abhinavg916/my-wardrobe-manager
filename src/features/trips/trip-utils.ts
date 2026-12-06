@@ -5,6 +5,10 @@ import type { ClosetData } from '@/common/closet-data'
 
 export const tripSearchSchema = z.object({ density: DensityParamSchema })
 
+export const tripsSearchSchema = z.object({
+  open: z.enum(['new']).optional().catch(undefined),
+})
+
 export function tripDates(trip: Pick<Trip, 'days'>) {
   const dates = trip.days.map((day) => day.date).sort()
   return { start: dates[0], end: dates[dates.length - 1], count: new Set(dates).size }
