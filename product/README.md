@@ -6,3 +6,4 @@ kept so they can be picked up later. Each story is one Markdown file with a stat
 | Story                                           | Status                   |
 | ----------------------------------------------- | ------------------------ |
 | [Learning suggestions](learning-suggestions.md) | Step 1 done, rest future |
+| [UI/UX revamp](ui-ux-revamp.md)                 | Future                   |
