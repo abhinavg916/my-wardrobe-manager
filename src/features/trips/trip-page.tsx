@@ -8,7 +8,7 @@ import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
 import { tripsQuery } from '@/lib/api/queries'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { readOnly } from '@/lib/read-only'
 import { formatDateRange, formatShortDate, formatWeekday, plural } from '@/lib/format'
 import type { Density } from '@/common/density'
@@ -93,7 +93,7 @@ function TripView({
       actions={
         <>
           <span className="mr-4 flex items-baseline gap-3">
-            <span className="text-sm font-medium text-fg-muted">Trip score</span>
+            <span className="text-sm font-medium text-muted-foreground">Trip score</span>
             <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
           </span>
           {!readOnly && upgrades.count > 0 && (
@@ -137,13 +137,13 @@ function TripView({
       <div className="flex flex-col gap-14">
         <Itinerary trip={trip} />
         <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
             <h2 className="text-sm font-medium">Day by day</h2>
-            <span className="text-xs text-fg-muted">
+            <span className="text-xs text-muted-foreground">
               Open a day to compare your looks with a stylist’s
             </span>
           </header>
-          <div className={cx('grid', densityGrids[density])}>
+          <div className={cn('grid', densityGrids[density])}>
             {tripDays(trip).map((day) => (
               <DayCard
                 key={day.date}
@@ -167,12 +167,14 @@ function Itinerary({ trip }: { trip: Trip }) {
   if (rows.length === 0 && !trip.notes) return null
   return (
     <section className="flex flex-col gap-5">
-      <header className="border-b border-fg pb-2">
+      <header className="border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">Itinerary</h2>
       </header>
-      {trip.notes && <p className="max-w-4xl text-xs leading-5 text-fg-muted">{trip.notes}</p>}
+      {trip.notes && (
+        <p className="max-w-4xl text-xs leading-5 text-muted-foreground">{trip.notes}</p>
+      )}
       {rows.length > 0 && (
-        <ol className="flex flex-col divide-y divide-line border-y border-line">
+        <ol className="flex flex-col divide-y divide-border border-y border-border">
           {rows.map((row, index) => (
             <li
               key={`${row.date}-${row.label ?? ''}-${index}`}
@@ -186,11 +188,11 @@ function Itinerary({ trip }: { trip: Trip }) {
                 <span>
                   {formatWeekday(row.date)} {formatShortDate(row.date)}
                 </span>
-                {row.label && <span className="text-fg-muted">{row.label}</span>}
+                {row.label && <span className="text-muted-foreground">{row.label}</span>}
               </Link>
               <p className="text-sm leading-6">{row.places}</p>
-              <p className="text-xs leading-5 text-fg-muted">
-                {row.dressCode && <span className="block text-fg">{row.dressCode}</span>}
+              <p className="text-xs leading-5 text-muted-foreground">
+                {row.dressCode && <span className="block text-foreground">{row.dressCode}</span>}
                 {row.vibe}
               </p>
             </li>
@@ -225,14 +227,14 @@ function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
     <article className="group relative flex flex-col gap-2">
       <OutfitCollage
         items={dayCover(day, data)}
-        className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+        className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
       />
       <p className="flex items-baseline justify-between gap-2 text-xs leading-4">
         <span className="truncate">
           {formatWeekday(day.date)} {formatShortDate(day.date)}
         </span>
         <span className="flex shrink-0 items-baseline gap-3">
-          <span className="text-fg-muted">{plural(day.looks.length, 'look')}</span>
+          <span className="text-muted-foreground">{plural(day.looks.length, 'look')}</span>
           {score && (
             <ScoreBadge
               score={score}
@@ -244,7 +246,7 @@ function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
           {gain > 0 && (
             <span
               title="A better look is waiting on this day"
-              className="tracking-normal text-fg-muted normal-case tabular-nums"
+              className="tracking-normal text-muted-foreground normal-case tabular-nums"
             >
               +{formatScore(gain)}
             </span>
@@ -252,10 +254,12 @@ function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
         </span>
       </p>
       {density !== 'compact' && dressCodes.length > 0 && (
-        <p className="-mt-1.5 truncate text-[11px] text-fg-muted">{dressCodes.join(' / ')}</p>
+        <p className="-mt-1.5 truncate text-[11px] text-muted-foreground">
+          {dressCodes.join(' / ')}
+        </p>
       )}
       {density === 'comfortable' && (
-        <p className="-mt-1 truncate text-[11px] text-fg">
+        <p className="-mt-1 truncate text-[11px] text-foreground">
           {day.looks.map(({ look }) => look.label).join(' · ')}
         </p>
       )}

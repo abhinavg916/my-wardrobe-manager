@@ -155,7 +155,9 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
                     {item.name}
                   </span>
                   {brand && (
-                    <span className="truncate text-[11px] leading-4 text-fg-muted">{brand}</span>
+                    <span className="truncate text-[11px] leading-4 text-muted-foreground">
+                      {brand}
+                    </span>
                   )}
                 </span>
               </Link>
@@ -168,10 +170,10 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {wear.count > 0 && (
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium text-fg-muted">Worn</span>
+                  <span className="text-sm font-medium text-muted-foreground">Worn</span>
                   <span className="text-2xl font-light">{wear.count}×</span>
                   {wear.lastWorn && (
-                    <span className="text-xs text-fg-subtle">
+                    <span className="text-xs text-muted-foreground">
                       {formatRelativeDay(wear.lastWorn)}
                     </span>
                   )}
@@ -179,7 +181,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
               )}
               {outfit.rating && (
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-medium text-fg-muted">Rating</span>
+                  <span className="text-sm font-medium text-muted-foreground">Rating</span>
                   <span className="pt-2">
                     <Stars value={outfit.rating} size={16} />
                   </span>
@@ -189,7 +191,7 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
           )}
 
           {wishlistItems.length > 0 && (
-            <p className="text-sm text-fg-muted">
+            <p className="text-sm text-muted-foreground">
               {plural(wishlistItems.length, 'piece')} in this outfit{' '}
               {wishlistItems.length === 1 ? 'is' : 'are'} still on your wishlist.
               {!readOnly &&
@@ -214,17 +216,17 @@ function OutfitDetail({ outfit, data }: { outfit: Outfit; data: ClosetData }) {
 
           {outfit.notes && (
             <Section title="Notes">
-              <p className="text-sm whitespace-pre-line text-fg-muted">{outfit.notes}</p>
+              <p className="text-sm whitespace-pre-line text-muted-foreground">{outfit.notes}</p>
             </Section>
           )}
 
           {history.length > 0 && (
             <Section title="Wear history">
-              <ul className="divide-y divide-line border-y border-line">
+              <ul className="divide-y divide-border border-y border-border">
                 {history.map((log) => (
                   <li key={log.id} className="flex justify-between py-2.5 text-sm">
                     <span>{formatDate(log.date)}</span>
-                    <span className="text-fg-muted">{formatRelativeDay(log.date)}</span>
+                    <span className="text-muted-foreground">{formatRelativeDay(log.date)}</span>
                   </li>
                 ))}
               </ul>

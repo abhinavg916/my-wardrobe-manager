@@ -163,7 +163,7 @@ export function BrandsPage() {
           )
         ) : (
           <div className="flex flex-col items-start gap-4">
-            <p className="text-sm text-fg-muted">No brands match these filters.</p>
+            <p className="text-sm text-muted-foreground">No brands match these filters.</p>
             {filtered && (
               <Button size="sm" variant="ghost" onClick={() => update({ segment: [], band: [] })}>
                 Clear filters

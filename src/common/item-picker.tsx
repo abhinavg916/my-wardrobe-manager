@@ -6,7 +6,7 @@ import { isOwned } from '#shared/stats/wear-stats.ts'
 import { SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { ItemVisual } from './item-visual'
 import { groupLabels } from './labels'
 import { matchesQuery } from './closet-lookups'
@@ -94,7 +94,7 @@ export function ItemPicker({
         onValueChange={setGroup}
       />
       {visible.length === 0 ? (
-        <p className="py-10 text-center text-sm text-fg-muted">No pieces match.</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">No pieces match.</p>
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-y-5">
           {visible.map((item) => {
@@ -108,21 +108,21 @@ export function ItemPicker({
                 className="group flex flex-col gap-2 text-left"
               >
                 <span
-                  className={cx(
+                  className={cn(
                     'relative block outline-offset-2 transition-[outline-color]',
                     isSelected
-                      ? 'outline-2 outline-fg'
-                      : 'outline-1 outline-transparent group-hover:outline-line-strong',
+                      ? 'outline-2 outline-foreground'
+                      : 'outline-1 outline-transparent group-hover:outline-muted-foreground/40',
                   )}
                 >
                   <ItemVisual item={item} className="aspect-[2/3]" />
                   {isSelected && (
-                    <span className="absolute top-0 right-0 grid size-6 place-items-center bg-fg text-canvas">
+                    <span className="absolute top-0 right-0 grid size-6 place-items-center bg-foreground text-background">
                       <Check size={14} strokeWidth={2.5} />
                     </span>
                   )}
                   {item.status === 'wishlist' && (
-                    <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[11px]">
+                    <span className="absolute bottom-0 left-0 bg-background px-1.5 py-0.5 text-[11px]">
                       Wishlist
                     </span>
                   )}

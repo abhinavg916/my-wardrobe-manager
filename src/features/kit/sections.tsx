@@ -52,7 +52,7 @@ import { FormDemo } from './form-demo'
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="text-sm font-medium text-fg-muted">{title}</h2>
+      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
       {children}
     </Card>
   )
@@ -172,7 +172,7 @@ export function OverlaysSection() {
               </>
             }
           >
-            <div className="flex flex-col gap-3 text-sm text-fg-muted">
+            <div className="flex flex-col gap-3 text-sm text-muted-foreground">
               {Array.from({ length: 4 }, (_, index) => (
                 <p key={index}>Form fields go here.</p>
               ))}
@@ -198,7 +198,7 @@ export function OverlaysSection() {
               </>
             }
           >
-            <div className="flex flex-col gap-3 text-sm text-fg-muted">
+            <div className="flex flex-col gap-3 text-sm text-muted-foreground">
               {Array.from({ length: 6 }, (_, index) => (
                 <p key={index}>Filter groups go here.</p>
               ))}
@@ -223,8 +223,8 @@ export function OverlaysSection() {
         <Popover>
           <PopoverTrigger render={<Button />}>Popover</PopoverTrigger>
           <PopoverContent title="Cost per wear" width="sm">
-            <p className="text-sm text-fg-muted">
-              ₹1,490 ÷ 12 wears = <span className="font-semibold text-fg">₹124</span>
+            <p className="text-sm text-muted-foreground">
+              ₹1,490 ÷ 12 wears = <span className="font-semibold text-foreground">₹124</span>
             </p>
           </PopoverContent>
         </Popover>
@@ -369,13 +369,13 @@ export function ControlsSection() {
           <Tab value="details">Details</Tab>
           <Tab value="history">Wear history</Tab>
         </TabsList>
-        <TabsPanel value="photos" className="text-sm text-fg-muted">
+        <TabsPanel value="photos" className="text-sm text-muted-foreground">
           Photo gallery
         </TabsPanel>
-        <TabsPanel value="details" className="text-sm text-fg-muted">
+        <TabsPanel value="details" className="text-sm text-muted-foreground">
           Fields
         </TabsPanel>
-        <TabsPanel value="history" className="text-sm text-fg-muted">
+        <TabsPanel value="history" className="text-sm text-muted-foreground">
           Wear history
         </TabsPanel>
       </Tabs>

@@ -1,6 +1,6 @@
 import type { Brand } from '#shared/model/schema.ts'
 import { thumbnailUrl } from '@/lib/api/client'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 
 const initialsOf = (name: string) =>
   name
@@ -23,14 +23,14 @@ export function BrandLogo({
         src={thumbnailUrl(brand.logoId)}
         alt=""
         loading="lazy"
-        className={cx('shrink-0 border border-line object-cover', className)}
+        className={cn('shrink-0 border border-border object-cover', className)}
       />
     )
   return (
     <span
       aria-hidden
-      className={cx(
-        'grid shrink-0 place-items-center border border-line text-xs text-fg-subtle',
+      className={cn(
+        'grid shrink-0 place-items-center border border-border text-xs text-muted-foreground',
         className,
       )}
     >

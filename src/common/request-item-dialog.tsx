@@ -27,7 +27,7 @@ import { NumberField } from '@/components/ui/number-field'
 import { Select } from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
 import { profileQuery, useCreateRequest } from '@/lib/api/queries'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { fieldStateProps } from '@/lib/form'
 import type { ClosetData } from './closet-data'
 import { Swatch } from './colors'
@@ -59,8 +59,8 @@ const emptyValues: RequestValues = { text: '', filters: { count: 4 } }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t border-line pt-5">
-      <h3 className="text-sm font-medium text-fg-muted">{title}</h3>
+    <section className="flex flex-col gap-4 border-t border-border pt-5">
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -229,10 +229,10 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
       <button
         type="button"
         onClick={() => setMore((open) => !open)}
-        className="text-sm font-medium inline-flex w-fit items-center gap-1.5 border border-line-strong px-3 py-2 text-fg-muted hover:border-fg hover:text-fg"
+        className="text-sm font-medium inline-flex w-fit items-center gap-1.5 border border-muted-foreground/40 px-3 py-2 text-muted-foreground hover:border-foreground hover:text-foreground"
         aria-expanded={more}
       >
-        <ChevronDown size={12} className={cx('transition-transform', more && 'rotate-180')} />
+        <ChevronDown size={12} className={cn('transition-transform', more && 'rotate-180')} />
         {more ? 'Fewer details' : 'More details'}
       </button>
 
@@ -360,19 +360,23 @@ function RequestForm({ data, onDone }: { data: ClosetData; onDone: () => void })
         </Section>
       )}
 
-      <p className="border-t border-line pt-5 text-xs text-fg-muted">
+      <p className="border-t border-border pt-5 text-xs text-muted-foreground">
         Claude also gets your body stats, sizes and goals from{' '}
-        <Link to="/profile" className="text-fg underline underline-offset-2" onClick={onDone}>
+        <Link
+          to="/profile"
+          className="text-foreground underline underline-offset-2"
+          onClick={onDone}
+        >
           My profile
         </Link>
         .
       </p>
 
-      <details className="group border-t border-line pt-5">
-        <summary className="text-sm font-medium cursor-pointer text-fg-muted hover:text-fg">
+      <details className="group border-t border-border pt-5">
+        <summary className="text-sm font-medium cursor-pointer text-muted-foreground hover:text-foreground">
           The prompt Claude gets
         </summary>
-        <pre className="mt-4 max-h-80 overflow-auto bg-surface-2 p-4 text-[11px] leading-5 whitespace-pre-wrap text-fg-muted">
+        <pre className="mt-4 max-h-80 overflow-auto bg-muted p-4 text-[11px] leading-5 whitespace-pre-wrap text-muted-foreground">
           {preview}
         </pre>
       </details>

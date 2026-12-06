@@ -1,10 +1,10 @@
 import type { Item } from '#shared/model/schema.ts'
 import { imageUrl, thumbnailUrl } from '@/lib/api/client'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 
 function MissingPhoto() {
   return (
-    <div className="@container absolute inset-0 flex flex-col items-center justify-center gap-2 text-fg-subtle">
+    <div className="@container absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -43,7 +43,7 @@ export function ItemVisual({
   const src = (id: string) => (size === 'thumb' ? thumbnailUrl(id) : imageUrl(id))
 
   return (
-    <div className={cx('relative overflow-hidden bg-surface-2', className)}>
+    <div className={cn('relative overflow-hidden bg-muted', className)}>
       {cover ? (
         <>
           <img

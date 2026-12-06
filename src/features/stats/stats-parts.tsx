@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { Item } from '#shared/model/schema.ts'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { ItemVisual } from '@/common/item-visual'
 import type { ClosetData } from '@/common/closet-data'
 
@@ -18,9 +18,9 @@ export function StatTile({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-fg-muted">{label}</span>
+      <span className="text-sm font-medium text-muted-foreground">{label}</span>
       <span className="text-[28px] leading-9 font-light tabular-nums">{value}</span>
-      {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
+      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
     </div>
   )
 }
@@ -37,10 +37,10 @@ export function Panel({
   className?: string
 }) {
   return (
-    <section className={cx('flex min-w-0 flex-col gap-4', className)}>
-      <header className="flex items-baseline justify-between gap-3 border-b border-fg pb-2">
+    <section className={cn('flex min-w-0 flex-col gap-4', className)}>
+      <header className="flex items-baseline justify-between gap-3 border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">{title}</h2>
-        {aside && <span className="text-xs text-fg-muted">{aside}</span>}
+        {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
       </header>
       {children}
     </section>
@@ -48,7 +48,7 @@ export function Panel({
 }
 
 export function Quiet({ children }: { children: ReactNode }) {
-  return <p className="py-2 text-sm text-fg-subtle">{children}</p>
+  return <p className="py-2 text-sm text-muted-foreground">{children}</p>
 }
 
 export type BarRow = {
@@ -80,9 +80,9 @@ export function BarList({
               {row.leading}
               <span className="truncate">{row.label}</span>
             </span>
-            <span className="h-1.5 bg-surface-2">
+            <span className="h-1.5 bg-muted">
               <span
-                className="block h-full bg-fg"
+                className="block h-full bg-foreground"
                 style={{ width: `${(row.value / top) * 100}%` }}
               />
             </span>
@@ -111,7 +111,7 @@ export function ItemRankList({
   data: ClosetData
 }) {
   return (
-    <ol className="flex flex-col divide-y divide-line">
+    <ol className="flex flex-col divide-y divide-border">
       {entries.map(({ item, value, hint }) => {
         const brand = item.brandId ? data.lookups.brands.get(item.brandId)?.name : undefined
         return (
@@ -126,7 +126,7 @@ export function ItemRankList({
                 <span className="truncate text-[13px] leading-4 group-hover:underline">
                   {item.name}
                 </span>
-                <span className="truncate text-[11px] leading-4 text-fg-muted">
+                <span className="truncate text-[11px] leading-4 text-muted-foreground">
                   {hint ?? brand}
                 </span>
               </span>

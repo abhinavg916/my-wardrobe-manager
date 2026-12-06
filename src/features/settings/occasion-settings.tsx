@@ -104,7 +104,7 @@ function OccasionForm({
           )}
         />
         {hasChildren && (
-          <p className="text-xs text-fg-muted">
+          <p className="text-xs text-muted-foreground">
             It has sub-occasions, so it stays at the top level (occasions nest one level deep).
           </p>
         )}
@@ -176,9 +176,9 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
 
   return (
     <div className="max-w-2xl">
-      <header className="flex items-center justify-between border-b border-fg pb-2">
+      <header className="flex items-center justify-between border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">
-          Occasions <span className="text-fg-subtle">· {data.occasions.length}</span>
+          Occasions <span className="text-muted-foreground">· {data.occasions.length}</span>
         </h2>
         <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({})}>
           Add
@@ -193,7 +193,7 @@ export function OccasionSettings({ data }: { data: ClosetData }) {
           ]
         })}
       </ul>
-      <p className="mt-4 text-xs text-fg-muted">
+      <p className="mt-4 text-xs text-muted-foreground">
         Filtering by a top-level occasion includes everything inside it.
       </p>
 

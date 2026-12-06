@@ -28,7 +28,7 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
       />
       <PopoverContent width="sm" align="end">
         {options.length === 0 ? (
-          <p className="text-xs text-fg-subtle">Nothing to filter in this view.</p>
+          <p className="text-xs text-muted-foreground">Nothing to filter in this view.</p>
         ) : (
           <ul className="flex flex-col gap-2.5">
             {options.map((option) => (
@@ -38,7 +38,7 @@ export function FacetFilter({ label, options, value, onValueChange }: FacetFilte
                   onCheckedChange={(checked) => toggle(option.value, checked)}
                   label={option.label}
                 />
-                <span className="text-xs text-fg-subtle tabular-nums">{option.count}</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>
               </li>
             ))}
           </ul>

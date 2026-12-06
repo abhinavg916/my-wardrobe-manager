@@ -15,7 +15,7 @@ import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, IconButton } from '@/components/ui/button'
 import { Badge } from '@/components/ui/display'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { OutfitCollage } from '@/common/outfit-collage'
@@ -49,7 +49,7 @@ function Gallery({ item }: { item: Item }) {
         item={item}
         size="full"
         imageId={current}
-        className="aspect-[2/3] border border-line"
+        className="aspect-[2/3] border border-border"
       />
       {item.imageIds.length > 1 && (
         <div className="grid grid-cols-5 gap-2">
@@ -60,9 +60,9 @@ function Gallery({ item }: { item: Item }) {
               onClick={() => setSelected(index)}
               aria-label={`Show photo ${index + 1}`}
               aria-pressed={id === current}
-              className={cx(
+              className={cn(
                 'overflow-hidden border transition',
-                id === current ? 'border-fg' : 'border-line opacity-70 hover:opacity-100',
+                id === current ? 'border-foreground' : 'border-border opacity-70 hover:opacity-100',
               )}
             >
               <ItemVisual item={item} imageId={id} className="aspect-[2/3]" />
@@ -77,9 +77,9 @@ function Gallery({ item }: { item: Item }) {
 function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-fg-muted">{label}</span>
+      <span className="text-sm font-medium text-muted-foreground">{label}</span>
       <span className="text-2xl font-light tabular-nums">{value}</span>
-      {hint && <span className="text-xs text-fg-subtle">{hint}</span>}
+      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
     </div>
   )
 }
@@ -112,7 +112,7 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
   const perWear = costPerWear(item, stats.count)
   if (stats.count === 0) {
     return (
-      <p className="text-sm text-fg-muted">
+      <p className="text-sm text-muted-foreground">
         Not worn yet
         {item.price !== undefined && ` · ${formatPrice(item.price * item.quantity)}`}
       </p>
@@ -148,7 +148,7 @@ function Stats({ item, data }: { item: Item; data: ClosetData }) {
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
-      <dt className="text-sm font-medium pt-0.5 text-fg-muted">{label}</dt>
+      <dt className="text-sm font-medium pt-0.5 text-muted-foreground">{label}</dt>
       <dd className="min-w-0 text-sm">{children}</dd>
     </div>
   )
@@ -234,7 +234,7 @@ function Details({ item, data }: { item: Item; data: ClosetData }) {
   for (const [label, value] of Object.entries(item.attributes)) add(label, value || '—')
 
   return (
-    <dl className="divide-y divide-line">
+    <dl className="divide-y divide-border">
       {rows.map(([label, value]) => (
         <DetailRow key={label} label={label}>
           {value}
@@ -257,7 +257,7 @@ function Section({
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <h2 className="text-sm font-medium">{title}</h2>
-        {aside && <span className="text-xs text-fg-subtle">{aside}</span>}
+        {aside && <span className="text-xs text-muted-foreground">{aside}</span>}
       </div>
       {children}
     </section>
@@ -272,7 +272,7 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
   if (logs.length === 0) return null
   return (
     <Section title="Wear history">
-      <ul className="divide-y divide-line border border-line bg-surface">
+      <ul className="divide-y divide-border border border-border bg-card">
         {logs.map((log) => {
           const outfit = log.outfitId ? data.outfits.find((o) => o.id === log.outfitId) : undefined
           return (
@@ -281,12 +281,12 @@ function WearHistory({ item, data }: { item: Item; data: ClosetData }) {
               className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
             >
               <span>{formatDate(log.date)}</span>
-              <span className="flex min-w-0 items-center gap-2 text-fg-muted">
+              <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
                 {outfit && (
                   <Link
                     to="/outfits/$outfitId"
                     params={{ outfitId: outfit.id }}
-                    className="truncate text-fg hover:underline"
+                    className="truncate text-foreground hover:underline"
                   >
                     {outfitTitle(outfit)}
                   </Link>
@@ -319,10 +319,10 @@ function GoesWellWith({ item, data }: { item: Item; data: ClosetData }) {
             <span className="relative block">
               <ItemVisual
                 item={other}
-                className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+                className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
               />
               {other.status === 'wishlist' && (
-                <span className="absolute bottom-0 left-0 bg-canvas px-1.5 py-0.5 text-[11px]">
+                <span className="absolute bottom-0 left-0 bg-background px-1.5 py-0.5 text-[11px]">
                   Wishlist
                 </span>
               )}
@@ -407,7 +407,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             {item.colors.map((color, index) => (
               <span
                 key={index}
-                className="inline-flex items-center gap-1.5 border border-line bg-surface py-0.5 pr-2.5 pl-1 text-xs"
+                className="inline-flex items-center gap-1.5 border border-border bg-card py-0.5 pr-2.5 pl-1 text-xs"
               >
                 <Swatch color={color} size={16} />
                 {colorLabel(color)}
@@ -421,13 +421,13 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
             <div className="grid grid-cols-2 gap-8">
               {item.pairsWith && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-sm font-medium text-fg-muted">Pairs with</span>
+                  <span className="text-sm font-medium text-muted-foreground">Pairs with</span>
                   <p className="text-sm whitespace-pre-line">{item.pairsWith}</p>
                 </div>
               )}
               {item.notes && (
-                <div className={cx('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
-                  <span className="text-sm font-medium text-fg-muted">Notes</span>
+                <div className={cn('flex flex-col gap-1.5', !item.pairsWith && 'col-span-2')}>
+                  <span className="text-sm font-medium text-muted-foreground">Notes</span>
                   <p className="text-sm whitespace-pre-line">{item.notes}</p>
                 </div>
               )}
@@ -446,7 +446,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                 <Link
                   to="/outfits/new"
                   search={{ item: item.id }}
-                  className="text-sm font-medium inline-flex items-center gap-1 text-fg hover:underline"
+                  className="text-sm font-medium inline-flex items-center gap-1 text-foreground hover:underline"
                 >
                   <Plus size={13} />
                   Create outfit
@@ -465,7 +465,7 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
                   >
                     <OutfitCollage
                       items={outfitItems(outfit, data)}
-                      className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+                      className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
                     />
                     <span className="truncate text-[13px] leading-4 group-hover:underline">
                       {outfitTitle(outfit)}

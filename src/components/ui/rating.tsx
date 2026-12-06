@@ -1,7 +1,7 @@
 import { Toggle as BaseToggle } from '@base-ui/react/toggle'
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
 import { Star } from 'lucide-react'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 
 const STEPS = ['1', '2', '3', '4', '5'] as const
 
@@ -31,7 +31,7 @@ export function RatingInput({ value, onValueChange, 'aria-label': ariaLabel }: R
             <Star
               size={18}
               strokeWidth={1.5}
-              className={cx(filled && 'fill-foreground text-foreground')}
+              className={cn(filled && 'fill-foreground text-foreground')}
             />
           </BaseToggle>
         )

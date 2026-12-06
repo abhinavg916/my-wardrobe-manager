@@ -8,7 +8,7 @@ import { profileLookup } from '#shared/stylist/context.ts'
 import { Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import type { ClosetData } from '@/common/closet-data'
 import type { FigureOutfit } from './body-figure'
 import { BodyFigure } from './body-figure'
@@ -116,10 +116,10 @@ export function GoalVisualizer({
             { label: 'Target', figure: goal },
           ].map(({ label, figure }) => (
             <figure key={label} className="flex flex-col items-center gap-3">
-              <div className="h-[42rem] w-full border border-line bg-surface">
+              <div className="h-[42rem] w-full border border-border bg-card">
                 <BodyFigure body={figure} outfit={outfit} label={`${label} physique`} />
               </div>
-              <figcaption className="text-sm font-medium text-fg-muted">{label}</figcaption>
+              <figcaption className="text-sm font-medium text-muted-foreground">{label}</figcaption>
             </figure>
           ))}
         </div>
@@ -127,31 +127,34 @@ export function GoalVisualizer({
         {rows.length > 0 && (
           <table className="w-full text-[13px] tabular-nums">
             <thead>
-              <tr className="text-xs text-fg-muted">
+              <tr className="text-xs text-muted-foreground">
                 <th className="pb-2 text-left font-normal">Proportion</th>
                 <th className="pb-2 text-right font-normal">Now</th>
                 <th className="pb-2 text-right font-normal">Target</th>
                 <th className="pb-2 text-right font-normal">Balanced</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-border">
               {rows.map((row) => (
                 <tr key={row.key}>
                   <td className="py-2">{row.label}</td>
                   <td
-                    className={cx('py-2 text-right', row.now && !row.now.good && 'text-fg-muted')}
+                    className={cn(
+                      'py-2 text-right',
+                      row.now && !row.now.good && 'text-muted-foreground',
+                    )}
                   >
                     {row.now?.value ?? '—'}
                   </td>
                   <td
-                    className={cx(
+                    className={cn(
                       'py-2 text-right',
-                      row.target && !row.target.good && 'text-fg-muted',
+                      row.target && !row.target.good && 'text-muted-foreground',
                     )}
                   >
                     {row.target?.value ?? '—'}
                   </td>
-                  <td className="py-2 text-right text-fg-muted">{row.ideal}</td>
+                  <td className="py-2 text-right text-muted-foreground">{row.ideal}</td>
                 </tr>
               ))}
             </tbody>

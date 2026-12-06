@@ -14,14 +14,14 @@ export function SavedOutfitCard({ outfit, data }: { outfit: Outfit; data: Closet
     <article className="group relative">
       <OutfitCollage
         items={items}
-        className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+        className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
       />
       <div className="mt-3 flex flex-col gap-1">
         <div className="flex items-start justify-between gap-3">
           <h3 className="truncate text-[13px] leading-4">{outfitTitle(outfit)}</h3>
           <Stars value={outfit.rating} size={11} />
         </div>
-        <p className="truncate text-[11px] leading-4 text-fg-muted">
+        <p className="truncate text-[11px] leading-4 text-muted-foreground">
           {[plural(items.length, 'piece'), ...occasions].join(' · ')}
         </p>
         {status && <p className="truncate text-[11px] leading-4">{status}</p>}

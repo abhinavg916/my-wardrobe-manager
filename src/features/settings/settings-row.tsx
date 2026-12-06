@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { IconButton } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 
 export function moveWithin<T>(list: readonly T[], index: number, offset: -1 | 1): T[] {
   const target = index + offset
@@ -40,15 +40,15 @@ export function SettingsRow({
 }: SettingsRowProps) {
   return (
     <li
-      className={cx(
-        'group flex h-12 items-center gap-3 border-b border-line pr-1',
+      className={cn(
+        'group flex h-12 items-center gap-3 border-b border-border pr-1',
         nested ? 'pl-8' : 'pl-0',
       )}
     >
-      {nested && <span aria-hidden className="-ml-5 h-px w-3 bg-line-strong" />}
+      {nested && <span aria-hidden className="-ml-5 h-px w-3 bg-muted-foreground/40" />}
       <span className="min-w-0 flex-1 truncate text-sm">{name}</span>
       {meta !== undefined && (
-        <span className="shrink-0 text-xs text-fg-subtle tabular-nums">{meta}</span>
+        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{meta}</span>
       )}
       <span className="flex shrink-0 items-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         <IconButton

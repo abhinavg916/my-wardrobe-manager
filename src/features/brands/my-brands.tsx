@@ -3,7 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import type { Brand } from '#shared/model/schema.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { brandCore } from '#shared/brands/tiers.ts'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { formatPrice } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { ItemVisual } from '@/common/item-visual'
@@ -23,8 +23,8 @@ function WebsiteLink({ url, className }: { url: string; className?: string }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className={cx(
-        'inline-flex max-w-full items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline',
+      className={cn(
+        'inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline',
         className,
       )}
     >
@@ -55,8 +55,8 @@ function BrandCard({
 
   return (
     <article
-      className={cx(
-        'group relative flex flex-col gap-4 border border-line p-6 transition-colors hover:border-y-fg hover:border-r-fg',
+      className={cn(
+        'group relative flex flex-col gap-4 border border-border p-6 transition-colors hover:border-y-foreground hover:border-r-foreground',
         core && 'border-l-[3px]',
         coreEdge(core),
       )}
@@ -84,17 +84,21 @@ function BrandCard({
           {brand.knownFor.map((strength, index) => (
             <li
               key={`${strength.segment}-${index}`}
-              className="border border-line px-2 py-1 text-[11px] leading-4"
+              className="border border-border px-2 py-1 text-[11px] leading-4"
             >
               <span>{strength.segment}</span>
-              {strength.specialty && <span className="text-fg-muted"> · {strength.specialty}</span>}
+              {strength.specialty && (
+                <span className="text-muted-foreground"> · {strength.specialty}</span>
+              )}
             </li>
           ))}
         </ul>
       )}
 
       {brand.notes && (
-        <p className="line-clamp-3 text-sm whitespace-pre-line text-fg-muted">{brand.notes}</p>
+        <p className="line-clamp-3 text-sm whitespace-pre-line text-muted-foreground">
+          {brand.notes}
+        </p>
       )}
 
       {pieces.length > 0 && (
@@ -105,11 +109,11 @@ function BrandCard({
         </div>
       )}
 
-      <footer className="mt-auto flex items-center gap-4 border-t border-line pt-4 text-xs">
+      <footer className="mt-auto flex items-center gap-4 border-t border-border pt-4 text-xs">
         {owned > 0 && <span>{owned} owned</span>}
         {wishlist > 0 && <span>{wishlist} on the wishlist</span>}
         {total && total.spent > 0 && (
-          <span className="ml-auto text-fg-muted tabular-nums">
+          <span className="ml-auto text-muted-foreground tabular-nums">
             {formatPrice(total.spent)} spent
           </span>
         )}
@@ -159,7 +163,7 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
         {brands.map((brand) => (
           <tr
             key={brand.id}
-            className="group border-t border-line align-top transition-colors first:border-t-0 hover:bg-surface"
+            className="group border-t border-border align-top transition-colors first:border-t-0 hover:bg-card"
           >
             <td className="py-3 pr-6">
               <Link
@@ -182,7 +186,7 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
             <td className="py-3 pr-6">
               <PriceBandTag brand={brand} />
             </td>
-            <td className="py-3 pr-6 text-xs leading-5 text-fg-muted">
+            <td className="py-3 pr-6 text-xs leading-5 text-muted-foreground">
               {specialtiesOf(brand).join(' · ')}
             </td>
             <td className="py-3 pr-6 text-xs leading-5">{piecesLine(totals.get(brand.id))}</td>

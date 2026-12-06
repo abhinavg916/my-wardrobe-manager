@@ -7,7 +7,7 @@ import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { formatShortDate, formatWeekday, plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
@@ -96,7 +96,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         <>
           {dayScore && (
             <span className="mr-4 flex items-baseline gap-3">
-              <span className="text-sm font-medium text-fg-muted">Day score</span>
+              <span className="text-sm font-medium text-muted-foreground">Day score</span>
               <ScoreBadge
                 score={dayScore}
                 label="Day score"
@@ -139,9 +139,9 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
       <div className="flex flex-col gap-14">
         <DayHighlights rows={day.rows} />
         <section className="flex flex-col gap-8">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
             <h2 className="text-sm font-medium">Looks</h2>
-            <span className="text-xs text-fg-muted">
+            <span className="text-xs text-muted-foreground">
               From your closet, beside a top stylist’s pick with no budget
             </span>
           </header>
@@ -168,18 +168,20 @@ function DayHighlights({ rows }: { rows: readonly TripDay[] }) {
   if (shown.length === 0) return null
   return (
     <section className="flex flex-col gap-5">
-      <header className="border-b border-fg pb-2">
+      <header className="border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">The day</h2>
       </header>
       <dl className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8 gap-y-5">
         {shown.map((row, index) => (
           <div key={`${row.label ?? ''}-${index}`} className="contents">
-            <dt className="text-sm font-medium pt-0.5 text-fg-muted">{row.label ?? 'All day'}</dt>
+            <dt className="text-sm font-medium pt-0.5 text-muted-foreground">
+              {row.label ?? 'All day'}
+            </dt>
             <dd className="flex flex-col gap-1">
               {row.places && <p className="text-sm leading-6">{row.places}</p>}
               {(row.dressCode || row.vibe) && (
-                <p className="text-xs leading-5 text-fg-muted">
-                  {row.dressCode && <span className="text-fg">{row.dressCode}</span>}
+                <p className="text-xs leading-5 text-muted-foreground">
+                  {row.dressCode && <span className="text-foreground">{row.dressCode}</span>}
                   {row.dressCode && row.vibe && ' · '}
                   {row.vibe}
                 </p>
@@ -207,7 +209,7 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
     .filter(Boolean)
     .join(' · ')
   return (
-    <article className="flex flex-col gap-5 border-t border-line pt-8 first-of-type:border-t-0 first-of-type:pt-0">
+    <article className="flex flex-col gap-5 border-t border-border pt-8 first-of-type:border-t-0 first-of-type:pt-0">
       <h3 className="text-[15px] leading-6">{lookName}</h3>
       <div className="grid grid-cols-2 gap-14">
         <ClosetLook
@@ -234,7 +236,7 @@ function LookComparison({ trip, row, look, data, score, ideal, upgrades }: LookC
 
 function SideHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex items-center gap-3 border-b border-line pb-2">
+    <div className="flex items-center gap-3 border-b border-border pb-2">
       <span className="text-sm font-medium">{title}</span>
       <span className="ml-auto" />
       {children}
@@ -279,25 +281,25 @@ function StylistLook({
         )}
       </SideHeader>
       {pieces.length > 0 ? (
-        <ul className="flex flex-col divide-y divide-line border-b border-line">
+        <ul className="flex flex-col divide-y divide-border border-b border-border">
           {pieces.map((piece, index) => {
             const colour = piece.colors[0]
             return (
               <li key={`${piece.name}-${index}`} className="flex items-center gap-4 py-2">
                 <span
                   aria-hidden
-                  className="size-10 shrink-0 border border-line"
+                  className="size-10 shrink-0 border border-border"
                   style={{ backgroundColor: colour?.hex }}
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-[13px] leading-4">{piece.name}</span>
-                  <span className="truncate text-[11px] leading-4 text-fg-muted">
+                  <span className="truncate text-[11px] leading-4 text-muted-foreground">
                     {piece.brand}
                     {piece.materials.length > 0 && ` · ${piece.materials.join(', ')}`}
                   </span>
                 </div>
                 {colour?.hex && (
-                  <span className="shrink-0 text-[11px] text-fg-muted uppercase tabular-nums select-all">
+                  <span className="shrink-0 text-[11px] text-muted-foreground uppercase tabular-nums select-all">
                     {colour.hex}
                   </span>
                 )}
@@ -306,9 +308,11 @@ function StylistLook({
           })}
         </ul>
       ) : (
-        <p className="text-xs text-fg-subtle">No stylist’s pick for this look yet.</p>
+        <p className="text-xs text-muted-foreground">No stylist’s pick for this look yet.</p>
       )}
-      {look.ideal?.notes && <p className="text-xs leading-5 text-fg-muted">{look.ideal.notes}</p>}
+      {look.ideal?.notes && (
+        <p className="text-xs leading-5 text-muted-foreground">{look.ideal.notes}</p>
+      )}
     </div>
   )
 }
@@ -357,17 +361,17 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
           >
             <OutfitCollage
               items={items}
-              className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+              className="aspect-[4/5] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
             />
           </Link>
         ) : (
-          <div className="grid aspect-[4/5] place-items-center border border-dashed border-line-strong text-xs text-fg-subtle">
+          <div className="grid aspect-[4/5] place-items-center border border-dashed border-muted-foreground/40 text-xs text-muted-foreground">
             No outfit picked
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-3">
           {items.length > 0 && (
-            <ul className="flex flex-col divide-y divide-line border-b border-line">
+            <ul className="flex flex-col divide-y divide-border border-b border-border">
               {items.map((item) => (
                 <li key={item.id}>
                   <Link
@@ -376,9 +380,9 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
                     title={
                       item.status === 'wishlist' ? `${item.name} (on the wishlist)` : item.name
                     }
-                    className={cx(
+                    className={cn(
                       'block truncate py-1.5 text-[13px] leading-4 hover:underline',
-                      item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
+                      item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
                     )}
                   >
                     {item.name}
@@ -387,7 +391,7 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName }: Closet
               ))}
             </ul>
           )}
-          {look.notes && <p className="text-xs leading-5 text-fg-muted">{look.notes}</p>}
+          {look.notes && <p className="text-xs leading-5 text-muted-foreground">{look.notes}</p>}
         </div>
       </div>
       {upgrade && (

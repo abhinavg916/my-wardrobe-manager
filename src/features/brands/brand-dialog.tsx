@@ -220,7 +220,7 @@ function BrandForm({ brand, onDone }: { brand?: Brand; onDone: (saved: Brand) =>
 
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium">Known for</p>
-          <p className="text-xs text-fg-muted">
+          <p className="text-xs text-muted-foreground">
             What you&apos;d go to this brand for: a segment, and what it&apos;s best at there.
           </p>
           {strengths.fields.map((row, index) => (

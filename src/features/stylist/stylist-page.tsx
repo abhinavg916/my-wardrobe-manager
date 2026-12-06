@@ -202,7 +202,7 @@ export function StylistPage() {
               checked={includeWishlist}
               onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
             />
-            <p className="text-xs text-fg-muted">{summary}</p>
+            <p className="text-xs text-muted-foreground">{summary}</p>
           </div>
         </section>
       }
@@ -217,7 +217,7 @@ export function StylistPage() {
       <div className="flex flex-col gap-14">
         {shown && (
           <section className="flex flex-col gap-8">
-            <header className="flex items-center justify-between gap-6 border-b border-fg pb-2">
+            <header className="flex items-center justify-between gap-6 border-b border-foreground pb-2">
               <h2 className="text-sm font-medium">
                 {visible.length > 0
                   ? `${plural(visible.length, 'look')} for ${shown.context.title} · ${shown.context.season}`
@@ -275,9 +275,11 @@ export function StylistPage() {
 
         {saved.length > 0 && (
           <section className="flex flex-col gap-6">
-            <header className="flex items-baseline justify-between border-b border-fg pb-2">
+            <header className="flex items-baseline justify-between border-b border-foreground pb-2">
               <h2 className="text-sm font-medium">Saved outfits</h2>
-              <span className="text-xs text-fg-muted">{plural(saved.length, 'outfit')}</span>
+              <span className="text-xs text-muted-foreground">
+                {plural(saved.length, 'outfit')}
+              </span>
             </header>
             <div className={`grid ${densityGrids.default}`}>
               {saved.map((outfit) => (
@@ -288,17 +290,17 @@ export function StylistPage() {
         )}
 
         <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
             <h2 className="text-sm font-medium">Dressing your build</h2>
-            <span className="text-xs text-fg-muted">What every look is scored on</span>
+            <span className="text-xs text-muted-foreground">What every look is scored on</span>
           </header>
           <StyleBrief />
         </section>
 
         <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
             <h2 className="text-sm font-medium">Colour combinations</h2>
-            <span className="text-xs text-fg-muted">
+            <span className="text-xs text-muted-foreground">
               Best first, scored for your build and closet
             </span>
           </header>
@@ -306,9 +308,9 @@ export function StylistPage() {
         </section>
 
         <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between border-b border-fg pb-2">
+          <header className="flex items-baseline justify-between border-b border-foreground pb-2">
             <h2 className="text-sm font-medium">Wardrobe gaps</h2>
-            <span className="text-xs text-fg-muted">
+            <span className="text-xs text-muted-foreground">
               Essentials missing from your closet and wishlist
             </span>
           </header>

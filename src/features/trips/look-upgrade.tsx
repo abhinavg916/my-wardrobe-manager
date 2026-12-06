@@ -13,8 +13,8 @@ function Pieces({ label, items }: { label: string; items: readonly Item[] }) {
   if (items.length === 0) return null
   return (
     <p className="flex gap-3 text-[11px] leading-4">
-      <span className="w-6 shrink-0 text-fg-subtle">{label}</span>
-      <span className="text-fg-muted">{items.map((item) => item.name).join(', ')}</span>
+      <span className="w-6 shrink-0 text-muted-foreground">{label}</span>
+      <span className="text-muted-foreground">{items.map((item) => item.name).join(', ')}</span>
     </p>
   )
 }
@@ -39,7 +39,7 @@ export function LookUpgradePanel({
   const outgoing = current.filter((item) => !upgrade.itemIds.includes(item.id))
 
   return (
-    <div className="flex flex-col gap-3 border border-line p-4">
+    <div className="flex flex-col gap-3 border border-border p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-medium">
           {upgrade.from ? 'A better look' : 'A look for this'}
@@ -47,7 +47,7 @@ export function LookUpgradePanel({
         <span className="flex items-baseline gap-2">
           <ScoreBadge score={upgrade.to} label="Better look" subject={subject} />
           {upgrade.from && (
-            <span className="text-[11px] text-fg-muted tabular-nums">
+            <span className="text-[11px] text-muted-foreground tabular-nums">
               +{formatScore(upgrade.gain)}
             </span>
           )}
@@ -60,7 +60,7 @@ export function LookUpgradePanel({
             to="/items/$itemId"
             params={{ itemId: item.id }}
             title={item.name}
-            className="outline-offset-1 hover:outline-1 hover:outline-fg"
+            className="outline-offset-1 hover:outline-1 hover:outline-foreground"
           >
             <ItemVisual item={item} className="aspect-[3/4]" />
           </Link>

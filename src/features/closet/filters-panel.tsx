@@ -44,8 +44,8 @@ const statusChoices: Option<StatusChoice>[] = [
 
 function FilterSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2.5 border-b border-line pb-5 last:border-b-0">
-      <h3 className="text-sm font-medium text-fg">{title}</h3>
+    <section className="flex flex-col gap-2.5 border-b border-border pb-5 last:border-b-0">
+      <h3 className="text-sm font-medium text-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -157,7 +157,7 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
       >
         Filters
         {count > 0 && (
-          <span className="grid min-w-5 place-items-center bg-fg px-1 text-[10px] leading-5 text-canvas group-hover:bg-canvas group-hover:text-fg">
+          <span className="grid min-w-5 place-items-center bg-foreground px-1 text-[10px] leading-5 text-background group-hover:bg-background group-hover:text-foreground">
             {count}
           </span>
         )}
@@ -197,7 +197,7 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
               if (options.length === 0) return null
               return (
                 <div key={group} className="flex flex-col gap-1.5">
-                  <span className="text-xs text-fg-muted">{groupLabels[group]}</span>
+                  <span className="text-xs text-muted-foreground">{groupLabels[group]}</span>
                   <ChipGroup
                     aria-label={groupLabels[group]}
                     options={options}
@@ -313,7 +313,7 @@ export function ActiveFilterChips({
     })
 
   const chipClass =
-    'text-sm font-medium inline-flex h-7 items-center gap-1.5 border border-fg pr-2 pl-3 transition-colors hover:bg-fg hover:text-canvas'
+    'text-sm font-medium inline-flex h-7 items-center gap-1.5 border border-foreground pr-2 pl-3 transition-colors hover:bg-foreground hover:text-background'
 
   return (
     <div className="flex flex-wrap items-center gap-2">

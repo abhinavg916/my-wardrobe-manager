@@ -1,5 +1,5 @@
 import type { Item } from '#shared/model/schema.ts'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { ItemVisual } from './item-visual'
 
 export function OutfitCollage({
@@ -13,19 +13,19 @@ export function OutfitCollage({
   const extra = items.length - shown.length
   return (
     <div
-      className={cx(
-        'grid gap-px bg-line',
+      className={cn(
+        'grid gap-px bg-border',
         shown.length > 1 ? 'grid-cols-2' : 'grid-cols-1',
         shown.length > 2 ? 'grid-rows-2' : 'grid-rows-1',
         className,
       )}
     >
-      {shown.length === 0 && <div className="bg-surface-2" />}
+      {shown.length === 0 && <div className="bg-muted" />}
       {shown.map((item, index) => (
         <div
           key={item.id}
-          className={cx(
-            'relative min-h-0 bg-surface',
+          className={cn(
+            'relative min-h-0 bg-card',
             shown.length === 3 && index === 0 && 'row-span-2',
           )}
         >

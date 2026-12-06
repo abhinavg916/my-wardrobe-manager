@@ -8,7 +8,7 @@ import { isOwned } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { buttonClasses, IconButton } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
@@ -31,7 +31,7 @@ function BrandItem({ item, data, compact }: { item: Item; data: ClosetData; comp
       <ItemVisual
         item={item}
         swapOnHover
-        className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-fg"
+        className="aspect-[2/3] outline-1 outline-transparent transition-[outline-color] group-hover:outline-foreground"
       />
       <div className={compact ? 'mt-2' : 'mt-3 flex flex-col gap-1'}>
         <div className="flex items-start justify-between gap-2">
@@ -39,7 +39,7 @@ function BrandItem({ item, data, compact }: { item: Item; data: ClosetData; comp
           <ColorDots colors={item.colors} />
         </div>
         {!compact && category && (
-          <p className="truncate text-[11px] leading-4 text-fg-muted">{category}</p>
+          <p className="truncate text-[11px] leading-4 text-muted-foreground">{category}</p>
         )}
       </div>
       <Link
@@ -66,11 +66,11 @@ function ItemGrid({
   if (items.length === 0) return null
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex items-baseline justify-between border-b border-fg pb-2">
+      <header className="flex items-baseline justify-between border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">{title}</h2>
-        <span className="text-xs text-fg-muted">{plural(items.length, 'piece')}</span>
+        <span className="text-xs text-muted-foreground">{plural(items.length, 'piece')}</span>
       </header>
-      <div className={cx('grid', densityGrids[density])}>
+      <div className={cn('grid', densityGrids[density])}>
         {items.map((item) => (
           <BrandItem key={item.id} item={item} data={data} compact={density === 'compact'} />
         ))}
@@ -144,7 +144,7 @@ export function BrandPage({ brandId }: { brandId: string }) {
               href={brand.website}
               target="_blank"
               rel="noreferrer"
-              className="mr-2 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg hover:underline"
+              className="mr-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground hover:underline"
             >
               {hostOf(brand.website)}
               <ExternalLink size={11} />
@@ -178,23 +178,23 @@ export function BrandPage({ brandId }: { brandId: string }) {
                 {brand.knownFor.map((strength, index) => (
                   <li
                     key={`${strength.segment}-${index}`}
-                    className="border border-line px-2 py-1 text-[11px] leading-4"
+                    className="border border-border px-2 py-1 text-[11px] leading-4"
                   >
                     <span>{strength.segment}</span>
                     {strength.specialty && (
-                      <span className="text-fg-muted"> · {strength.specialty}</span>
+                      <span className="text-muted-foreground"> · {strength.specialty}</span>
                     )}
                   </li>
                 ))}
               </ul>
             )}
             {brand.notes && (
-              <p className="text-sm whitespace-pre-line text-fg-muted">{brand.notes}</p>
+              <p className="text-sm whitespace-pre-line text-muted-foreground">{brand.notes}</p>
             )}
           </section>
         )}
         {pieces.length === 0 ? (
-          <p className="text-sm text-fg-muted">No {brand.name} pieces yet.</p>
+          <p className="text-sm text-muted-foreground">No {brand.name} pieces yet.</p>
         ) : (
           <>
             <ItemGrid title="Owned" items={owned} data={data} density={density} />

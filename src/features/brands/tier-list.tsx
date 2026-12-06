@@ -4,7 +4,7 @@ import type { Brand, BrandRank } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
 import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
 import { Tooltip } from '@/components/ui/tooltip'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { CoreTag, coreEdge } from './core-tag'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { plural } from '@/lib/format'
@@ -30,7 +30,7 @@ export function piecesLine(total: BrandTotal | undefined) {
 export function PriceBandTag({ brand }: { brand: Brand }) {
   if (!brand.priceBand) return null
   return (
-    <span className="shrink-0 border border-line px-1.5 text-xs leading-4 text-fg-muted">
+    <span className="shrink-0 border border-border px-1.5 text-xs leading-4 text-muted-foreground">
       {priceBandLabels[brand.priceBand]}
     </span>
   )
@@ -70,8 +70,8 @@ function BrandTile({
 
   return (
     <article
-      className={cx(
-        'group relative flex min-h-24 flex-col gap-1.5 border border-line p-4 transition-colors hover:border-y-fg hover:border-r-fg',
+      className={cn(
+        'group relative flex min-h-24 flex-col gap-1.5 border border-border p-4 transition-colors hover:border-y-foreground hover:border-r-foreground',
         core && 'border-l-[3px]',
         coreEdge(core),
       )}
@@ -84,7 +84,7 @@ function BrandTile({
         </div>
       </div>
       {specialties.length > 0 && (
-        <p className="line-clamp-2 text-xs leading-5 text-fg-muted">
+        <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">
           {specialties.slice(0, MAX_SPECIALTIES).join(' · ')}
         </p>
       )}
@@ -127,13 +127,13 @@ export function TierBadge({ rank }: { rank: BrandRank | undefined }) {
         className="relative z-10 inline-flex max-w-full items-center gap-2 outline-offset-4"
       >
         {rank ? (
-          <span className="grid size-5 shrink-0 place-items-center border border-fg text-[11px] leading-none">
+          <span className="grid size-5 shrink-0 place-items-center border border-foreground text-[11px] leading-none">
             {rank}
           </span>
         ) : (
-          <span className="shrink-0 text-xs leading-4 text-fg-muted">Not ranked</span>
+          <span className="shrink-0 text-xs leading-4 text-muted-foreground">Not ranked</span>
         )}
-        <span className="truncate text-xs leading-5 text-fg-muted underline decoration-line-strong decoration-dotted underline-offset-4">
+        <span className="truncate text-xs leading-5 text-muted-foreground underline decoration-muted-foreground/40 decoration-dotted underline-offset-4">
           {tierNote(rank).short}
         </span>
       </span>
@@ -155,16 +155,16 @@ function TierHeading({
     <Tooltip side="right" content={<TierPoints rank={rank} />}>
       <div tabIndex={0} className="flex flex-col gap-2 outline-offset-4">
         {rank ? (
-          <span className={cx('leading-none font-light', large ? 'text-5xl' : 'text-3xl')}>
+          <span className={cn('leading-none font-light', large ? 'text-5xl' : 'text-3xl')}>
             {rank}
           </span>
         ) : (
           <span className="text-sm font-medium pt-1">Not ranked</span>
         )}
-        <span className="text-xs leading-4 text-fg underline decoration-line-strong decoration-dotted underline-offset-4">
+        <span className="text-xs leading-4 text-foreground underline decoration-muted-foreground/40 decoration-dotted underline-offset-4">
           {note.short}
         </span>
-        <span className="text-xs text-fg-muted">{plural(count, 'brand')}</span>
+        <span className="text-xs text-muted-foreground">{plural(count, 'brand')}</span>
       </div>
     </Tooltip>
   )
@@ -176,7 +176,7 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
       {tierRows(brands).map((row) => (
         <section
           key={row.rank ?? 'unranked'}
-          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t border-fg pt-6"
+          className="grid grid-cols-[8rem_minmax(0,1fr)] gap-8 border-t border-foreground pt-6"
         >
           <header>
             <TierHeading rank={row.rank} count={row.brands.length} large />
@@ -199,7 +199,7 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
 }
 
 export const headCell =
-  'sticky top-0 z-10 bg-canvas pb-3 text-left text-xs font-normal text-fg-muted after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-fg'
+  'sticky top-0 z-10 bg-background pb-3 text-left text-xs font-normal text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-foreground'
 
 export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
   return (
@@ -217,17 +217,20 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
         </tr>
       </thead>
       {tierRows(brands).map((row) => (
-        <tbody key={row.rank ?? 'unranked'} className="border-t border-fg first-of-type:border-t-0">
+        <tbody
+          key={row.rank ?? 'unranked'}
+          className="border-t border-foreground first-of-type:border-t-0"
+        >
           {row.brands.map((brand, index) => (
             <tr
               key={brand.id}
-              className="group border-t border-line align-top transition-colors first:border-t-0 hover:bg-surface"
+              className="group border-t border-border align-top transition-colors first:border-t-0 hover:bg-card"
             >
               {index === 0 && (
                 <th
                   scope="rowgroup"
                   rowSpan={row.brands.length}
-                  className="bg-canvas py-3 pr-4 text-left font-normal"
+                  className="bg-background py-3 pr-4 text-left font-normal"
                 >
                   <div className="sticky top-10">
                     <TierHeading rank={row.rank} count={row.brands.length} large={false} />
@@ -252,7 +255,7 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
               <td className="py-3 pr-6">
                 <PriceBandTag brand={brand} />
               </td>
-              <td className="py-3 pr-6 text-xs leading-5 text-fg-muted">
+              <td className="py-3 pr-6 text-xs leading-5 text-muted-foreground">
                 {specialtiesOf(brand).join(' · ')}
               </td>
               <td className="py-3 pr-6 text-xs leading-5">{piecesLine(totals.get(brand.id))}</td>
@@ -262,7 +265,7 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                     href={brand.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex max-w-full items-center gap-1 text-fg-muted hover:text-fg hover:underline"
+                    className="inline-flex max-w-full items-center gap-1 text-muted-foreground hover:text-foreground hover:underline"
                   >
                     <span className="truncate">{hostOf(brand.website)}</span>
                     <ExternalLink size={11} className="shrink-0" />

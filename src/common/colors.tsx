@@ -1,5 +1,5 @@
 import type { Color, ColorFamily } from '#shared/model/schema.ts'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { colorFamilyLabels } from './labels'
 
 export const familyHex: Record<ColorFamily, string> = {
@@ -46,7 +46,7 @@ export function Swatch({ color, size = 14, className, title }: SwatchProps) {
   return (
     <span
       title={title}
-      className={cx('inline-block shrink-0 ring-1 ring-fg/15 ring-inset', className)}
+      className={cn('inline-block shrink-0 ring-1 ring-foreground/15 ring-inset', className)}
       style={{ width: size, height: size, background: swatchBackground(color) }}
     />
   )
@@ -66,7 +66,7 @@ export function ColorDots({ colors, max = 4 }: { colors: readonly Color[]; max?:
         />
       ))}
       {colors.length > max && (
-        <span className="text-[10px] text-fg-subtle">+{colors.length - max}</span>
+        <span className="text-[10px] text-muted-foreground">+{colors.length - max}</span>
       )}
     </span>
   )

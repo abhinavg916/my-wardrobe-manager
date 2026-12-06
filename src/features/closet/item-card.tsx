@@ -58,7 +58,7 @@ export function ItemCard({ item, data, actions, onEdit, onWear, compact = false 
           <ColorDots colors={item.colors} />
         </div>
         {!compact && (brand || wear) && (
-          <p className="truncate text-[11px] leading-4 text-fg-muted">
+          <p className="truncate text-[11px] leading-4 text-muted-foreground">
             {[brand, wear].filter(Boolean).join(' · ')}
           </p>
         )}

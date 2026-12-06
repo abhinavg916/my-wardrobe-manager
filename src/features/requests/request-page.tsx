@@ -35,7 +35,7 @@ function Progress({ request }: { request: ItemRequest }) {
   if (!working) return null
   const minutes = minutesSince(request.startedAt, now)
   return (
-    <div className="flex items-center gap-3 border border-line px-5 py-4 text-sm">
+    <div className="flex items-center gap-3 border border-border px-5 py-4 text-sm">
       <Spinner size={16} />
       {request.status === 'queued'
         ? 'Waiting for Claude to start…'
@@ -124,12 +124,12 @@ export function RequestPage({ requestId }: { requestId: string }) {
       <div className="flex flex-col gap-10">
         <Progress request={request} />
         {request.status === 'failed' && request.error && (
-          <p className="max-w-3xl border border-danger px-5 py-4 text-sm text-danger">
+          <p className="max-w-3xl border border-destructive px-5 py-4 text-sm text-destructive">
             {request.error}
           </p>
         )}
         {request.summary && (
-          <p className="max-w-3xl text-sm leading-6 text-fg-muted">{request.summary}</p>
+          <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{request.summary}</p>
         )}
         {request.suggestions.length > 0 && (
           <div className="grid grid-cols-4 gap-x-8 gap-y-14">
@@ -143,11 +143,11 @@ export function RequestPage({ requestId }: { requestId: string }) {
             ))}
           </div>
         )}
-        <details className="border-t border-line pt-5">
-          <summary className="text-sm font-medium cursor-pointer text-fg-muted hover:text-fg">
+        <details className="border-t border-border pt-5">
+          <summary className="text-sm font-medium cursor-pointer text-muted-foreground hover:text-foreground">
             The prompt Claude got
           </summary>
-          <pre className="mt-3 max-h-[28rem] overflow-auto bg-surface-2 p-4 text-[11px] leading-5 whitespace-pre-wrap text-fg-muted">
+          <pre className="mt-3 max-h-[28rem] overflow-auto bg-muted p-4 text-[11px] leading-5 whitespace-pre-wrap text-muted-foreground">
             {request.prompt}
           </pre>
         </details>

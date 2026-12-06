@@ -122,16 +122,17 @@ export function CategorySettings({ data }: { data: ClosetData }) {
         const categories = byGroup(group)
         return (
           <section key={group} className="flex flex-col">
-            <header className="flex items-center justify-between border-b border-fg pb-2">
+            <header className="flex items-center justify-between border-b border-foreground pb-2">
               <h2 className="text-sm font-medium">
-                {groupLabels[group]} <span className="text-fg-subtle">· {categories.length}</span>
+                {groupLabels[group]}{' '}
+                <span className="text-muted-foreground">· {categories.length}</span>
               </h2>
               <Button size="sm" variant="ghost" icon={Plus} onClick={() => setEditing({ group })}>
                 Add
               </Button>
             </header>
             {categories.length === 0 ? (
-              <p className="py-3 text-sm text-fg-subtle">No categories.</p>
+              <p className="py-3 text-sm text-muted-foreground">No categories.</p>
             ) : (
               <ul>
                 {categories.map((category, index) => {

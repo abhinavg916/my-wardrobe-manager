@@ -34,28 +34,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-canvas: var(--background);
-  --color-surface: var(--card);
-  --color-surface-2: var(--muted);
-  --color-surface-3: var(--surface-3);
-  --color-elevated: var(--popover);
-  --color-fg: var(--foreground);
-  --color-fg-muted: var(--muted-foreground);
-  --color-fg-subtle: var(--subtle-foreground);
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-
-  --color-danger: var(--destructive);
-  --color-danger-hover: color-mix(in oklch, var(--destructive) 85%, var(--foreground));
-  --color-danger-fg: oklch(0.985 0 0);
-  --color-danger-soft: color-mix(in oklch, var(--destructive) 10%, var(--background));
-  --color-success: var(--foreground);
-  --color-success-soft: var(--muted);
-  --color-info: var(--muted-foreground);
-  --color-info-soft: var(--muted);
-  --color-warning: var(--muted-foreground);
-  --color-warning-soft: var(--muted);
-
   --color-core-formal: var(--core-formal);
   --color-core-ethnic: var(--core-ethnic);
   --color-core-footwear: var(--core-footwear);
@@ -89,15 +67,13 @@
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --subtle-foreground: oklch(0.64 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  --border-strong: oklch(0.87 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --surface-3: oklch(0.922 0 0);
+  --figure-fill: oklch(0.922 0 0);
 
   --core-formal: #257de0;
   --core-ethnic: #f47230;
@@ -123,15 +99,13 @@
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
-    --subtle-foreground: oklch(0.58 0 0);
     --accent: oklch(0.269 0 0);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
-    --border-strong: oklch(1 0 0 / 20%);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
-    --surface-3: oklch(0.32 0 0);
+    --figure-fill: oklch(0.32 0 0);
 
     --core-formal: #338ced;
     --core-ethnic: #e76624;

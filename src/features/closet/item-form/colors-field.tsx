@@ -4,7 +4,7 @@ import { COLOR_FAMILIES } from '#shared/model/schema.ts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/field'
 import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { colorLabel, familyHex, Swatch } from '@/common/colors'
 import { colorFamilyLabels } from '@/common/labels'
 
@@ -28,9 +28,9 @@ function FamilyGrid({
             aria-label={colorFamilyLabels[family]}
             aria-pressed={selected === family}
             onClick={() => onPick(family)}
-            className={cx(
+            className={cn(
               'grid size-7 place-items-center transition-transform hover:scale-110',
-              selected === family && 'outline-1 outline-offset-2 outline-fg',
+              selected === family && 'outline-1 outline-offset-2 outline-foreground',
             )}
           >
             <Swatch color={{ family }} size={24} />
@@ -62,13 +62,13 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
             render={
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-2 border border-line bg-surface pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-line-strong data-popup-open:border-ring"
+                className="inline-flex h-9 items-center gap-2 border border-border bg-card pr-3.5 pl-1.5 text-[13px] font-medium transition-colors hover:border-muted-foreground/40 data-popup-open:border-ring"
               />
             }
           >
             <Swatch color={color} size={22} />
             {colorLabel(color)}
-            {index === 0 && <span className="text-xs font-normal text-fg-subtle">main</span>}
+            {index === 0 && <span className="text-xs font-normal text-muted-foreground">main</span>}
           </PopoverTrigger>
           <PopoverContent title="Colour" width="md">
             <div className="flex flex-col gap-4">
@@ -86,7 +86,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
                   />
                 </label>
                 <label
-                  className="relative grid size-10 cursor-pointer place-items-center overflow-hidden border border-line"
+                  className="relative grid size-10 cursor-pointer place-items-center overflow-hidden border border-border"
                   title="Exact shade"
                 >
                   <Swatch color={color} size={40} className="ring-0" />
@@ -101,7 +101,7 @@ export function ColorsField({ value, onChange }: ColorsFieldProps) {
               </div>
               <div className="flex justify-between gap-2">
                 <PopoverClose
-                  render={<Button size="sm" variant="ghost" className="text-danger" />}
+                  render={<Button size="sm" variant="ghost" className="text-destructive" />}
                   onClick={() => remove(index)}
                 >
                   Remove

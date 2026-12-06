@@ -49,7 +49,7 @@ export function RequestsPage() {
           description="Describe a piece you want and Claude researches real products for you to review."
         />
       ) : (
-        <ul className="flex flex-col divide-y divide-line border-y border-line">
+        <ul className="flex flex-col divide-y divide-border border-y border-border">
           {requests.map((request) => {
             const tags = requestTags(request, data)
             const progress = requestProgress(request)
@@ -58,24 +58,26 @@ export function RequestsPage() {
                 <Link
                   to="/requests/$requestId"
                   params={{ requestId: request.id }}
-                  className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-baseline gap-6 py-5 transition-colors hover:bg-surface"
+                  className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-baseline gap-6 py-5 transition-colors hover:bg-card"
                 >
                   <span className="text-sm font-medium flex items-center gap-2 pl-2">
                     {(request.status === 'queued' || request.status === 'researching') && (
                       <Spinner size={12} />
                     )}
-                    <span className={request.status === 'failed' ? 'text-danger' : undefined}>
+                    <span className={request.status === 'failed' ? 'text-destructive' : undefined}>
                       {statusText[request.status]}
                     </span>
                   </span>
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="truncate text-sm">{request.text}</span>
                     {tags.length > 0 && (
-                      <span className="truncate text-xs text-fg-muted">{tags.join(' · ')}</span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {tags.join(' · ')}
+                      </span>
                     )}
                   </span>
-                  <span className="flex flex-col items-end gap-1 pr-2 text-xs text-fg-muted">
-                    {progress && <span className="text-fg">{progress}</span>}
+                  <span className="flex flex-col items-end gap-1 pr-2 text-xs text-muted-foreground">
+                    {progress && <span className="text-foreground">{progress}</span>}
                     <span>{formatRelativeDay(toLocalIsoDate(new Date(request.createdAt)))}</span>
                   </span>
                 </Link>

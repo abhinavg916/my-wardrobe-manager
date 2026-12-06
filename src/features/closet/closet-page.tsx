@@ -13,7 +13,7 @@ import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { formatPrice, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { requestsQuery } from '@/lib/api/queries'
@@ -199,7 +199,7 @@ export function ClosetPage() {
         !emptyScope && (
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="text-xs text-fg-muted">{summary}</p>
+              <p className="text-xs text-muted-foreground">{summary}</p>
               <div className="ml-auto flex items-center gap-1">
                 <div className="mr-3 w-72">
                   <Input
@@ -299,7 +299,7 @@ export function ClosetPage() {
               <Link to="/requests" className={buttonClasses('ghost', 'sm')}>
                 Requests
                 {(toReview > 0 || researching) && (
-                  <span className="text-fg-muted tabular-nums">
+                  <span className="text-muted-foreground tabular-nums">
                     {researching ? '· researching' : `· ${toReview} to review`}
                   </span>
                 )}
@@ -378,7 +378,7 @@ export function ClosetPage() {
           action={<Button onClick={resetAll}>Clear search and filters</Button>}
         />
       ) : (
-        <div className={cx('grid', densityGrids[density])}>
+        <div className={cn('grid', densityGrids[density])}>
           {visible.map((item) => (
             <ItemCard
               key={item.id}

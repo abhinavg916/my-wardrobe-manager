@@ -105,8 +105,8 @@ function blankItem(status: ItemStatus): ItemInput {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t border-line pt-5 first:border-t-0 first:pt-0">
-      <h3 className="text-sm font-medium text-fg-subtle">{title}</h3>
+    <section className="flex flex-col gap-4 border-t border-border pt-5 first:border-t-0 first:pt-0">
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -466,7 +466,7 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
                 <Select
                   label={
                     <>
-                      Bought in<span className="ml-2 text-fg-subtle">Optional</span>
+                      Bought in<span className="ml-2 text-muted-foreground">Optional</span>
                     </>
                   }
                   options={purchaseMonthOptions(field.value)}
@@ -574,8 +574,10 @@ function ItemForm({ item, defaultStatus, data, onDone }: ItemFormProps) {
         />
       </Section>
 
-      <div className="sticky -bottom-7 -mx-7 -mb-7 flex items-center justify-end gap-2 border-t border-line bg-elevated px-7 py-4">
-        {uploading && <span className="mr-auto text-xs text-fg-muted">Uploading photos…</span>}
+      <div className="sticky -bottom-7 -mx-7 -mb-7 flex items-center justify-end gap-2 border-t border-border bg-popover px-7 py-4">
+        {uploading && (
+          <span className="mr-auto text-xs text-muted-foreground">Uploading photos…</span>
+        )}
         <DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose>
         <Button
           type="submit"

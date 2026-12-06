@@ -391,7 +391,7 @@ function shoeOutline(g: Geometry, side: 1 | -1): string {
   return smoothPath(sided(points, side))
 }
 
-const garmentStroke = { stroke: 'var(--color-fg)', strokeWidth: 0.8, strokeOpacity: 0.55 }
+const garmentStroke = { stroke: 'var(--color-foreground)', strokeWidth: 0.8, strokeOpacity: 0.55 }
 
 export function BodyFigure({
   body,
@@ -429,22 +429,22 @@ export function BodyFigure({
         x2={WIDTH - 20}
         y1={GROUND + 1}
         y2={GROUND + 1}
-        stroke="var(--color-line)"
+        stroke="var(--color-border)"
         strokeWidth={1}
       />
-      <g fill="none" stroke="var(--color-line-strong)" strokeWidth={1.6} strokeLinejoin="round">
+      <g fill="none" stroke="var(--color-ring)" strokeWidth={1.6} strokeLinejoin="round">
         {shapes.map((d, index) => (
           <path key={index} d={d} />
         ))}
       </g>
-      <g fill="var(--color-surface-3)">
+      <g fill="var(--figure-fill)">
         {shapes.map((d, index) => (
           <path key={index} d={d} />
         ))}
       </g>
       <g
         fill="none"
-        stroke="var(--color-fg)"
+        stroke="var(--color-foreground)"
         strokeWidth={0.7}
         strokeLinecap="round"
         strokeOpacity={0.18}
@@ -456,7 +456,7 @@ export function BodyFigure({
       {definition > 0 && (
         <g
           fill="none"
-          stroke="var(--color-fg)"
+          stroke="var(--color-foreground)"
           strokeWidth={0.8}
           strokeLinecap="round"
           strokeOpacity={definition}

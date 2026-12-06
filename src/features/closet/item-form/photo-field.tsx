@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Spinner } from '@/components/ui/display'
 import { toast } from '@/components/ui/toast'
 import { errorMessage, thumbnailUrl, uploadImage } from '@/lib/api/client'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 
 type PendingUpload = { key: string; preview: string }
 
@@ -14,7 +14,7 @@ type PhotoFieldProps = {
   onUploadingChange: (uploading: boolean) => void
 }
 
-const tileClass = 'relative aspect-[2/3] overflow-hidden border border-line bg-surface-2'
+const tileClass = 'relative aspect-[2/3] overflow-hidden border border-border bg-muted'
 
 export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -69,13 +69,13 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
-      className={cx(
+      className={cn(
         'grid grid-cols-5 gap-2.5 p-1 transition-colors',
-        dragging && 'bg-surface-2 outline-1 outline-offset-2 outline-fg',
+        dragging && 'bg-muted outline-1 outline-offset-2 outline-foreground',
       )}
     >
       {value.map((id, index) => (
-        <div key={id} className={cx(tileClass, 'group')}>
+        <div key={id} className={cn(tileClass, 'group')}>
           <img src={thumbnailUrl(id)} alt="" className="size-full object-cover" />
           {index === 0 && (
             <span className="absolute bottom-0 left-0 bg-black px-1.5 py-0.5 text-[11px] text-white">
@@ -109,15 +109,15 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
       {pending.map((entry) => (
         <div key={entry.key} className={tileClass}>
           <img src={entry.preview} alt="" className="size-full object-cover opacity-50" />
-          <Spinner className="absolute inset-0 m-auto text-fg" />
+          <Spinner className="absolute inset-0 m-auto text-foreground" />
         </div>
       ))}
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className={cx(
+        className={cn(
           tileClass,
-          'flex flex-col items-center justify-center gap-1.5 border-dashed border-line-strong text-sm font-medium text-fg-muted transition-colors hover:border-fg hover:text-fg',
+          'flex flex-col items-center justify-center gap-1.5 border-dashed border-muted-foreground/40 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground',
         )}
       >
         <ImagePlus size={20} />
@@ -135,7 +135,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
         }}
       />
       {value.length === 0 && pending.length === 0 && (
-        <p className="col-span-4 self-center pl-2 text-sm text-fg-subtle">
+        <p className="col-span-4 self-center pl-2 text-sm text-muted-foreground">
           Drop photos here or click to browse. The first one is the cover.
         </p>
       )}

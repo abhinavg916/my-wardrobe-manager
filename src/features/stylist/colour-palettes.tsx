@@ -56,7 +56,7 @@ function PaletteCard({
       <header className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="truncate text-sm font-medium">{palette.name}</h3>
-          <span className="text-xs text-fg-subtle">{palette.occasion}</span>
+          <span className="text-xs text-muted-foreground">{palette.occasion}</span>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <ScoreBadge score={score} label="Palette score" subject={palette.name} />
@@ -76,11 +76,14 @@ function PaletteCard({
         </div>
       </header>
       <div className="flex gap-4">
-        <div aria-hidden className="flex w-14 shrink-0 flex-col gap-px border border-line bg-line">
+        <div
+          aria-hidden
+          className="flex w-14 shrink-0 flex-col gap-px border border-border bg-border"
+        >
           {PALETTE_SLOTS.map((slot) => (
             <span
               key={slot}
-              className="h-11 bg-canvas"
+              className="h-11 bg-background"
               style={{ backgroundColor: palette.colours[slot]?.hex }}
             />
           ))}
@@ -91,20 +94,22 @@ function PaletteCard({
             if (!colour)
               return (
                 <div key={slot} className="flex h-11 flex-col justify-center">
-                  <dt className="text-xs leading-4 text-fg-subtle">{slotLabels[slot]}</dt>
-                  <dd className="text-xs leading-5 text-fg-muted">No layer: too hot for one</dd>
+                  <dt className="text-xs leading-4 text-muted-foreground">{slotLabels[slot]}</dt>
+                  <dd className="text-xs leading-5 text-muted-foreground">
+                    No layer: too hot for one
+                  </dd>
                 </div>
               )
             return (
               <div key={slot} className="flex h-11 items-center gap-3">
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <dt className="text-xs leading-4 text-fg-subtle">
+                  <dt className="text-xs leading-4 text-muted-foreground">
                     {slotLabels[slot]}
-                    <span className="text-fg-muted"> · {colour.brand}</span>
+                    <span className="text-muted-foreground"> · {colour.brand}</span>
                   </dt>
                   <dd className="truncate text-xs leading-5">{colour.name}</dd>
                 </div>
-                <dd className="shrink-0 text-[11px] text-fg-muted uppercase tabular-nums select-all">
+                <dd className="shrink-0 text-[11px] text-muted-foreground uppercase tabular-nums select-all">
                   {colour.hex}
                 </dd>
               </div>
@@ -112,7 +117,7 @@ function PaletteCard({
           })}
         </dl>
       </div>
-      <p className="text-xs leading-5 text-fg-muted">{palette.why}</p>
+      <p className="text-xs leading-5 text-muted-foreground">{palette.why}</p>
     </article>
   )
 }
@@ -130,7 +135,7 @@ function StyleHint({ style }: { style: PaletteStyle }) {
       <dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-2 gap-y-1 leading-4">
         {rows.map(([label, text]) => (
           <div key={label} className="contents">
-            <dt className="text-xs text-canvas/60">{label}</dt>
+            <dt className="text-xs text-background/60">{label}</dt>
             <dd>{text}</dd>
           </div>
         ))}
@@ -139,7 +144,7 @@ function StyleHint({ style }: { style: PaletteStyle }) {
   )
 }
 
-const filterLabel = 'text-xs leading-8 text-fg-subtle'
+const filterLabel = 'text-xs leading-8 text-muted-foreground'
 
 export function ColourPalettes() {
   const { data: profile } = useSuspenseQuery(profileQuery)
@@ -260,7 +265,7 @@ export function ColourPalettes() {
           ))}
         </div>
       ) : (
-        <p className="text-sm text-fg-muted">No combinations for these picks.</p>
+        <p className="text-sm text-muted-foreground">No combinations for these picks.</p>
       )}
       {!filtered && COLOUR_PALETTES.length > FIRST_PALETTES && (
         <div>

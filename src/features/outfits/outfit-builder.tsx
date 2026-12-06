@@ -124,13 +124,13 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
           id="outfit-form"
           noValidate
           onSubmit={(event) => void submit(event)}
-          className="sticky top-10 flex max-h-[calc(100dvh-14rem)] flex-col gap-5 overflow-y-auto border border-line p-6"
+          className="sticky top-10 flex max-h-[calc(100dvh-14rem)] flex-col gap-5 overflow-y-auto border border-border p-6"
         >
           <h2 className="text-sm font-medium">Your outfit</h2>
           {selectedItems.length === 0 ? (
-            <p className="text-sm text-fg-subtle">No pieces yet.</p>
+            <p className="text-sm text-muted-foreground">No pieces yet.</p>
           ) : (
-            <ul className="flex flex-col divide-y divide-line border-y border-line">
+            <ul className="flex flex-col divide-y divide-border border-y border-border">
               {selectedItems.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 py-2">
                   <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0" />
@@ -146,7 +146,7 @@ export function OutfitBuilder({ outfit, initialItemIds = [] }: OutfitBuilderProp
             </ul>
           )}
           {formState.errors.itemIds?.message && (
-            <p className="text-xs text-danger">{formState.errors.itemIds.message}</p>
+            <p className="text-xs text-destructive">{formState.errors.itemIds.message}</p>
           )}
           <Controller
             name="name"

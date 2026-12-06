@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from '@/components/ui/icon'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { TopBarActions } from './app-shell'
 
 type PageProps = {
@@ -33,22 +33,22 @@ export function Page({
   width = 'default',
   bare = false,
 }: PageProps) {
-  const container = cx('mx-auto w-full', containerWidths[width])
+  const container = cn('mx-auto w-full', containerWidths[width])
   if (bare) {
     const locked = Boolean(subtitle) || Boolean(toolbar)
     return (
       <div className={frame}>
         {actions && <TopBarActions>{actions}</TopBarActions>}
         {locked && (
-          <div className={cx('shrink-0', Boolean(toolbar) && 'border-b')}>
-            <div className={cx(container, 'flex flex-col gap-5 pt-6 pb-5')}>
+          <div className={cn('shrink-0', Boolean(toolbar) && 'border-b')}>
+            <div className={cn(container, 'flex flex-col gap-5 pt-6 pb-5')}>
               {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
               {toolbar}
             </div>
           </div>
         )}
         <main className={scroller}>
-          <div className={cx(container, 'pt-8 pb-24')}>{children}</div>
+          <div className={cn(container, 'pt-8 pb-24')}>{children}</div>
         </main>
       </div>
     )
@@ -56,7 +56,7 @@ export function Page({
   return (
     <div className={frame}>
       <header className="shrink-0 border-b bg-background">
-        <div className={cx(container, 'flex h-16 items-center gap-3')}>
+        <div className={cn(container, 'flex h-16 items-center gap-3')}>
           {leading}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-lg font-semibold tracking-tight">{title}</h1>
@@ -67,11 +67,11 @@ export function Page({
       </header>
       {toolbar && (
         <div className="shrink-0 border-b">
-          <div className={cx(container, 'py-5')}>{toolbar}</div>
+          <div className={cn(container, 'py-5')}>{toolbar}</div>
         </div>
       )}
       <main className={scroller}>
-        <div className={cx(container, 'pt-10 pb-24')}>{children}</div>
+        <div className={cn(container, 'pt-10 pb-24')}>{children}</div>
       </main>
     </div>
   )

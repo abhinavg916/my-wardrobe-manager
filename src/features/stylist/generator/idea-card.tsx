@@ -6,7 +6,7 @@ import type { Feedback, Item } from '#shared/model/schema.ts'
 import { Button, IconButton, buttonClasses } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { useSaveOutfit } from '@/lib/api/queries'
-import { cx } from '@/lib/cx'
+import { cn } from '@/lib/utils'
 import { readOnly } from '@/lib/read-only'
 import type { ClosetData } from '@/common/closet-data'
 import { useWearToday } from '@/common/use-wear-today'
@@ -124,9 +124,9 @@ export function IdeaCard({
             <Link
               to="/items/$itemId"
               params={{ itemId: item.id }}
-              className={cx(
+              className={cn(
                 'block truncate text-[11px] leading-[18px] hover:underline',
-                item.status === 'wishlist' ? 'text-fg-subtle' : 'text-fg',
+                item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
               )}
             >
               {item.name}
@@ -135,9 +135,9 @@ export function IdeaCard({
         ))}
       </ul>
       {highlights.length > 0 && (
-        <ul className="flex flex-col gap-1 border-t border-line pt-3">
+        <ul className="flex flex-col gap-1 border-t border-border pt-3">
           {highlights.map((reason) => (
-            <li key={reason.parameter} className="text-xs leading-5 text-fg-muted">
+            <li key={reason.parameter} className="text-xs leading-5 text-muted-foreground">
               {reason.text}
             </li>
           ))}

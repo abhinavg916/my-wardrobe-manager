@@ -125,7 +125,7 @@ const CLOTHES_ROWS: readonly {
   { label: 'Foot length', unit: 'cm', size: 'footCm' },
 ]
 
-const headCell = 'pb-2 text-left text-xs font-normal text-fg-muted'
+const headCell = 'pb-2 text-left text-xs font-normal text-muted-foreground'
 
 function Section({
   title,
@@ -138,9 +138,9 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-6">
-      <header className="flex items-end justify-between gap-6 border-b border-fg pb-2">
+      <header className="flex items-end justify-between gap-6 border-b border-foreground pb-2">
         <h2 className="text-sm font-medium">{title}</h2>
-        {aside && <div className="text-xs text-fg-muted">{aside}</div>}
+        {aside && <div className="text-xs text-muted-foreground">{aside}</div>}
       </header>
       {children}
     </section>
@@ -191,7 +191,7 @@ function Change({ now, target, unit }: { now?: number; target?: number; unit: st
   if (now === undefined || target === undefined || now === target) return null
   const difference = Math.round((target - now) * 100) / 100
   return (
-    <span className="text-xs text-fg-muted tabular-nums">
+    <span className="text-xs text-muted-foreground tabular-nums">
       {difference > 0 ? '+' : '−'}
       {Math.abs(difference)} {unit}
     </span>
@@ -212,7 +212,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
   const shapeTarget = bodyShape(target)
   const shapeNote = (shape: BodyShape | undefined) =>
     shape && (
-      <span className="mt-1 block text-[11px] tracking-normal text-fg normal-case">
+      <span className="mt-1 block text-[11px] tracking-normal text-foreground normal-case">
         Body shape · {shapeLabels[shape]}
       </span>
     )
@@ -232,25 +232,25 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           <th className={`${headCell} align-bottom`}>Change</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-line">
+      <tbody className="divide-y divide-border">
         {BODY_ROWS.map((row) => {
           const now = body?.[row.key]
           return (
             <tr key={row.key}>
               <td className="py-2.5 pr-4">
-                {row.label} <span className="text-fg-muted">({row.unit})</span>
+                {row.label} <span className="text-muted-foreground">({row.unit})</span>
               </td>
               <td className="py-2.5 pr-6">
                 <div className="flex items-center gap-3">
                   <Measure control={control} name={`body.${row.key}`} step={row.step} />
                   {row.key === 'heightCm' && now !== undefined && (
-                    <span className="text-xs text-fg-muted">{feetAndInches(now)}</span>
+                    <span className="text-xs text-muted-foreground">{feetAndInches(now)}</span>
                   )}
                 </div>
               </td>
               <td className="py-2.5 pr-6">
                 {row.fixed ? (
-                  <span className="text-xs text-fg-subtle">Stays as is</span>
+                  <span className="text-xs text-muted-foreground">Stays as is</span>
                 ) : (
                   <Measure control={control} name={`goalBody.${row.key}`} step={row.step} />
                 )}
@@ -262,18 +262,18 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           )
         })}
         <tr>
-          <td colSpan={4} className="text-sm font-medium pt-10 pb-2 text-fg-muted">
+          <td colSpan={4} className="text-sm font-medium pt-10 pb-2 text-muted-foreground">
             Composition (smart scale)
           </td>
         </tr>
         <tr>
           <td className="py-2.5 pr-4">
-            Fat mass <span className="text-fg-muted">(kg)</span>
+            Fat mass <span className="text-muted-foreground">(kg)</span>
           </td>
           <td className="py-2.5 pr-6 text-sm tabular-nums">
             {fatNow ?? '—'}{' '}
             {fatNow !== undefined && (
-              <span className="text-xs text-fg-muted">weight × body fat</span>
+              <span className="text-xs text-muted-foreground">weight × body fat</span>
             )}
           </td>
           <td className="py-2.5 pr-6 text-sm tabular-nums">{fatTarget ?? '—'}</td>
@@ -286,7 +286,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
           return (
             <tr key={entry.key}>
               <td className="py-2.5 pr-4">
-                {entry.label} <span className="text-fg-muted">({entry.unit})</span>
+                {entry.label} <span className="text-muted-foreground">({entry.unit})</span>
               </td>
               <td className="py-2.5 pr-6">
                 <Measure
@@ -298,7 +298,7 @@ function BodyTable({ control }: { control: Control<ProfileValues> }) {
               </td>
               <td className="py-2.5 pr-6">
                 {entry.fixed ? (
-                  <span className="text-xs text-fg-subtle">{entry.fixed}</span>
+                  <span className="text-xs text-muted-foreground">{entry.fixed}</span>
                 ) : (
                   <Measure
                     control={control}
@@ -362,7 +362,7 @@ function SizeInput({
               className="w-24"
             />
             {kind === 'waistIn' && typeof field.value === 'number' && (
-              <span className="text-[11px] whitespace-nowrap text-fg-muted">
+              <span className="text-[11px] whitespace-nowrap text-muted-foreground">
                 {waistLabel(field.value)}
               </span>
             )}
@@ -519,11 +519,11 @@ export function ProfilePage() {
                 <th className={headCell}>Target · size</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-line">
+            <tbody className="divide-y divide-border">
               {CLOTHES_ROWS.map((row) => (
                 <tr key={row.label}>
                   <td className="py-2.5 pr-4">
-                    {row.label} <span className="text-fg-muted">({row.unit})</span>
+                    {row.label} <span className="text-muted-foreground">({row.unit})</span>
                   </td>
                   {(['now', 'target'] as const).map((when) => (
                     <Fragment key={when}>
