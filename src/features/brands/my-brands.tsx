@@ -148,69 +148,62 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
       <thead>
         <tr>
           <th className={`${headCell} w-52`}>Brand</th>
-          <th className={`${headCell} w-52`}>Tier</th>
+          <th className={`${headCell} w-48`}>Tier</th>
           <th className={`${headCell} w-36`}>Category</th>
           <th className={`${headCell} w-28`}>Price</th>
           <th className={headCell}>Known for</th>
           <th className={`${headCell} w-40`}>Pieces</th>
-          <th className={`${headCell} w-28 pr-6 text-right`}>Spent</th>
           <th className={`${headCell} w-44`}>Website</th>
           {!readOnly && <th className={`${headCell} w-12`} aria-label="Actions" />}
         </tr>
       </thead>
       <tbody>
-        {brands.map((brand) => {
-          const total = totals.get(brand.id)
-          return (
-            <tr
-              key={brand.id}
-              className="group border-t border-line align-top transition-colors first:border-t-0 hover:bg-surface"
-            >
-              <td className="py-3 pr-6">
-                <Link
-                  to="/brands/$brandId"
-                  params={{ brandId: brand.id }}
-                  className="group/name flex items-center gap-3"
-                >
-                  <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
-                  <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
-                    {brand.name}
-                  </span>
-                </Link>
+        {brands.map((brand) => (
+          <tr
+            key={brand.id}
+            className="group border-t border-line align-top transition-colors first:border-t-0 hover:bg-surface"
+          >
+            <td className="py-3 pr-6">
+              <Link
+                to="/brands/$brandId"
+                params={{ brandId: brand.id }}
+                className="group/name flex items-center gap-3"
+              >
+                <BrandLogo brand={brand} className="-my-1 size-7 text-[9px]" />
+                <span className="truncate text-[13px] leading-5 font-medium tracking-[0.14em] uppercase group-hover/name:underline">
+                  {brand.name}
+                </span>
+              </Link>
+            </td>
+            <td className="py-3 pr-6">
+              <TierBadge rank={brand.rank} />
+            </td>
+            <td className="py-3 pr-6 leading-5">
+              <CoreTag core={brandCore(brand)} />
+            </td>
+            <td className="py-3 pr-6">
+              <PriceBandTag brand={brand} />
+            </td>
+            <td className="py-3 pr-6 text-xs leading-5 text-fg-muted">
+              {specialtiesOf(brand).join(' · ')}
+            </td>
+            <td className="py-3 pr-6 text-xs leading-5">{piecesLine(totals.get(brand.id))}</td>
+            <td className="py-3 pr-6 leading-5">
+              {brand.website && <WebsiteLink url={brand.website} />}
+            </td>
+            {!readOnly && (
+              <td className="py-1.5 text-right">
+                <div className={revealOnHover}>
+                  <BrandMenu
+                    brand={brand}
+                    used={usedBy.get(brand.id) ?? 0}
+                    onEdit={() => onEdit(brand)}
+                  />
+                </div>
               </td>
-              <td className="py-3 pr-6">
-                <TierBadge rank={brand.rank} />
-              </td>
-              <td className="py-3 pr-6 leading-5">
-                <CoreTag core={brandCore(brand)} />
-              </td>
-              <td className="py-3 pr-6">
-                <PriceBandTag brand={brand} />
-              </td>
-              <td className="py-3 pr-6 text-xs leading-5 text-fg-muted">
-                {specialtiesOf(brand).join(' · ')}
-              </td>
-              <td className="py-3 pr-6 text-xs leading-5">{piecesLine(total)}</td>
-              <td className="py-3 pr-6 text-right text-xs leading-5 text-fg-muted tabular-nums">
-                {total && total.spent > 0 && formatPrice(total.spent)}
-              </td>
-              <td className="py-3 pr-6 leading-5">
-                {brand.website && <WebsiteLink url={brand.website} />}
-              </td>
-              {!readOnly && (
-                <td className="py-1.5 text-right">
-                  <div className={revealOnHover}>
-                    <BrandMenu
-                      brand={brand}
-                      used={usedBy.get(brand.id) ?? 0}
-                      onEdit={() => onEdit(brand)}
-                    />
-                  </div>
-                </td>
-              )}
-            </tr>
-          )
-        })}
+            )}
+          </tr>
+        ))}
       </tbody>
     </table>
   )
