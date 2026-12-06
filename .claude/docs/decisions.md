@@ -196,3 +196,10 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     stand-in items, tagged for the occasion and weather as a stylist would pick and without personal
     taste. The trip page leads with the itinerary; the day page shows the day's plan, then each
     look's two sides.
+48. **A Laundry tab built on the fabric taxonomy** (2026-12-06). The owner wanted care tips for
+    every fabric, from washing to drying to ironing and conditioner, to keep clothes looking good
+    for years. Care is keyed by textile (how the cloth is made decides shrinking, stretching and
+    creasing) in `shared/fabrics/care.ts`, typed by the textile list so it can't fall behind; blends
+    add fibre notes. The tab leads with the fabrics the owner actually owns, read off the pieces
+    with the same `fabricOf` the closet filter uses, and is written for Indian conditions: hard
+    water, strong sun and the monsoon.

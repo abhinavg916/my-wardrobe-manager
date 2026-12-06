@@ -149,6 +149,20 @@ focus (queries go stale after 30 s).
   looks) through `useWearToday()`, with an Undo toast; there is no separate log page. Wear count
   for an outfit = distinct dates of logs with its `outfitId` (`outfitWear`).
 
+## Laundry
+
+- `/laundry` (a tab after Stats, kept on the read-only copy) is a care guide for long-term quality
+  (`shared/fabrics/care.ts`). **The basics** are eight habits written for the owner's conditions
+  (sort first, 30 °C, inside out, less detergent in hard water, shade rather than sun, monsoon
+  drying, conditioner selectively, wash less). **Your fabrics** reads every owned piece's textile
+  with `fabricOf` and shows one card per textile, the most pieces first: its care level (machine,
+  gentle, hand, or no water), how to wash, dry, iron and condition it (Comfort or similar, a
+  wool-safe conditioner, leather cream, or none), one habit that adds the most years, and fibre
+  notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in that cloth list
+  the fibre. The piece count links to the closet filtered by that fabric. **Other fabrics** holds
+  the remaining textiles behind "All n fabrics". Keep the care in step with the textile list in
+  `taxonomy.ts`: `TEXTILE_CARE` is typed by it, so a new textile won't compile without its care.
+
 ## Stats, settings, brands
 
 - `/stats` (`?wishlist=true` includes the wishlist) is about **wardrobe balance, never price**
