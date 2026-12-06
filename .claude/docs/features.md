@@ -202,8 +202,12 @@ focus (queries go stale after 30 s).
     the same rows as a table instead: tier (the same heading and hover, staying in view while its
     rows scroll), brand, category (the core), price band, every speciality, pieces, website and the
     ⋯ menu on hover.
-  - **My brands**: brands with pieces, most first, each card with its tier, core, price band,
-    `knownFor` chips, piece thumbnails, owned / wishlist counts and spend, and the same ⋯ menu.
+  - **My brands**: brands with pieces, most first, each card with its core (swatch, word and the
+    coloured left edge, as on the tier list), its tier (the letter and its short line; hovering it
+    lists the points behind the tier), price band, website, `knownFor` chips, piece thumbnails,
+    owned / wishlist counts and spend, and the same ⋯ menu. The same Grid / Table switch shows
+    them as a table: brand, tier (letter, short line, hover), category (the core), price band,
+    every speciality, pieces, spend, website and the ⋯ menu on hover.
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
     (with innerwear) or accessories. It's stored when curated and otherwise read off the first
