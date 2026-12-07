@@ -259,3 +259,36 @@ export function describeFabric(fabric: FabricProfile): string {
   if (normalise(blend) === normalise(label)) return label
   return `${label} · ${fabric.known ? blend : `likely ${blend.replace(/^pure /, '')}`}`
 }
+
+/** The fibre a textile is usually made of: what a cloth nobody owns yet is described by. */
+export const usualFibre = (textile: Textile): Fibre => USUAL_FIBRE[textile]
+
+/** A blend in the fewest words: "cotton" rather than "pure cotton", "polyester" rather than
+ * "synthetic (polyester)". */
+const plainBlend = (fabric: FabricProfile) =>
+  blendName(fabric)
+    .replace(/^pure /, '')
+    .replace(/^synthetic \((.+)\)$/, '$1')
+
+/**
+ * What a set of pieces in one cloth are made of, most pieces first, at most three: "cotton",
+ * "leather 15, faux leather 3". Counts show only when the pieces differ. A fibre that was only
+ * ever assumed (no piece's label names it) reads "likely cotton", as describeFabric does.
+ */
+export function fibreSummary(fabrics: readonly FabricProfile[]): string {
+  const groups = new Map<string, { count: number; known: boolean }>()
+  for (const fabric of fabrics) {
+    const name = plainBlend(fabric)
+    const group = groups.get(name) ?? { count: 0, known: false }
+    group.count += 1
+    group.known ||= fabric.known
+    groups.set(name, group)
+  }
+  const sorted = [...groups].sort((a, b) => b[1].count - a[1].count).slice(0, 3)
+  return sorted
+    .map(([name, { count, known }]) => {
+      const label = known ? name : `likely ${name}`
+      return sorted.length > 1 ? `${label} ${count}` : label
+    })
+    .join(', ')
+}

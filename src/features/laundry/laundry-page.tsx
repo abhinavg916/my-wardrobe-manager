@@ -11,7 +11,8 @@ import {
   TEXTILE_CARE,
   productsFor,
 } from '#shared/fabrics/care.ts'
-import { fabricOf } from '#shared/fabrics/read-fabric.ts'
+import type { FabricProfile } from '#shared/fabrics/read-fabric.ts'
+import { fabricOf, fibreSummary } from '#shared/fabrics/read-fabric.ts'
 import type { Fibre, Textile } from '#shared/fabrics/taxonomy.ts'
 import { planLoads } from '#shared/fabrics/wash-loads.ts'
 import { isOwned } from '#shared/stats/wear-stats.ts'
@@ -26,6 +27,17 @@ import type { LaundrySearch, LaundryView } from './search'
 import { WashDay, WashDayControls } from './wash-day'
 
 type ViewValue = LaundryView | 'wash'
+
+const KIND_SHARE = 0.2
+
+function pieceKinds(names: readonly string[]) {
+  const counts = new Map<string, number>()
+  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1)
+  const [first, second] = [...counts].sort((a, b) => b[1] - a[1])
+  if (!first) return ''
+  if (!second || second[1] < names.length * KIND_SHARE) return first[0]
+  return `${first[0]} · ${second[0]}`
+}
 
 const machineOptions = MACHINES.map((machine) => ({
   value: machine,
@@ -83,21 +95,34 @@ export function LaundryPage() {
     void navigate({ to: '/laundry', search: { ...search, ...patch }, replace: true })
 
   const owned = useMemo(() => {
-    const byTextile = new Map<Textile, OwnedFabric>()
+    const byTextile = new Map<
+      Textile,
+      { fibres: Set<Fibre>; profiles: FabricProfile[]; categories: string[] }
+    >()
     for (const item of items) {
       if (!isOwned(item)) continue
-      const fabric = fabricOf(item, lookups.categories.get(item.categoryId))
+      const category = lookups.categories.get(item.categoryId)
+      const fabric = fabricOf(item, category)
       if (!fabric) continue
       const entry = byTextile.get(fabric.textile) ?? {
-        textile: fabric.textile,
-        pieces: 0,
         fibres: new Set<Fibre>(),
+        profiles: [],
+        categories: [],
       }
-      entry.pieces += 1
+      entry.profiles.push(fabric)
+      if (category) entry.categories.push(category.name)
       if (fabric.known) for (const share of fabric.fibres) entry.fibres.add(share.fibre)
       byTextile.set(fabric.textile, entry)
     }
-    return [...byTextile.values()].sort((a, b) => b.pieces - a.pieces)
+    return [...byTextile]
+      .map(([textile, entry]): OwnedFabric => ({
+        textile,
+        pieces: entry.profiles.length,
+        fibres: entry.fibres,
+        madeOf: fibreSummary(entry.profiles),
+        kinds: pieceKinds(entry.categories),
+      }))
+      .sort((a, b) => b.pieces - a.pieces)
   }, [items, lookups])
 
   const inTheWash = useMemo(() => items.filter((item) => item.status === 'laundry'), [items])

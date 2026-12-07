@@ -572,6 +572,35 @@ export const TEXTILE_TRAITS: Record<Textile, TextileTraits> = {
   },
 }
 
+/** What each cloth usually makes, in plain words, for when the owner has no piece in it yet. */
+export const TEXTILE_USES: Record<Textile, string> = {
+  poplin: 'Dress shirts',
+  oxford: 'Button-down shirts',
+  linen: 'Summer shirts and trousers',
+  seersucker: 'Summer shirts and shorts',
+  dobby: 'Textured shirts',
+  fluid: 'Drapey shirts',
+  satin: 'Evening shirts',
+  flannel: 'Winter shirts and overshirts',
+  twill: 'Chinos',
+  denim: 'Jeans and jackets',
+  corduroy: 'Trousers and overshirts',
+  suiting: 'Suits and trousers',
+  canvas: 'Sneakers, cargos and bags',
+  shell: 'Rain and wind jackets',
+  leather: 'Shoes, belts and jackets',
+  suede: 'Shoes and jackets',
+  jersey: 'T-shirts',
+  pique: 'Polos',
+  rib: 'Fitted tees and tanks',
+  waffle: 'Long-sleeve tees',
+  'fine-knit': 'Light sweaters and knit polos',
+  'heavy-knit': 'Chunky sweaters',
+  'open-knit': 'Summer knit polos',
+  fleece: 'Hoodies and sweatpants',
+  performance: 'Gym and running wear',
+}
+
 /** Other names for textiles, for the "Fabric" attribute. */
 export const TEXTILE_ALIASES: Record<string, Textile> = {
   'dry-fit': 'performance',
