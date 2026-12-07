@@ -319,7 +319,6 @@
   ],
   "brands": [
     {
-      "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb",
       "name": "Uniqlo",
       "rank": "S",
       "priceBand": "mid",
@@ -344,10 +343,10 @@
       ],
       "website": "https://www.uniqlo.com/in/en/",
       "notes": "Sizing stays consistent season to season.",
-      "logoId": "5579075e-2d16-4b62-9c77-cecbf9a45a41"
+      "logoId": "5579075e-2d16-4b62-9c77-cecbf9a45a41",
+      "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb"
     },
     {
-      "id": "70397341-7dbc-4796-b046-546717f2ef06",
       "name": "H&M",
       "rank": "B",
       "priceBand": "mid",
@@ -370,10 +369,10 @@
         }
       ],
       "website": "https://www2.hm.com/en_in/",
-      "logoId": "1324dec0-fba8-4f4e-8bcc-f4a95d39f29d"
+      "logoId": "1324dec0-fba8-4f4e-8bcc-f4a95d39f29d",
+      "id": "70397341-7dbc-4796-b046-546717f2ef06"
     },
     {
-      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba",
       "name": "Zara",
       "rank": "S",
       "priceBand": "mid",
@@ -398,10 +397,10 @@
       ],
       "website": "https://www.zara.com/in/en/",
       "notes": "Fits change every season: check the fit name (regular, relaxed, boxy).",
-      "logoId": "64838b35-4dd1-49e7-9a32-8fa454326b7f"
+      "logoId": "64838b35-4dd1-49e7-9a32-8fa454326b7f",
+      "id": "6e165103-cb86-4fdc-85c1-321932ac42ba"
     },
     {
-      "id": "135f17bf-0c55-4573-b3e5-85b7039855e6",
       "name": "Massimo Dutti",
       "rank": "S",
       "priceBand": "premium",
@@ -425,10 +424,10 @@
         }
       ],
       "website": "https://www.massimodutti.com/in/",
-      "logoId": "9ab44fbf-f93b-4c97-ab52-b554a5b8f683"
+      "logoId": "9ab44fbf-f93b-4c97-ab52-b554a5b8f683",
+      "id": "135f17bf-0c55-4573-b3e5-85b7039855e6"
     },
     {
-      "id": "d0c03045-81c0-46c9-b3ad-a62c73e78c53",
       "name": "Mango",
       "rank": "A",
       "priceBand": "premium",
@@ -448,10 +447,10 @@
         }
       ],
       "website": "https://shop.mango.com/in/en",
-      "logoId": "110ca342-a2ed-4634-9340-81d9c344dd65"
+      "logoId": "110ca342-a2ed-4634-9340-81d9c344dd65",
+      "id": "d0c03045-81c0-46c9-b3ad-a62c73e78c53"
     },
     {
-      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039",
       "name": "Snitch",
       "rank": "A",
       "priceBand": "mid",
@@ -494,7 +493,8 @@
       ],
       "website": "https://www.snitch.com/",
       "notes": "Fast fashion: fabrics and fits vary by drop.",
-      "logoId": "5d0d8008-4c34-49c6-a5c1-fbab246e8796"
+      "logoId": "5d0d8008-4c34-49c6-a5c1-fbab246e8796",
+      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039"
     },
     {
       "name": "HRX",
@@ -519,7 +519,6 @@
       "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2"
     },
     {
-      "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d",
       "name": "Asian",
       "rank": "C",
       "priceBand": "value",
@@ -530,10 +529,10 @@
           "specialty": "Budget sports shoes"
         }
       ],
-      "logoId": "77be9278-1cfe-478a-9a73-9ae0ca4d1352"
+      "logoId": "77be9278-1cfe-478a-9a73-9ae0ca4d1352",
+      "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d"
     },
     {
-      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae",
       "name": "Cult",
       "rank": "B",
       "priceBand": "value",
@@ -556,7 +555,8 @@
         }
       ],
       "website": "https://cultstore.com/",
-      "logoId": "61ce16a2-41a9-43a2-9658-697f9cd002fe"
+      "logoId": "61ce16a2-41a9-43a2-9658-697f9cd002fe",
+      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae"
     },
     {
       "name": "RXN",
@@ -564,7 +564,6 @@
       "id": "9023dc1d-8d63-48f4-8963-9f38b1eddab3"
     },
     {
-      "id": "df44e717-5149-4fee-a209-c4da0811b905",
       "name": "NIVIA",
       "rank": "C",
       "priceBand": "value",
@@ -579,7 +578,8 @@
           "specialty": "Budget sports gear"
         }
       ],
-      "logoId": "d49dffdb-e1e8-4d76-994b-d46ed9f29409"
+      "logoId": "d49dffdb-e1e8-4d76-994b-d46ed9f29409",
+      "id": "df44e717-5149-4fee-a209-c4da0811b905"
     },
     {
       "name": "Sparx",
@@ -595,7 +595,6 @@
       "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb"
     },
     {
-      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "name": "PUMA",
       "rank": "A",
       "priceBand": "mid",
@@ -620,10 +619,10 @@
       ],
       "website": "https://in.puma.com/",
       "notes": "Deep, frequent discounts; rarely worth paying full price.",
-      "logoId": "0d5bfc2c-3e1b-4bc6-bf85-0204ed5fb1ef"
+      "logoId": "0d5bfc2c-3e1b-4bc6-bf85-0204ed5fb1ef",
+      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9"
     },
     {
-      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4",
       "name": "Adidas",
       "rank": "S",
       "priceBand": "premium",
@@ -644,10 +643,10 @@
       ],
       "website": "https://www.adidas.co.in/",
       "notes": "Terrace sneakers are usually left out of sales; apparel is often 30–60% off.",
-      "logoId": "1512b3f6-c329-476d-842e-195b7ebf350f"
+      "logoId": "1512b3f6-c329-476d-842e-195b7ebf350f",
+      "id": "6d803cbe-5380-4751-ae2e-bcb44116bae4"
     },
     {
-      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59",
       "name": "Nike",
       "rank": "S",
       "priceBand": "premium",
@@ -668,7 +667,8 @@
       ],
       "website": "https://www.nike.com/in",
       "notes": "Air Force 1 runs large: many go half a size down.",
-      "logoId": "de778e21-6172-4f38-a534-f447144a0bfe"
+      "logoId": "de778e21-6172-4f38-a534-f447144a0bfe",
+      "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59"
     },
     {
       "name": "RedTape",
@@ -690,7 +690,6 @@
       "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2"
     },
     {
-      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852",
       "name": "Decathlon",
       "rank": "A",
       "priceBand": "value",
@@ -717,10 +716,10 @@
         }
       ],
       "website": "https://www.decathlon.in/",
-      "logoId": "5fdc8e90-5028-4a22-88bb-1737bc61f1b4"
+      "logoId": "5fdc8e90-5028-4a22-88bb-1737bc61f1b4",
+      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
     },
     {
-      "id": "42aae519-d3c0-4237-b654-55e667a28a77",
       "name": "Deployed",
       "rank": "A",
       "priceBand": "value",
@@ -737,10 +736,10 @@
       ],
       "website": "https://www.deployed.store",
       "notes": "Formerly Aero Armour.",
-      "logoId": "ddae3f38-3724-4df4-bd9f-9ee9bfcffa1e"
+      "logoId": "ddae3f38-3724-4df4-bd9f-9ee9bfcffa1e",
+      "id": "42aae519-d3c0-4237-b654-55e667a28a77"
     },
     {
-      "id": "a689e920-06c3-4007-a265-190d6309032f",
       "name": "Fuaark",
       "rank": "A",
       "priceBand": "mid",
@@ -763,7 +762,8 @@
         }
       ],
       "website": "https://fuaark.com/",
-      "logoId": "35eb6715-6ee4-4525-81df-602bc9dc9aa2"
+      "logoId": "35eb6715-6ee4-4525-81df-602bc9dc9aa2",
+      "id": "a689e920-06c3-4007-a265-190d6309032f"
     },
     {
       "name": "Highlander",
@@ -788,7 +788,6 @@
       "id": "fd3d7117-7f52-4840-9778-8c57652280e8"
     },
     {
-      "id": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20",
       "name": "Jockey",
       "rank": "A",
       "priceBand": "value",
@@ -808,10 +807,10 @@
         }
       ],
       "website": "https://www.jockey.in/",
-      "logoId": "a969f83d-6cf7-40de-8a7d-b1e2cad47f5f"
+      "logoId": "a969f83d-6cf7-40de-8a7d-b1e2cad47f5f",
+      "id": "ec21c9d0-2b59-4a7b-b1da-f5b711a6af20"
     },
     {
-      "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8",
       "name": "Nobero",
       "rank": "B",
       "priceBand": "value",
@@ -826,10 +825,10 @@
           "specialty": "Oversized tees"
         }
       ],
-      "logoId": "7475cf11-3481-46cb-b209-9b8f2e31cb72"
+      "logoId": "7475cf11-3481-46cb-b209-9b8f2e31cb72",
+      "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8"
     },
     {
-      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402",
       "name": "Peter England",
       "rank": "C",
       "priceBand": "value",
@@ -845,7 +844,8 @@
         }
       ],
       "website": "https://www.peterengland.com/",
-      "logoId": "f5b9de40-3f7d-4e79-9db9-2b873a48b201"
+      "logoId": "f5b9de40-3f7d-4e79-9db9-2b873a48b201",
+      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402"
     },
     {
       "name": "Teamspirit",
@@ -866,7 +866,6 @@
       "id": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7"
     },
     {
-      "id": "a0ae7766-3f0b-49f1-88f1-e5f3a8c9381f",
       "name": "New Balance",
       "rank": "A",
       "priceBand": "premium",
@@ -883,10 +882,10 @@
       ],
       "website": "https://www.newbalance.com/",
       "notes": "No India web store: buy from NB stores or Superkicks and VegNonVeg.",
-      "logoId": "7bf74e7f-5898-4d35-ad08-294f76deb3a9"
+      "logoId": "7bf74e7f-5898-4d35-ad08-294f76deb3a9",
+      "id": "a0ae7766-3f0b-49f1-88f1-e5f3a8c9381f"
     },
     {
-      "id": "13d7fe5a-4f04-4726-a55a-ceb4d94f8e65",
       "name": "Neeman's",
       "rank": "B",
       "priceBand": "mid",
@@ -906,10 +905,10 @@
         }
       ],
       "website": "https://neemans.com/",
-      "logoId": "790e0f9e-1a2b-4738-81b1-b736ccbae232"
+      "logoId": "790e0f9e-1a2b-4738-81b1-b736ccbae232",
+      "id": "13d7fe5a-4f04-4726-a55a-ceb4d94f8e65"
     },
     {
-      "id": "5944db4c-879b-4088-8a7a-110d58baf24f",
       "name": "Comet",
       "rank": "B",
       "priceBand": "mid",
@@ -925,10 +924,10 @@
         }
       ],
       "website": "https://www.wearcomet.com/",
-      "logoId": "9fdbdc85-02c1-47bc-adc9-196af5cd76e4"
+      "logoId": "9fdbdc85-02c1-47bc-adc9-196af5cd76e4",
+      "id": "5944db4c-879b-4088-8a7a-110d58baf24f"
     },
     {
-      "id": "3898ece4-f0cf-4d74-ac20-434e1c9f5e66",
       "name": "Woodland",
       "rank": "B",
       "priceBand": "mid",
@@ -948,10 +947,10 @@
         }
       ],
       "website": "https://www.woodlandworldwide.com/",
-      "logoId": "f9c1d08e-6349-4e1d-bece-99e698a4ce58"
+      "logoId": "f9c1d08e-6349-4e1d-bece-99e698a4ce58",
+      "id": "3898ece4-f0cf-4d74-ac20-434e1c9f5e66"
     },
     {
-      "id": "85732c13-b7cb-4ff7-98dc-869e62986509",
       "name": "Calvin Klein",
       "rank": "B",
       "priceBand": "premium",
@@ -972,10 +971,10 @@
       ],
       "website": "https://calvinklein.nnnow.com/",
       "notes": "The official India store runs on NNNOW.",
-      "logoId": "73e2ebc8-fbee-4839-beee-f9ec236a02f7"
+      "logoId": "73e2ebc8-fbee-4839-beee-f9ec236a02f7",
+      "id": "85732c13-b7cb-4ff7-98dc-869e62986509"
     },
     {
-      "id": "6b10efd6-3faa-4953-b317-c65b6651f502",
       "name": "Louis Philippe",
       "rank": "B",
       "priceBand": "mid",
@@ -991,10 +990,10 @@
         }
       ],
       "website": "https://louisphilippe.abfrl.in/",
-      "logoId": "40c049b0-58b7-46a0-add0-8380392cd04b"
+      "logoId": "40c049b0-58b7-46a0-add0-8380392cd04b",
+      "id": "6b10efd6-3faa-4953-b317-c65b6651f502"
     },
     {
-      "id": "c16a36d8-958f-4858-a931-084916d6269d",
       "name": "Raymond",
       "rank": "B",
       "priceBand": "mid",
@@ -1015,10 +1014,10 @@
       ],
       "website": "https://myraymond.com/",
       "notes": "Best for suiting cloth to have tailored.",
-      "logoId": "44f2aa48-75c5-4f1d-bf75-770ee2fa2e83"
+      "logoId": "44f2aa48-75c5-4f1d-bf75-770ee2fa2e83",
+      "id": "c16a36d8-958f-4858-a931-084916d6269d"
     },
     {
-      "id": "222deaaa-6429-49ed-af11-0dab5f227df8",
       "name": "Van Heusen",
       "rank": "B",
       "priceBand": "mid",
@@ -1038,10 +1037,10 @@
         }
       ],
       "website": "https://vanheusenindia.abfrl.in/",
-      "logoId": "fc6ee30a-2991-41f2-a626-d3fa6dfe8b2a"
+      "logoId": "fc6ee30a-2991-41f2-a626-d3fa6dfe8b2a",
+      "id": "222deaaa-6429-49ed-af11-0dab5f227df8"
     },
     {
-      "id": "d0c1c388-b20d-4a49-a111-821484d3669a",
       "name": "Blackberrys",
       "rank": "B",
       "priceBand": "mid",
@@ -1062,10 +1061,10 @@
       ],
       "website": "https://blackberrys.com/",
       "notes": "Slim tailoring.",
-      "logoId": "a724c851-3cdc-4135-8dc4-9968791ab5ab"
+      "logoId": "a724c851-3cdc-4135-8dc4-9968791ab5ab",
+      "id": "d0c1c388-b20d-4a49-a111-821484d3669a"
     },
     {
-      "id": "fe707bf5-2200-4f68-8094-f4370fb39a5c",
       "name": "Levi's",
       "rank": "A",
       "priceBand": "mid",
@@ -1086,10 +1085,10 @@
       ],
       "website": "https://levi.in/",
       "notes": "501 is the straight fit (511 slim, 512 tapered); check the stretch content.",
-      "logoId": "88b7bdd9-0607-49ad-a62d-9a5d0d96ad06"
+      "logoId": "88b7bdd9-0607-49ad-a62d-9a5d0d96ad06",
+      "id": "fe707bf5-2200-4f68-8094-f4370fb39a5c"
     },
     {
-      "id": "13899e92-03d8-48e8-965b-426d343042c2",
       "name": "U.S. Polo Assn.",
       "rank": "C",
       "priceBand": "mid",
@@ -1109,10 +1108,10 @@
         }
       ],
       "website": "https://uspoloassn.in/",
-      "logoId": "dc20f243-89ca-4e76-839c-f23519589076"
+      "logoId": "dc20f243-89ca-4e76-839c-f23519589076",
+      "id": "13899e92-03d8-48e8-965b-426d343042c2"
     },
     {
-      "id": "a1b9cefb-1140-44ec-88a6-a1e783f2a90d",
       "name": "Tommy Hilfiger",
       "rank": "B",
       "priceBand": "premium",
@@ -1132,10 +1131,10 @@
         }
       ],
       "website": "https://in.tommy.com/",
-      "logoId": "dc302991-aed8-4fa2-9a9c-ba0d85f6147d"
+      "logoId": "dc302991-aed8-4fa2-9a9c-ba0d85f6147d",
+      "id": "a1b9cefb-1140-44ec-88a6-a1e783f2a90d"
     },
     {
-      "id": "7c347240-2514-4857-8ed1-dff30f22cb9b",
       "name": "Jack & Jones",
       "rank": "B",
       "priceBand": "mid",
@@ -1156,10 +1155,10 @@
       ],
       "website": "https://www.jackjones.in/",
       "notes": "Slim cuts; the jeans are mostly stretch denim.",
-      "logoId": "04b48db4-0468-4d01-bd22-4c8bae601f79"
+      "logoId": "04b48db4-0468-4d01-bd22-4c8bae601f79",
+      "id": "7c347240-2514-4857-8ed1-dff30f22cb9b"
     },
     {
-      "id": "a5d18d36-1ff9-4c85-9505-cb394d7ef8f8",
       "name": "Westside",
       "rank": "C",
       "priceBand": "value",
@@ -1179,10 +1178,10 @@
         }
       ],
       "website": "https://www.westside.com/",
-      "logoId": "f0abe510-ff50-411c-ad47-6fde87963d66"
+      "logoId": "f0abe510-ff50-411c-ad47-6fde87963d66",
+      "id": "a5d18d36-1ff9-4c85-9505-cb394d7ef8f8"
     },
     {
-      "id": "508c7aa5-3bd2-47f9-90e6-b8e285ef7660",
       "name": "Marks & Spencer",
       "rank": "A",
       "priceBand": "mid",
@@ -1203,10 +1202,10 @@
       ],
       "website": "https://www.marksandspencer.in/",
       "notes": "Classic fits, roomier than the high street.",
-      "logoId": "f719a0be-6b04-46b1-89a7-40a13493773c"
+      "logoId": "f719a0be-6b04-46b1-89a7-40a13493773c",
+      "id": "508c7aa5-3bd2-47f9-90e6-b8e285ef7660"
     },
     {
-      "id": "11aa4ed9-2cfc-4953-a9ec-835a79bbab13",
       "name": "AllSaints",
       "rank": "B",
       "priceBand": "luxury",
@@ -1227,10 +1226,10 @@
       ],
       "website": "https://www.allsaints.com/",
       "notes": "No India store; imports carry heavy markups, so buy abroad.",
-      "logoId": "53c07f88-c97b-471d-894a-ee4bf86c1b06"
+      "logoId": "53c07f88-c97b-471d-894a-ee4bf86c1b06",
+      "id": "11aa4ed9-2cfc-4953-a9ec-835a79bbab13"
     },
     {
-      "id": "e826f22b-e87d-4fa1-bba5-f2edc44ca115",
       "name": "Rare Rabbit",
       "rank": "A",
       "priceBand": "premium",
@@ -1254,10 +1253,10 @@
         }
       ],
       "website": "https://thehouseofrare.com/",
-      "logoId": "4c7207a6-e071-4b2e-be70-f6616616211f"
+      "logoId": "4c7207a6-e071-4b2e-be70-f6616616211f",
+      "id": "e826f22b-e87d-4fa1-bba5-f2edc44ca115"
     },
     {
-      "id": "502f6d54-f031-403f-a971-7b14dc6cf66d",
       "name": "Banana Club",
       "rank": "B",
       "priceBand": "mid",
@@ -1281,10 +1280,10 @@
         }
       ],
       "website": "https://bananaclub.co.in/",
-      "logoId": "bf093327-a6f8-4226-819a-6c9fd07e24f7"
+      "logoId": "bf093327-a6f8-4226-819a-6c9fd07e24f7",
+      "id": "502f6d54-f031-403f-a971-7b14dc6cf66d"
     },
     {
-      "id": "b529ea1b-53f7-4ba8-bc22-6c3c62ab11ac",
       "name": "The Indian Garage Co",
       "rank": "C",
       "priceBand": "value",
@@ -1304,10 +1303,10 @@
         }
       ],
       "website": "https://www.tigc.in/",
-      "logoId": "a58bf01d-1246-4cbc-ae52-e2803c6ae704"
+      "logoId": "a58bf01d-1246-4cbc-ae52-e2803c6ae704",
+      "id": "b529ea1b-53f7-4ba8-bc22-6c3c62ab11ac"
     },
     {
-      "id": "110af1b6-c0d8-4a8d-8bc1-0b27e92c2764",
       "name": "Under Armour",
       "rank": "A",
       "priceBand": "premium",
@@ -1327,10 +1326,10 @@
         }
       ],
       "website": "https://www.underarmour.in/",
-      "logoId": "1b50a3f8-4de5-4a62-b019-9eeab2ef876a"
+      "logoId": "1b50a3f8-4de5-4a62-b019-9eeab2ef876a",
+      "id": "110af1b6-c0d8-4a8d-8bc1-0b27e92c2764"
     },
     {
-      "id": "22ebac9c-cdfc-4e76-8bb6-5cb12ea45d80",
       "name": "The North Face",
       "rank": "B",
       "priceBand": "premium",
@@ -1351,10 +1350,10 @@
       ],
       "website": "https://www.thenorthface.com/",
       "notes": "No India site; check authenticity on marketplaces.",
-      "logoId": "85e36aa9-bdc8-40b8-9c90-737c9175888b"
+      "logoId": "85e36aa9-bdc8-40b8-9c90-737c9175888b",
+      "id": "22ebac9c-cdfc-4e76-8bb6-5cb12ea45d80"
     },
     {
-      "id": "99f9d35c-7a6e-4714-b001-e8f7e0d7c100",
       "name": "Gymshark",
       "rank": "A",
       "priceBand": "premium",
@@ -1375,10 +1374,10 @@
       ],
       "website": "https://www.gymshark.com/",
       "notes": "No India store; sold at import prices.",
-      "logoId": "75c3897c-9aca-4741-92f7-f1d395e778f6"
+      "logoId": "75c3897c-9aca-4741-92f7-f1d395e778f6",
+      "id": "99f9d35c-7a6e-4714-b001-e8f7e0d7c100"
     },
     {
-      "id": "f302a656-da3f-4052-b403-980ffc6ba51d",
       "name": "Manyavar",
       "rank": "A",
       "priceBand": "mid",
@@ -1398,10 +1397,10 @@
         }
       ],
       "website": "https://www.manyavar.com/en-in",
-      "logoId": "f05e4ca2-0948-460d-babb-8231c3a5a8ff"
+      "logoId": "f05e4ca2-0948-460d-babb-8231c3a5a8ff",
+      "id": "f302a656-da3f-4052-b403-980ffc6ba51d"
     },
     {
-      "id": "977ddafe-f299-4c02-8930-8991290211a8",
       "name": "Kalki Fashion",
       "rank": "B",
       "priceBand": "premium",
@@ -1421,10 +1420,10 @@
         }
       ],
       "website": "https://in.kalkifashion.com/",
-      "logoId": "7b443722-5fdd-4146-bfbe-e65013fb8016"
+      "logoId": "7b443722-5fdd-4146-bfbe-e65013fb8016",
+      "id": "977ddafe-f299-4c02-8930-8991290211a8"
     },
     {
-      "id": "94a76f29-5a70-4d74-995e-dd5bcb9f1e61",
       "name": "Tasva",
       "rank": "A",
       "priceBand": "mid",
@@ -1445,10 +1444,10 @@
       ],
       "website": "https://tasva.com/",
       "notes": "Tarun Tahiliani cuts at high-street prices, with free alterations in store.",
-      "logoId": "123e28d5-0f4d-449e-a824-466dfbac9292"
+      "logoId": "123e28d5-0f4d-449e-a824-466dfbac9292",
+      "id": "94a76f29-5a70-4d74-995e-dd5bcb9f1e61"
     },
     {
-      "id": "6ece2488-9b3e-444b-8cdd-d6789e7c9455",
       "name": "Linen Club",
       "rank": "A",
       "priceBand": "mid",
@@ -1468,10 +1467,10 @@
         }
       ],
       "website": "https://www.linenclub.com/",
-      "logoId": "9556af70-4796-4e20-a895-3a80c7558201"
+      "logoId": "9556af70-4796-4e20-a895-3a80c7558201",
+      "id": "6ece2488-9b3e-444b-8cdd-d6789e7c9455"
     },
     {
-      "id": "962b2152-295e-4be8-bd28-729eb7e69ae4",
       "name": "Redwolf",
       "rank": "E",
       "priceBand": "mid",
@@ -1484,10 +1483,10 @@
       ],
       "website": "https://www.redwolf.in/",
       "notes": "Owned by The Souled Store since 2025; the store wasn't selling when checked (Dec 2026).",
-      "logoId": "a76a2898-24e5-4279-b11c-7c2a206ec1cb"
+      "logoId": "a76a2898-24e5-4279-b11c-7c2a206ec1cb",
+      "id": "962b2152-295e-4be8-bd28-729eb7e69ae4"
     },
     {
-      "id": "fd8b42ba-3347-45ba-ae76-aeb2e3da1de2",
       "name": "The Souled Store",
       "rank": "D",
       "priceBand": "mid",
@@ -1507,10 +1506,10 @@
         }
       ],
       "website": "https://www.thesouledstore.com/",
-      "logoId": "910c14be-9c08-4666-83fa-ead5b1e18aaf"
+      "logoId": "910c14be-9c08-4666-83fa-ead5b1e18aaf",
+      "id": "fd8b42ba-3347-45ba-ae76-aeb2e3da1de2"
     },
     {
-      "id": "6db4a1ed-91f8-4f3b-9a11-69f8c5605324",
       "name": "The Unbranded Brand",
       "rank": "B",
       "priceBand": "premium",
@@ -1527,7 +1526,8 @@
       ],
       "website": "https://theunbrandedbrand.com/",
       "notes": "Montreal label (from the Naked & Famous founder); no Indian store, only import resellers.",
-      "logoId": "94ea2c38-fcd6-4f74-8ef7-3167be6f9dc2"
+      "logoId": "94ea2c38-fcd6-4f74-8ef7-3167be6f9dc2",
+      "id": "6db4a1ed-91f8-4f3b-9a11-69f8c5605324"
     },
     {
       "name": "THRD",
@@ -1545,7 +1545,6 @@
       "id": "11deafa1-fb73-49e3-8fa9-1d9301857baf"
     },
     {
-      "id": "669b1f87-1ece-4cb6-8f02-ddbda217087c",
       "name": "Athflex",
       "rank": "B",
       "priceBand": "mid",
@@ -1565,10 +1564,10 @@
         }
       ],
       "website": "https://athflex.com/",
-      "logoId": "90a104a4-d9a4-4ca3-8562-c109750180fd"
+      "logoId": "90a104a4-d9a4-4ca3-8562-c109750180fd",
+      "id": "669b1f87-1ece-4cb6-8f02-ddbda217087c"
     },
     {
-      "id": "5c79af92-50fe-47b4-a610-add78fac64b2",
       "name": "SBD Apparel",
       "rank": "A",
       "priceBand": "premium",
@@ -1585,7 +1584,8 @@
       ],
       "website": "https://www.sbd-india.com/",
       "notes": "IPF-approved powerlifting gear from Sheffield, sold in India through SBD Apparel India.",
-      "logoId": "14482501-a4a6-46bc-bc69-18aea24108a9"
+      "logoId": "14482501-a4a6-46bc-bc69-18aea24108a9",
+      "id": "5c79af92-50fe-47b4-a610-add78fac64b2"
     },
     {
       "name": "Aesthetic Nation",
@@ -1610,7 +1610,6 @@
       "id": "cd3e3ff2-e115-4e82-8b35-958e5b6a0f33"
     },
     {
-      "id": "f55c1730-dee5-4e6c-9a82-bb9f2362a695",
       "name": "Coitonic",
       "rank": "D",
       "priceBand": "value",
@@ -1630,7 +1629,8 @@
         }
       ],
       "website": "https://coitonic.com/",
-      "logoId": "0ad69694-6eb7-4470-b48f-a4e22e0278ad"
+      "logoId": "0ad69694-6eb7-4470-b48f-a4e22e0278ad",
+      "id": "f55c1730-dee5-4e6c-9a82-bb9f2362a695"
     },
     {
       "name": "Terractive",
@@ -1656,7 +1656,6 @@
       "id": "9432a8ac-b70c-4e47-80ef-915554e23ad1"
     },
     {
-      "id": "8110245f-3a6a-4427-a6b7-b43b8f1353af",
       "name": "Nexstep Apparel",
       "rank": "D",
       "priceBand": "value",
@@ -1672,7 +1671,8 @@
         }
       ],
       "website": "https://nexstepapparel.com/",
-      "logoId": "2a4b30c0-1b63-4868-b792-95f8ae7d61e7"
+      "logoId": "2a4b30c0-1b63-4868-b792-95f8ae7d61e7",
+      "id": "8110245f-3a6a-4427-a6b7-b43b8f1353af"
     },
     {
       "name": "ASTR",
@@ -1753,7 +1753,6 @@
       "id": "76d12746-17f5-4752-b056-ad2296967650"
     },
     {
-      "id": "9985c9cd-c290-4851-ab1f-a40db4e0e827",
       "name": "Samaajik",
       "rank": "D",
       "priceBand": "mid",
@@ -1769,7 +1768,8 @@
         }
       ],
       "website": "https://www.samaajik.store/",
-      "logoId": "e70dd4ff-6263-44aa-af1c-652bf59b5fb4"
+      "logoId": "e70dd4ff-6263-44aa-af1c-652bf59b5fb4",
+      "id": "9985c9cd-c290-4851-ab1f-a40db4e0e827"
     },
     {
       "name": "Outerworld",
@@ -1794,7 +1794,6 @@
       "id": "800b2c2c-19d3-4f2f-88f8-308547b954fb"
     },
     {
-      "id": "52b3a11d-a6eb-4a7d-8d0f-dad0a7ea0aa7",
       "name": "DressJet",
       "rank": "D",
       "priceBand": "mid",
@@ -1815,7 +1814,8 @@
       ],
       "website": "https://dressjet.com/",
       "notes": "Always shown about 50% off its MRP.",
-      "logoId": "c588fb45-c78a-4210-a2ef-37d921f4950f"
+      "logoId": "c588fb45-c78a-4210-a2ef-37d921f4950f",
+      "id": "52b3a11d-a6eb-4a7d-8d0f-dad0a7ea0aa7"
     },
     {
       "name": "Turms",
@@ -1840,7 +1840,6 @@
       "id": "476caba0-a2f7-42ba-918d-0c5d45693799"
     },
     {
-      "id": "e03b2fde-2a7d-4126-b872-c489d4ab0600",
       "name": "Aristobrat",
       "rank": "A",
       "priceBand": "premium",
@@ -1860,10 +1859,10 @@
         }
       ],
       "website": "https://www.aristobrat.in/",
-      "logoId": "f3ad26e4-8ca0-497d-a838-ce9258f8197d"
+      "logoId": "f3ad26e4-8ca0-497d-a838-ce9258f8197d",
+      "id": "e03b2fde-2a7d-4126-b872-c489d4ab0600"
     },
     {
-      "id": "f1828708-8b9f-4f9c-a511-93545117a07b",
       "name": "Warsan Styles",
       "rank": "E",
       "priceBand": "value",
@@ -1883,10 +1882,10 @@
         }
       ],
       "website": "https://warsanstyles.com/",
-      "logoId": "376101e6-06e2-4a71-8a6b-f0a6ae688ae2"
+      "logoId": "376101e6-06e2-4a71-8a6b-f0a6ae688ae2",
+      "id": "f1828708-8b9f-4f9c-a511-93545117a07b"
     },
     {
-      "id": "a9076571-0fd7-42d0-a8f5-40d7d8d4ec9d",
       "name": "SAADAA",
       "rank": "B",
       "priceBand": "mid",
@@ -1907,10 +1906,10 @@
       ],
       "website": "https://saadaa.in/",
       "notes": "Its 'airy linen' is mostly cotton (80–85%); pick the pure linen shirts.",
-      "logoId": "2f7b0e7d-cbd8-49e3-97fc-18a5b888932c"
+      "logoId": "2f7b0e7d-cbd8-49e3-97fc-18a5b888932c",
+      "id": "a9076571-0fd7-42d0-a8f5-40d7d8d4ec9d"
     },
     {
-      "id": "dc4fa546-b316-45f2-80ee-ebbbe53ed6eb",
       "name": "Cover It Up",
       "rank": "D",
       "priceBand": "value",
@@ -1926,7 +1925,8 @@
         }
       ],
       "website": "https://coveritup.com/",
-      "logoId": "7fdb588e-6368-47c9-99b2-dd9b0565efdc"
+      "logoId": "7fdb588e-6368-47c9-99b2-dd9b0565efdc",
+      "id": "dc4fa546-b316-45f2-80ee-ebbbe53ed6eb"
     },
     {
       "name": "GymX",
@@ -1951,7 +1951,6 @@
       "id": "539427f4-3c22-4dca-85a6-be63e1393a47"
     },
     {
-      "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53",
       "name": "Beyours",
       "rank": "B",
       "priceBand": "mid",
@@ -1971,10 +1970,10 @@
         }
       ],
       "website": "https://beyours.in/",
-      "logoId": "fee15df5-bb53-4213-abfa-5192d696f952"
+      "logoId": "fee15df5-bb53-4213-abfa-5192d696f952",
+      "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53"
     },
     {
-      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde",
       "name": "Andamen",
       "rank": "A",
       "priceBand": "premium",
@@ -1994,10 +1993,10 @@
         }
       ],
       "website": "https://www.andamen.com/",
-      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7"
+      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7",
+      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde"
     },
     {
-      "id": "dbd4a74c-c635-4d99-a85f-c005bb13727f",
       "name": "Senses",
       "rank": "B",
       "priceBand": "premium",
@@ -2017,7 +2016,8 @@
         }
       ],
       "website": "https://sensesindia.in/",
-      "logoId": "184a4d76-f9f8-4cb4-a8d6-c1e6772e08fa"
+      "logoId": "184a4d76-f9f8-4cb4-a8d6-c1e6772e08fa",
+      "id": "dbd4a74c-c635-4d99-a85f-c005bb13727f"
     },
     {
       "name": "Wellbi",
@@ -2068,7 +2068,6 @@
       "id": "cc56539a-ad16-4182-aa27-f59e57324137"
     },
     {
-      "id": "8caa0d91-7ad8-4fb7-a0d9-6b311d6e5c94",
       "name": "The Minimal Closet",
       "rank": "B",
       "priceBand": "mid",
@@ -2088,10 +2087,10 @@
         }
       ],
       "website": "https://theminimalcloset.in/",
-      "logoId": "2a2aff29-f323-460c-aabd-55daedecb07f"
+      "logoId": "2a2aff29-f323-460c-aabd-55daedecb07f",
+      "id": "8caa0d91-7ad8-4fb7-a0d9-6b311d6e5c94"
     },
     {
-      "id": "818f9375-c0ba-4423-a9ca-ca5d0b9226d4",
       "name": "The Hamptons",
       "rank": "B",
       "priceBand": "mid",
@@ -2115,10 +2114,10 @@
         }
       ],
       "website": "https://thehamptons.in/",
-      "logoId": "bd13b701-662d-43d1-b51c-76201e2d9315"
+      "logoId": "bd13b701-662d-43d1-b51c-76201e2d9315",
+      "id": "818f9375-c0ba-4423-a9ca-ca5d0b9226d4"
     },
     {
-      "id": "154b3bfc-3658-4d00-b45e-397e580a38c7",
       "name": "MyDesignation",
       "rank": "C",
       "priceBand": "mid",
@@ -2134,7 +2133,8 @@
         }
       ],
       "website": "https://www.mydesignation.com/",
-      "logoId": "c165abdb-2e29-4840-9063-41dafb134a45"
+      "logoId": "c165abdb-2e29-4840-9063-41dafb134a45",
+      "id": "154b3bfc-3658-4d00-b45e-397e580a38c7"
     },
     {
       "name": "Arrow",
@@ -2160,7 +2160,6 @@
       "id": "cf67756b-7c14-4772-a715-0bd969a0624d"
     },
     {
-      "id": "6d8a4d6f-90aa-4ac6-bc65-59211809e40a",
       "name": "French Crown",
       "rank": "B",
       "priceBand": "mid",
@@ -2181,10 +2180,10 @@
       ],
       "website": "https://frenchcrown.in/",
       "notes": "Surat-based shirt specialist (founded 2016, on Shark Tank India); shirts run up to size 52.",
-      "logoId": "ce4f7d04-a3d8-4593-8734-882cf5059f8a"
+      "logoId": "ce4f7d04-a3d8-4593-8734-882cf5059f8a",
+      "id": "6d8a4d6f-90aa-4ac6-bc65-59211809e40a"
     },
     {
-      "id": "9a5d21a3-f739-44b5-b75c-d254c83b8b7b",
       "name": "Botnia",
       "core": "basics",
       "knownFor": [
@@ -2199,7 +2198,8 @@
       ],
       "website": "https://www.botnia.in/",
       "notes": "Added for “Botina”, the closest brand found: a Delhi label of minimal clothing in natural fabrics. Many cuts are oversized, which the brief avoids. Confirm it’s the one meant, then rank it.",
-      "logoId": "597fba87-52fb-486c-8625-2105df135d17"
+      "logoId": "597fba87-52fb-486c-8625-2105df135d17",
+      "id": "9a5d21a3-f739-44b5-b75c-d254c83b8b7b"
     },
     {
       "name": "Vincent Chase",
@@ -2244,7 +2244,6 @@
       "id": "109083de-0176-44fa-b364-3e5f57f04165"
     },
     {
-      "id": "9f815529-59d8-41a6-bc65-cb0689086115",
       "name": "Craft and Glory",
       "rank": "A",
       "priceBand": "premium",
@@ -2265,7 +2264,8 @@
       ],
       "website": "https://craftandglory.in/",
       "notes": "Gurugram heritage leather label (2017): full-grain Indian leather with a vintage, utilitarian look.",
-      "logoId": "a7a488ee-d15f-4b8f-9301-fdbb365419e3"
+      "logoId": "a7a488ee-d15f-4b8f-9301-fdbb365419e3",
+      "id": "9f815529-59d8-41a6-bc65-cb0689086115"
     }
   ],
   "items": [
@@ -5158,7 +5158,7 @@
       ],
       "id": "c4f22836-4689-4c5b-9dcd-b8ff5806d197",
       "createdAt": "2026-11-29T07:45:15.800Z",
-      "updatedAt": "2026-11-30T14:32:14.947Z"
+      "updatedAt": "2026-12-07T09:41:04.621Z"
     },
     {
       "name": "Black ripped jeans",
