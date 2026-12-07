@@ -493,8 +493,7 @@ part.
 
 - `/profile` (the last tab) has three tabs in its toolbar (`?view=`): Goals and body, Clothes that
   fit and Goal physique, all one form (switching keeps edits). Unsaved changes show a badge beside
-  Save; Cmd/Ctrl+S saves and leaving asks first. In order: **Goals**, the target as a reminder in the owner's
-  words; **Body**, one table of Now, Target and Change with the month measured: height in cm
+  Save; Cmd/Ctrl+S saves and leaving asks first. In order: **Goal**, the target as a reminder in the owner's words, shown as text with Edit (a textarea until Done; saved with the rest), then the headline figures now → target with the distance to go as the Change badges colour it: weight, body fat, chest, navel waist, shoulder to waist and the body shape at the target (figures already on target are left out); **Body**, one table of Now, Target and Change with the month measured: height in cm
   (feet and inches beside it), weight, body fat, shoulder width and girth, chest, waist at the
   navel and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf and
   inseam in inches (height and inseam have no target), then the smart-scale composition with Now and
