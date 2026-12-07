@@ -538,9 +538,9 @@ part.
   arm and forearm flexed and relaxed, thigh, calf and inseam in inches (height and inseam have no
   target); **Composition**, the smart-scale report: fat mass (worked out from weight and body
   fat), lean and muscle mass, skeletal muscle, subcutaneous and visceral fat, protein, hydration,
-  bone, BMR and metabolic age, with the rest (mineral salt, obesity degree, standard and best
-  visual weight, the three controls and age, which has no target) under "All 20 readings". The
-  body shape is worked out from the girths (`shared/profile/shape.ts`).
+  bone, BMR, metabolic age, mineral salt, obesity degree, standard and best visual weight, the
+  three controls and age (no target), all 20 always shown (the owner wants every reading in
+  view). The body shape is worked out from the girths (`shared/profile/shape.ts`).
 - **Clothes that fit**: three cards, **Tops** (size, chest, shoulder, length, sleeve),
   **Trousers** (size in UK inches with the EU size beside it, waist, waist up to, hip, inseam)
   and **Shoes** (UK size, foot length cm), each a table of Now and Target. Empty sizes and target
@@ -550,9 +550,14 @@ part.
   kept) and the sizes follow. Saved with Save and committed with the rest of the data, by the
   owner's choice. The proportions use the navel waist; trouser sizes and garment waists follow
   the pelvis waist.
-- The target is 82 kg at 15 % body fat (set 7 Dec 2026): lean mass 69.7 kg, every girth and
-  scale reading worked out for it, and the target clothes and sizes computed by the app's own
-  rules (top XXL by the ease worn today, trousers UK 30).
+- The target is 82 kg at 15 % body fat at 179.5 cm (set 7 Dec 2026): fat 12.3 kg, lean mass
+  69.7 kg (FFMI 21.6, BMI 25.4). The scale readings are the July report scaled to it: muscle,
+  skeletal muscle, protein, water, bone and mineral by lean mass, subcutaneous and visceral fat by
+  fat, BMR by Katch–McArdle (370 + 21.6 × lean mass, which matches the report), obesity degree by
+  weight for height (about 21 % at 82 kg whatever the body fat), the controls against the
+  standard weight and fat; standard and best visual weight depend on height only. The target
+  clothes and sizes come from the app's own rules (top XXL by the ease worn today, trousers UK
+  30).
 - **Goal physique** fits one screen: two figure cards on the left, Now and Target, each with its
   weight and body fat (`features/profile/body-figure.tsx`, front view drawn to scale from the
   Body table, typical values filling gaps): deltoid width from the shoulder width or girth,

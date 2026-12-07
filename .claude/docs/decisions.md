@@ -406,8 +406,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     stop recomputing while locked, so re-measuring the body now can't quietly move a target.
     The lock is page state, not stored (no schema change): the page always opens locked and saving
     locks again. The Goals and body tab was one 2,400 px table mixing tape and scale rows; Body and
-    Composition are now two cards side by side, the scale's rarely used readings fold under "All 20
-    readings", and the body shape left the column headers (the Goal card already shows it). Clothes
+    Composition are now two cards side by side (all 20 scale readings stay in view: folding the
+    rarely used ones under a toggle was tried, and the owner wanted them expanded), and the body shape left the column headers (the Goal card already shows it). Clothes
     that fit was one five-column table with empty size cells on most rows and an explanatory line;
     it's now Tops, Trousers and Shoes cards with Now and Target, each size in its own row. The form
     also takes outside changes to the saved profile when nothing is unsaved.
