@@ -13415,20 +13415,20 @@
       "bmrKcal": 1876,
       "muscleMassKg": 66.2,
       "muscleMassPct": 80.7,
-      "skeletalMusclePct": 55,
+      "skeletalMusclePct": 54.8,
       "proteinPct": 19.5,
-      "boneMassPct": 3,
-      "hydrationPct": 61,
+      "boneMassPct": 3.4,
+      "hydrationPct": 61.3,
       "subcutaneousFatPct": 13.3,
-      "visceralFat": 6,
+      "visceralFat": 5.5,
       "metabolicAgeYears": 24,
       "leanMassKg": 69.7,
-      "obesityDegreePct": 0,
+      "obesityDegreePct": 21,
       "mineralKg": 1.1,
       "bestVisualWeightKg": 69.3,
       "standardWeightKg": 71.8,
       "weightControlKg": -10.2,
-      "fatControlKg": -1.5,
+      "fatControlKg": -1.6,
       "muscleControlKg": 0
     },
     "garmentFit": {
@@ -13477,6 +13477,6 @@
       "thighIn": 23.25,
       "calfIn": 15.75
     },
-    "updatedAt": "2026-12-07T12:36:46.623Z"
+    "updatedAt": "2026-12-07T13:04:08.138Z"
   }
 }
