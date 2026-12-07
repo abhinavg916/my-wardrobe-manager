@@ -51,7 +51,7 @@ focus (queries go stale after 30 s).
   each route's `beforeLoad`): every change is saved, and arriving at the page with no filters set
   restores the saved ones. Clearing filters on the page doesn't bring them back. The closet and
   the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
-  trip page and a brand page keep their cards per row.
+  brand page keeps its cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). A new item can be filled from a product link (`LinkFill`: name, product
   name, article number, price, brand when it matches one, colour family, materials and up to four
@@ -368,15 +368,21 @@ part.
 
 ## Trips
 
-- `/trips` lists trips (newest first) with look previews and the trip score. `/trips/$tripId`
-  starts with the **Itinerary** (the trip's notes, then one row per day: date and label linking
-  to the day, places, dress code and vibe), then **Day by day**, a quiet grid of
-  **day cards**, one per date (Day and Night rows of a date merge; `tripDays` in
-  `features/trips/trip-utils.ts`), with the shared cards-per-row switch (`?density=`). A card's
-  cover is the look's collage on one-look days, or one lead piece per look; the caption is the
-  date and look count, plus the dress code (Default) and look names (Comfortable).
-- Scores: the trip page header shows the trip score, each day card its day score, and the day
-  page the day score plus one per look (see Scores).
+- `/trips` lists trips in two groups, **Upcoming** (soonest first, including one under way) and
+  **Past** (newest first); the headings show only when both have trips. Each card has the
+  destination, dates, days, looks and the weather to dress for, when it is (`tripStatus`: "In 19
+  days", "Tomorrow", or "Day 2 of 6" in green while it's on), the trip score and look previews.
+  An upcoming trip's card adds what needs doing, only when something does: looks without an
+  outfit, and the better looks the stylist found (in green).
+- `/trips/$tripId` is one **timeline**: the trip's notes, then one row per date (Day and Night rows
+  of a date merge; `tripDays` in `features/trips/trip-utils.ts`). Each row has the date (linking to
+  the day) and the day score, then each part of the day (its label, places, dress code and vibe)
+  with that part's looks beside it: the collage, the look's name and score, and "+0.8 better
+  look" when the stylist has one. A look opens the day page scrolled to it (`#look-<row>-<look>`,
+  `lookAnchor`); a look without an outfit shows a dashed "No outfit". The subtitle adds the
+  weather and when the trip is.
+- Scores: the trip page header shows the trip score and the timeline each day's and look's score;
+  the day page shows the day score, one per day in its day strip and one per look (see Scores).
 - **Better looks** (`shared/scores/trip-upgrades.ts`) are re-analysed whenever the data changes:
   for each look the stylist searches the closet and wishlist for its occasion again and proposes
   the best combination when it scores at least 0.5 higher (or any good one for a look with no
@@ -384,19 +390,22 @@ part.
   well (water, trail, venue), never repeats a top another look wears or is proposed, and keeps
   the look's cap and sunglasses. Proposals are never applied on their own, since look notes name
   pieces: the day page shows "A better look" under the look (pieces, score, In / Out, Use this
-  look), day cards show the possible gain (+1.0), and the trip header has Update n looks. Applying
+  look), the timeline shows the possible gain under the look (+1.0), the trips list counts them,
+  and the trip header has Update n looks. Applying
   rewrites the look's outfit (or creates one and points the look at it when the outfit is shared
   or missing), with Undo, and rewrites the look's note (it named the old pieces) from the new
   pieces and the strongest reason. New proposals can follow, since swapped-out tops become free.
-- Clicking a day opens `/trips/$tripId/$date`: **The day** (each row's places, dress code and vibe),
-  then **Looks**, one row per look comparing **From your closet** (its collage linking to the
+- Clicking a day opens `/trips/$tripId/$date`. A **day strip** under the header lists every date
+  of the trip with its day score (the current one pressed; ← and → step through them). Each part
+  of the day then shows its places, dress code and vibe right above its looks (a look named like
+  its part, such as a lone Day look under Day, isn't named twice), one row per look comparing **From your closet** (its collage linking to the
   outfit, pieces with owned in black and wishlist in grey, note, and any better look) with the
   **Stylist's pick** (the look's `ideal`: what a top stylist would curate for that plan with no
   budget, each piece with a colour swatch, brand, cloth and hex, and a note). Both sides have a
   score and an image prompt. The stylist's pieces become stand-in items
   (`shared/scores/ideal-look.ts`, premium tier, category matched by name) and are scored by the same
   look scorer (`itemScorer`), counted as tagged for the look's occasion and weather and without
-  personal taste, so the two numbers compare fairly. The header has previous / next day buttons.
+  personal taste, so the two numbers compare fairly.
   The Goa trip's picks were curated by Claude on 3 Dec 2026 to the styling brief (Loro Piana, Brunello Cucinelli, Zegna, Orlebar Brown, Hermès, Gucci, Saint Laurent, Arc'teryx…); each beats its closet look by 0.1 to 1.2.
 - Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with
   `common/image-prompt.ts`): "Copy collage prompt" on the trip and "Copy day prompt" on a day lay

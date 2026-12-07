@@ -286,3 +286,13 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     keeps "which of these do I own" visible. The core colours left the tiles (decision 50's tile
     edges): beside no word they'd be decoration, so they show in the hover card and the tables.
     My brands is sorted by owned pieces so the counts read in order.
+59. **Trips as a timeline** (2026-12-07). The trip page showed every day twice, as the Itinerary
+    table (what's planned) and the day cards (what's worn), so the owner scrolled between the two,
+    and the cards cut off the dress code and mixed one piece from each look into a cover. The
+    owner chose one timeline: a row per date with the plan beside that day's looks, each look
+    opening the day page at that look. The cards-per-row switch went with the cards, which
+    replaces decision 19's day-card grid (the prompts stay). On the day page the previous / next
+    buttons became a strip of every date with its score (arrow keys still step), and each part's
+    plan sits above its own looks. The trips list says when each trip is and, for upcoming trips,
+    what still needs doing (looks without an outfit, better looks found); decision 18 still
+    holds, so there is no packing or to-buy list.
