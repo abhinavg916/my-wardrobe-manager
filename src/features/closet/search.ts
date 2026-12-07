@@ -3,7 +3,7 @@ import * as z from 'zod'
 import type { Textile } from '#shared/fabrics/taxonomy.ts'
 import { fabricOf } from '#shared/fabrics/read-fabric.ts'
 import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
-import type { Item } from '#shared/model/schema.ts'
+import type { Category, Item } from '#shared/model/schema.ts'
 import {
   CategoryGroupSchema,
   ColorFamilySchema,
@@ -252,3 +252,24 @@ export function sortCloset(
   }
   return sortItems(items, context.wearIndex, sort)
 }
+
+export type Shelf = { category?: Category; items: Item[] }
+
+export function shelve(items: readonly Item[], categories: readonly Category[]): Shelf[] {
+  const byCategory = new Map<string, Item[]>()
+  for (const item of items) {
+    const entries = byCategory.get(item.categoryId)
+    if (entries) entries.push(item)
+    else byCategory.set(item.categoryId, [item])
+  }
+  const shelves: Shelf[] = categories.flatMap((category) => {
+    const entries = byCategory.get(category.id)
+    return entries ? [{ category, items: entries }] : []
+  })
+  const known = new Set(categories.map((category) => category.id))
+  const rest = items.filter((item) => !known.has(item.categoryId))
+  return rest.length > 0 ? [...shelves, { items: rest }] : shelves
+}
+
+export const shelfOrder = (items: readonly Item[], categories: readonly Category[]) =>
+  shelve(items, categories).flatMap((shelf) => shelf.items)

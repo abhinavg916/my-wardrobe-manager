@@ -45,7 +45,8 @@ import { sortOccasions } from '@/common/options'
 import type { Density } from '@/common/density'
 import { densityGrids, densityOptions, densityParam } from '@/common/density'
 import type { ClosetSort } from './search'
-import { countFilters, facetCounts, filterItems, inScope, sortCloset } from './search'
+import { countFilters, facetCounts, filterItems, inScope, shelve, sortCloset } from './search'
+import { ShelfTitle } from './shelf-title'
 import { SelectionBar } from './selection-bar'
 import { useClosetData } from '@/common/closet-data'
 
@@ -105,15 +106,19 @@ export function ClosetPage() {
     search.sort && sortOptions.some((option) => option.value === search.sort)
       ? search.sort
       : 'recent'
-  const visible = useMemo(
+  const shelves = useMemo(
     () =>
-      sortCloset(filterItems(data.items, search, data.lookups, wear), sort, {
-        wearIndex: data.wearIndex,
-        outfits: data.outfits,
-        allItems: data.items,
-      }),
-    [data.items, data.lookups, data.wearIndex, data.outfits, search, wear, sort],
+      shelve(
+        sortCloset(filterItems(data.items, search, data.lookups, wear), sort, {
+          wearIndex: data.wearIndex,
+          outfits: data.outfits,
+          allItems: data.items,
+        }),
+        data.categories,
+      ),
+    [data.items, data.lookups, data.categories, data.wearIndex, data.outfits, search, wear, sort],
   )
+  const visible = useMemo(() => shelves.flatMap((shelf) => shelf.items), [shelves])
   const quickCounts = useMemo(
     () => ({
       laundry: filterItems(data.items, { ...search, status: 'laundry' }, data.lookups, wear).length,
@@ -180,11 +185,12 @@ export function ClosetPage() {
       label: 'All',
       count: sum([...groupCounts.values()]),
     },
-    ...CATEGORY_GROUPS.map((group) => ({
-      value: group,
-      label: groupLabels[group],
-      count: groupCounts.get(group) ?? 0,
-    })),
+    ...CATEGORY_GROUPS.flatMap((group) => {
+      const count = groupCounts.get(group) ?? 0
+      return count > 0 || search.group === group
+        ? [{ value: group, label: groupLabels[group], count }]
+        : []
+    }),
   ]
   const selectedCategories = search.category ?? []
   const categoryChips = search.group
@@ -225,6 +231,8 @@ export function ClosetPage() {
     icon: <SeasonDot season={season} />,
     count: seasonCounts.get(season) ?? 0,
   }))
+
+  const showShelfTitles = !(shelves.length === 1 && selectedCategories.length === 1)
 
   const filtering = countFilters(search) > 0 || Boolean(search.q) || Boolean(search.group)
 
@@ -504,7 +512,8 @@ export function ClosetPage() {
       ) : search.layout === 'list' ? (
         <div className={cn(selecting && 'pb-24')}>
           <ItemList
-            items={visible}
+            shelves={shelves}
+            showShelfTitles={showShelfTitles}
             data={data}
             actions={actions}
             onEdit={openEdit}
@@ -516,20 +525,31 @@ export function ClosetPage() {
           />
         </div>
       ) : (
-        <div className={cn('grid', densityGrids[density], selecting && 'pb-24')}>
-          {visible.map((item) => (
-            <ItemCard
-              key={item.id}
-              item={item}
-              data={data}
-              actions={actions}
-              onEdit={openEdit}
-              onWear={(worn) => wearToday(worn.name, [worn.id])}
-              compact={density === 'compact'}
-              selecting={selecting}
-              selected={selectedIds.has(item.id)}
-              onToggleSelect={toggleSelect}
-            />
+        <div className={cn('flex flex-col gap-12', selecting && 'pb-24')}>
+          {shelves.map((shelf) => (
+            <section key={shelf.category?.id ?? 'other'} className="flex flex-col gap-4">
+              {showShelfTitles && (
+                <h2>
+                  <ShelfTitle shelf={shelf} wishlist={isWishlist} />
+                </h2>
+              )}
+              <div className={cn('grid', densityGrids[density])}>
+                {shelf.items.map((item) => (
+                  <ItemCard
+                    key={item.id}
+                    item={item}
+                    data={data}
+                    actions={actions}
+                    onEdit={openEdit}
+                    onWear={(worn) => wearToday(worn.name, [worn.id])}
+                    compact={density === 'compact'}
+                    selecting={selecting}
+                    selected={selectedIds.has(item.id)}
+                    onToggleSelect={toggleSelect}
+                  />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}
