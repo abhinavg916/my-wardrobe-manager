@@ -43,13 +43,11 @@ export function BrandsPage() {
     return counts
   }, [data.items])
 
-  const piecesOf = (brand: Brand) => {
-    const total = totals.get(brand.id)
-    return (total?.owned ?? 0) + (total?.wishlist ?? 0)
-  }
+  const owned = (brand: Brand) => totals.get(brand.id)?.owned ?? 0
+  const wished = (brand: Brand) => totals.get(brand.id)?.wishlist ?? 0
   const mine = data.brands
-    .filter((brand) => piecesOf(brand) > 0)
-    .sort((a, b) => piecesOf(b) - piecesOf(a) || a.name.localeCompare(b.name))
+    .filter((brand) => owned(brand) + wished(brand) > 0)
+    .sort((a, b) => owned(b) - owned(a) || wished(b) - wished(a) || a.name.localeCompare(b.name))
 
   const update = (patch: Partial<BrandsSearch>) =>
     void navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true })
@@ -152,6 +150,7 @@ export function BrandsPage() {
               brands={shown}
               totals={totals}
               usedBy={usedBy}
+              items={data.items}
               onEdit={(brand) => setEditing(brand)}
             />
           ) : (
@@ -159,6 +158,7 @@ export function BrandsPage() {
               brands={shown}
               totals={totals}
               usedBy={usedBy}
+              items={data.items}
               onEdit={(brand) => setEditing(brand)}
             />
           )
@@ -179,6 +179,7 @@ export function BrandsPage() {
           brands={mine}
           totals={totals}
           usedBy={usedBy}
+          items={data.items}
           onEdit={(brand) => setEditing(brand)}
         />
       ) : (
@@ -186,7 +187,7 @@ export function BrandsPage() {
           brands={mine}
           totals={totals}
           usedBy={usedBy}
-          data={data}
+          items={data.items}
           onEdit={(brand) => setEditing(brand)}
         />
       )}

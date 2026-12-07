@@ -1,52 +1,29 @@
 import { Link } from '@tanstack/react-router'
-import { ExternalLink } from 'lucide-react'
 import type { DragEvent } from 'react'
 import { useState } from 'react'
-import type { Brand, BrandRank } from '#shared/model/schema.ts'
+import type { Brand, BrandRank, Item } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
-import { BRAND_RANK_NOTES, UNRANKED_NOTE, brandCore } from '#shared/brands/tiers.ts'
-import { Badge, Card, CardContent, CardFooter, CardTitle, toneText } from '@/components/ui/display'
+import { brandCore } from '#shared/brands/tiers.ts'
+import { Badge, toneText } from '@/components/ui/display'
 import { rankTones } from '@/common/tones'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { CoreTag, coreEdge } from './core-tag'
+import { CoreTag } from './core-tag'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { hostOf, priceBandLabels, specialtiesOf } from './brand-labels'
+import { specialtiesOf } from './brand-labels'
 import { BrandLogo } from './brand-logo'
 import { BrandMenu, useMoveBrand } from './brand-menu'
-
-const BRAND_DRAG = 'application/x-closetmate-brand'
-
-const MAX_SPECIALTIES = 3
-
-export const revealOnHover =
-  'opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100'
-
-export function piecesLine(total: BrandTotal | undefined) {
-  return [
-    total && total.owned > 0 && `${total.owned} owned`,
-    total && total.wishlist > 0 && `${total.wishlist} on the wishlist`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
-}
-
-export function PriceBandTag({ brand }: { brand: Brand }) {
-  if (!brand.priceBand) return null
-  return (
-    <Badge tone="outline" className="shrink-0">
-      {priceBandLabels[brand.priceBand]}
-    </Badge>
-  )
-}
+import { PriceBandTag, WebsiteLink, piecesLine, revealOnHover, tierNote } from './brand-parts'
+import { BRAND_DRAG, BrandLogoTile } from './brand-tile'
 
 export type TierProps = {
   brands: readonly Brand[]
   totals: ReadonlyMap<string | undefined, BrandTotal>
   usedBy: ReadonlyMap<string, number>
+  items: readonly Item[]
   onEdit: (brand: Brand) => void
 }
 
@@ -60,71 +37,6 @@ function tierRows(brands: readonly Brand[]) {
     }))
     .filter((row) => row.brands.length > 0)
 }
-
-function BrandTile({
-  brand,
-  total,
-  used,
-  onEdit,
-}: {
-  brand: Brand
-  total: BrandTotal | undefined
-  used: number
-  onEdit: () => void
-}) {
-  const specialties = specialtiesOf(brand)
-  const core = brandCore(brand)
-
-  return (
-    <Card
-      size="sm"
-      draggable={!readOnly}
-      onDragStart={(event) => {
-        event.dataTransfer.setData(BRAND_DRAG, brand.id)
-        event.dataTransfer.effectAllowed = 'move'
-      }}
-      className={cn(
-        'group relative',
-        !readOnly && 'active:cursor-grabbing',
-        core && 'border-l-4',
-        coreEdge(core),
-      )}
-    >
-      <CardContent className="flex items-start gap-3">
-        <BrandLogo brand={brand} className="size-10" />
-        <div className="flex min-w-0 flex-col gap-1">
-          <CardTitle className="line-clamp-2">{brand.name}</CardTitle>
-          <CoreTag core={core} />
-        </div>
-      </CardContent>
-      {specialties.length > 0 && (
-        <CardContent>
-          <p className="line-clamp-2 text-muted-foreground">
-            {specialties.slice(0, MAX_SPECIALTIES).join(' · ')}
-          </p>
-        </CardContent>
-      )}
-      <CardFooter className="mt-auto gap-2">
-        <PriceBandTag brand={brand} />
-        <span className="mr-auto truncate text-xs text-muted-foreground">{piecesLine(total)}</span>
-        {!readOnly && (
-          <div className={`relative z-10 ${revealOnHover}`}>
-            <BrandMenu brand={brand} used={used} onEdit={onEdit} />
-          </div>
-        )}
-      </CardFooter>
-      <Link
-        to="/brands/$brandId"
-        params={{ brandId: brand.id }}
-        aria-label={brand.name}
-        draggable={false}
-        className="absolute inset-0 rounded-xl"
-      />
-    </Card>
-  )
-}
-
-const tierNote = (rank: BrandRank | undefined) => (rank ? BRAND_RANK_NOTES[rank] : UNRANKED_NOTE)
 
 function TierPoints({ rank }: { rank: BrandRank | undefined }) {
   return (
@@ -215,7 +127,7 @@ function TierHeading({
 
 const draggedBrand = (event: DragEvent) => event.dataTransfer.types.includes(BRAND_DRAG)
 
-export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
+export function TierList({ brands, totals, usedBy, items, onEdit }: TierProps) {
   const moveBrand = useMoveBrand()
   const [over, setOver] = useState<string | null>(null)
 
@@ -246,13 +158,14 @@ export function TierList({ brands, totals, usedBy, onEdit }: TierProps) {
           <header>
             <TierHeading rank={row.rank} count={row.brands.length} large />
           </header>
-          <div className="-m-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4 rounded-2xl p-2 transition-colors group-data-over/tier:bg-muted">
+          <div className="-m-2 flex flex-wrap content-start gap-3 rounded-2xl p-2 transition-colors group-data-over/tier:bg-muted">
             {row.brands.map((brand) => (
-              <BrandTile
+              <BrandLogoTile
                 key={brand.id}
                 brand={brand}
                 total={totals.get(brand.id)}
                 used={usedBy.get(brand.id) ?? 0}
+                items={items}
                 onEdit={() => onEdit(brand)}
               />
             ))}
@@ -339,22 +252,5 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
         </TableBody>
       ))}
     </table>
-  )
-}
-
-export function WebsiteLink({ url, className }: { url: string; className?: string }) {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      className={cn(
-        'inline-flex max-w-full items-center gap-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline',
-        className,
-      )}
-    >
-      <span className="truncate">{hostOf(url)}</span>
-      <ExternalLink className="size-3.5 shrink-0" />
-    </a>
   )
 }

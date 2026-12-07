@@ -82,6 +82,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
+import { HoverCard } from '@/components/ui/hover-card'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { RatingInput, Stars } from '@/components/ui/rating'
 import { Select } from '@/components/ui/select'
@@ -295,6 +296,22 @@ export function OverlaysSection() {
             </p>
           </PopoverContent>
         </Popover>
+
+        <HoverCard
+          width="sm"
+          trigger={
+            <a href="#hover-card" className="text-sm underline underline-offset-4">
+              Hover card
+            </a>
+          }
+        >
+          <div className="flex flex-col gap-1">
+            <p className="font-medium">Uniqlo</p>
+            <p className="text-xs text-muted-foreground">
+              Supima cotton tees · AIRism innerwear · Oxford shirts
+            </p>
+          </div>
+        </HoverCard>
       </Row>
     </Section>
   )

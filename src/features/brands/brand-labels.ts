@@ -58,3 +58,29 @@ export const specialtiesOf = (brand: Brand) =>
   brand.knownFor.map((entry) => entry.specialty ?? entry.segment)
 
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
+
+const BAND_RANGES: Record<'footwear' | 'ethnic' | 'clothing', Record<PriceBand, string>> = {
+  footwear: {
+    value: 'Shoes under ₹2,500',
+    mid: 'Shoes ₹2,500–6,000',
+    premium: 'Shoes ₹6,000–15,000',
+    luxury: 'Shoes above ₹15,000',
+  },
+  ethnic: {
+    value: 'Sets under ₹2,000',
+    mid: 'Sets ₹2,000–6,000',
+    premium: 'Sets ₹6,000–20,000',
+    luxury: 'Sets above ₹20,000',
+  },
+  clothing: {
+    value: 'Tees under ₹700',
+    mid: 'Tees ₹700–1,500',
+    premium: 'Tees ₹1,500–4,000',
+    luxury: 'Tees above ₹4,000',
+  },
+}
+
+export function priceBandRange(band: PriceBand, core: BrandCore | undefined) {
+  const kind = core === 'footwear' || core === 'ethnic' ? core : 'clothing'
+  return BAND_RANGES[kind][band]
+}

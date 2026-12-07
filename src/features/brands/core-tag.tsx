@@ -14,20 +14,6 @@ const SWATCHES: Record<BrandCore, string> = {
   accessories: 'border border-muted-foreground',
 }
 
-const EDGES: Record<BrandCore, string> = {
-  formal: 'border-l-core-formal',
-  ethnic: 'border-l-core-ethnic',
-  footwear: 'border-l-core-footwear',
-  casual: 'border-l-core-casual',
-  street: 'border-l-core-street',
-  active: 'border-l-core-active',
-  smart: 'border-l-core-smart',
-  basics: 'border-l-core-basics',
-  accessories: 'border-l-muted-foreground',
-}
-
-export const coreEdge = (core: BrandCore | undefined) => (core ? EDGES[core] : undefined)
-
 export function CoreSwatch({ core, className }: { core: BrandCore; className?: string }) {
   return <span aria-hidden className={cn('size-2 shrink-0', SWATCHES[core], className)} />
 }
