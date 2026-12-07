@@ -319,3 +319,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     a Generate step because there are no picks to make first; the Stylist keeps its button
     (decision 57). A quiet "What did you wear yesterday?" row logs yesterday from likely pieces.
     Wear this records `worn` feedback, so learning can start. Wardrobe gaps stay on the Stylist.
+63. **Laundry as wash day, with the guide in views** (2026-12-07). The Laundry tab was one long
+    scroll of reference (basics, a card per fabric, the shelf) with the pieces actually in the wash
+    as a strip on top, so on wash day the owner had to find each piece's fabric card and work out
+    the loads. The owner chose to lead with **Wash day**: the hamper sorted into loads (darks and
+    lights, each split by care class, run at the gentlest member's settings, so one sturdy piece
+    never sets a harsh cycle for a delicate one), each with its settings and a Washed button, and a
+    picker to add pieces as they go in. The reference moved into views beside it: Fabrics as one
+    scannable table whose rows open a side panel with the full care and products, the Shelf, and
+    the Basics. The machine switch, All washed and the per-piece Washed stay. The view isn't
+    remembered (only the machine is), so the tab always opens on what's in the wash. Loads are
+    worked out in `shared/fabrics/wash-loads.ts`; no schema change.
