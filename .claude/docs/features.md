@@ -432,14 +432,18 @@ part.
   destination, dates, days, looks and the weather to dress for, when it is (`tripStatus`: "In 19
   days", "Tomorrow", or "Day 2 of 6" in green while it's on), the trip score and look previews.
   An upcoming trip's card adds what needs doing, only when something does: looks without an
-  outfit, and the better looks the stylist found (in green).
-- `/trips/$tripId` is one **timeline**: the trip's notes, then one row per date (Day and Night rows
-  of a date merge; `tripDays` in `features/trips/trip-utils.ts`). Each row has the date (linking to
-  the day) and the day score, then each part of the day (its label, places, dress code and vibe)
-  with that part's looks beside it: the collage, the look's name and score, and "+0.8 better
-  look" when the stylist has one. A look opens the day page scrolled to it (`#look-<row>-<look>`,
-  `lookAnchor`); a look without an outfit shows a dashed "No outfit". The subtitle adds the
-  weather and when the trip is.
+  outfit, and the better looks the stylist found (in green). While a trip is on, its card links
+  to today's looks ("Today: Day · Night").
+- `/trips/$tripId` is one **timeline** of what to wear: the trip's notes, then one row per date
+  (Day and Night rows of a date merge; `tripDays` in `features/trips/trip-utils.ts`). Each row has
+  the date (linking to the day) and the day score, then each part of the day: its label, places,
+  dress code and vibe across the row, and that part's looks below, three to a row. Each look shows
+  its collage beside its name, score and pieces (owned in the text colour, wishlist pieces in grey,
+  with one line above the timeline saying so, since most pieces have no photo yet and the collage
+  alone can't tell them apart), plus "+0.8 better look" when the stylist has one. A look opens the
+  day page scrolled to it (`#look-<row>-<look>`, `lookAnchor`); a look without an outfit shows a
+  dashed "No outfit". While the trip is on, today's row carries a Today badge and the page opens
+  scrolled to it. The subtitle adds the weather and when the trip is.
 - Scores: the trip page header shows the trip score and the timeline each day's and look's score;
   the day page shows the day score, one per day in its day strip and one per look (see Scores).
 - **Better looks** (`shared/scores/trip-upgrades.ts`) are re-analysed whenever the data changes:
@@ -458,13 +462,18 @@ part.
   of the trip with its day score (the current one pressed; ← and → step through them). Each part
   of the day then shows its places, dress code and vibe right above its looks (a look named like
   its part, such as a lone Day look under Day, isn't named twice), one row per look comparing **From your closet** (its collage linking to the
-  outfit, pieces with owned in black and wishlist in grey, note, and any better look) with the
+  outfit, pieces with a Wishlist badge on wishlist ones, note, Change outfit and Edit note, and
+  any better look) with the
   **Stylist's pick** (the look's `ideal`: what a top stylist would curate for that plan with no
   budget, each piece with a colour swatch, brand, cloth and hex, and a note). Both sides have a
   score and an image prompt. The stylist's pieces become stand-in items
   (`shared/scores/ideal-look.ts`, premium tier, category matched by name) and are scored by the same
   look scorer (`itemScorer`), counted as tagged for the look's occasion and weather and without
   personal taste, so the two numbers compare fairly.
+  A look's note is edited in place (Edit note, or Add a note): Save keeps it with Undo, Escape
+  cancels, ⌘Enter saves, and **Write from the pieces** fills the box with the pieces and the look
+  score's strongest reason (the same note Use this look writes), for notes that still name
+  pieces the outfit no longer has. The subtitle is the trip's name, plus Today on today's date.
   The Goa trip's picks were curated by Claude on 3 Dec 2026 to the styling brief (Loro Piana, Brunello Cucinelli, Zegna, Orlebar Brown, Hermès, Gucci, Saint Laurent, Arc'teryx…); each beats its closet look by 0.1 to 1.2.
 - Prompt generation (wand icon, `features/trips/look-prompt.ts`, built and copied with
   `common/image-prompt.ts`): "Copy collage prompt" on the trip and "Copy day prompt" on a day lay

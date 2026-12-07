@@ -348,3 +348,15 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     you wear; the wear lists say when there's too little logged to judge, and least worn waits
     for two weeks of wears. The toolbar, its score modal, the wishlist switch, the "All" toggles
     and the row links stay. No schema change.
+66. **The trip timeline lists what to wear; notes are editable** (2026-12-07). The timeline showed
+    each look as a small collage with its name, and most pieces have no photo yet, so a look like
+    Wed 30 Dec read as four outlines and the day page had to be opened to see what's worn. Each
+    part's plan now spans the row with its looks below, each look listing its pieces beside the
+    collage (wishlist pieces in grey, said once above the timeline rather than a badge on every
+    piece). Six of the Goa trip's eleven look notes named pieces their outfits no longer had,
+    because outfits change in the builder without touching the note and notes had no editor, so
+    a look's note is now edited in place on the day page, with Write from the pieces to start
+    from the outfit as it is. Change outfit became a labelled button beside it. During a trip,
+    today's row is badged and scrolled to, and the trips list links to today's looks. Decisions
+    18 and 59 still hold: no packing or to-buy list, one timeline, a day page per date. No schema
+    change.
