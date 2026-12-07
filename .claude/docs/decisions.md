@@ -296,3 +296,10 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     plan sits above its own looks. The trips list says when each trip is and, for upcoming trips,
     what still needs doing (looks without an outfit, better looks found); decision 18 still
     holds, so there is no packing or to-buy list.
+60. **Animated icons copied in, not installed** (2026-12-07). The UI/UX story's performance phase
+    measured the main script at 1.68 MB, a third of it `lucide-animated`: the package ships its
+    432 icons in one file whose components can't be tree-shaken, and the app uses 17. Those 17
+    were copied into `src/components/icons/` (MIT), sharing one `animatedIcon` factory for the
+    hover and ref behaviour, and the dependency was removed: the main script is now 1.12 MB
+    (358 KB compressed, from 412 KB). The icons look and move as before; new ones are copied the
+    same way, like shadcn's components.

@@ -16,7 +16,9 @@
   `vite.config.ts`, `tanstackRouter()` must stay before `react()` in the plugin list.
 - TanStack Query for all API calls.
 - React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/model/schema.ts`.
-- Icons: `lucide-react` and `lucide-animated` (needs `motion`); the app is wrapped in
+- Icons: `lucide-react`, plus the animated icons the app uses, copied from lucide-animated (MIT)
+  into `src/components/icons/` rather than installed (the package ships all 432 icons in one
+  file that can't be tree-shaken; decision 60). They need `motion`; the app is wrapped in
   `MotionConfig reducedMotion="user"`.
 - Zod 4 (`import * as z from 'zod'`).
 - Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
@@ -42,6 +44,7 @@ server/                 Hono app. db/ (store, migrate, integrity, seed), routes/
                         export-static.ts (read-only snapshot)
 src/components/shadcn/  shadcn's components (CLI output). With ui/, the only code that imports Base UI.
 src/components/ui/      The app's wrappers, built on shadcn's components and Base UI.
+src/components/icons/   Animated icons copied from lucide-animated, on one `animatedIcon` factory
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, garment-outlines, item-picker, options, outfit-items,

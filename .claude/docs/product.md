@@ -18,7 +18,8 @@ Optimize for simplicity and a fast, polished UI over scalability.
   retailer-inspired styling and no restyling of the components. Aesthetic only, no brand assets.
   Colour carries meaning (scores, statuses, tiers, seasons, charts; decision 54), never
   decoration. Light and dark mode follow the system.
-- **Icons:** `lucide-react` (static) and `lucide-animated` (animated on hover).
+- **Icons:** `lucide-react` (static) and animated ones from lucide-animated, copied into
+  `src/components/icons/` (decision 60).
 - **Stack is decided.** Don't substitute libraries; ask before adding any dependency.
 - **Data lives in git:** `data/` (db.json + images) is committed. The repo is **public**, so never
   commit secrets or anything the owner wouldn't publish.

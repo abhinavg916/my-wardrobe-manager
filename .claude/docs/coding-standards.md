@@ -129,7 +129,10 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
   the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep
   that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
-  animated ones by their `…Icon` names from `lucide-animated` (`PlusIcon`). Pass static icons via
+  animated ones by their `…Icon` names from `@/components/icons/animated-icons` (`PlusIcon`). To
+  add an animated icon, copy its drawing and variants from lucide-animated into that file with
+  `animatedIcon(name, { draw })` (`start` / `stop` only when it doesn't play the `animate` and
+  `normal` variants). Pass static icons via
   `icon={…}`, and animated ones via `animatedIcon={…}`, which plays when the whole button/link is
   hovered (`useIconHover`).
 - Comboboxes keep their value on Escape (Base UI would clear it), and Escape still closes the
