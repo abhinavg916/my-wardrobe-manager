@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { Layers, SearchX, Shuffle, WandSparkles } from 'lucide-react'
+import { Layers, SearchX, Shuffle, Sparkles, WandSparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { IdeaExploration, OutfitIdea } from '#shared/outfit-ideas/explore.ts'
 import { exploreIdeas } from '#shared/outfit-ideas/explore.ts'
@@ -49,6 +49,7 @@ function clean(search: OutfitIdeasSearch): OutfitIdeasSearch {
   return {
     view: search.view === 'looks' ? undefined : search.view,
     tags: search.tags?.length ? search.tags : undefined,
+    go: search.go || undefined,
     seed: search.seed,
     wishlist: search.wishlist || undefined,
   }
@@ -105,9 +106,11 @@ export function StylistPage() {
   })
   const current = (found: IdeaRun | undefined) =>
     found?.key === runKey(selected, includeWishlist, seed) && found.catalogue === catalogue
-  if (!current(run)) setRun(snapshot(exploration, seed))
-  const shown = run && current(run) ? run : snapshot(exploration, seed)
-  const visible = shown.looks.filter((look) => !shown.hidden.includes(look.key)).slice(0, VISIBLE)
+  if (search.go && !current(run)) setRun(snapshot(exploration, seed))
+  const shown = search.go ? (run && current(run) ? run : snapshot(exploration, seed)) : undefined
+  const visible = shown
+    ? shown.looks.filter((look) => !shown.hidden.includes(look.key)).slice(0, VISIBLE)
+    : []
   const sharedReasons = new Set(
     visible.length > 1
       ? (visible[0]?.reasons ?? [])
@@ -118,7 +121,11 @@ export function StylistPage() {
       : [],
   )
 
-  const changeTags = (tags: string[]) => update({ tags, seed: undefined })
+  const changeTags = (tags: string[]) => update({ tags, go: undefined, seed: undefined })
+  const generate = () => {
+    setRun(snapshot(exploration, seed))
+    update({ go: true })
+  }
   const moreIdeas = () => {
     const nextSeed = Math.floor(Math.random() * 2 ** 31) + 1
     const fresh = exploreIdeas(ctx, {
@@ -129,9 +136,10 @@ export function StylistPage() {
       seed: nextSeed,
     })
     setRun(snapshot(fresh, nextSeed))
-    update({ seed: nextSeed })
+    update({ seed: nextSeed, go: true })
   }
   const skip = (idea: OutfitIdea) => {
+    if (!shown) return
     setRun({ ...shown, hidden: [...shown.hidden, idea.key] })
     const pending = record('skipped', idea)
     pending.catch(() => undefined)
@@ -186,11 +194,16 @@ export function StylistPage() {
               onValueChange={(next) => update({ view: next })}
             />
             {view === 'looks' && (
-              <Switch
-                label="Include wishlist"
-                checked={includeWishlist}
-                onCheckedChange={(wishlist) => update({ wishlist })}
-              />
+              <div className="flex items-center gap-6">
+                <Switch
+                  label="Include wishlist"
+                  checked={includeWishlist}
+                  onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
+                />
+                <Button variant="primary" icon={Sparkles} onClick={generate}>
+                  Generate outfits
+                </Button>
+              </div>
             )}
             {view === 'colours' && <PaletteFilters filters={paletteFilters} />}
           </div>
@@ -214,7 +227,15 @@ export function StylistPage() {
         )
       }
     >
-      {view === 'looks' && (
+      {view === 'looks' && !shown && (
+        <EmptyState
+          icon={Sparkles}
+          title="Pick tags, then generate outfits"
+          description="Six looks from your closet, scored for your build. Generate now for looks without picks."
+        />
+      )}
+
+      {view === 'looks' && shown && (
         <section className="flex flex-col gap-6">
           <header className="flex items-center justify-between gap-6">
             <h2 className="font-heading text-base font-medium">

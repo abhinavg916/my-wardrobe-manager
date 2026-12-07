@@ -6,6 +6,7 @@ export const outfitIdeasSearchSchema = z.object({
     .optional()
     .catch(undefined),
   view: z.enum(['looks', 'saved', 'colours', 'gaps', 'build']).optional().catch(undefined),
+  go: z.boolean().optional().catch(undefined),
   seed: z.int().min(1).optional().catch(undefined),
   wishlist: z.boolean().optional().catch(undefined),
 })
