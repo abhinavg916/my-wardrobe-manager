@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import type { Control } from 'react-hook-form'
 import { Controller, useWatch } from 'react-hook-form'
 import type { BodyStats, Composition } from '#shared/model/schema.ts'
 import { feetAndInches } from '#shared/profile/sizes.ts'
-import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/display'
 import { Select } from '@/components/ui/select'
 import {
@@ -55,7 +53,6 @@ const COMPOSITION_ROWS: readonly {
   unit: string
   step: number
   fixed?: boolean
-  more?: boolean
 }[] = [
   { key: 'leanMassKg', label: 'Lean body mass', unit: 'kg', step: 0.1 },
   { key: 'muscleMassKg', label: 'Muscle mass', unit: 'kg', step: 0.1 },
@@ -68,14 +65,14 @@ const COMPOSITION_ROWS: readonly {
   { key: 'boneMassPct', label: 'Bone mass', unit: '%', step: 0.1 },
   { key: 'bmrKcal', label: 'BMR', unit: 'kcal', step: 1 },
   { key: 'metabolicAgeYears', label: 'Metabolic age', unit: 'years', step: 1 },
-  { key: 'mineralKg', label: 'Mineral salt', unit: 'kg', step: 0.1, more: true },
-  { key: 'obesityDegreePct', label: 'Obesity degree', unit: '%', step: 0.1, more: true },
-  { key: 'standardWeightKg', label: 'Standard weight', unit: 'kg', step: 0.1, more: true },
-  { key: 'bestVisualWeightKg', label: 'Best visual weight', unit: 'kg', step: 0.1, more: true },
-  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1, more: true },
-  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1, more: true },
-  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1, more: true },
-  { key: 'ageYears', label: 'Age', unit: 'years', step: 1, fixed: true, more: true },
+  { key: 'mineralKg', label: 'Mineral salt', unit: 'kg', step: 0.1 },
+  { key: 'obesityDegreePct', label: 'Obesity degree', unit: '%', step: 0.1 },
+  { key: 'standardWeightKg', label: 'Standard weight', unit: 'kg', step: 0.1 },
+  { key: 'bestVisualWeightKg', label: 'Best visual weight', unit: 'kg', step: 0.1 },
+  { key: 'weightControlKg', label: 'Weight control', unit: 'kg', step: 0.1 },
+  { key: 'fatControlKg', label: 'Fat control', unit: 'kg', step: 0.1 },
+  { key: 'muscleControlKg', label: 'Muscle control', unit: 'kg', step: 0.1 },
+  { key: 'ageYears', label: 'Age', unit: 'years', step: 1, fixed: true },
 ]
 
 const signedReading = (key: keyof Composition) =>
@@ -174,7 +171,6 @@ const fatMass = (weight?: number, fat?: number) =>
   weight && fat !== undefined ? Math.round(weight * fat) / 100 : undefined
 
 export function CompositionCard({ control, locked }: CardProps) {
-  const [showAll, setShowAll] = useState(false)
   const body = useWatch({ control, name: 'body' })
   const goal = useWatch({ control, name: 'goalBody' })
   const composition = useWatch({ control, name: 'composition' })
@@ -182,13 +178,12 @@ export function CompositionCard({ control, locked }: CardProps) {
   const target = filled(goal ?? {}, body ?? {})
   const fatNow = fatMass(body?.weightKg, body?.bodyFatPct)
   const fatTarget = fatMass(target.weightKg, target.bodyFatPct)
-  const rows = showAll ? COMPOSITION_ROWS : COMPOSITION_ROWS.filter((row) => !row.more)
   return (
     <Card>
       <CardHeader className="min-h-8">
         <CardTitle>Composition</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col items-start gap-3">
+      <CardContent>
         <Table className="table-fixed">
           <TargetTableHeader />
           <TableBody>
@@ -204,7 +199,7 @@ export function CompositionCard({ control, locked }: CardProps) {
                 <Change now={fatNow} target={fatTarget} unit="kg" />
               </TableCell>
             </TableRow>
-            {rows.map((row) => (
+            {COMPOSITION_ROWS.map((row) => (
               <TableRow key={row.key}>
                 <TableCell className="whitespace-normal">
                   <RowLabel label={row.label} unit={row.unit} />
@@ -241,9 +236,6 @@ export function CompositionCard({ control, locked }: CardProps) {
             ))}
           </TableBody>
         </Table>
-        <Button size="sm" variant="ghost" onClick={() => setShowAll((all) => !all)}>
-          {showAll ? 'Fewer readings' : `All ${COMPOSITION_ROWS.length + 1} readings`}
-        </Button>
       </CardContent>
     </Card>
   )
