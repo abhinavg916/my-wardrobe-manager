@@ -5,6 +5,10 @@
  * in fabric-map.ts.
  */
 import type { Season } from '../model/schema.ts'
+import type { Textile } from './textiles.ts'
+
+export { TEXTILES } from './textiles.ts'
+export type { Textile } from './textiles.ts'
 
 // ---------------------------------------------------------------------------------------------
 // Fibres and blends
@@ -97,35 +101,6 @@ export type FibreShare = { fibre: Fibre; share: number }
 
 // ---------------------------------------------------------------------------------------------
 // Textiles
-
-export const TEXTILES = [
-  'poplin',
-  'oxford',
-  'linen',
-  'seersucker',
-  'dobby',
-  'fluid',
-  'satin',
-  'flannel',
-  'twill',
-  'denim',
-  'corduroy',
-  'suiting',
-  'canvas',
-  'shell',
-  'leather',
-  'suede',
-  'jersey',
-  'pique',
-  'rib',
-  'waffle',
-  'fine-knit',
-  'heavy-knit',
-  'open-knit',
-  'fleece',
-  'performance',
-] as const
-export type Textile = (typeof TEXTILES)[number]
 
 export type FabricWeight = 'light' | 'mid' | 'heavy'
 

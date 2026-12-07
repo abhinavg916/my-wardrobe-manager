@@ -1,17 +1,10 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import * as z from 'zod'
 import { Page } from '@/components/layout/page'
 import { Tab, Tabs, TabsList, TabsPanel } from '@/components/ui/choice'
 import { useClosetData } from '@/common/closet-data'
 import { CategorySettings } from './category-settings'
 import { OccasionSettings } from './occasion-settings'
-
-const SETTINGS_TABS = ['categories', 'occasions'] as const
-type SettingsTab = (typeof SETTINGS_TABS)[number]
-
-export const settingsSearchSchema = z.object({
-  tab: z.enum(SETTINGS_TABS).optional().catch(undefined),
-})
+import type { SettingsTab } from './search'
 
 export function SettingsPage() {
   const data = useClosetData()

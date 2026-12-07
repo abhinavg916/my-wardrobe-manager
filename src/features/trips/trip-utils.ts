@@ -1,13 +1,8 @@
 import { maxBy } from 'es-toolkit'
-import * as z from 'zod'
 import { daysBetween, toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import type { ClosetData } from '@/common/closet-data'
-
-export const tripsSearchSchema = z.object({
-  open: z.enum(['new']).optional().catch(undefined),
-})
 
 export function tripDates(trip: Pick<Trip, 'days'>) {
   const dates = trip.days.map((day) => day.date).sort()

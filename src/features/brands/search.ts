@@ -1,5 +1,6 @@
 import * as z from 'zod'
 import { PRICE_BANDS } from '#shared/model/schema.ts'
+import { DensityParamSchema } from '@/common/density'
 
 export const brandsSearchSchema = z.object({
   view: z.enum(['mine']).optional().catch(undefined),
@@ -9,3 +10,5 @@ export const brandsSearchSchema = z.object({
 })
 
 export type BrandsSearch = z.infer<typeof brandsSearchSchema>
+
+export const brandSearchSchema = z.object({ density: DensityParamSchema })

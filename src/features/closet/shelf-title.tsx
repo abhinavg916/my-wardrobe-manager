@@ -1,6 +1,6 @@
 import { sumBy } from 'es-toolkit'
 import { formatPrice } from '@/lib/format'
-import type { Shelf } from './search'
+import type { Shelf } from './filtering'
 
 export function ShelfTitle({ shelf, wishlist }: { shelf: Shelf; wishlist: boolean }) {
   const toBuy = wishlist ? sumBy(shelf.items, (item) => (item.price ?? 0) * item.quantity) : 0

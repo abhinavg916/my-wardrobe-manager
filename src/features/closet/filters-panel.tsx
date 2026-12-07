@@ -27,8 +27,9 @@ import {
   weatherLabels,
 } from '@/common/labels'
 import { sortOccasions, usedValues } from '@/common/options'
-import type { ActiveFilter, ClosetSearch, ListFilterKey } from './search'
-import { activeFilters, countFilters, inScope } from './search'
+import type { ActiveFilter, ListFilterKey } from './filtering'
+import { activeFilters, countFilters, inScope } from './filtering'
+import type { ClosetSearch } from './search'
 import { occasionLabel } from '@/common/closet-lookups'
 import type { ClosetData } from '@/common/closet-data'
 import { weatherIcons } from '@/common/weather-icons'

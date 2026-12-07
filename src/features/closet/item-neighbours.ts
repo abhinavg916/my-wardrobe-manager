@@ -4,7 +4,8 @@ import type { Item } from '#shared/model/schema.ts'
 import { readRemembered } from '@/lib/remembered-search'
 import type { ClosetData } from '@/common/closet-data'
 import type { ClosetSearch } from './search'
-import { closetSearchSchema, filterItems, inScope, shelfOrder, sortCloset } from './search'
+import { filterItems, inScope, shelfOrder, sortCloset } from './filtering'
+import { closetSearchSchema } from './search'
 
 function rememberedSearch(item: Item): ClosetSearch {
   const wishlist = item.status === 'wishlist'

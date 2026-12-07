@@ -2,7 +2,6 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { BRAND_CORE_LABELS, brandCore } from '#shared/brands/tiers.ts'
 import { ArrowLeft, ExternalLink, Pencil, Stamp } from 'lucide-react'
 import { useState } from 'react'
-import * as z from 'zod'
 import type { Item } from '#shared/model/schema.ts'
 import { isOwned } from '#shared/stats/wear-stats.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -15,7 +14,7 @@ import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { ColorDots } from '@/common/colors'
 import type { Density } from '@/common/density'
-import { DensityParamSchema, densityGrids, densityOptions, densityParam } from '@/common/density'
+import { densityGrids, densityOptions, densityParam } from '@/common/density'
 import { ItemVisual } from '@/common/item-visual'
 import { BrandDialog } from './brand-dialog'
 import {
@@ -27,8 +26,6 @@ import {
   CardTitle,
 } from '@/components/ui/display'
 import { priceBandLabels } from './brand-labels'
-
-export const brandSearchSchema = z.object({ density: DensityParamSchema })
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
 

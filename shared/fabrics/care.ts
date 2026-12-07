@@ -11,10 +11,11 @@
  * 2026), in budget and premium picks; premium imports are marked. No prices: they change weekly.
  * Each links to the product pages checked by hand plus Amazon.in and Flipkart searches.
  */
+import type { Machine } from './machines.ts'
 import type { Fibre, Textile } from './taxonomy.ts'
 
-export const MACHINES = ['front', 'top'] as const
-export type Machine = (typeof MACHINES)[number]
+export { MACHINES } from './machines.ts'
+export type { Machine } from './machines.ts'
 
 export const MACHINE_LABELS: Record<Machine, string> = {
   front: 'Front load',

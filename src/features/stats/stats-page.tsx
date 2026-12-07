@@ -1,7 +1,6 @@
 import { sumBy } from 'es-toolkit'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useMemo } from 'react'
-import * as z from 'zod'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import type { CategoryGroup } from '#shared/model/schema.ts'
@@ -32,10 +31,6 @@ import { SectionTitle } from '@/components/ui/display'
 import { readOnly } from '@/lib/read-only'
 import { ScoreGains } from './score-gains'
 import { BarList, ItemRankList, Panel, StatTile } from './stats-parts'
-
-export const statsSearchSchema = z.object({
-  wishlist: z.boolean().optional().catch(undefined),
-})
 
 const IDLE_DAYS = 90
 const TOP = 5

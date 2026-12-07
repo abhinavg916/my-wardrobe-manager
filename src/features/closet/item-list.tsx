@@ -14,7 +14,7 @@ import { ItemVisual } from '@/common/item-visual'
 import { statusLabels, statusTones } from '@/common/labels'
 import type { ItemActions } from './item-actions'
 import { ItemMenu } from './item-actions'
-import type { Shelf } from './search'
+import type { Shelf } from './filtering'
 import { ShelfTitle } from './shelf-title'
 
 const headCell =

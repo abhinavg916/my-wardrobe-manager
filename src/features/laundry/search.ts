@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { MACHINES } from '#shared/fabrics/care.ts'
+import { MACHINES } from '#shared/fabrics/machines.ts'
 
 export const LAUNDRY_VIEWS = ['products', 'basics'] as const
 
