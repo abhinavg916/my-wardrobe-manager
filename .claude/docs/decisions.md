@@ -429,3 +429,13 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     smart-scale composition, now and target), **Sizes** (what tops, trousers and shoes measure and
     the size to buy, now and target) and **Physique** (the figures, proportions and outfit
     overlay). The addresses stay (`?view=clothes`, `?view=physique`), so old links keep working.
+73. **Closet and wishlist on shelves** (2026-12-07). Both pages were one stream of 130 and 97 cards
+    in the order they were added, so finding "my tees" or comparing the six black trousers on the
+    wishlist meant scrolling the lot, and the list layout's Category column was the only grouping.
+    The owner asked to rethink both: pieces now sit on a shelf per category, in the Settings
+    order, each headed by its name and count and, on the wishlist, what the shelf costs; the
+    chosen sort orders each shelf, so "Recently added" puts a new piece first on its own shelf
+    rather than first on the page. The list layout uses the same shelves and drops its Category
+    column. Category tabs with nothing in them (the wishlist's Innerwear 0) are hidden. Every
+    control stays: tabs, quick chips, filters, sort, cards per row, list, select mode and the
+    hover actions. No schema change.

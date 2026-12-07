@@ -44,16 +44,21 @@ focus (queries go stale after 30 s).
   much as possible in as few clicks as possible: no page header (Add item sits in the top bar), a
   toolbar with the item summary, search, **Brand**, **Occasion** and **Season** dropdown filters
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
-  everything else, and sort; category tabs with counts (under a tab, quick filter chips for its categories, e.g.
+  everything else, and sort; category tabs with counts (a group with nothing in it is left out
+  unless it's the one picked; under a tab, quick filter chips for its categories, e.g.
   Shirts, T-shirts, Polos, Hoodies under Tops, each with a live count; several can be picked) and a
   layout switch: cards per row (Compact 8, name and colour only; Default 6; Comfortable 4, from
   `common/density.tsx`) or **List** (`layout=list`, `features/closet/item-list.tsx`): a table of
-  each piece's photo, name, colours, brand, category and wears (price on the wishlist; that
-  column shows only once a piece has a value), with the same hover actions and select mode;
-  active filters as
-  removable chips. Cards have hover quick actions: Wear today (active
-  pieces), Mark as bought (wishlist) and the ⋯ menu. A photo dropped or pasted on a "No photo"
-  card is added to it.
+  each piece's photo, name, colours, brand and wears (price on the wishlist; that column shows
+  only once a piece has a value), with the same hover actions and select mode; active filters as
+  removable chips. Cards have hover quick actions: Wear today (active pieces), Mark as bought
+  (wishlist) and the ⋯ menu. A photo dropped or pasted on a "No photo" card is added to it.
+- **Shelves**: both layouts group the pieces by category, in the categories' order from Settings
+  (T-shirts, Polos, Shirts… Jeans, Chinos & trousers…), each under its name and count, plus on the
+  wishlist what that shelf costs ("Polos 21 · ₹71,287", quantity counted); the sort applies within
+  each shelf (`shelve` in `features/closet/search.ts`). With one category picked the heading is
+  left out. Shift-click ranges in select mode and the item page's previous / next follow the
+  shelf order (`shelfOrder`).
 - Quick chips beside the category tabs, shown only when they have pieces: **In the wash**
   (`status=laundry`), **Not worn in 90 days** (`idle`, `notWornSince`), **Needs photo**
   (`noPhoto`; turns off `withPhoto`) and **No brand** (`noBrand`; the Unbranded row on Stats opens
