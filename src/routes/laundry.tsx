@@ -8,7 +8,7 @@ import { rememberSearch } from '@/lib/remembered-search'
 
 const rememberMachine = rememberSearch<LaundrySearch>({
   scope: () => 'laundry',
-  pick: (search) => search,
+  pick: ({ machine }) => ({ machine }),
   parse: (value) => laundrySearchSchema.safeParse(value).data,
 })
 

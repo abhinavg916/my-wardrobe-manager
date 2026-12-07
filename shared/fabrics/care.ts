@@ -365,7 +365,7 @@ const settings = (
     water: front[1],
     spin: front[2] === 'no spin' ? 'No spin' : `${front[2]} rpm`,
   },
-  top: { cycle: top[0], water: COLD, spin: `${top[1]} spin` },
+  top: { cycle: top[0], water: COLD, spin: top[1] === 'No spin' ? 'No spin' : `${top[1]} spin` },
   soak,
 })
 
