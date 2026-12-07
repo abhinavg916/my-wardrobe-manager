@@ -268,12 +268,26 @@ focus (queries go stale after 30 s).
 ## Stats, settings, brands
 
 - `/stats` (`?wishlist=true` includes the wishlist) is about **wardrobe balance, never price**
-  (`shared/wardrobe/balance.ts` → `wardrobeBalance`): pieces, tops, bottoms, footwear and layers in
-  the locked toolbar, then colours (with the share of neutral clothes), a season × slot table,
-  dress level (active and lounge, casual, smart casual, dressy), types (most first), brands
-  (pieces without one as Unbranded, last), fabrics, occasions, patterns and fits; long lists show eight with "All". Each row (and each
-  season in the table) opens the closet filtered to it. Once wears are logged, most
-  worn, least worn and not worn in 90+ days follow (`shared/stats/wear-stats.ts`).
+  (`shared/wardrobe/balance.ts` → `wardrobeBalance`). The locked toolbar has the wardrobe score
+  (its breakdown in the modal) and pieces, tops, bottoms, footwear and layers, then four sections:
+  - **Raise the score**: the three parameters that cost the most points (`scoreGains`: what full
+    marks on each would add, shown as +0.7), each with its own score, note and where to act on it:
+    essentials, occasions and shoes open Wardrobe gaps, flatters the build opens Your build, the
+    wear habits open Today, and duplicates open the closet filtered to the alike pieces (the
+    part's `focus`). Parameters gaining less than 0.05 are left out.
+  - **When you can wear it**: a season × slot table, dress level (active and lounge, casual,
+    smart casual, dressy) and occasions.
+  - **What it's made of**: colours (with the share of neutral clothes; very light and very dark
+    bars outlined), types (most first), fabrics, brands (pieces without one as Unbranded, last),
+    patterns and fits.
+  - **What you wear**: until two weeks of wears are logged, one line says how many days are
+    logged and that rotation, evenness and outfit variety join the score at 14 (with Log today's
+    look); once any are logged, most worn and not worn in 90+ days (its count opens the closet's
+    idle filter), plus least worn from two weeks on (`shared/stats/wear-stats.ts`).
+
+  Long lists show eight with "All". Each row (and each season in the table) opens the closet
+  filtered to it.
+
 - `/settings` (`?tab=occasions`; not in the nav, open it by its address): categories per group
   and occasions (parents with children),
   each with add/edit dialogs, move up/down (rewrites `sortOrder` 0..n) and delete with undo; the

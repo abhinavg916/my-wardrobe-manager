@@ -339,3 +339,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     often". Basics became a routine in four steps (before the wash, in the machine, after the
     wash, between wears), each habit where it's used and the machine's own habits badged; two
     habits joined Between wears (treat stains at once, store clean and dry). No schema change.
+65. **Stats lead with what would raise the score** (2026-12-07). Stats was a row of figures and
+    twelve equal cards, with the score's reasons hidden in its modal and nothing saying what
+    stands out or what to do. The page now opens with the three score parameters that cost the
+    most points, each with what full marks would add and a link to act on it (Wardrobe gaps,
+    Your build, Today, or the closet filtered to the alike pieces, carried as a score part's
+    `focus`). The cards below are grouped under When you can wear it, What it's made of and What
+    you wear; the wear lists say when there's too little logged to judge, and least worn waits
+    for two weeks of wears. The toolbar, its score modal, the wishlist switch, the "All" toggles
+    and the row links stay. No schema change.
