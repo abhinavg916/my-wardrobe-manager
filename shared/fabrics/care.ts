@@ -338,6 +338,17 @@ export function productsFor(need: CareNeed, machine: Machine): CareProduct[] {
     .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'budget' ? -1 : 1))
 }
 
+/** One thing to use on a cloth and how often: a product the shelf stocks, or a service or tool
+ * the shelf doesn't (a dry cleaner, a clothes brush). */
+export type CareStep = { need: CareNeed; often: string } | { product: string; often: string }
+
+export const careStepLabel = (step: CareStep) =>
+  'need' in step ? CARE_NEED_LABELS[step.need] : step.product
+
+/** The products a cloth needs from the shelf, most important first. */
+export const careNeeds = (care: FabricCare): CareNeed[] =>
+  care.routine.flatMap((step) => ('need' in step ? [step.need] : []))
+
 export type FabricCare = {
   level: CareLevel
   /** Machine settings; none for cloth that never goes in water. */
@@ -348,8 +359,9 @@ export type FabricCare = {
   iron: string
   /** Fabric conditioner (Comfort and the like), or what to use instead. */
   conditioner: string
-  /** What to buy for it, most important first. */
-  needs: readonly CareNeed[]
+  /** What to use on it and how often, most important first. The wash product's "often" is how
+   * often to wash the piece. */
+  routine: readonly CareStep[]
   /** One habit that adds the most years. */
   tip?: string
 }
@@ -381,7 +393,11 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a hanger in the shade; smooth the collar, placket and cuffs while damp.',
     iron: 'Hot with steam while slightly damp: collar, cuffs, sleeves, then the body.',
     conditioner: 'A light dose keeps it soft; skip it if you like a crisp shirt.',
-    needs: ['detergent', 'stains', 'conditioner'],
+    routine: [
+      { need: 'detergent', often: 'after 1–2 wears' },
+      { need: 'stains', often: 'collar and cuffs, before each wash' },
+      { need: 'conditioner', often: 'a light dose, if you like it soft' },
+    ],
   },
   oxford: {
     level: 'machine',
@@ -394,7 +410,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a hanger in the shade, shaken out and smoothed.',
     iron: 'Medium-hot with steam, or not at all: Oxford looks right a little rumpled.',
     conditioner: 'Optional; a light dose softens it without losing its body.',
-    needs: ['detergent', 'stains'],
+    routine: [
+      { need: 'detergent', often: 'after 2–3 wears' },
+      { need: 'stains', often: 'collar and cuffs, when grimy' },
+    ],
   },
   linen: {
     level: 'gentle',
@@ -404,7 +423,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     iron: 'Very hot with plenty of steam while still damp, or wear the soft crumple.',
     conditioner:
       'Skip it: linen softens with every wash. Half a cup of white vinegar in the rinse helps in hard water.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 2–3 wears, aired between' }],
     tip: 'The less it spins, the less it creases.',
   },
   seersucker: {
@@ -414,7 +433,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a hanger; shake it out and the pucker comes back on its own.',
     iron: 'Never: pressing flattens the pucker that keeps it off the skin.',
     conditioner: 'Skip it.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 1–2 wears' }],
     tip: 'The easiest cloth to travel with: no iron needed.',
   },
   dobby: {
@@ -424,7 +443,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a hanger in the shade.',
     iron: 'Medium on the reverse with light steam; don’t press the texture flat.',
     conditioner: 'Optional, a light dose.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 2–3 wears' }],
   },
   fluid: {
     level: 'hand',
@@ -433,7 +452,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a padded hanger or flat, in the shade. Never tumble: it shrinks.',
     iron: 'Low to medium on the reverse while slightly damp, or a steamer.',
     conditioner: 'A light dose is fine.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'after 2–3 wears' }],
     tip: 'The first wash can shrink it; check the label before the first wash.',
   },
   satin: {
@@ -443,7 +462,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat or on a padded hanger, away from sun and heat.',
     iron: 'Low on the reverse through a cotton cloth.',
     conditioner: 'Skip it; it dulls the sheen.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'after 2–3 wears' }],
   },
   flannel: {
     level: 'gentle',
@@ -452,7 +471,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'On a hanger; a low tumble only if it must dry fast.',
     iron: 'Rarely needed; medium if you do.',
     conditioner: 'Yes, a normal dose keeps the nap soft.',
-    needs: ['detergent', 'conditioner'],
+    routine: [
+      { need: 'detergent', often: 'after 3–4 wears' },
+      { need: 'conditioner', often: 'a normal dose, every wash' },
+    ],
     tip: 'Wash less: air it out between wears.',
   },
   twill: {
@@ -462,7 +484,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang by the waistband in the shade.',
     iron: 'Medium-hot on the reverse, or steam out the creases.',
     conditioner: 'A light dose is fine; skip it for stretch chinos.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 4–5 wears' }],
     tip: 'Spot clean between washes; chinos fade at the seams first.',
   },
   denim: {
@@ -472,7 +494,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang inside out in the shade. Never tumble: it shrinks and kills the stretch.',
     iron: 'Not needed; a quick steam if you want it sharp.',
     conditioner: 'Skip it: it breaks down stretch and dulls the indigo.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'every 5–10 wears' }],
     tip: 'Air jeans out overnight instead of washing them.',
   },
   corduroy: {
@@ -482,7 +504,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang, and brush the pile in its direction while still damp.',
     iron: 'Avoid; steam from the inside if it creases.',
     conditioner: 'A light dose keeps the pile soft.',
-    needs: ['detergent', 'conditioner'],
+    routine: [
+      { need: 'detergent', often: 'after 4–5 wears' },
+      { need: 'conditioner', often: 'a light dose, every wash' },
+    ],
   },
   suiting: {
     level: 'specialist',
@@ -490,7 +515,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Air it overnight on a shaped hanger before it goes back in the wardrobe.',
     iron: 'Steam, or press through a damp cloth on the wool setting.',
     conditioner: 'None.',
-    needs: [],
+    routine: [
+      { product: 'Dry cleaner', often: 'once or twice a season' },
+      { product: 'Clothes brush', often: 'after each wear' },
+    ],
     tip: 'Rest it a day between wears and store it in a breathable bag with cedar.',
   },
   canvas: {
@@ -500,7 +528,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang in the shade; stuff sneakers with paper and dry them away from direct sun.',
     iron: 'Not needed; hot if you must.',
     conditioner: 'Skip it.',
-    needs: ['detergent', 'sneakers'],
+    routine: [
+      { need: 'detergent', often: 'after 3–4 wears' },
+      { need: 'sneakers', often: 'by hand, when they look dirty' },
+    ],
   },
   shell: {
     level: 'gentle',
@@ -509,7 +540,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang to dry; a short low tumble revives the water-repellent finish.',
     iron: 'Never: nylon melts.',
     conditioner: 'Never: it clogs the water repellency.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'a few times a season, or when grimy' }],
   },
   leather: {
     level: 'specialist',
@@ -517,7 +548,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'If it gets wet, dry it slowly away from heat; shoes on cedar shoe trees or stuffed with paper.',
     iron: 'Never.',
     conditioner: 'Leather cream or polish every 2–3 months, never fabric conditioner.',
-    needs: ['leather'],
+    routine: [{ need: 'leather', often: 'cream or polish every 2–3 months' }],
     tip: 'In the monsoon, wipe off any mould and store it with silica gel in a breathable bag.',
   },
   suede: {
@@ -526,7 +557,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'If it gets wet, blot it, dry it away from heat, then brush the nap back up.',
     iron: 'Never.',
     conditioner: 'None; a protector spray before the first wear and each season.',
-    needs: ['suede'],
+    routine: [{ need: 'suede', often: 'brush after wearing; protector spray each season' }],
     tip: 'Keep it out of the monsoon.',
   },
   jersey: {
@@ -540,7 +571,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Fold over a line or dry flat: a hanger stretches the shoulders. Shade, so colours don’t fade.',
     iron: 'Low to medium inside out, never over a print; often not needed.',
     conditioner: 'A light dose keeps cotton tees soft.',
-    needs: ['detergent', 'conditioner'],
+    routine: [
+      { need: 'detergent', often: 'after every wear' },
+      { need: 'conditioner', often: 'a light dose, every wash' },
+    ],
     tip: 'Graphic tees: always inside out, never tumbled.',
   },
   pique: {
@@ -550,7 +584,10 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat or folded over a line, collar laid flat so it doesn’t curl.',
     iron: 'Low on the collar only.',
     conditioner: 'A light dose.',
-    needs: ['detergent', 'conditioner'],
+    routine: [
+      { need: 'detergent', often: 'after 1–2 wears' },
+      { need: 'conditioner', often: 'a light dose, every wash' },
+    ],
   },
   rib: {
     level: 'gentle',
@@ -559,7 +596,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat, reshaped while damp: hanging stretches it.',
     iron: 'Not needed.',
     conditioner: 'A light dose.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after every wear' }],
   },
   waffle: {
     level: 'gentle',
@@ -568,7 +605,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat or folded over a line.',
     iron: 'Not needed.',
     conditioner: 'Skip it: it flattens the waffle.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 2–3 wears' }],
   },
   'fine-knit': {
     level: 'gentle',
@@ -577,7 +614,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat on a towel, reshaped. Never hang or tumble.',
     iron: 'None; steam out creases.',
     conditioner: 'Cotton knits: a light dose. Wool: a wool-safe conditioner or none.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'after 3–5 wears, aired between' }],
     tip: 'Fold knits, never hang them; comb off pills.',
   },
   'heavy-knit': {
@@ -587,7 +624,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat on a towel for a day or two, reshaped.',
     iron: 'Never.',
     conditioner: 'A wool-safe conditioner or none.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'rarely: every 5–10 wears' }],
     tip: 'Store folded with cedar; air it between wears instead of washing.',
   },
   'open-knit': {
@@ -597,7 +634,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Flat, reshaped.',
     iron: 'Not needed.',
     conditioner: 'A light dose.',
-    needs: ['delicates'],
+    routine: [{ need: 'delicates', often: 'after 2–3 wears' }],
   },
   fleece: {
     level: 'machine',
@@ -606,7 +643,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang, or a low tumble.',
     iron: 'Never.',
     conditioner: 'Skip it: it mats the fleece and makes it pill.',
-    needs: ['detergent'],
+    routine: [{ need: 'detergent', often: 'after 3–4 wears' }],
   },
   performance: {
     level: 'machine',
@@ -619,7 +656,7 @@ export const TEXTILE_CARE: Record<Textile, FabricCare> = {
     dry: 'Hang in the shade. No tumble: heat breaks the stretch and sets odour.',
     iron: 'Never, or the lowest setting.',
     conditioner: 'Never: it clogs the wicking and traps smell.',
-    needs: ['activewear'],
+    routine: [{ need: 'activewear', often: 'after every wear, the same day' }],
   },
 }
 

@@ -13,7 +13,7 @@
 import type { Category, Item } from '../model/schema.ts'
 import { garmentProfile } from '../stylist/garment.ts'
 import type { CareNeed, FabricCare, Machine, MachineSettings } from './care.ts'
-import { TEXTILE_CARE } from './care.ts'
+import { careNeeds, TEXTILE_CARE } from './care.ts'
 import { fabricOf } from './read-fabric.ts'
 import type { Textile } from './taxonomy.ts'
 
@@ -55,7 +55,7 @@ const shadeOf = (item: Item, category: Category | undefined): Shade =>
   garmentProfile(item, category).value >= LIGHT_FROM ? 'lights' : 'darks'
 
 function classOf(care: FabricCare): LoadClass {
-  if (care.needs.includes('activewear')) return 'activewear'
+  if (careNeeds(care).includes('activewear')) return 'activewear'
   if (care.level === 'hand') return 'hand'
   if (care.level === 'gentle') return 'gentle'
   return 'everyday'
@@ -120,7 +120,7 @@ export function planLoads(
         key: `specialist-${textile}`,
         textile,
         items: [],
-        need: care.needs[0],
+        need: careNeeds(care)[0],
       }
       entry.items.push(item)
       specialist.set(textile, entry)
@@ -146,7 +146,7 @@ export function planLoads(
     }
     fabrics.sort((a, b) => b.items.length - a.items.length)
     const soaks = new Set(fabrics.map(({ textile }) => TEXTILE_CARE[textile].method?.soak))
-    const needs = new Set(fabrics.flatMap(({ textile }) => TEXTILE_CARE[textile].needs))
+    const needs = new Set(fabrics.flatMap(({ textile }) => careNeeds(TEXTILE_CARE[textile])))
     return {
       kind: 'machine',
       key,

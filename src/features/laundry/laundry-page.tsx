@@ -4,6 +4,7 @@ import type { CareNeed, Machine } from '#shared/fabrics/care.ts'
 import {
   CARE_NEED_LABELS,
   CARE_NEEDS,
+  careNeeds,
   LAUNDRY_BASICS,
   MACHINE_BASICS,
   MACHINE_LABELS,
@@ -89,7 +90,6 @@ export function LaundryPage() {
   const machine = search.machine ?? 'front'
   const view: ViewValue = search.view ?? 'wash'
   const [panel, setPanel] = useState<FabricPanel>({ open: false })
-  const [showAllFabrics, setShowAllFabrics] = useState(false)
 
   const update = (patch: Partial<LaundrySearch>) =>
     void navigate({ to: '/laundry', search: { ...search, ...patch }, replace: true })
@@ -136,7 +136,7 @@ export function LaundryPage() {
     [inTheWash, lookups, machine],
   )
   const shelfNeeds = CARE_NEEDS.filter((need) =>
-    owned.some((entry) => TEXTILE_CARE[entry.textile].needs.includes(need)),
+    owned.some((entry) => careNeeds(TEXTILE_CARE[entry.textile]).includes(need)),
   )
 
   const viewOptions: { value: ViewValue; label: string; count?: number }[] = [
@@ -174,15 +174,7 @@ export function LaundryPage() {
       }
     >
       {view === 'wash' && <WashDay loads={loads} machine={machine} onOpenFabric={openFabric} />}
-      {view === 'fabrics' && (
-        <FabricTable
-          owned={owned}
-          machine={machine}
-          showAll={showAllFabrics}
-          onShowAll={setShowAllFabrics}
-          onOpen={openFabric}
-        />
-      )}
+      {view === 'fabrics' && <FabricTable owned={owned} machine={machine} onOpen={openFabric} />}
       {view === 'shelf' && <Shelf needs={shelfNeeds} machine={machine} />}
       {view === 'basics' && <Basics machine={machine} />}
       <FabricSheet

@@ -1,13 +1,9 @@
 import { ExternalLink, Search } from 'lucide-react'
-import type { CareNeed, CareProduct, FabricCare, Machine } from '#shared/fabrics/care.ts'
-import {
-  CARE_LEVEL_LABELS,
-  CARE_NEED_LABELS,
-  productsFor,
-  shopLinks,
-} from '#shared/fabrics/care.ts'
+import type { CareNeed, CareProduct, CareStep, FabricCare, Machine } from '#shared/fabrics/care.ts'
+import { CARE_LEVEL_LABELS, careStepLabel, productsFor, shopLinks } from '#shared/fabrics/care.ts'
 import { Badge, toneFill } from '@/components/ui/display'
 import type { Tone } from '@/components/ui/display'
+import { capitalize } from '@/lib/format'
 
 export const productName = (product: CareProduct) => `${product.brand} ${product.name}`
 
@@ -126,17 +122,27 @@ export function topPicks(need: CareNeed, machine: Machine) {
   })
 }
 
-export function CareProducts({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
+export function CareProducts({
+  routine,
+  machine,
+}: {
+  routine: readonly CareStep[]
+  machine: Machine
+}) {
   return (
     <section className="flex flex-col gap-4 border-t pt-4">
-      <h4 className="font-medium">Products</h4>
-      {needs.map((need) => (
-        <div key={need} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4">
-          <span className="text-muted-foreground">{CARE_NEED_LABELS[need]}</span>
+      <h4 className="font-medium">Products and how often</h4>
+      {routine.map((step) => (
+        <div key={careStepLabel(step)} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4">
+          <span className="flex flex-col gap-0.5">
+            <span className="text-muted-foreground">{careStepLabel(step)}</span>
+            <span className="text-xs text-muted-foreground">{capitalize(step.often)}</span>
+          </span>
           <div className="flex flex-col gap-2.5">
-            {topPicks(need, machine).map((product) => (
-              <ProductEntry key={productName(product)} product={product} />
-            ))}
+            {'need' in step &&
+              topPicks(step.need, machine).map((product) => (
+                <ProductEntry key={productName(product)} product={product} />
+              ))}
           </div>
         </div>
       ))}

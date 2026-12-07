@@ -4,6 +4,7 @@
  * and what it does for the owner's build worn on top or below; the brief behind those effects is
  * in fabric-map.ts.
  */
+import type { Season } from '../model/schema.ts'
 
 // ---------------------------------------------------------------------------------------------
 // Fibres and blends
@@ -572,33 +573,140 @@ export const TEXTILE_TRAITS: Record<Textile, TextileTraits> = {
   },
 }
 
-/** What each cloth usually makes, in plain words, for when the owner has no piece in it yet. */
-export const TEXTILE_USES: Record<Textile, string> = {
-  poplin: 'Dress shirts',
-  oxford: 'Button-down shirts',
-  linen: 'Summer shirts and trousers',
-  seersucker: 'Summer shirts and shorts',
-  dobby: 'Textured shirts',
-  fluid: 'Drapey shirts',
-  satin: 'Evening shirts',
-  flannel: 'Winter shirts and overshirts',
-  twill: 'Chinos',
-  denim: 'Jeans and jackets',
-  corduroy: 'Trousers and overshirts',
-  suiting: 'Suits and trousers',
-  canvas: 'Sneakers, cargos and bags',
-  shell: 'Rain and wind jackets',
-  leather: 'Shoes, belts and jackets',
-  suede: 'Shoes and jackets',
-  jersey: 'T-shirts',
-  pique: 'Polos',
-  rib: 'Fitted tees and tanks',
-  waffle: 'Long-sleeve tees',
-  'fine-knit': 'Light sweaters and knit polos',
-  'heavy-knit': 'Chunky sweaters',
-  'open-knit': 'Summer knit polos',
-  fleece: 'Hoodies and sweatpants',
-  performance: 'Gym and running wear',
+/**
+ * What each cloth is worn as, when and where, in plain words: what it usually makes (for cloth the
+ * owner has no piece in yet), the seasons it suits (by the curation guide's season table, fabric
+ * first: breathable cloth through the heat, nothing slow-drying or water-shy in the monsoon) and
+ * the occasions it dresses for, in the stylist's occasion words.
+ */
+export type TextileWear = { uses: string; seasons: readonly Season[]; occasions: string }
+
+export const TEXTILE_WEAR: Record<Textile, TextileWear> = {
+  poplin: {
+    uses: 'Dress shirts',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Office, smart casual, events',
+  },
+  oxford: {
+    uses: 'Button-down shirts',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Office, smart casual, weekend',
+  },
+  linen: {
+    uses: 'Summer shirts and trousers',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn'],
+    occasions: 'Weekend, beach, smart casual',
+  },
+  seersucker: {
+    uses: 'Summer shirts and shorts',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn'],
+    occasions: 'Beach, weekend, travel',
+  },
+  dobby: {
+    uses: 'Textured shirts',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Smart casual, date night',
+  },
+  fluid: {
+    uses: 'Drapey shirts',
+    seasons: ['spring', 'summer', 'autumn'],
+    occasions: 'Date night, party, resort',
+  },
+  satin: {
+    uses: 'Evening shirts',
+    seasons: ['spring', 'autumn', 'winter'],
+    occasions: 'Party, evenings',
+  },
+  flannel: {
+    uses: 'Winter shirts and overshirts',
+    seasons: ['autumn', 'winter'],
+    occasions: 'Weekend, travel',
+  },
+  twill: {
+    uses: 'Chinos',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Office, smart casual, weekend',
+  },
+  denim: {
+    uses: 'Jeans and jackets',
+    seasons: ['spring', 'autumn', 'winter'],
+    occasions: 'Everyday, weekend, street',
+  },
+  corduroy: {
+    uses: 'Trousers and overshirts',
+    seasons: ['autumn', 'winter'],
+    occasions: 'Weekend, smart casual',
+  },
+  suiting: {
+    uses: 'Suits and trousers',
+    seasons: ['autumn', 'winter'],
+    occasions: 'Office, weddings, events',
+  },
+  canvas: {
+    uses: 'Sneakers, cargos and bags',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Everyday, travel, street',
+  },
+  shell: {
+    uses: 'Rain and wind jackets',
+    seasons: ['monsoon', 'autumn', 'winter'],
+    occasions: 'Travel, trek, rain',
+  },
+  leather: {
+    uses: 'Shoes, belts and jackets',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Everyday, office, evenings',
+  },
+  suede: {
+    uses: 'Shoes and jackets',
+    seasons: ['spring', 'summer', 'autumn', 'winter'],
+    occasions: 'Smart casual, date night, weekend',
+  },
+  jersey: {
+    uses: 'T-shirts',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn', 'winter'],
+    occasions: 'Everyday, weekend, street',
+  },
+  pique: {
+    uses: 'Polos',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn', 'winter'],
+    occasions: 'Everyday, smart casual, weekend',
+  },
+  rib: {
+    uses: 'Fitted tees and tanks',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn', 'winter'],
+    occasions: 'Everyday, date night',
+  },
+  waffle: {
+    uses: 'Long-sleeve tees',
+    seasons: ['spring', 'autumn', 'winter'],
+    occasions: 'Weekend, lounge, travel',
+  },
+  'fine-knit': {
+    uses: 'Light sweaters and knit polos',
+    seasons: ['spring', 'autumn', 'winter'],
+    occasions: 'Smart casual, office, date night',
+  },
+  'heavy-knit': {
+    uses: 'Chunky sweaters',
+    seasons: ['autumn', 'winter'],
+    occasions: 'Weekend, travel',
+  },
+  'open-knit': {
+    uses: 'Summer knit polos',
+    seasons: ['spring', 'summer', 'autumn'],
+    occasions: 'Beach, resort, date night',
+  },
+  fleece: {
+    uses: 'Hoodies and sweatpants',
+    seasons: ['spring', 'autumn', 'winter'],
+    occasions: 'Lounge, travel, gym',
+  },
+  performance: {
+    uses: 'Gym and running wear',
+    seasons: ['spring', 'summer', 'monsoon', 'autumn', 'winter'],
+    occasions: 'Gym, running, sport',
+  },
 }
 
 /** Other names for textiles, for the "Fabric" attribute. */
