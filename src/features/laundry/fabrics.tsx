@@ -82,8 +82,8 @@ function FabricRow({
     <TableRow onClick={() => onOpen(textile)} className="cursor-pointer">
       <TableCell className={cell}>
         <FabricName textile={textile} onOpen={() => onOpen(textile)} />
+        <span className="block text-xs text-muted-foreground">{kinds}</span>
       </TableCell>
-      <TableCell className={cell}>{kinds}</TableCell>
       <TableCell className={cell}>{capitalize(madeOf)}</TableCell>
       <TableCell className={cell}>
         {pieces > 0 && (
@@ -146,8 +146,7 @@ export function FabricTable({
     <table className="w-full table-fixed caption-bottom text-sm">
       <TableHeader>
         <TableRow className="hover:bg-transparent">
-          <TableHead className={`${headCell} w-32`}>Fabric</TableHead>
-          <TableHead className={`${headCell} w-36`}>Garments</TableHead>
+          <TableHead className={`${headCell} w-44`}>Fabric</TableHead>
           <TableHead className={`${headCell} w-32`}>Made of</TableHead>
           <TableHead className={`${headCell} w-16`}>Pieces</TableHead>
           <TableHead className={`${headCell} w-32`}>Season</TableHead>
@@ -163,7 +162,7 @@ export function FabricTable({
         ))}
         {owned.length > 0 && others.length > 0 && (
           <TableRow className="hover:bg-transparent">
-            <TableCell colSpan={9} className="pt-8 font-medium text-muted-foreground">
+            <TableCell colSpan={8} className="pt-8 font-medium text-muted-foreground">
               Not in your closet yet
             </TableCell>
           </TableRow>
