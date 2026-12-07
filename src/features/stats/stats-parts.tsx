@@ -112,7 +112,7 @@ function BarLine({ row, top }: { row: BarRow; top: number }) {
   )
   if (!row.filter) return <div className={barLine}>{content}</div>
   return (
-    <Link to="/" search={row.filter} className={cn(barLine, 'group/bar rounded-md')}>
+    <Link to="/closet" search={row.filter} className={cn(barLine, 'group/bar rounded-md')}>
       {content}
     </Link>
   )

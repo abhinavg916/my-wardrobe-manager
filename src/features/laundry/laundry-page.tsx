@@ -218,7 +218,7 @@ function FabricCard({
         {owned && (
           <CardAction>
             <Link
-              to="/"
+              to="/closet"
               search={{ fabric: [textile] }}
               className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >

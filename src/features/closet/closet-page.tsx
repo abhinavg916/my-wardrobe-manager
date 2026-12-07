@@ -501,7 +501,7 @@ export function ClosetPage() {
               <div className="flex gap-2">
                 {wishlistCount > 0 && !search.status && (
                   <Link
-                    to="/"
+                    to="/closet"
                     search={{ status: 'wishlist' }}
                     className={buttonClasses('secondary')}
                   >

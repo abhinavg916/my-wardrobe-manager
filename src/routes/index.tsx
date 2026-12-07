@@ -1,25 +1,24 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { ClosetPage } from '@/features/closet/closet-page'
-import { ClosetSkeleton } from '@/features/closet/closet-skeleton'
-import type { ClosetSearch } from '@/features/closet/search'
 import { closetSearchSchema } from '@/features/closet/search'
+import { todaySearchSchema } from '@/features/today/search'
+import { TodayPage } from '@/features/today/today-page'
 import { loadClosetData } from '@/common/closet-data'
-import { rememberSearch } from '@/lib/remembered-search'
-
-const rememberFilters = rememberSearch<ClosetSearch>({
-  scope: (search) => (search.status === 'wishlist' ? 'wishlist-filters' : 'closet-filters'),
-  pick: ({ q: _q, open: _open, status, ...filters }) =>
-    status === 'wishlist' ? filters : { ...filters, status },
-  parse: (value) => closetSearchSchema.safeParse(value).data,
-})
+import { feedbackQuery } from '@/lib/api/queries'
 
 export const Route = createFileRoute('/')({
-  validateSearch: closetSearchSchema,
-  beforeLoad: ({ search, cause }) => {
-    const restored = rememberFilters(search, cause)
-    if (restored) throw redirect({ to: '/', search: restored, replace: true })
+  validateSearch: todaySearchSchema,
+  beforeLoad: ({ search }) => {
+    if (search.status || search.open)
+      throw redirect({
+        to: '/closet',
+        search: closetSearchSchema.parse({ status: search.status, open: search.open }),
+        replace: true,
+      })
   },
-  loader: ({ context }) => loadClosetData(context.queryClient),
-  pendingComponent: ClosetSkeleton,
-  component: ClosetPage,
+  loader: ({ context }) =>
+    Promise.all([
+      loadClosetData(context.queryClient),
+      context.queryClient.ensureQueryData(feedbackQuery),
+    ]),
+  component: TodayPage,
 })

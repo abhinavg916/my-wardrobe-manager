@@ -23,7 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/display'
-import { useLookFeedback } from './use-look-feedback'
+import { useLookFeedback } from '@/common/use-look-feedback'
 
 const highlightParameters = new Set([
   'silhouette',

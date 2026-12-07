@@ -14,6 +14,7 @@ import {
   Shirt,
   Sparkles,
   Stamp,
+  Sun,
   User,
   WashingMachine,
   Wrench,
@@ -52,6 +53,13 @@ function useCommands(open: boolean): Command[] {
 
   const pages: Command[] = [
     {
+      id: 'go-today',
+      label: 'Today',
+      icon: <Sun />,
+      keywords: 'what to wear log yesterday',
+      run: () => void navigate({ to: '/' }),
+    },
+    {
       id: 'go-stylist',
       label: 'Stylist',
       icon: <Sparkles />,
@@ -89,13 +97,13 @@ function useCommands(open: boolean): Command[] {
       id: 'go-closet',
       label: 'Closet',
       icon: <LayoutGrid />,
-      run: () => void navigate({ to: '/' }),
+      run: () => void navigate({ to: '/closet' }),
     },
     {
       id: 'go-wishlist',
       label: 'Wishlist',
       icon: <Heart />,
-      run: () => void navigate({ to: '/', search: { status: 'wishlist' } }),
+      run: () => void navigate({ to: '/closet', search: { status: 'wishlist' } }),
     },
     {
       id: 'go-trips',
@@ -150,21 +158,22 @@ function useCommands(open: boolean): Command[] {
           label: 'Add an item',
           icon: <Plus />,
           keywords: 'new piece closet',
-          run: () => void navigate({ to: '/', search: { open: 'add' } }),
+          run: () => void navigate({ to: '/closet', search: { open: 'add' } }),
         },
         {
           id: 'add-wish',
           label: 'Add to the wishlist',
           icon: <Heart />,
           keywords: 'new piece',
-          run: () => void navigate({ to: '/', search: { status: 'wishlist', open: 'add' } }),
+          run: () => void navigate({ to: '/closet', search: { status: 'wishlist', open: 'add' } }),
         },
         {
           id: 'request',
           label: 'Request an item from Claude',
           icon: <Send />,
           keywords: 'research find wishlist',
-          run: () => void navigate({ to: '/', search: { status: 'wishlist', open: 'request' } }),
+          run: () =>
+            void navigate({ to: '/closet', search: { status: 'wishlist', open: 'request' } }),
         },
         {
           id: 'build-outfit',

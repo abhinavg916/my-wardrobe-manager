@@ -442,7 +442,10 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
   const goBack = () => {
     if (canGoBack) router.history.back()
     else
-      void navigate({ to: '/', search: item.status === 'wishlist' ? { status: 'wishlist' } : {} })
+      void navigate({
+        to: '/closet',
+        search: item.status === 'wishlist' ? { status: 'wishlist' } : {},
+      })
   }
 
   const goTo = (target: Item | undefined) => {
@@ -627,7 +630,10 @@ export function ItemDetailPage({ itemId }: { itemId: string }) {
           title="This item doesn't exist"
           description="It may have been deleted."
           action={
-            <Link to="/" className="text-sm font-medium underline decoration-1 underline-offset-4">
+            <Link
+              to="/closet"
+              className="text-sm font-medium underline decoration-1 underline-offset-4"
+            >
               Back to your closet
             </Link>
           }

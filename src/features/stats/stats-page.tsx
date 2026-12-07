@@ -182,7 +182,7 @@ export function StatsPage() {
                 <TableRow key={row.season}>
                   <TableCell>
                     <Link
-                      to="/"
+                      to="/closet"
                       search={{ season: [row.season] }}
                       className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
                     >

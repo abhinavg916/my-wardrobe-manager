@@ -10,8 +10,8 @@ function clean(search: ClosetSearch): ClosetSearch {
 }
 
 export function useClosetSearch() {
-  const search = useSearch({ from: '/' })
-  const navigate = useNavigate({ from: '/' })
+  const search = useSearch({ from: '/closet' })
+  const navigate = useNavigate({ from: '/closet' })
 
   const update = (patch: Partial<ClosetSearch>) =>
     void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })

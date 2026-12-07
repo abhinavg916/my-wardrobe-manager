@@ -39,7 +39,7 @@ export function RequestsPage() {
         <IconButton
           icon={ArrowLeft}
           label="Wishlist"
-          onClick={() => void navigate({ to: '/', search: { status: 'wishlist' } })}
+          onClick={() => void navigate({ to: '/closet', search: { status: 'wishlist' } })}
         />
       }
       actions={

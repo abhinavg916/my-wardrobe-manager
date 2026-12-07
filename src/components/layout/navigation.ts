@@ -6,6 +6,7 @@ import {
   MapPinIcon,
   SparklesIcon,
   StampIcon,
+  SunIcon,
   UserIcon,
   WashingMachineIcon,
 } from '@/components/icons/animated-icons'
@@ -16,6 +17,12 @@ const underPath = (prefix: string) => (location: NavLocation) =>
   location.pathname === prefix || location.pathname.startsWith(`${prefix}/`)
 
 export const destinations = linkOptions([
+  {
+    to: '/',
+    label: 'Today',
+    icon: SunIcon,
+    isActive: (location: NavLocation) => location.pathname === '/',
+  },
   {
     to: '/stylist',
     label: 'Stylist',
@@ -30,20 +37,20 @@ export const destinations = linkOptions([
     isActive: underPath('/brands'),
   },
   {
-    to: '/',
+    to: '/closet',
     label: 'Closet',
     icon: LayoutGridIcon,
     isActive: (location: NavLocation) =>
-      (location.pathname === '/' && location.search.status !== 'wishlist') ||
+      (location.pathname === '/closet' && location.search.status !== 'wishlist') ||
       underPath('/items')(location),
   },
   {
-    to: '/',
+    to: '/closet',
     search: { status: 'wishlist' },
     label: 'Wishlist',
     icon: HeartIcon,
     isActive: (location: NavLocation) =>
-      (location.pathname === '/' && location.search.status === 'wishlist') ||
+      (location.pathname === '/closet' && location.search.status === 'wishlist') ||
       underPath('/requests')(location),
   },
   {

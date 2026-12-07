@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClosetRouteImport } from './routes/closet'
 import { Route as KitRouteImport } from './routes/kit'
 import { Route as LaundryRouteImport } from './routes/laundry'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -32,6 +33,11 @@ import { Route as TripsTripIdDateRouteImport } from './routes/trips/$tripId/$dat
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClosetRoute = ClosetRouteImport.update({
+  id: '/closet',
+  path: '/closet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KitRoute = KitRouteImport.update({
@@ -127,6 +133,7 @@ const TripsTripIdDateRoute = TripsTripIdDateRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/closet': typeof ClosetRoute
   '/kit': typeof KitRoute
   '/laundry': typeof LaundryRoute
   '/profile': typeof ProfileRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/closet': typeof ClosetRoute
   '/kit': typeof KitRoute
   '/laundry': typeof LaundryRoute
   '/profile': typeof ProfileRoute
@@ -170,6 +178,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/closet': typeof ClosetRoute
   '/kit': typeof KitRoute
   '/laundry': typeof LaundryRoute
   '/profile': typeof ProfileRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/closet'
     | '/kit'
     | '/laundry'
     | '/profile'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/closet'
     | '/kit'
     | '/laundry'
     | '/profile'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/closet'
     | '/kit'
     | '/laundry'
     | '/profile'
@@ -257,6 +269,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClosetRoute: typeof ClosetRoute
   KitRoute: typeof KitRoute
   LaundryRoute: typeof LaundryRoute
   ProfileRoute: typeof ProfileRoute
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/closet': {
+      id: '/closet'
+      path: '/closet'
+      fullPath: '/closet'
+      preLoaderRoute: typeof ClosetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kit': {
@@ -417,6 +437,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClosetRoute: ClosetRoute,
   KitRoute: KitRoute,
   LaundryRoute: LaundryRoute,
   ProfileRoute: ProfileRoute,
