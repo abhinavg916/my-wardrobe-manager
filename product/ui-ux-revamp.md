@@ -1,6 +1,23 @@
 # UI/UX revamp: from a beautiful catalogue to a daily habit
 
-**Status:** Future · **Written:** 6 Dec 2026
+**Status:** Done · **Written:** 6 Dec 2026 · **Built:** 7 Dec 2026
+
+## Outcome (7 Dec 2026)
+
+Every phase is built or settled. What shipped, phase by phase:
+
+| Phase             | Outcome                                                                                                                                                                                                                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Quick wins     | Done. No "Not worn yet", Active chip or empty Outfits heading; the article number hides when it repeats the product name; the photo shows whole; Wishlist badges on trip days; Unbranded, last; unsaved-profile warning |
+| 2. Today          | Done (decision 62). The first tab and home address: today's look at once, Wear this, Another look, weather chips, and "What did you wear yesterday?"                                                                    |
+| 3. Closet         | Done (decisions 56, 61). Outlines instead of hangers, Photos first sort, a List layout, Needs photo and No brand chips, paste in the item dialog                                                                        |
+| 4. Stylist        | Settled. The page has views (Looks, Saved, Colours, Gaps, Your build) instead of tabs; looks wait for Generate outfits (decision 57) and Wardrobe gaps stay there, both by the owner's choice                           |
+| 5. Readability    | Settled by shadcn/ui (decision 52): sentence case, larger type, and `muted-foreground` passes 4.5 : 1 in both modes                                                                                                     |
+| 6. Filter pattern | Done. Brands and Colour combinations use `FacetFilter` dropdowns with counts                                                                                                                                            |
+| 7. Performance    | Done (decision 60). Pages already loaded per route; the animated icon package shipped all 432 icons, so the 17 in use were copied in: main script 1.68 MB → 1.12 MB (412 → 358 KB compressed)                           |
+
+Next: the daily loop now has a front door, so the [learning plan](learning-suggestions.md) waits
+for Today's wears and feedback to reach 50–100 signals.
 
 ## Story
 
@@ -156,16 +173,16 @@ A command palette can be built from Base UI's own combobox; charts stay plain HT
 
 ## Constraints
 
-Desktop only, shadcn/ui's neutral look (the brand cores the one exception), every button
-bordered, no comments in `src/`, no tests, and calm by default
+Desktop only, shadcn/ui's neutral look with colour only where it means something (decision 54),
+no comments in `src/`, no tests, and calm by default
 (product.md, coding-standards.md). Every edit control stays hidden on the read-only copy.
 
 ## Open questions
 
-- [ ] Should Today replace Stylist as the first tab, or sit before it?
-- [ ] Bring back the weekly planner's week view on Today, or only today's look (decision 28 took it
-      off the screen until asked)?
-- [ ] Approve the readability changes to the written standard (12px floor, sentence-case names,
-      a darker `fg-subtle`)?
-- [ ] Guide as its own tab, or as a sub-tab of Stylist?
-- [ ] Where should Wardrobe gaps live: the Wishlist, or Today?
+- [x] Should Today replace Stylist as the first tab, or sit before it? Before it, as the first tab
+      and the home address.
+- [x] Bring back the weekly planner's week view on Today, or only today's look? Only today's look.
+- [x] Approve the readability changes to the written standard? Settled by shadcn/ui (decision 52).
+- [x] Guide as its own tab, or as a sub-tab of Stylist? Neither: Dressing your build and Colour
+      combinations are views of the Stylist page.
+- [x] Where should Wardrobe gaps live: the Wishlist, or Today? They stay on the Stylist.
