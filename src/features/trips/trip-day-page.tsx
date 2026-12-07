@@ -1,32 +1,27 @@
 import type { ReactNode } from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
-import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Pencil,
-  Replace,
-  WandSparkles,
-} from 'lucide-react'
+import { ArrowLeft, MapPin, Pencil, Replace, WandSparkles } from 'lucide-react'
 import type { Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
+import { cn } from '@/lib/utils'
 import { formatShortDate, formatWeekday, plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
-import { ScoreBadge } from '@/common/score-badge'
+import { formatScore, ScoreBadge } from '@/common/score-badge'
+import { scoreTone } from '@/common/tones'
 import { dayPrompt, idealPrompt, lookPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
-import { lookOutfit, tripDays } from './trip-utils'
+import { lookAnchor, lookOutfit, tripDays } from './trip-utils'
+import type { TripScores } from './use-trip-scores'
 import { useTripScores } from './use-trip-scores'
 import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
@@ -39,6 +34,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  toneText,
 } from '@/components/ui/display'
 import { statusTones } from '@/common/labels'
 import { useIdealLooks } from './use-ideal-looks'
@@ -83,19 +79,27 @@ export function TripDayPage({ tripId, date }: { tripId: string; date: string }) 
   }
 
   return (
-    <DayView trip={trip} day={day} previous={days[index - 1]} next={days[index + 1]} back={back} />
+    <DayView
+      trip={trip}
+      day={day}
+      days={days}
+      previous={days[index - 1]}
+      next={days[index + 1]}
+      back={back}
+    />
   )
 }
 
 type DayViewProps = {
   trip: Trip
   day: TripDate
+  days: readonly TripDate[]
   previous: TripDate | undefined
   next: TripDate | undefined
   back: ReactNode
 }
 
-function DayView({ trip, day, previous, next, back }: DayViewProps) {
+function DayView({ trip, day, days, previous, next, back }: DayViewProps) {
   const data = useClosetData()
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
@@ -105,8 +109,26 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
   const tripId = trip.id
   const [editingDay, setEditingDay] = useState(false)
   const [picking, setPicking] = useState<LookAt | null>(null)
-  const go = (target: string) =>
-    void navigate({ to: '/trips/$tripId/$date', params: { tripId, date: target } })
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target
+      if (target instanceof HTMLElement && target.closest('input, textarea, [role=combobox]'))
+        return
+      if (document.querySelector('[role=dialog]')) return
+      const to =
+        event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : undefined
+      if (to) {
+        void navigate({
+          to: '/trips/$tripId/$date',
+          params: { tripId, date: to.date },
+          replace: true,
+        })
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [navigate, tripId, previous, next])
   const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
 
   return (
@@ -115,6 +137,7 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
       title={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
       subtitle={[trip.name, ...dressCodes, plural(day.looks.length, 'look')].join(' · ')}
       leading={back}
+      toolbar={<DayStrip trip={trip} days={days} current={day.date} scores={scores} />}
       actions={
         <>
           {dayScore && (
@@ -128,22 +151,6 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
               />
             </span>
           )}
-          <IconButton
-            icon={ChevronLeft}
-            variant="secondary"
-            label="Previous day"
-            title="Previous day"
-            disabled={!previous}
-            onClick={() => previous && go(previous.date)}
-          />
-          <IconButton
-            icon={ChevronRight}
-            variant="secondary"
-            label="Next day"
-            title="Next day"
-            disabled={!next}
-            onClick={() => next && go(next.date)}
-          />
           {!readOnly && (
             <Button icon={Pencil} onClick={() => setEditingDay(true)}>
               Edit day
@@ -164,28 +171,30 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
         </>
       }
     >
-      <div className="flex flex-col gap-14">
-        <DayHighlights rows={day.rows} />
-        <section className="flex flex-col gap-8">
-          <header>
-            <h2 className="font-heading text-base font-medium">Looks</h2>
-          </header>
-          {day.looks.map(({ row, look }, lookIndex) => (
-            <LookComparison
-              key={`${row.label ?? ''}-${look.label}-${lookIndex}`}
-              trip={trip}
-              row={row}
-              look={look}
-              data={data}
-              score={scores.look(look)}
-              ideal={ideals(look)}
-              upgrades={upgrades}
-              onPick={() =>
-                setPicking({ row: trip.days.indexOf(row), look: row.looks.indexOf(look) })
-              }
-            />
-          ))}
-        </section>
+      <div className="flex flex-col">
+        {day.rows.map((row, rowIndex) => (
+          <section
+            key={`${row.label ?? ''}-${rowIndex}`}
+            className="flex flex-col gap-8 border-t py-10 first:border-t-0 first:pt-0"
+          >
+            <PartPlan row={row} />
+            {row.looks.map((look, lookIndex) => (
+              <LookComparison
+                key={`${look.label}-${lookIndex}`}
+                trip={trip}
+                row={row}
+                look={look}
+                data={data}
+                score={scores.look(look)}
+                ideal={ideals(look)}
+                upgrades={upgrades}
+                onPick={() =>
+                  setPicking({ row: trip.days.indexOf(row), look: row.looks.indexOf(look) })
+                }
+              />
+            ))}
+          </section>
+        ))}
       </div>
       {!readOnly && (
         <>
@@ -205,34 +214,62 @@ function DayView({ trip, day, previous, next, back }: DayViewProps) {
   )
 }
 
-function DayHighlights({ rows }: { rows: readonly TripDay[] }) {
-  const shown = rows.filter((row) => row.places || row.dressCode || row.vibe)
-  if (shown.length === 0) return null
+function DayStrip({
+  trip,
+  days,
+  current,
+  scores,
+}: {
+  trip: Trip
+  days: readonly TripDate[]
+  current: string
+  scores: TripScores
+}) {
   return (
-    <section className="flex flex-col gap-5">
-      <header>
-        <h2 className="font-heading text-base font-medium">The day</h2>
-      </header>
-      <dl className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8 gap-y-5">
-        {shown.map((row, index) => (
-          <div key={`${row.label ?? ''}-${index}`} className="contents">
-            <dt className="text-sm font-medium pt-0.5 text-muted-foreground">
-              {row.label ?? 'All day'}
-            </dt>
-            <dd className="flex flex-col gap-1">
-              {row.places && <p className="text-sm leading-6">{row.places}</p>}
-              {(row.dressCode || row.vibe) && (
-                <p className="text-xs leading-5 text-muted-foreground">
-                  {row.dressCode && <span className="text-foreground">{row.dressCode}</span>}
-                  {row.dressCode && row.vibe && ' · '}
-                  {row.vibe}
-                </p>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <nav aria-label="Days of the trip" className="flex flex-wrap gap-2">
+      {days.map((entry) => {
+        const score = scores.day(entry.date)
+        const active = entry.date === current
+        return (
+          <Link
+            key={entry.date}
+            to="/trips/$tripId/$date"
+            params={{ tripId: trip.id, date: entry.date }}
+            replace
+            aria-current={active ? 'page' : undefined}
+            className={cn(buttonClasses('secondary', 'sm'), 'gap-2', active && 'bg-muted')}
+          >
+            {formatWeekday(entry.date)} {formatShortDate(entry.date)}
+            {score && (
+              <span className={cn('tabular-nums', toneText[scoreTone(score.value)])}>
+                {formatScore(score.value)}
+              </span>
+            )}
+          </Link>
+        )
+      })}
+    </nav>
+  )
+}
+
+function PartPlan({ row }: { row: TripDay }) {
+  if (!row.places && !row.dressCode && !row.vibe) return null
+  return (
+    <div className="grid max-w-5xl grid-cols-[6rem_minmax(0,1fr)] gap-x-8">
+      <span className="pt-0.5 text-sm font-medium text-muted-foreground">
+        {row.label ?? 'All day'}
+      </span>
+      <div className="flex flex-col gap-1">
+        {row.places && <p className="text-sm leading-6">{row.places}</p>}
+        {(row.dressCode || row.vibe) && (
+          <p className="text-xs leading-5 text-muted-foreground">
+            {row.dressCode && <span className="text-foreground">{row.dressCode}</span>}
+            {row.dressCode && row.vibe && ' · '}
+            {row.vibe}
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -260,9 +297,10 @@ function LookComparison({
   const lookName = [row.label !== look.label ? row.label : undefined, look.label]
     .filter(Boolean)
     .join(' · ')
+  const namedByPart = row.looks.length === 1 && row.label === look.label
   return (
-    <article className="flex flex-col gap-4 border-t pt-8 first-of-type:border-t-0 first-of-type:pt-0">
-      <h3 className="font-heading text-base font-medium">{lookName}</h3>
+    <article id={lookAnchor(trip, row, look)} className="flex scroll-mt-6 flex-col gap-4">
+      {!namedByPart && <h3 className="font-heading text-base font-medium">{look.label}</h3>}
       <div className="grid grid-cols-2 items-start gap-6">
         <ClosetLook
           trip={trip}

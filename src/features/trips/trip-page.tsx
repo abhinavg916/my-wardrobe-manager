@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Ellipsis, MapPin, Pencil, Trash2, TrendingUp, WandSparkles } from 'lucide-react'
 import { useState } from 'react'
-import type { Item, Trip } from '#shared/model/schema.ts'
-import type { Score } from '#shared/scores/score.ts'
+import type { Trip, TripDay } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { SegmentedControl } from '@/components/ui/choice'
+import { toneText } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { queryKeys, tripsQuery } from '@/lib/api/queries'
 import { usePendingDeletes } from '@/lib/pending-deletes'
@@ -15,38 +14,29 @@ import { useUndoableDelete } from '@/lib/undoable-delete'
 import { cn } from '@/lib/utils'
 import { readOnly } from '@/lib/read-only'
 import { formatDateRange, formatShortDate, formatWeekday, plural } from '@/lib/format'
-import type { Density } from '@/common/density'
-import { densityGrids, densityOptions, densityParam } from '@/common/density'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
+import { weatherLabels } from '@/common/labels'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { copyPrompt } from '@/common/image-prompt'
 import { formatScore, ScoreBadge } from '@/common/score-badge'
+import { scoreTone } from '@/common/tones'
 import { tripPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
-import { lookOutfit, tripDates, tripDays, tripLooks } from './trip-utils'
+import { lookAnchor, lookOutfit, tripDates, tripDays, tripLooks, tripStatus } from './trip-utils'
+import type { TripScores } from './use-trip-scores'
 import { useTripScores } from './use-trip-scores'
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
 import { TripDialog } from './trip-dialog'
 
 export function TripPage({ tripId }: { tripId: string }) {
   const data = useClosetData()
   const navigate = useNavigate()
-  const search = useSearch({ from: '/trips/$tripId/' })
   const { data: trips } = useSuspenseQuery(tripsQuery)
   const pending = usePendingDeletes()
   const trip = pending.has(tripId) ? undefined : trips.find((entry) => entry.id === tripId)
-  const density: Density = search.density ?? 'default'
   const back = (
     <IconButton
       icon={ArrowLeft}
@@ -72,27 +62,17 @@ export function TripPage({ tripId }: { tripId: string }) {
     )
   }
 
-  return <TripView trip={trip} data={data} density={density} back={back} />
+  return <TripView trip={trip} data={data} back={back} />
 }
 
-function TripView({
-  trip,
-  data,
-  density,
-  back,
-}: {
-  trip: Trip
-  data: ClosetData
-  density: Density
-  back: ReactNode
-}) {
+function TripView({ trip, data, back }: { trip: Trip; data: ClosetData; back: ReactNode }) {
   const navigate = useNavigate()
   const scores = useTripScores(trip, data)
   const upgrades = useTripUpgrades(trip, data)
   const undoableDelete = useUndoableDelete()
   const [editing, setEditing] = useState(false)
   const { start, end, count } = tripDates(trip)
-  const tripId = trip.id
+  const status = tripStatus(trip)
 
   return (
     <Page
@@ -103,6 +83,8 @@ function TripView({
         start && end ? formatDateRange(start, end) : null,
         plural(count, 'day'),
         plural(tripLooks(trip).length, 'look'),
+        trip.climate && `${weatherLabels[trip.climate]} weather`,
+        status.when !== 'past' && status.label,
       ]
         .filter(Boolean)
         .join(' · ')}
@@ -122,20 +104,6 @@ function TripView({
               Update {plural(upgrades.count, 'look')}
             </Button>
           )}
-          <SegmentedControl
-            aria-label="Days per row"
-            iconOnly
-            options={densityOptions}
-            value={density}
-            onValueChange={(next) =>
-              void navigate({
-                to: '/trips/$tripId',
-                params: { tripId },
-                search: { density: densityParam(next) },
-                replace: true,
-              })
-            }
-          />
           <Button
             icon={WandSparkles}
             onClick={() =>
@@ -178,145 +146,110 @@ function TripView({
         </>
       }
     >
-      <div className="flex flex-col gap-14">
-        <Itinerary trip={trip} />
-        <section className="flex flex-col gap-6">
-          <header className="flex items-baseline justify-between">
-            <h2 className="font-heading text-base font-medium">Day by day</h2>
-            <span className="text-xs text-muted-foreground">
-              Open a day to compare your looks with a stylist’s
-            </span>
-          </header>
-          <div className={cn('grid', densityGrids[density])}>
-            {tripDays(trip).map((day) => (
-              <DayCard
-                key={day.date}
-                tripId={tripId}
-                day={day}
-                data={data}
-                density={density}
-                score={scores.day(day.date)}
-                gain={Math.max(0, ...day.looks.map(({ look }) => upgrades.of(look)?.gain ?? 0))}
-              />
-            ))}
-          </div>
-        </section>
+      <div className="flex flex-col gap-10">
+        {trip.notes && <p className="max-w-4xl text-sm text-muted-foreground">{trip.notes}</p>}
+        <ol className="flex flex-col">
+          {tripDays(trip).map((day) => (
+            <TimelineDay
+              key={day.date}
+              trip={trip}
+              day={day}
+              data={data}
+              scores={scores}
+              upgrades={upgrades}
+            />
+          ))}
+        </ol>
       </div>
       <TripDialog open={editing} trip={trip} onOpenChange={setEditing} />
     </Page>
   )
 }
 
-function Itinerary({ trip }: { trip: Trip }) {
-  const rows = trip.days.filter((row) => row.places || row.dressCode || row.vibe)
-  if (rows.length === 0 && !trip.notes) return null
+type TimelineProps = {
+  trip: Trip
+  data: ClosetData
+  scores: TripScores
+  upgrades: TripUpgrades
+}
+
+function TimelineDay({ trip, day, ...props }: TimelineProps & { day: TripDate }) {
+  const score = props.scores.day(day.date)
+  const name = `${formatWeekday(day.date)} ${formatShortDate(day.date)}`
   return (
-    <section className="flex flex-col gap-5">
-      <header>
-        <h2 className="font-heading text-base font-medium">Itinerary</h2>
-      </header>
-      {trip.notes && <p className="max-w-4xl text-sm text-muted-foreground">{trip.notes}</p>}
-      {rows.length > 0 && (
-        <Table className="table-fixed">
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-40">Day</TableHead>
-              <TableHead>Places</TableHead>
-              <TableHead className="w-2/5">Dress code and vibe</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row, index) => (
-              <TableRow key={`${row.date}-${row.label ?? ''}-${index}`} className="align-top">
-                <TableCell className="align-top">
-                  <Link
-                    to="/trips/$tripId/$date"
-                    params={{ tripId: trip.id, date: row.date }}
-                    className="flex flex-col underline-offset-4 hover:underline"
-                  >
-                    <span>
-                      {formatWeekday(row.date)} {formatShortDate(row.date)}
-                    </span>
-                    {row.label && <span className="text-muted-foreground">{row.label}</span>}
-                  </Link>
-                </TableCell>
-                <TableCell className="align-top whitespace-normal">{row.places}</TableCell>
-                <TableCell className="align-top whitespace-normal text-muted-foreground">
-                  {row.dressCode && <span className="block text-foreground">{row.dressCode}</span>}
-                  {row.vibe}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      )}
-    </section>
+    <li className="grid grid-cols-[9rem_minmax(0,1fr)] gap-8 border-t py-8 first:border-t-0 first:pt-0">
+      <div className="flex flex-col items-start gap-1.5">
+        <Link
+          to="/trips/$tripId/$date"
+          params={{ tripId: trip.id, date: day.date }}
+          className="font-heading text-base font-medium underline-offset-4 hover:underline"
+        >
+          {name}
+        </Link>
+        {score && <ScoreBadge score={score} label="Day score" subject={`${trip.name} · ${name}`} />}
+      </div>
+      <div className="flex flex-col gap-8">
+        {day.rows.map((row, index) => (
+          <TimelinePart key={`${row.label ?? ''}-${index}`} trip={trip} row={row} {...props} />
+        ))}
+      </div>
+    </li>
   )
 }
 
-function dayCover(day: TripDate, data: ClosetData): Item[] {
-  const outfits = day.looks.flatMap(({ look }) => {
-    const outfit = lookOutfit(look.outfitId, data)
-    return outfit ? [outfit] : []
-  })
-  if (outfits.length === 1 && outfits[0]) return outfitItems(outfits[0], data)
-  return outfits.flatMap((outfit) => outfitItems(outfit, data).slice(0, 1))
-}
-
-type DayCardProps = {
-  tripId: string
-  day: TripDate
-  data: ClosetData
-  density: Density
-  score: Score | undefined
-  gain: number
-}
-
-function DayCard({ tripId, day, data, density, score, gain }: DayCardProps) {
-  const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
+function TimelinePart({ trip, row, data, scores, upgrades }: TimelineProps & { row: TripDay }) {
   return (
-    <Card size="sm" className="relative pt-0">
-      <OutfitCollage items={dayCover(day, data)} className="aspect-[4/5] rounded-none" />
-      <CardHeader>
-        <CardTitle className="truncate">
-          {formatWeekday(day.date)} {formatShortDate(day.date)}
-        </CardTitle>
-        <CardDescription className="truncate">
-          {[plural(day.looks.length, 'look'), density !== 'compact' && dressCodes.join(' / ')]
-            .filter(Boolean)
-            .join(' · ')}
-        </CardDescription>
-        {density === 'comfortable' && (
-          <CardDescription className="truncate text-foreground">
-            {day.looks.map(({ look }) => look.label).join(' · ')}
-          </CardDescription>
+    <div className="grid grid-cols-[minmax(0,32rem)_minmax(0,1fr)] items-start gap-10">
+      <div className="flex flex-col gap-1">
+        {row.label && (
+          <span className="text-xs font-medium text-muted-foreground">{row.label}</span>
         )}
-        {(score || gain > 0) && (
-          <CardAction className="relative z-10 flex items-center gap-2">
-            {score && (
-              <ScoreBadge
-                score={score}
-                label="Day score"
-                subject={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
-              />
-            )}
-            {gain > 0 && (
-              <span
-                title="A better look is waiting on this day"
-                className="text-xs font-medium text-success tabular-nums"
-              >
-                +{formatScore(gain)}
+        {row.places && <p className="text-sm leading-6">{row.places}</p>}
+        {(row.dressCode || row.vibe) && (
+          <p className="text-xs leading-5 text-muted-foreground">
+            {row.dressCode && <span className="text-foreground">{row.dressCode}</span>}
+            {row.dressCode && row.vibe && ' · '}
+            {row.vibe}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-wrap gap-3">
+        {row.looks.map((look, index) => {
+          const outfit = lookOutfit(look.outfitId, data)
+          const score = scores.look(look)
+          const gain = upgrades.of(look)?.gain ?? 0
+          return (
+            <Link
+              key={`${look.label}-${index}`}
+              to="/trips/$tripId/$date"
+              params={{ tripId: trip.id, date: row.date }}
+              hash={lookAnchor(trip, row, look)}
+              className="flex w-32 flex-col gap-1.5 rounded-lg"
+            >
+              {outfit ? (
+                <OutfitCollage items={outfitItems(outfit, data)} className="aspect-[4/5]" />
+              ) : (
+                <span className="flex aspect-[4/5] items-center justify-center rounded-lg border border-dashed border-muted-foreground/40 text-xs text-muted-foreground">
+                  No outfit
+                </span>
+              )}
+              <span className="flex items-baseline justify-between gap-2 text-xs">
+                <span className="truncate font-medium">{look.label}</span>
+                {score && (
+                  <span className={cn('tabular-nums', toneText[scoreTone(score.value)])}>
+                    {formatScore(score.value)}
+                  </span>
+                )}
               </span>
-            )}
-          </CardAction>
-        )}
-      </CardHeader>
-      <Link
-        to="/trips/$tripId/$date"
-        params={{ tripId, date: day.date }}
-        aria-label={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
-        className="absolute inset-0 rounded-xl"
-      />
-    </Card>
+              {gain > 0 && (
+                <span className="text-xs text-success tabular-nums">
+                  +{formatScore(gain)} better look
+                </span>
+              )}
+            </Link>
+          )
+        })}
+      </div>
+    </div>
   )
 }

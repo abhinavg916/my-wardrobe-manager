@@ -1,9 +1,7 @@
 import * as z from 'zod'
+import { daysBetween, toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
-import { DensityParamSchema } from '@/common/density'
 import type { ClosetData } from '@/common/closet-data'
-
-export const tripSearchSchema = z.object({ density: DensityParamSchema })
 
 export const tripsSearchSchema = z.object({
   open: z.enum(['new']).optional().catch(undefined),
@@ -46,3 +44,20 @@ export function tripDays(trip: Pick<Trip, 'days'>): TripDate[] {
   }
   return groups
 }
+
+export type TripStatus = { when: 'upcoming' | 'ongoing' | 'past'; label: string }
+
+export function tripStatus(trip: Pick<Trip, 'days'>, today = toLocalIsoDate()): TripStatus {
+  const { start, end, count } = tripDates(trip)
+  if (!start || !end || end < today) return { when: 'past', label: 'Past' }
+  if (start <= today) {
+    return { when: 'ongoing', label: `Day ${daysBetween(start, today) + 1} of ${count}` }
+  }
+  const days = daysBetween(today, start)
+  const label =
+    days === 1 ? 'Tomorrow' : days <= 45 ? `In ${days} days` : `In ${Math.round(days / 7)} weeks`
+  return { when: 'upcoming', label }
+}
+
+export const lookAnchor = (trip: Pick<Trip, 'days'>, row: TripDay, look: TripLook) =>
+  `look-${trip.days.indexOf(row)}-${row.looks.indexOf(look)}`

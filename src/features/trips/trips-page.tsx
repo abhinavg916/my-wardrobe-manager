@@ -12,20 +12,25 @@ import { tripsQuery } from '@/lib/api/queries'
 import { formatDateRange, plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
+import { weatherLabels } from '@/common/labels'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { ScoreBadge } from '@/common/score-badge'
-import { tripDates, tripLooks, tripOutfits } from './trip-utils'
+import type { TripStatus } from './trip-utils'
+import { lookOutfit, tripDates, tripLooks, tripOutfits, tripStatus } from './trip-utils'
 import {
+  Badge,
   Card,
   CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/display'
 import { TripDialog } from './trip-dialog'
 import { useTripScores } from './use-trip-scores'
+import { useTripUpgrades } from './use-trip-upgrades'
 
 const PREVIEW_LOOKS = 8
 
@@ -42,9 +47,18 @@ export function TripsPage() {
     if (!open && search.open) void navigate({ search: {}, replace: true })
   }
   const trips = allTrips.filter((trip) => !pending.has(trip.id))
-  const sorted = [...trips].sort((a, b) =>
-    (tripDates(b).start ?? '').localeCompare(tripDates(a).start ?? ''),
-  )
+  const startOf = (trip: Trip) => tripDates(trip).start ?? ''
+  const withStatus = trips.map((trip) => ({ trip, status: tripStatus(trip) }))
+  const coming = withStatus
+    .filter(({ status }) => status.when !== 'past')
+    .sort((a, b) => startOf(a.trip).localeCompare(startOf(b.trip)))
+  const past = withStatus
+    .filter(({ status }) => status.when === 'past')
+    .sort((a, b) => startOf(b.trip).localeCompare(startOf(a.trip)))
+  const groups = [
+    { title: 'Upcoming', trips: coming },
+    { title: 'Past', trips: past },
+  ].filter((group) => group.trips.length > 0)
 
   return (
     <Page
@@ -78,9 +92,16 @@ export function TripsPage() {
           }
         />
       ) : (
-        <div className="flex flex-col gap-6">
-          {sorted.map((trip) => (
-            <TripCard key={trip.id} trip={trip} data={data} />
+        <div className="flex flex-col gap-14">
+          {groups.map((group) => (
+            <section key={group.title} className="flex flex-col gap-6">
+              {groups.length > 1 && (
+                <h2 className="font-heading text-base font-medium">{group.title}</h2>
+              )}
+              {group.trips.map(({ trip, status }) => (
+                <TripCard key={trip.id} trip={trip} status={status} data={data} />
+              ))}
+            </section>
           ))}
         </div>
       )}
@@ -89,7 +110,7 @@ export function TripsPage() {
   )
 }
 
-function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
+function TripCard({ trip, status, data }: { trip: Trip; status: TripStatus; data: ClosetData }) {
   const { start, end, count } = tripDates(trip)
   const outfits = tripOutfits(trip, data)
   const scores = useTripScores(trip, data)
@@ -103,11 +124,15 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
             start && end ? formatDateRange(start, end) : null,
             plural(count, 'day'),
             plural(tripLooks(trip).length, 'look'),
+            trip.climate && `${weatherLabels[trip.climate]} weather`,
           ]
             .filter(Boolean)
             .join(' · ')}
         </CardDescription>
-        <CardAction className="relative z-10">
+        <CardAction className="relative z-10 flex items-center gap-4">
+          {status.when !== 'past' && (
+            <Badge tone={status.when === 'ongoing' ? 'success' : 'outline'}>{status.label}</Badge>
+          )}
           <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
         </CardAction>
       </CardHeader>
@@ -120,6 +145,7 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
           />
         ))}
       </CardContent>
+      {status.when !== 'past' && !readOnly && <TripToDo trip={trip} data={data} />}
       <Link
         to="/trips/$tripId"
         params={{ tripId: trip.id }}
@@ -127,5 +153,25 @@ function TripCard({ trip, data }: { trip: Trip; data: ClosetData }) {
         className="absolute inset-0 rounded-xl"
       />
     </Card>
+  )
+}
+
+function TripToDo({ trip, data }: { trip: Trip; data: ClosetData }) {
+  const upgrades = useTripUpgrades(trip, data)
+  const missing = tripLooks(trip).filter((look) => !lookOutfit(look.outfitId, data)).length
+  if (missing === 0 && upgrades.count === 0) return null
+  return (
+    <CardFooter className="gap-4 text-xs">
+      {missing > 0 && (
+        <span>{missing === 1 ? '1 look needs an outfit' : `${missing} looks need an outfit`}</span>
+      )}
+      {upgrades.count > 0 && (
+        <span className="text-success">
+          {upgrades.count === 1
+            ? 'The stylist found a better look'
+            : `The stylist found ${upgrades.count} better looks`}
+        </span>
+      )}
+    </CardFooter>
   )
 }
