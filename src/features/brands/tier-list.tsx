@@ -273,13 +273,13 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
     <table className={tableClass}>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
-          <TableHead className={`${headCell} w-36`}>Tier</TableHead>
-          <TableHead className={`${headCell} w-60`}>Brand</TableHead>
-          <TableHead className={`${headCell} w-36`}>Category</TableHead>
-          <TableHead className={`${headCell} w-28`}>Price</TableHead>
+          <TableHead className={`${headCell} w-32`}>Tier</TableHead>
+          <TableHead className={`${headCell} w-52`}>Brand</TableHead>
+          <TableHead className={`${headCell} w-28`}>Category</TableHead>
+          <TableHead className={`${headCell} w-24`}>Price</TableHead>
           <TableHead className={headCell}>Known for</TableHead>
-          <TableHead className={`${headCell} w-52`}>Pieces</TableHead>
-          <TableHead className={`${headCell} w-56`}>Website</TableHead>
+          <TableHead className={`${headCell} w-36`}>Pieces</TableHead>
+          <TableHead className={`${headCell} w-44`}>Website</TableHead>
           {!readOnly && <TableHead className={`${headCell} w-12`} aria-label="Actions" />}
         </TableRow>
       </TableHeader>
