@@ -522,16 +522,16 @@ part.
 
 ## My profile
 
-- `/profile` (the last tab) has three tabs in its toolbar (`?view=`): Goals and body, Clothes that
-  fit and Goal physique, all one form (switching keeps edits). Unsaved changes show a badge beside
+- `/profile` (the last tab) has three tabs in its toolbar (`?view=`): **Measurements** (`body`,
+  the default), **Sizes** (`clothes`) and **Physique** (`physique`), all one form (switching keeps edits). Unsaved changes show a badge beside
   Save; Cmd/Ctrl+S saves and leaving asks first. When the saved profile changes outside the page
   (through the API) and nothing is unsaved, the form takes the new values.
 - **Targets are locked.** Every Target value (body, composition, clothes and sizes) shows as plain
-  text, and the target clothes don't recompute, until **Unlock targets** in the top bar (Goals and
-  body, Clothes that fit). Unlocked, they're fields again and the clothes recompute as below;
+  text, and the target clothes don't recompute, until **Unlock targets** in the top bar
+  (Measurements, Sizes). Unlocked, they're fields again and the clothes recompute as below;
   **Lock targets** or saving locks them again, and the page always opens locked (the lock is not
   stored). The read-only copy is always locked.
-- **Goals and body**: **Goal**, the target as a reminder in the owner's words, shown as text with
+- **Measurements**: **Goal**, the target as a reminder in the owner's words, shown as text with
   Edit (a textarea until Done; saved with the rest), then the headline figures now → target with
   the distance to go as the Change badges colour it: weight, body fat, chest, navel waist,
   shoulder to waist and the body shape at the target (figures already on target are left out).
@@ -544,7 +544,7 @@ part.
   bone, BMR, metabolic age, mineral salt, obesity degree, standard and best visual weight, the
   three controls and age (no target), all 20 always shown (the owner wants every reading in
   view). The body shape is worked out from the girths (`shared/profile/shape.ts`).
-- **Clothes that fit**: three cards, **Tops** (size, chest, shoulder, length, sleeve),
+- **Sizes**: three cards, **Tops** (size, chest, shoulder, length, sleeve),
   **Trousers** (size in UK inches with the EU size beside it, waist, waist up to, hip, inseam)
   and **Shoes** (UK size, foot length cm), each a table of Now and Target. Empty sizes and target
   clothes values are prefilled from the body when the page opens, and while the targets are
@@ -561,7 +561,7 @@ part.
   standard weight and fat; standard and best visual weight depend on height only. The target
   clothes and sizes come from the app's own rules (top XXL by the ease worn today, trousers UK
   30).
-- **Goal physique** fits one screen: two figure cards on the left, Now and Target, each with its
+- **Physique** fits one screen: two figure cards on the left, Now and Target, each with its
   weight and body fat (`features/profile/body-figure.tsx`, front view drawn to scale from the
   Body table, typical values filling gaps): deltoid width from the shoulder width or girth,
   chest, the navel and pelvis waists (the belly shows), hips, thigh, calf, relaxed upper arm and

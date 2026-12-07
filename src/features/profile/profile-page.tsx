@@ -66,9 +66,9 @@ function useTargetClothes(
 }
 
 const viewOptions: { value: ProfileView; label: string }[] = [
-  { value: 'body', label: 'Goals and body' },
-  { value: 'clothes', label: 'Clothes that fit' },
-  { value: 'physique', label: 'Goal physique' },
+  { value: 'body', label: 'Measurements' },
+  { value: 'clothes', label: 'Sizes' },
+  { value: 'physique', label: 'Physique' },
 ]
 
 export function ProfilePage() {

@@ -423,3 +423,9 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     which adds them, muted, to their groups, rather than a second list at the bottom. This isn't
     decision 63's load planner (decision 64 stands): nothing is sorted from the hamper, the guide
     is just ordered the way laundry is sorted. No schema change.
+72. **My profile's tabs named by what they hold** (2026-12-07). "Goals and body", "Clothes that
+    fit" and "Goal physique" said "goal" twice (and the first tab's top card is itself Goal) and
+    read as phrases. The owner asked for better names: **Measurements** (the goal, the body and the
+    smart-scale composition, now and target), **Sizes** (what tops, trousers and shoes measure and
+    the size to buy, now and target) and **Physique** (the figures, proportions and outfit
+    overlay). The addresses stay (`?view=clothes`, `?view=physique`), so old links keep working.
