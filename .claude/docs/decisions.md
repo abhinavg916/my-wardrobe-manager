@@ -303,3 +303,10 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     hover and ref behaviour, and the dependency was removed: the main script is now 1.12 MB
     (358 KB compressed, from 412 KB). The icons look and move as before; new ones are copied the
     same way, like shadcn's components.
+61. **A closet list, and Needs photo beside No brand** (2026-12-07). From the UI/UX story's closet
+    phase: with 103 of 130 owned pieces still unphotographed, a grid of outlines is a slow way to
+    scan the closet, so the layout switch gained **List**, a table like the Brands one (photo,
+    name, colours, brand, category, wears or price), with the hover actions and select mode. The
+    Needs details chip mixed "no photo" with "no brand"; the owner chose two chips, **Needs
+    photo** and **No brand**, and Stats' Unbranded row opens the second. Photos can now be pasted
+    into the item dialog too.

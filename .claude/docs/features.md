@@ -27,14 +27,18 @@ focus (queries go stale after 30 s).
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
   everything else, and sort; category tabs with counts (under a tab, quick filter chips for its categories, e.g.
   Shirts, T-shirts, Polos, Hoodies under Tops, each with a live count; several can be picked) and a
-  cards-per-row switch (Compact 8, name
-  and colour only; Default 6; Comfortable 4, from `common/density.tsx`); active filters as
+  layout switch: cards per row (Compact 8, name and colour only; Default 6; Comfortable 4, from
+  `common/density.tsx`) or **List** (`layout=list`, `features/closet/item-list.tsx`): a table of
+  each piece's photo, name, colours, brand, category and wears (price on the wishlist; that
+  column shows only once a piece has a value), with the same hover actions and select mode;
+  active filters as
   removable chips. Cards have hover quick actions: Wear today (active
   pieces), Mark as bought (wishlist) and the ⋯ menu. A photo dropped or pasted on a "No photo"
   card is added to it.
 - Quick chips beside the category tabs, shown only when they have pieces: **In the wash**
-  (`status=laundry`), **Not worn in 90 days** (`idle`, `notWornSince`) and **Needs details**
-  (`incomplete`: no photo or no brand).
+  (`status=laundry`), **Not worn in 90 days** (`idle`, `notWornSince`), **Needs photo**
+  (`noPhoto`; turns off `withPhoto`) and **No brand** (`noBrand`; the Unbranded row on Stats opens
+  it).
 - **Select mode** (Select in the top bar, or `S`; Escape leaves): click pieces, Shift-click for a
   range, then act on all of them from a bar at the bottom: Wear today (one wear log), Save as
   outfit (`/outfits/new?item=…` with every piece), Laundry, Store, Back in closet, Mark as
@@ -44,18 +48,20 @@ focus (queries go stale after 30 s).
   (`features/closet/search.ts`): `q`, `status` (absent = owned: active+laundry+stored; `wishlist`
   is the Wishlist view), `group`, `category[]`, `brand[]`, `color[]` (families), `occasion[]` (a
   parent includes its children), `season[]`, `weather[]`, `fit[]`, `pattern[]`, `tier[]`,
-  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `withPhoto` (hides items showing the "No photo" placeholder), `idle`, `incomplete`, `sort` (recent|photos|most-worn|least-worn|last-worn; the wishlist offers recent|photos|unlocks, most saved outfits a piece completes first), `density`
-  (compact|comfortable; absent = default, kept when filters are cleared). Within a filter any value
+  `fabric[]` (textiles, see Fabrics below), `material[]`, `tag[]`, `withPhoto` (hides items showing the "No photo" placeholder), `idle`, `noPhoto`, `noBrand`, `sort` (recent|photos|most-worn|least-worn|last-worn; the wishlist offers recent|photos|unlocks, most saved outfits a piece completes first), `density`
+  (compact|comfortable; absent = default, kept when filters are cleared), `layout` (list; absent =
+  cards, kept when filters are cleared). Within a filter any value
   matches; across filters all must match.
 - Filters are remembered in localStorage (`rememberSearch` in `lib/remembered-search.ts`, run from
   each route's `beforeLoad`): every change is saved, and arriving at the page with no filters set
   restores the saved ones. Clearing filters on the page doesn't bring them back. The closet and
-  the wishlist keep separate sets (filters, status, sort, cards per row; not the search text), a
+  the wishlist keep separate sets (filters, status, sort, layout and cards per row; not the search text), a
   brand page keeps its cards per row.
 - `/items/$itemId` is the detail page; add/edit is `ItemDialog` (React Hook Form +
   `ItemInputSchema`). A new item can be filled from a product link (`LinkFill`: name, product
   name, article number, price, brand when it matches one, colour family, materials and up to four
-  photos, read by the server from the page; retailers that block automated visits say so). The
+  photos, read by the server from the page; retailers that block automated visits say so). Photos
+  can be dropped, pasted (⌘V anywhere in the open dialog) or browsed. The
   purchase, link and notes sections fold under "More". Shortcuts on the closet: `n` adds an item, `/` focuses search, `s` selects.
 - Items without photos show a "No photo" placeholder (`ItemVisual`): a line outline of the
   piece's kind (tee, polo, shirt, knit, kurta, jacket, blazer, trousers, shorts, sneaker, dress
