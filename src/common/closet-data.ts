@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import type { Brand, Category, Item, Occasion, Outfit, WearLog } from '#shared/model/schema.ts'
 import { buildWearIndex, sortCategories } from '#shared/stats/wear-stats.ts'
 import {
   brandsQuery,
@@ -10,6 +10,7 @@ import {
   outfitsQuery,
   wearLogsQuery,
 } from '@/lib/api/queries'
+import { lastResult } from '@/lib/memo'
 import { usePendingDeletes } from '@/lib/pending-deletes'
 import { buildLookups } from './closet-lookups'
 
@@ -17,40 +18,54 @@ function withoutPending<T extends { id: string }>(list: T[], pending: ReadonlySe
   return pending.size ? list.filter((entry) => !pending.has(entry.id)) : list
 }
 
-export function useClosetData() {
-  const pending = usePendingDeletes()
+const visibleItems = lastResult(withoutPending<Item>)
+const visibleCategories = lastResult(withoutPending<Category>)
+const visibleBrands = lastResult(withoutPending<Brand>)
+const visibleOccasions = lastResult(withoutPending<Occasion>)
+const visibleOutfits = lastResult(withoutPending<Outfit>)
+const visibleWearLogs = lastResult(withoutPending<WearLog>)
+const lookupsFor = lastResult(buildLookups)
+const wearIndexFor = lastResult(buildWearIndex)
+const sortedCategoriesFor = lastResult(sortCategories)
 
-  const { data: allItems } = useSuspenseQuery(itemsQuery)
-  const { data: allCategories } = useSuspenseQuery(categoriesQuery)
-  const { data: allBrands } = useSuspenseQuery(brandsQuery)
-  const { data: allOccasions } = useSuspenseQuery(occasionsQuery)
-  const { data: allOutfits } = useSuspenseQuery(outfitsQuery)
-  const { data: allWearLogs } = useSuspenseQuery(wearLogsQuery)
-
-  const items = useMemo(() => withoutPending(allItems, pending), [allItems, pending])
-  const categories = useMemo(() => withoutPending(allCategories, pending), [allCategories, pending])
-  const brands = useMemo(() => withoutPending(allBrands, pending), [allBrands, pending])
-  const occasions = useMemo(() => withoutPending(allOccasions, pending), [allOccasions, pending])
-  const outfits = useMemo(() => withoutPending(allOutfits, pending), [allOutfits, pending])
-  const wearLogs = useMemo(() => withoutPending(allWearLogs, pending), [allWearLogs, pending])
-
-  const lookups = useMemo(
-    () => buildLookups(categories, brands, occasions),
-    [categories, brands, occasions],
-  )
-  const wearIndex = useMemo(() => buildWearIndex(wearLogs), [wearLogs])
-  const sortedCategories = useMemo(() => sortCategories(categories), [categories])
-
-  return {
+const closetData = lastResult(
+  (
+    items: Item[],
+    categories: Category[],
+    brands: Brand[],
+    occasions: Occasion[],
+    outfits: Outfit[],
+    wearLogs: WearLog[],
+  ) => ({
     items,
-    categories: sortedCategories,
+    categories: sortedCategoriesFor(categories),
     brands,
     occasions,
     outfits,
     wearLogs,
-    lookups,
-    wearIndex,
-  }
+    lookups: lookupsFor(categories, brands, occasions),
+    wearIndex: wearIndexFor(wearLogs),
+  }),
+)
+
+export function useClosetData() {
+  const pending = usePendingDeletes()
+
+  const { data: items } = useSuspenseQuery(itemsQuery)
+  const { data: categories } = useSuspenseQuery(categoriesQuery)
+  const { data: brands } = useSuspenseQuery(brandsQuery)
+  const { data: occasions } = useSuspenseQuery(occasionsQuery)
+  const { data: outfits } = useSuspenseQuery(outfitsQuery)
+  const { data: wearLogs } = useSuspenseQuery(wearLogsQuery)
+
+  return closetData(
+    visibleItems(items, pending),
+    visibleCategories(categories, pending),
+    visibleBrands(brands, pending),
+    visibleOccasions(occasions, pending),
+    visibleOutfits(outfits, pending),
+    visibleWearLogs(wearLogs, pending),
+  )
 }
 
 export type ClosetData = ReturnType<typeof useClosetData>

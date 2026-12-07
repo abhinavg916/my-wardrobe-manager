@@ -1,20 +1,19 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
-import type { Item, Trip, TripLook } from '#shared/model/schema.ts'
+import type { Feedback, Item, Trip, TripLook } from '#shared/model/schema.ts'
 import { idealItems } from '#shared/scores/ideal-look.ts'
 import { itemScorer } from '#shared/scores/look-score.ts'
 import type { Score } from '#shared/scores/score.ts'
+import type { StylistContext } from '#shared/stylist/context.ts'
 import type { ClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { feedbackQuery } from '@/lib/api/queries'
+import { resultPer } from '@/lib/memo'
 import { tripLookInputs } from './use-trip-scores'
 
 export type IdealLookView = { items: Item[]; score: Score }
 
-export function useIdealLooks(trip: Trip, data: ClosetData) {
-  const ctx = useStylistContext(data)
-  const { data: feedback } = useSuspenseQuery(feedbackQuery)
-  return useMemo(() => {
+const idealLooksOf = resultPer(
+  (trip: Trip, data: ClosetData, ctx: StylistContext, feedback: readonly Feedback[]) => {
     const score = itemScorer(ctx, feedback)
     const { keys, inputs } = tripLookInputs(trip, data)
     const byKey = new Map(inputs.map((input) => [input.key, input]))
@@ -36,5 +35,11 @@ export function useIdealLooks(trip: Trip, data: ClosetData) {
       }
     }
     return (look: TripLook) => looks.get(look)
-  }, [trip, data, ctx, feedback])
+  },
+)
+
+export function useIdealLooks(trip: Trip, data: ClosetData) {
+  const ctx = useStylistContext(data)
+  const { data: feedback } = useSuspenseQuery(feedbackQuery)
+  return idealLooksOf(trip, data, ctx, feedback)
 }

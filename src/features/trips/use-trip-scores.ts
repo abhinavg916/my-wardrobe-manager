@@ -1,12 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
-import type { Trip, TripLook } from '#shared/model/schema.ts'
+import type { Feedback, Trip, TripLook } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import type { TripLookInput } from '#shared/scores/trip-score.ts'
 import { scoreTrip } from '#shared/scores/trip-score.ts'
+import type { StylistContext } from '#shared/stylist/context.ts'
 import type { ClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { feedbackQuery } from '@/lib/api/queries'
+import { resultPer } from '@/lib/memo'
 import { lookOutfit } from './trip-utils'
 
 export type TripScores = {
@@ -37,10 +38,13 @@ export function tripLookInputs(trip: Trip, data: ClosetData) {
   return { keys, inputs }
 }
 
-export function useTripScores(trip: Trip, data: ClosetData): TripScores {
-  const ctx = useStylistContext(data)
-  const { data: feedback } = useSuspenseQuery(feedbackQuery)
-  return useMemo(() => {
+const scoresOf = resultPer(
+  (
+    trip: Trip,
+    data: ClosetData,
+    ctx: StylistContext,
+    feedback: readonly Feedback[],
+  ): TripScores => {
     const { keys, inputs } = tripLookInputs(trip, data)
     const scores = scoreTrip(ctx, feedback, inputs, trip.climate)
     return {
@@ -51,5 +55,11 @@ export function useTripScores(trip: Trip, data: ClosetData): TripScores {
         return key === undefined ? undefined : scores.looks.get(key)
       },
     }
-  }, [trip, data, ctx, feedback])
+  },
+)
+
+export function useTripScores(trip: Trip, data: ClosetData): TripScores {
+  const ctx = useStylistContext(data)
+  const { data: feedback } = useSuspenseQuery(feedbackQuery)
+  return scoresOf(trip, data, ctx, feedback)
 }

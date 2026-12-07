@@ -26,6 +26,7 @@ import {
 import type { Option } from '@/components/ui/option'
 import { feedbackQuery } from '@/lib/api/queries'
 import { formatWeekday, plural } from '@/lib/format'
+import { lastResult } from '@/lib/memo'
 import { readOnly } from '@/lib/read-only'
 import { cn } from '@/lib/utils'
 import type { ClosetData } from '@/common/closet-data'
@@ -70,14 +71,28 @@ const occasionTag = (date: string) => `occasion:${isWeekend(date) ? 'weekend' : 
 
 const seedOf = (date: string) => Number(date.replaceAll('-', ''))
 
+const tagsFor = (date: string, weather: TodaySearch['weather']) => [
+  occasionTag(date),
+  ...(weather ? [`weather:${weather}`] : []),
+]
+
 function ideasFor(
   ctx: StylistContext,
   date: string,
-  tags: readonly string[],
+  weather: TodaySearch['weather'],
   feedback: readonly Feedback[],
 ) {
-  return exploreIdeas(ctx, { tags, today: date, feedback, seed: seedOf(date), count: LOOKS })
+  return exploreIdeas(ctx, {
+    tags: tagsFor(date, weather),
+    today: date,
+    feedback,
+    seed: seedOf(date),
+    count: LOOKS,
+  })
 }
+
+const todaysIdeas = lastResult(ideasFor)
+const yesterdaysIdeas = lastResult(ideasFor)
 
 const isAccessory = (item: Item, data: ClosetData) =>
   data.lookups.categories.get(item.categoryId)?.group === 'accessories'
@@ -330,11 +345,8 @@ export function TodayPage() {
   const today = ctx.today
   const yesterday = addDays(today, -1)
   const season = seasonOf(today)
-  const tags = useMemo(
-    () => [occasionTag(today), ...(search.weather ? [`weather:${search.weather}`] : [])],
-    [today, search.weather],
-  )
-  const ideas = useMemo(() => ideasFor(ctx, today, tags, feedback), [ctx, today, tags, feedback])
+  const tags = useMemo(() => tagsFor(today, search.weather), [today, search.weather])
+  const ideas = todaysIdeas(ctx, today, search.weather, feedback)
   const owned = useMemo(
     () => data.items.filter(isOwned).sort((a, b) => a.name.localeCompare(b.name)),
     [data.items],
@@ -344,7 +356,7 @@ export function TodayPage() {
 
   const likelyYesterday = useMemo(() => {
     if (loggedYesterday) return []
-    const suggested = ideasFor(ctx, yesterday, [occasionTag(yesterday)], feedback).looks[0]
+    const suggested = yesterdaysIdeas(ctx, yesterday, undefined, feedback).looks[0]
     const mostWorn = owned
       .map((item) => ({ item, count: wearStatsFor(data.wearIndex, item.id).count }))
       .filter(({ count }) => count > 0)

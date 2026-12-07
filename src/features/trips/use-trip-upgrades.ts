@@ -1,11 +1,12 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
-import type { Trip, TripLook } from '#shared/model/schema.ts'
+import type { Feedback, Trip, TripLook } from '#shared/model/schema.ts'
 import type { LookUpgrade } from '#shared/scores/trip-upgrades.ts'
 import { tripUpgrades } from '#shared/scores/trip-upgrades.ts'
+import type { StylistContext } from '#shared/stylist/context.ts'
 import { toast } from '@/components/ui/toast'
 import { feedbackQuery, tripsQuery, useSaveOutfit, useSaveTrip } from '@/lib/api/queries'
 import { plural } from '@/lib/format'
+import { resultPer } from '@/lib/memo'
 import type { ClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { outfitInput, outfitUses, tripInput } from './trip-edits'
@@ -18,6 +19,13 @@ export type TripUpgrades = {
   apply: (looks: readonly TripLook[]) => Promise<void>
 }
 
+const upgradesOf = resultPer(
+  (trip: Trip, data: ClosetData, ctx: StylistContext, feedback: readonly Feedback[]) => {
+    const { keys, inputs } = tripLookInputs(trip, data)
+    return { keys, upgrades: tripUpgrades(ctx, feedback, inputs, trip.climate) }
+  },
+)
+
 export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
   const ctx = useStylistContext(data)
   const { data: feedback } = useSuspenseQuery(feedbackQuery)
@@ -25,11 +33,7 @@ export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
   const saveOutfit = useSaveOutfit()
   const saveTrip = useSaveTrip()
 
-  const found = useMemo(() => {
-    const { keys, inputs } = tripLookInputs(trip, data)
-    const upgrades = tripUpgrades(ctx, feedback, inputs, trip.climate)
-    return { keys, upgrades }
-  }, [trip, data, ctx, feedback])
+  const found = upgradesOf(trip, data, ctx, feedback)
 
   const of = (look: TripLook) => {
     const key = found.keys.get(look)

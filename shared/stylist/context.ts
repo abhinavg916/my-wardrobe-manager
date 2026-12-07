@@ -69,15 +69,23 @@ export function isAccent(family: ColorFamily | undefined, group: CategoryGroup |
   return !NEUTRALS.has(family)
 }
 
+/**
+ * Garment profiles by item object, shared by every lookup: the generator, the trip scores and
+ * their better-look search each build their own lookup, and re-reading every piece's words for
+ * each was a large share of a trip page's time. Items are never mutated (an edit makes a new
+ * object), so the object identifies its version; the category is checked because a renamed or
+ * regrouped category changes the profile without touching the item.
+ */
+const profiles = new WeakMap<Item, { category: Category | undefined; profile: GarmentProfile }>()
+
 export function profileLookup(categories: readonly Category[]) {
   const byId = new Map(categories.map((category) => [category.id, category]))
-  const cache = new Map<string, GarmentProfile>()
   return (item: Item): GarmentProfile => {
-    let profile = cache.get(item.id)
-    if (!profile || profile.item !== item) {
-      profile = garmentProfile(item, byId.get(item.categoryId))
-      cache.set(item.id, profile)
-    }
+    const category = byId.get(item.categoryId)
+    const cached = profiles.get(item)
+    if (cached && cached.category === category) return cached.profile
+    const profile = garmentProfile(item, category)
+    profiles.set(item, { category, profile })
     return profile
   }
 }
