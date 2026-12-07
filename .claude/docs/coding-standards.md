@@ -20,6 +20,18 @@
 - ESLint enforces the boundaries: feature code can't import `@base-ui/react`, browser code can't
   import `server/`, features can't import each other, `src/common/` can't import features, and
   `shared/` can't import `node:*`, React or server libraries.
+- **Helpers come from es-toolkit** (decision 67): `sum` / `sumBy`, `mean` / `meanBy`, `maxBy` /
+  `minBy` and `countBy` rather than a hand-written `reduce` or sorting a list to take its first
+  item. Import them from `'es-toolkit'` itself, never `es-toolkit/compat` or a subpath; lodash,
+  ramda and the like aren't allowed. ESLint flags `reduce` with a `0` or no start value,
+  `sort(…)[0]` and `sort(…).at(…)`. `maxBy` / `minBy` keep the first on a tie, like a stable sort,
+  and return `undefined` for an empty list (a non-empty tuple type returns the item itself).
+- **Keyboard shortcuts use `useShortcut(keys, run, options)`** from `@/lib/shortcuts`
+  (react-hotkeys-hook matching the key pressed: `'n'`, `'/'`, `'escape'`, `'arrowleft'`,
+  `['meta+k', 'ctrl+k']`; modifiers must match exactly). A shortcut is ignored while typing in a
+  field unless `inFields` is set, `outsideDialogs` also ignores it while a dialog is open, and edit
+  shortcuts pass `enabled: !readOnly`. Don't add keydown listeners to `window` or `document`
+  (ESLint flags them); a field's own `onKeyDown` (Escape or ⌘Enter in a textarea) is fine.
 - Pure, deterministic logic (stats, dates, stylist) lives in `shared/` so client and server agree.
 - Prettier: no semicolons, single quotes, 100 columns.
 

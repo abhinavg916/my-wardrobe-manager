@@ -21,9 +21,13 @@
   file that can't be tree-shaken; decision 60). They need `motion`; the app is wrapped in
   `MotionConfig reducedMotion="user"`.
 - Zod 4 (`import * as z from 'zod'`).
+- es-toolkit for small data helpers (`sum`, `sumBy`, `mean`, `meanBy`, `maxBy`, `minBy`,
+  `countBy`…) in the app, `shared/` and the server, always from its main entry; react-hotkeys-hook
+  for keyboard shortcuts, only through `useShortcut` (`src/lib/shortcuts.ts`). ESLint keeps both
+  that way (decision 67).
 - Server: Hono + `@hono/node-server`, lowdb (JSON file), sharp (images).
 - ESLint (flat config) + Prettier (no semicolons, single quotes, 100 cols).
-- **Not allowed:** Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage for closet
+- **Not allowed:** lodash, ramda and other helper libraries (es-toolkit covers them), Redux/Zustand, SSR/Next.js, auth, localStorage/IndexedDB as storage for closet
   data, any UI kit other than shadcn/ui on Base UI. localStorage only remembers UI preferences (filters, sort,
   cards per row) through `lib/remembered-search.ts`; everything else lives in the URL or the API.
 
@@ -54,7 +58,8 @@ src/common/             What several pages use: closet-data, closet-lookups, lab
 src/features/           One folder per page, named like the nav: today/, closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.
-src/lib/                cn() (utils.ts), form helpers, formatting (₹, dates), read-only flag
+src/lib/                cn() (utils.ts), form helpers, formatting (₹, dates), read-only flag,
+                        keyboard shortcuts (shortcuts.ts)
 src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
 src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
 data/                   db.json + images/ + archive/ (pre-migration backups) (DATA_DIR; committed to git)

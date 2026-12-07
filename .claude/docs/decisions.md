@@ -360,3 +360,22 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     today's row is badged and scrolled to, and the trips list links to today's looks. Decisions
     18 and 59 still hold: no packing or to-buy list, one timeline, a day page per date. No schema
     change.
+67. **es-toolkit and react-hotkeys-hook, enforced by lint, and unused code removed** (2026-12-07).
+    The owner asked for utility libraries in the frontend, then for ESLint rules that keep the
+    codebase consistent with them, and for anything unused to go. es-toolkit (typed,
+    tree-shakeable, and runs in Node with type stripping, so `shared/` can use it) replaced the
+    hand-written sums, averages, sort-to-pick-first and string-keyed tallies in `shared/` and the
+    app with `sum`, `sumBy`, `mean`, `meanBy`, `maxBy`, `minBy` and `countBy`; every shared
+    calculation (scores, gaps, balance, the generator, the planner, palettes, fabrics, trips) gave
+    byte-identical output on the same data before and after. Tallies whose Map is passed on, or
+    keyed by an enum, stay Maps. react-hotkeys-hook replaced the five hand-written keydown
+    listeners (closet, item page, trip day, profile save and the ⌘K palette) through one
+    `useShortcut` hook that holds the field and dialog guards, and each shortcut was checked in the
+    browser. ESLint now rejects lodash-style libraries, es-toolkit's subpaths, `reduce` with a `0`
+    or no start value, sorting to take one end, importing react-hotkeys-hook outside the hook and
+    keydown listeners on the window. Every dependency was in use. The unused code went: the price
+    and logging summaries Stats no longer shows (`wardrobeSummary`, `costPerWearRanking`,
+    `countByCategory`, `countByMainColor`, `daysLoggedByWeek`, `wearCount`, `lastWorn`,
+    `startOfWeek`), `scoreBand`, `BLEND_LABELS`, `closetQueries`, the closet's `groupLabel`, the
+    requests' `toReview` and Stats' `Quiet`. The weekly planner and its gap finder stay (decision
+    28), as do the schema's type aliases, which name every stored shape.
