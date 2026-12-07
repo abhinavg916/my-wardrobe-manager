@@ -226,24 +226,27 @@ focus (queries go stale after 30 s).
   instruction and product pick. Pieces in the wash are handled in the closet (the In the wash
   chip, and Back in closet in select mode); Wear today's toast offers Send to laundry, so the
   stylist only suggests clean pieces.
-- **Fabrics** is one table of every textile: the owner's first (`fabricOf`, the most pieces
-  first), then the rest of the taxonomy under "Not in your closet yet". Rows are by how the cloth
-  is made rather than by fibre, since that decides the care (a cotton tee, cotton jeans and a
-  cotton shirt wash differently). Columns: **Fabric** (with what's made of it as secondary text: the categories of the owner's
-  pieces in it, "Sneakers · Formal shoes", or what it usually makes); **Made of**
-  (`fibreSummary`: "Cotton", "Leather 15, faux leather 3", "Likely cotton" when no label names
-  the fibre, "Usually wool" for cloth not owned); **Pieces** (linking to the closet filtered by
-  that fabric); **Season** and **Occasion** (what the cloth suits, from `TEXTILE_WEAR`: "All
-  year", "All but monsoon"; "Office, smart casual, events"); **Machine** (the cycle, then water
-  and spin for the chosen machine: rpm on a front load, low / medium / high with cold tap water on
-  a top load); **Soak**; and **Products and how often** (the fabric's `routine`: each product type
-  with how often, where the wash product's is how often to wash the piece: "Everyday detergent:
-  after every wear", "Leather care: cream or polish every 2–3 months"). Cloth that never goes in
-  water says how to clean it across Machine and Soak. Long cells wrap. A row opens a side panel with the machine settings, what it's made of, its season and
-  occasions, how to wash, dry, iron and condition it, one habit that adds the most years, fibre
-  notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in that cloth list
-  the fibre, **Products and how often** (each step with its budget and premium pick for that
-  machine) and a link to the pieces.
+- **Fabrics** groups the owner's textiles (`fabricOf`) by how they're cleaned, the first call on
+  wash day: one card each for **Machine wash**, **Gentle cycle**, **Hand wash** and **No water:
+  specialist care** (the textile's care `level`), each a table with the most pieces first; a group
+  with nothing in it is left out. Rows are by how the cloth is made rather than by fibre, since
+  that decides the care (a cotton tee, cotton jeans and a cotton shirt wash differently). Columns:
+  **Fabric** (with what's made of it as secondary text: the categories of the owner's pieces in
+  it, "Sneakers · Formal shoes", or what it usually makes); **Pieces** (linking to the closet
+  filtered by that fabric); **Machine** (the cycle, then water and spin for the chosen machine:
+  rpm on a front load, low / medium / high with cold tap water on a top load); **Soak**; and
+  **Products and how often** (the fabric's `routine`: each product type with how often, where the
+  wash product's is how often to wash the piece: "Everyday detergent: after every wear", "Leather
+  care: cream or polish every 2–3 months"). The No water card has one **How to clean** column in
+  place of Machine and Soak. "Show n fabrics you don't own" adds the rest of the taxonomy to
+  their groups, muted, after the owner's (not remembered). What a cloth is made of
+  (`fibreSummary`: "Cotton", "Leather 15, faux leather 3", "Likely cotton", "Usually wool") and
+  its season and occasions (`TEXTILE_WEAR`) are in the side panel only, since they don't change
+  how it's washed. A row opens that side panel: the machine settings, what it's made of, its
+  season and occasions, how to wash, dry, iron and condition it, one habit that adds the most
+  years, fibre notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in
+  that cloth list the fibre, **Products and how often** (each step with its budget and premium
+  pick for that machine) and a link to the pieces.
 - **Products** is one table of the product types laundry calls for (everyday detergent, wool and
   delicates wash, fabric conditioner, activewear wash, stain and collar pre-treat, leather, suede
   and sneaker care), the ones the owner's fabrics need first (most pieces first), then the rest

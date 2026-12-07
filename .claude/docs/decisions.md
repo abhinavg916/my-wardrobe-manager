@@ -411,3 +411,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     that fit was one five-column table with empty size cells on most rows and an explanatory line;
     it's now Tops, Trousers and Shoes cards with Now and Target, each size in its own row. The form
     also takes outside changes to the saved profile when nothing is unsaved.
+71. **Laundry fabrics grouped by how they're cleaned** (2026-12-07). The Fabrics view was one
+    eight-column table of all 26 textiles, so every row wrapped and nothing stood out, and three
+    columns (made of, season, occasion) said nothing about washing. The owner asked to rethink this
+    view alone. The textiles are now grouped by their care level, already in the care data
+    (machine wash, gentle cycle, hand wash, no water), so the first sorting call reads off the
+    headings; each group is a card with Fabric, Pieces, Machine, Soak and Products and how often,
+    and the no-water card has one How to clean column. Made of, season and occasion stay in the
+    side panel. Fabrics the owner doesn't own are hidden until "Show n fabrics you don't own",
+    which adds them, muted, to their groups, rather than a second list at the bottom. This isn't
+    decision 63's load planner (decision 64 stands): nothing is sorted from the hamper, the guide
+    is just ordered the way laundry is sorted. No schema change.
