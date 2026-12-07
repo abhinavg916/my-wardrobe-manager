@@ -182,7 +182,7 @@ function FabricGroup({
               <TableHead className="w-20">Pieces</TableHead>
               {washed ? (
                 <>
-                  <TableHead className="w-52">Machine</TableHead>
+                  <TableHead className="w-52">Machine settings</TableHead>
                   <TableHead className="w-64">Soak</TableHead>
                 </>
               ) : (

@@ -233,12 +233,12 @@ focus (queries go stale after 30 s).
   that decides the care (a cotton tee, cotton jeans and a cotton shirt wash differently). Columns:
   **Fabric** (with what's made of it as secondary text: the categories of the owner's pieces in
   it, "Sneakers · Formal shoes", or what it usually makes); **Pieces** (linking to the closet
-  filtered by that fabric); **Machine** (the cycle, then water and spin for the chosen machine:
+  filtered by that fabric); **Machine settings** (the cycle, then water and spin for the chosen machine:
   rpm on a front load, low / medium / high with cold tap water on a top load); **Soak**; and
   **Products and how often** (the fabric's `routine`: each product type with how often, where the
   wash product's is how often to wash the piece: "Everyday detergent: after every wear", "Leather
   care: cream or polish every 2–3 months"). The No water card has one **How to clean** column in
-  place of Machine and Soak. "Show n fabrics you don't own" adds the rest of the taxonomy to
+  place of Machine settings and Soak. "Show n fabrics you don't own" adds the rest of the taxonomy to
   their groups, muted, after the owner's (not remembered). What a cloth is made of
   (`fibreSummary`: "Cotton", "Leather 15, faux leather 3", "Likely cotton", "Usually wool") and
   its season and occasions (`TEXTILE_WEAR`) are in the side panel only, since they don't change

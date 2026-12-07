@@ -416,7 +416,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     columns (made of, season, occasion) said nothing about washing. The owner asked to rethink this
     view alone. The textiles are now grouped by their care level, already in the care data
     (machine wash, gentle cycle, hand wash, no water), so the first sorting call reads off the
-    headings; each group is a card with Fabric, Pieces, Machine, Soak and Products and how often,
+    headings; each group is a card with Fabric, Pieces, Machine settings (named for what to set, since the
+    toolbar already picks the machine), Soak and Products and how often,
     and the no-water card has one How to clean column. Made of, season and occasion stay in the
     side panel. Fabrics the owner doesn't own are hidden until "Show n fabrics you don't own",
     which adds them, muted, to their groups, rather than a second list at the bottom. This isn't
