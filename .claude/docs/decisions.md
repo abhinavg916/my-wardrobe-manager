@@ -379,3 +379,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     `startOfWeek`), `scoreBand`, `BLEND_LABELS`, `closetQueries`, the closet's `groupLabel`, the
     requests' `toReview` and Stats' `Quiet`. The weekly planner and its gap finder stay (decision
     28), as do the schema's type aliases, which name every stored shape.
+68. **The trips list shows each trip's itinerary** (2026-12-07). The list's card showed eight
+    collages of the trip's outfits, mostly outlines, with no day, place or look named, so it
+    said little more than that a trip existed, and the to-do footer didn't say which day needed
+    work. The owner asked to rethink this screen alone: an upcoming trip's card is now a table
+    with a row per date (plan, dress code, looks, day score), each row opening that day, with the
+    looks that need an outfit and the better looks found marked on their own day. That replaces
+    the collage previews, the footer and its Today link (today's row is highlighted instead), and
+    the "1 trip" count line went. Past trips keep only their header. Decisions 18, 59 and 66 still
+    hold: no packing or to-buy list, one timeline and a page per day. No schema change.

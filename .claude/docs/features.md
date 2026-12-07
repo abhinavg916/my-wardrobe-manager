@@ -428,12 +428,17 @@ part.
 ## Trips
 
 - `/trips` lists trips in two groups, **Upcoming** (soonest first, including one under way) and
-  **Past** (newest first); the headings show only when both have trips. Each card has the
-  destination, dates, days, looks and the weather to dress for, when it is (`tripStatus`: "In 19
-  days", "Tomorrow", or "Day 2 of 6" in green while it's on), the trip score and look previews.
-  An upcoming trip's card adds what needs doing, only when something does: looks without an
-  outfit, and the better looks the stylist found (in green). While a trip is on, its card links
-  to today's looks ("Today: Day · Night").
+  **Past** (newest first); the headings show only when both have trips, and there's no count
+  line. Each card's header has the name, destination, dates and the weather to dress for, when
+  it is (`tripStatus`: "In 19 days", "Tomorrow", or "Day 2 of 6" in green while it's on) and the
+  trip score; the header opens the trip. An upcoming trip's card is its **itinerary at a glance**:
+  a table with a row per date (Day and Night rows merged, as on the timeline) giving the date,
+  the plan (places, with the dress code below), the looks by name and the day score (left out
+  while none of the day's looks has an outfit). A look without an outfit is grey with "No
+  outfit"; a better look the stylist found shows its gain in green ("+0.7 better look", or "Look
+  found" for a look with no outfit), hidden on the read-only copy. Each row opens that day's page;
+  while the trip is on, today's row is highlighted with a Today badge. A past trip's card is
+  only its header.
 - `/trips/$tripId` is one **timeline** of what to wear: the trip's notes, then one row per date
   (Day and Night rows of a date merge; `tripDays` in `features/trips/trip-utils.ts`). Each row has
   the date (linking to the day) and the day score, then each part of the day: its label, places,
