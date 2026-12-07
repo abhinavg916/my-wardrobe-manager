@@ -1,4 +1,4 @@
-import { SlidersHorizontalIcon } from 'lucide-animated'
+import { SlidersHorizontalIcon } from '@/components/icons/animated-icons'
 import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { fabricOf } from '#shared/fabrics/read-fabric.ts'

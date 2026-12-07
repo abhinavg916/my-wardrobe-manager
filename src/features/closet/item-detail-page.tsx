@@ -1,5 +1,5 @@
 import { Link, useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router'
-import { SquarePenIcon } from 'lucide-animated'
+import { SquarePenIcon } from '@/components/icons/animated-icons'
 import {
   ArrowLeft,
   ChevronLeft,

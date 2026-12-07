@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { PlusIcon } from 'lucide-animated'
+import { PlusIcon } from '@/components/icons/animated-icons'
 import { LayoutGrid, Stamp, Table2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { Brand } from '#shared/model/schema.ts'

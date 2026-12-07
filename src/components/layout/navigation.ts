@@ -8,7 +8,7 @@ import {
   StampIcon,
   UserIcon,
   WashingMachineIcon,
-} from 'lucide-animated'
+} from '@/components/icons/animated-icons'
 
 export type NavLocation = { pathname: string; search: { status?: string } }
 

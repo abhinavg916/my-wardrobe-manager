@@ -1,5 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CloudRainIcon, CloudSunIcon, SnowflakeIcon, SunIcon } from 'lucide-animated'
+import {
+  CloudRainIcon,
+  CloudSunIcon,
+  SnowflakeIcon,
+  SunIcon,
+} from '@/components/icons/animated-icons'
 import type { ReactNode } from 'react'
 import { useCallback, useState } from 'react'
 import type { ProductDraft } from './link-fill'

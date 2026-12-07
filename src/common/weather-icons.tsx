@@ -1,4 +1,9 @@
-import { CloudRainIcon, CloudSunIcon, SnowflakeIcon, SunIcon } from 'lucide-animated'
+import {
+  CloudRainIcon,
+  CloudSunIcon,
+  SnowflakeIcon,
+  SunIcon,
+} from '@/components/icons/animated-icons'
 import type { ReactNode } from 'react'
 import type { Weather } from '#shared/model/schema.ts'
 

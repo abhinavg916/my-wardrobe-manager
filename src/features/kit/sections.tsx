@@ -9,7 +9,7 @@ import {
   SquarePenIcon,
   SunIcon,
   UndoIcon,
-} from 'lucide-animated'
+} from '@/components/icons/animated-icons'
 import {
   Camera,
   Ellipsis,

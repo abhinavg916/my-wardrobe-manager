@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { PlusIcon } from 'lucide-animated'
+import { PlusIcon } from '@/components/icons/animated-icons'
 import { MapPin } from 'lucide-react'
 import { useState } from 'react'
 import type { Trip } from '#shared/model/schema.ts'

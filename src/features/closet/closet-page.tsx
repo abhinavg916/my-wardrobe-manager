@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { PlusIcon } from 'lucide-animated'
+import { PlusIcon } from '@/components/icons/animated-icons'
 import {
   Clock,
   Heart,
