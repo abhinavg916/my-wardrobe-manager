@@ -276,3 +276,13 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     wants the button kept: picks are made first and the looks appear when asked for (`?go=true`),
     so they don't shift while tags are being chosen. Changing a pick clears them until the next
     Generate, as before the split; the next-tag suggestions still update live.
+58. **Brands as a wall of logos with a hover card** (2026-12-07). The owner wanted the Brands grid
+    to show only logos, with what each brand is known for, its price segment and the rest on hover.
+    Both grids (Tier list and My brands) are now walls of square logos: a tier row reads at a
+    glance, like a tier list, and the whole list fits about one screen. Hovering or focusing a logo
+    opens shadcn's hover card (Base UI's PreviewCard, added with the shadcn CLI; no new dependency)
+    with the tier, the price band and its rupee range, the specialities, notes, the owner's pieces
+    and spend, and the website, so nothing from the old cards is lost. A small count on each logo
+    keeps "which of these do I own" visible. The core colours left the tiles (decision 50's tile
+    edges): beside no word they'd be decoration, so they show in the hover card and the tables.
+    My brands is sorted by owned pieces so the counts read in order.

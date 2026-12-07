@@ -240,29 +240,34 @@ focus (queries go stale after 30 s).
     what the tier means and the brand count; hovering it lists the points behind it
     (`BRAND_RANK_NOTES` in `shared/brands/tiers.ts`: S rebuy without thinking, A trusted
     specialists, B good for a specific need, C budget and occasional, D only if nothing else, E
-    avoid). Each tile shows the brand's logo (a small square), its core (a colour swatch and a word,
-    with the tile's left edge in the same colour), the name, up to three specialities, the price band and the owned / wishlist
-    counts; its ⋯ menu (on hover) edits it, moves it to another tier or deletes it, and in the grid
-    a tile can be dragged onto another tier's row (moves show an Undo toast). Known for and Price
+    avoid). In the grid each row is a wall of square logos and nothing else (`BrandLogoTile` in
+    `features/brands/brand-tile.tsx`); a brand without a logo shows its name in the square. A
+    small count in the corner gives the owned pieces, or the wishlist ones in violet when none are
+    owned. Hovering a logo, or tabbing to it, opens a hover card: the name and core (swatch and
+    word), the tier with its short line, the price band with what it means in rupees for that kind
+    of brand (`priceBandRange`: tees, shoes or ethnic sets), the first four specialities (the rest
+    on one "Also" line), the notes, up to six of the owner's pieces with the owned / wishlist counts
+    and spend, and the website. Clicking a logo opens the brand; its ⋯ menu (in the corner on
+    hover) edits it, moves it to another tier or deletes it, and a logo can be dragged onto another
+    tier's row (moves show an Undo toast). Known for and Price
     dropdowns (`FacetFilter`, live counts) filter it (`segment[]`, `band[]`). Add brand
     sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
     the same rows as a table instead: tier (the same heading and hover, staying in view while its
     rows scroll), brand (logo and name), category (the core), price band, every speciality (the widest column, taking all the room the others leave), pieces, website and the
     ⋯ menu on hover.
-  - **My brands**: brands with pieces, most first, each card with its logo, its core (swatch, word and the
-    coloured left edge, as on the tier list), then its tier letter (hovering it shows the short
-    line and the points behind the tier), price band and website on one line, `knownFor` chips, piece thumbnails,
-    owned / wishlist counts and spend, and the same ⋯ menu. The same Grid / Table switch shows
-    them as a table: brand (logo and name), tier (letter, short line, hover), category (the core), price band,
-    every speciality (the widest column), pieces, website and the ⋯ menu on hover (spend stays
-    on the cards).
+  - **My brands**: brands with pieces, most owned first (then most on the wishlist), as the same
+    wall of logos with the same counts, hover card and ⋯ menu. The same Grid / Table switch shows
+    them as a table: brand (logo and name), tier (letter, short line, hover), category (the core),
+    price band, every speciality (the widest column), pieces, website and the ⋯ menu on hover
+    (spend stays in the hover card).
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
     (with innerwear) or accessories. It's stored when curated and otherwise read off the first
     "known for" segment. Each core has a colour token (`--color-core-*` in `styles.css`, light and
     dark): seven hues from the validated categorical palette (red left out, since red means errors)
     and grey for basics; accessories show an outlined square. The colours are checked with the
-    dataviz validator and always sit beside their word.
+    dataviz validator and always sit beside their word: in the hover card and the tables, not on
+    the logos.
   - A brand's **logo** is a small square kept in the repository with the photos (`logoId`, see
     architecture.md); a brand without one shows its initials in the same square. Logos were
     downloaded once from the icons each brand publishes (its site's app icon or favicon, or its

@@ -41,7 +41,7 @@
   - Item status (`statusTones`): wishlist violet, laundry blue, stored grey, retired outline;
     Active shows no badge.
   - Brand tiers (`rankTones`): S green, A blue, B grey, C amber, D orange, E muted. The brand
-    cores keep their own colours (`--color-core-*`, decision 50) as swatches and tile edges.
+    cores keep their own colours (`--color-core-*`, decision 50) as swatches beside their word.
   - Seasons (`SeasonDot`, `--color-season-*`): spring aqua, summer yellow, monsoon blue, autumn
     orange, winter violet, as a dot before the season's name.
   - Wardrobe gaps: must amber, should blue, could outline. Distance to a target (My profile):
@@ -114,7 +114,8 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
 - Wrappers: `Button`/`IconButton` (variants primary, secondary, soft, ghost, danger),
   `Dialog`/`DialogContent` (title, description, footer: shadcn's header, close button and footer
   around a scrolling body; a form whose buttons live in the footer gives them `form="<id>"`),
-  `Sheet`/`SheetContent` (right-side panel), `Menu`, `Popover`, `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
+  `Sheet`/`SheetContent` (right-side panel), `Menu`, `Popover`, `HoverCard` (a preview that opens
+  on hover or focus after a short delay; `trigger` is the link it previews), `Tooltip`, `toast`, `Field`/`Input`/`Textarea`/`FormGrid`, `Select`
   (supports option `group`s), `Combobox` (single, optional `onCreate`), `MultiCombobox` (chips,
   optional `onCreate`), `NumberField`, `Checkbox`, `Switch`, `SegmentedControl` (`iconOnly`
   shows icons with the label as tooltip), `ChipGroup` (multi), `ChoiceChips` (single,
