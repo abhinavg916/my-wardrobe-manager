@@ -7,33 +7,41 @@ import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Trip } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { usePendingDeletes } from '@/lib/pending-deletes'
 import { readOnly } from '@/lib/read-only'
 import { tripsQuery } from '@/lib/api/queries'
-import { formatDateRange, plural } from '@/lib/format'
+import { formatDateRange, formatShortDate, formatWeekday } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { weatherLabels } from '@/common/labels'
-import { OutfitCollage } from '@/common/outfit-collage'
-import { outfitItems } from '@/common/outfit-items'
-import { ScoreBadge } from '@/common/score-badge'
-import type { TripStatus } from './trip-utils'
-import { lookOutfit, tripDates, tripDays, tripLooks, tripOutfits, tripStatus } from './trip-utils'
+import { formatScore, ScoreBadge } from '@/common/score-badge'
+import { scoreTone } from '@/common/tones'
+import type { TripDate, TripStatus } from './trip-utils'
+import { lookOutfit, tripDates, tripDays, tripStatus } from './trip-utils'
 import {
   Badge,
   Card,
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
+  toneText,
 } from '@/components/ui/display'
 import { TripDialog } from './trip-dialog'
+import type { TripScores } from './use-trip-scores'
 import { useTripScores } from './use-trip-scores'
+import type { TripUpgrades } from './use-trip-upgrades'
 import { useTripUpgrades } from './use-trip-upgrades'
-
-const PREVIEW_LOOKS = 8
 
 export function TripsPage() {
   const data = useClosetData()
@@ -65,7 +73,6 @@ export function TripsPage() {
     <Page
       bare
       title="Trips"
-      subtitle={plural(trips.length, 'trip')}
       actions={
         !readOnly && (
           <Button
@@ -112,80 +119,144 @@ export function TripsPage() {
 }
 
 function TripCard({ trip, status, data }: { trip: Trip; status: TripStatus; data: ClosetData }) {
-  const { start, end, count } = tripDates(trip)
-  const outfits = tripOutfits(trip, data)
+  const { start, end } = tripDates(trip)
   const scores = useTripScores(trip, data)
+  const past = status.when === 'past'
   return (
-    <Card className="relative">
-      <CardHeader>
-        <CardTitle>{trip.name}</CardTitle>
+    <Card>
+      <CardHeader className="group/trip relative">
+        <CardTitle>
+          <span className="underline-offset-4 group-hover/trip:underline">{trip.name}</span>
+        </CardTitle>
         <CardDescription>
           {[
             trip.destination,
             start && end ? formatDateRange(start, end) : null,
-            plural(count, 'day'),
-            plural(tripLooks(trip).length, 'look'),
             trip.climate && `${weatherLabels[trip.climate]} weather`,
           ]
             .filter(Boolean)
             .join(' · ')}
         </CardDescription>
         <CardAction className="relative z-10 flex items-center gap-4">
-          {status.when !== 'past' && (
+          {!past && (
             <Badge tone={status.when === 'ongoing' ? 'success' : 'outline'}>{status.label}</Badge>
           )}
           <ScoreBadge score={scores.trip} label="Trip score" subject={trip.name} size="lg" />
         </CardAction>
+        <Link
+          to="/trips/$tripId"
+          params={{ tripId: trip.id }}
+          aria-label={trip.name}
+          className="absolute inset-0"
+        />
       </CardHeader>
-      <CardContent className="grid grid-cols-8 gap-2">
-        {outfits.slice(0, PREVIEW_LOOKS).map((outfit) => (
-          <OutfitCollage
-            key={outfit.id}
-            items={outfitItems(outfit, data)}
-            className="aspect-[4/5]"
-          />
-        ))}
-      </CardContent>
-      {status.when !== 'past' && <TripToDo trip={trip} data={data} />}
-      <Link
-        to="/trips/$tripId"
-        params={{ tripId: trip.id }}
-        aria-label={trip.name}
-        className="absolute inset-0 rounded-xl"
-      />
+      {!past && (
+        <CardContent>
+          <TripDays trip={trip} data={data} scores={scores} />
+        </CardContent>
+      )}
     </Card>
   )
 }
 
-function TripToDo({ trip, data }: { trip: Trip; data: ClosetData }) {
+function TripDays({ trip, data, scores }: { trip: Trip; data: ClosetData; scores: TripScores }) {
   const upgrades = useTripUpgrades(trip, data)
-  const today = tripDays(trip).find((day) => day.date === toLocalIsoDate())
-  const missing = readOnly
-    ? 0
-    : tripLooks(trip).filter((look) => !lookOutfit(look.outfitId, data)).length
-  const better = readOnly ? 0 : upgrades.count
-  if (!today && missing === 0 && better === 0) return null
+  const today = toLocalIsoDate()
   return (
-    <CardFooter className="gap-4 text-xs">
-      {today && (
-        <Link
-          to="/trips/$tripId/$date"
-          params={{ tripId: trip.id, date: today.date }}
-          className="relative z-10 font-medium underline-offset-4 hover:underline"
-        >
-          Today: {today.looks.map(({ look }) => look.label).join(' · ')}
-        </Link>
-      )}
-      {missing > 0 && (
-        <span>{missing === 1 ? '1 look needs an outfit' : `${missing} looks need an outfit`}</span>
-      )}
-      {better > 0 && (
-        <span className="text-success">
-          {better === 1
-            ? 'The stylist found a better look'
-            : `The stylist found ${better} better looks`}
+    <Table className="table-fixed">
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-32">Day</TableHead>
+          <TableHead>Plan</TableHead>
+          <TableHead className="w-56">Looks</TableHead>
+          <TableHead className="w-16 text-right">Score</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {tripDays(trip).map((day) => (
+          <DayRow
+            key={day.date}
+            trip={trip}
+            day={day}
+            isToday={day.date === today}
+            data={data}
+            scores={scores}
+            upgrades={upgrades}
+          />
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+function DayRow({
+  trip,
+  day,
+  isToday,
+  data,
+  scores,
+  upgrades,
+}: {
+  trip: Trip
+  day: TripDate
+  isToday: boolean
+  data: ClosetData
+  scores: TripScores
+  upgrades: TripUpgrades
+}) {
+  const dressed = day.looks.some(({ look }) => lookOutfit(look.outfitId, data))
+  const score = dressed ? scores.day(day.date) : undefined
+  const parts = day.rows.length > 1
+  const places = day.rows
+    .flatMap((row) =>
+      row.places ? [parts && row.label ? `${row.label}: ${row.places}` : row.places] : [],
+    )
+    .join(' · ')
+  const dressCodes = day.rows.flatMap((row) => row.dressCode ?? []).join(' · ')
+  return (
+    <TableRow className="relative" data-state={isToday ? 'selected' : undefined}>
+      <TableCell className="align-top">
+        <span className="flex flex-col items-start gap-1.5">
+          <Link
+            to="/trips/$tripId/$date"
+            params={{ tripId: trip.id, date: day.date }}
+            className="font-medium underline-offset-4 after:absolute after:inset-0 hover:underline"
+          >
+            {formatWeekday(day.date)} {formatShortDate(day.date)}
+          </Link>
+          {isToday && <Badge tone="success">Today</Badge>}
         </span>
-      )}
-    </CardFooter>
+      </TableCell>
+      <TableCell className="align-top whitespace-normal">
+        <span className="flex flex-col gap-1">
+          {places && <span>{places}</span>}
+          {dressCodes && <span className="text-xs text-muted-foreground">{dressCodes}</span>}
+        </span>
+      </TableCell>
+      <TableCell className="align-top whitespace-normal">
+        <ul className="flex flex-col gap-1">
+          {day.looks.map(({ look }, index) => {
+            const outfit = lookOutfit(look.outfitId, data)
+            const gain = readOnly ? 0 : (upgrades.of(look)?.gain ?? 0)
+            return (
+              <li key={`${look.label}-${index}`} className="flex items-baseline gap-2">
+                <span className={cn(!outfit && 'text-muted-foreground')}>{look.label}</span>
+                {!outfit && <span className="text-xs text-muted-foreground">No outfit</span>}
+                {gain > 0 && (
+                  <span className="text-xs text-success tabular-nums">
+                    {outfit ? `+${formatScore(gain)} better look` : 'Look found'}
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </TableCell>
+      <TableCell className="text-right align-top tabular-nums">
+        {score && (
+          <span className={toneText[scoreTone(score.value)]}>{formatScore(score.value)}</span>
+        )}
+      </TableCell>
+    </TableRow>
   )
 }
