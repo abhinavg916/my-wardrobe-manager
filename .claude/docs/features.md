@@ -68,9 +68,10 @@ focus (queries go stale after 30 s).
   piece (arrow keys) in the order of the closet's remembered filters and sort, outfit tiles (only
   when there are some), wear history (only once worn), "Goes well with" (`pairsWellWith`), and
   the derived fabric ("Oxford cloth · pure cotton") with the cloths it pairs best with from the
-  fabric map. Seasons, occasions and tags are edited in place; photos can be added, dropped or
-  pasted. Rows that repeat the header (category, brand) or the price are left out, as are empty
-  sections. Marking a wishlist item as bought sets `purchasedAt` to the current month.
+  fabric map. The photo shows whole, at its own shape (a square shoe shot isn't cropped to the
+  card's 2:3). Seasons, occasions and tags are edited in place; photos can be added, dropped or
+  pasted. Rows that repeat the header (category, brand), the price, or an article number that only
+  repeats the product name ("SM 439" under "SM-439") are left out, as are empty sections. Marking a wishlist item as bought sets `purchasedAt` to the current month.
 
 ## Fabrics
 
@@ -225,8 +226,8 @@ focus (queries go stale after 30 s).
 - `/stats` (`?wishlist=true` includes the wishlist) is about **wardrobe balance, never price**
   (`shared/wardrobe/balance.ts` → `wardrobeBalance`): pieces, tops, bottoms, footwear and layers in
   the locked toolbar, then colours (with the share of neutral clothes), a season × slot table,
-  dress level (active and lounge, casual, smart casual, dressy), types (most first), brands,
-  fabrics, occasions, patterns and fits; long lists show eight with "All". Each row (and each
+  dress level (active and lounge, casual, smart casual, dressy), types (most first), brands
+  (pieces without one as Unbranded, last), fabrics, occasions, patterns and fits; long lists show eight with "All". Each row (and each
   season in the table) opens the closet filtered to it. Once wears are logged, most
   worn, least worn and not worn in 90+ days follow (`shared/stats/wear-stats.ts`).
 - `/settings` (`?tab=occasions`; not in the nav, open it by its address): categories per group
