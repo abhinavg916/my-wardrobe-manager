@@ -18,8 +18,10 @@
 - React Hook Form + Zod (`zodResolver`) for forms, using the schemas from `shared/model/schema.ts`.
 - Icons: `lucide-react`, plus the animated icons the app uses, copied from lucide-animated (MIT)
   into `src/components/icons/` rather than installed (the package ships all 432 icons in one
-  file that can't be tree-shaken; decision 60). They need `motion`; the app is wrapped in
-  `MotionConfig reducedMotion="user"`.
+  file that can't be tree-shaken; decision 60). They need `motion`, loaded lazily: the app is
+  wrapped in `IconMotion` (`MotionConfig reducedMotion="user"` around a strict `LazyMotion`
+  whose animation features load after the first paint), and the icons draw with `m.*` from
+  `motion/react-m` (a `motion.*` element would throw under strict mode; decision 74).
 - Zod 4 (`import * as z from 'zod'`).
 - es-toolkit for small data helpers (`sum`, `sumBy`, `mean`, `meanBy`, `maxBy`, `minBy`,
   `countBy`…) in the app, `shared/` and the server, always from its main entry; react-hotkeys-hook
@@ -54,14 +56,15 @@ src/common/             What several pages use: closet-data, closet-lookups, lab
                         density, weather-icons, item-visual, garment-outlines, item-picker, options, outfit-items,
                         outfit-collage, image-prompt, use-wear-today, use-look-feedback, stylist-context, score-badge,
                         tones, facet-filter, item-changes, use-photo-drop, request-item-dialog,
-                        command-menu
+                        command-menu (the ⌘K button) + command-search (the palette, loaded on first open)
 src/features/           One folder per page, named like the nav: today/, closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.
 src/lib/                cn() (utils.ts), form helpers, formatting (₹, dates), read-only flag,
-                        keyboard shortcuts (shortcuts.ts)
+                        keyboard shortcuts (shortcuts.ts), identity memos (memo.ts)
 src/lib/api/            Typed fetch client (client.ts) + query options/mutations (queries.ts)
-src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component)
+src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component;
+                        each schema comes from the feature's small search.ts, see Client data flow)
 data/                   db.json + images/ + archive/ (pre-migration backups) (DATA_DIR; committed to git)
 product/                Future feature stories in Markdown (README.md lists them)
 .github/workflows/      pages.yml: builds and deploys the read-only copy
@@ -122,6 +125,20 @@ with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 - Route loaders call `loadClosetData(queryClient)` (plus `tripsQuery` on trip routes);
   components read it with `useClosetData()` (`common/closet-data.ts`: suspense queries + lookups
   - wear index).
+- `useClosetData()` and `useStylistContext()` return **the same object until the data changes**,
+  in every component and across pages (module-level `lastResult` memos from `lib/memo.ts`, keyed
+  on the query arrays, which TanStack Query keeps identical while unchanged). So `useMemo` on
+  `data` or `ctx` holds across re-renders, and heavy stylist work that pages share is cached by
+  identity: trip scores, better looks and stylist's picks per trip (`resultPer`), Today's looks
+  for today and yesterday (`lastResult`). Garment profiles are cached per item object in
+  `profileLookup` (`shared/stylist/context.ts`). Query data is never mutated, so an edit is a new
+  object and misses the cache (decision 74).
+- `autoCodeSplitting` splits only a route's components: whatever `validateSearch`, `beforeLoad`
+  and `loader` import lands in the startup script, together with every module it shares with a
+  page. So route files import their search schema from the feature's `search.ts`, which imports
+  only Zod, `shared/model/schema.ts` and small constants (`shared/fabrics/textiles.ts`,
+  `shared/fabrics/machines.ts`), never the page or its logic (the closet's filtering lives in
+  `features/closet/filtering.ts`).
 - Mutations live in `lib/api/queries.ts` and update the cache with the server's response. A
   failed mutation shows an error toast automatically (`MutationCache.onError`) unless its
   `meta.silent` is set.

@@ -144,7 +144,8 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
   animated ones by their `…Icon` names from `@/components/icons/animated-icons` (`PlusIcon`). To
   add an animated icon, copy its drawing and variants from lucide-animated into that file with
   `animatedIcon(name, { draw })` (`start` / `stop` only when it doesn't play the `animate` and
-  `normal` variants). Pass static icons via
+  `normal` variants), drawing with `m.path`, `m.svg`… from `motion/react-m` rather than
+  `motion.*` (the features load lazily and strict mode throws on `motion.*`). Pass static icons via
   `icon={…}`, and animated ones via `animatedIcon={…}`, which plays when the whole button/link is
   hovered (`useIconHover`).
 - Comboboxes keep their value on Escape (Base UI would clear it), and Escape still closes the

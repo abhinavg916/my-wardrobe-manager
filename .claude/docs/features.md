@@ -8,7 +8,7 @@ focus (queries go stale after 30 s).
 ## Search and actions (⌘K)
 
 - The search icon at the end of the top bar, or ⌘K / Ctrl+K anywhere, opens one palette
-  (`common/command-menu.tsx` on `ui/command`). Empty, it lists the actions (Add an item, Add to
+  (`common/command-menu.tsx`, with the palette itself in `common/command-search.tsx` on `ui/command`, loaded the first time it opens and preloaded when the search icon is hovered or focused). Empty, it lists the actions (Add an item, Add to
   the wishlist, Request an item from Claude, Build an outfit, New trip) and the pages, including
   views like Colour combinations, Wardrobe gaps and Saved outfits, and Settings and the UI kit,
   which aren't in the nav. Typing searches pieces (by name, brand, category, product name,
@@ -56,7 +56,7 @@ focus (queries go stale after 30 s).
 - **Shelves**: both layouts group the pieces by category, in the categories' order from Settings
   (T-shirts, Polos, Shirts… Jeans, Chinos & trousers…), each under its name and count, plus on the
   wishlist what that shelf costs ("Polos 21 · ₹71,287", quantity counted); the sort applies within
-  each shelf (`shelve` in `features/closet/search.ts`). With one category picked the heading is
+  each shelf (`shelve` in `features/closet/filtering.ts`). With one category picked the heading is
   left out. Shift-click ranges in select mode and the item page's previous / next follow the
   shelf order (`shelfOrder`).
 - Quick chips beside the category tabs, shown only when they have pieces: **In the wash**

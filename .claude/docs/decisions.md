@@ -439,3 +439,24 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     column. Category tabs with nothing in them (the wishlist's Innerwear 0) are hidden. Every
     control stays: tabs, quick chips, filters, sort, cards per row, list, select mode and the
     hover actions. No schema change.
+74. **A performance pass: less at startup, stable data, cached stylist work** (2026-12-07). The
+    owner asked what would make the app faster, then to apply it. Measured on a production build:
+    the startup script was 1,135 KB (367 KB compressed), because route files took their search
+    schemas from page modules, and whatever `validateSearch` or a loader imports lands in the
+    startup script along with every module it shares with the page. Schemas now sit in small
+    `search.ts` files (the closet's filtering moved to `filtering.ts`, the textile and machine
+    lists to their own shared files), the ⌘K palette loads the first time it opens, and the
+    animated icons load motion's animation features after the first paint (`LazyMotion`, `m.*`):
+    716 KB (234 KB compressed). `useClosetData()` returned a new object on every render, so
+    every memo keyed on it (the stylist context, Today's looks, trip scores and better looks)
+    recomputed on any re-render, and each page recomputed what the last one had just worked out.
+    The closet data and stylist context are now one object per data version, and shared stylist
+    results are cached by identity: trips list to a trip to a day went from 90, 80 and 77 ms of
+    script to 19, 13 and 10, Another look from about 50 to 6, and returning to Today from 73 to 11. Garment profiles are cached per item object (the stylist's outputs were checked
+    byte-identical before and after). Closet cards and list rows mount their hover actions on
+    first hover or focus (about 1,000 fewer elements on the closet), and shelves use
+    `content-visibility: auto`, with 4px of room so card rings aren't clipped. Tried and left
+    out: Vite 8's bundled dev mode (6 requests instead of 240, but no faster on localhost). The
+    React Compiler (`oxc-transform-react`, experimental) took typing in the closet search from
+    about 57 to 40 ms of script, but it's a new dependency, so it waits for the owner. No schema
+    change.

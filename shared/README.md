@@ -9,7 +9,7 @@ imports it with relative `.ts` paths, app code as `#shared/<folder>/<file>.ts`.
 | `model/`        | `schema.ts`: the Zod schemas and types for everything stored in `db.json`; `api.ts`: error shape                                                                                     |
 | `calendar/`     | `dates.ts` (local ISO dates and months), `seasons.ts` (the Indian season of a date)                                                                                                  |
 | `stats/`        | `wear-stats.ts`: wear counts, last worn, cost per wear, sorting (derived, never stored)                                                                                              |
-| `fabrics/`      | `taxonomy.ts` (fibres, blends, textiles), `read-fabric.ts` (a piece's fabric), `fabric-map.ts`, `care.ts` (laundry care)                                                             |
+| `fabrics/`      | `taxonomy.ts` (fibres, blends, textiles; the textile list itself in `textiles.ts`), `read-fabric.ts` (a piece's fabric), `fabric-map.ts`, `care.ts` (laundry care; `machines.ts`)    |
 | `stylist/`      | The styling engine (see below)                                                                                                                                                       |
 | `outfit-ideas/` | The outfit generator: `tags.ts`, `taste.ts` (feedback), `explore.ts` (looks and next tags)                                                                                           |
 | `wardrobe/`     | `gaps.ts` (missing essentials), `balance.ts` (colours, types…), `style-brief.ts` (build tips), `colour-palettes.ts` (colour combinations), `palette-prompt.ts` (their image prompts) |
