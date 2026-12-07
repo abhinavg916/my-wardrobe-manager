@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, MapPin, Pencil, Replace, WandSparkles } from 'lucide-react'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import type { Score } from '#shared/scores/score.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -10,7 +11,7 @@ import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
 import { cn } from '@/lib/utils'
-import { formatShortDate, formatWeekday, plural } from '@/lib/format'
+import { formatShortDate, formatWeekday } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useClosetData } from '@/common/closet-data'
 import { OutfitCollage } from '@/common/outfit-collage'
@@ -20,7 +21,7 @@ import { formatScore, ScoreBadge } from '@/common/score-badge'
 import { scoreTone } from '@/common/tones'
 import { dayPrompt, idealPrompt, lookPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
-import { lookAnchor, lookOutfit, tripDays } from './trip-utils'
+import { lookAnchor, lookNote, lookOutfit, tripDays } from './trip-utils'
 import type { TripScores } from './use-trip-scores'
 import { useTripScores } from './use-trip-scores'
 import type { TripUpgrades } from './use-trip-upgrades'
@@ -41,6 +42,8 @@ import { useIdealLooks } from './use-ideal-looks'
 import { DayDialog } from './day-dialog'
 import { LookOutfitDialog } from './look-outfit-dialog'
 import type { LookAt } from './trip-edits'
+import { setLook, useChangeTrip } from './trip-edits'
+import { LookNoteEditor } from './look-note'
 
 export function TripDayPage({ tripId, date }: { tripId: string; date: string }) {
   const navigate = useNavigate()
@@ -129,13 +132,13 @@ function DayView({ trip, day, days, previous, next, back }: DayViewProps) {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [navigate, tripId, previous, next])
-  const dressCodes = [...new Set(day.rows.flatMap((row) => (row.dressCode ? [row.dressCode] : [])))]
+  const isToday = day.date === toLocalIsoDate()
 
   return (
     <Page
       width="full"
       title={`${formatWeekday(day.date)} ${formatShortDate(day.date)}`}
-      subtitle={[trip.name, ...dressCodes, plural(day.looks.length, 'look')].join(' · ')}
+      subtitle={[trip.name, isToday && 'Today'].filter(Boolean).join(' · ')}
       leading={back}
       toolbar={<DayStrip trip={trip} days={days} current={day.date} scores={scores} />}
       actions={
@@ -422,20 +425,14 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName, onPick }
   const outfit = lookOutfit(look.outfitId, data)
   const items = outfit ? outfitItems(outfit, data) : []
   const upgrade = upgrades.of(look)
+  const changeTrip = useChangeTrip()
+  const [editingNote, setEditingNote] = useState(false)
+  const at = { row: trip.days.indexOf(row), look: row.looks.indexOf(look) }
   return (
     <div className="flex flex-col gap-4">
       <Card>
         <SideHeader title="From your closet">
           {score && <ScoreBadge score={score} label="Look score" subject={lookName} />}
-          {!readOnly && outfit && (
-            <IconButton
-              icon={Replace}
-              size="sm"
-              label={`Change the outfit for ${look.label}`}
-              title="Change outfit"
-              onClick={onPick}
-            />
-          )}
           {outfit && (
             <IconButton
               icon={WandSparkles}
@@ -494,7 +491,40 @@ function ClosetLook({ trip, row, look, data, score, upgrades, lookName, onPick }
                 ))}
               </ul>
             )}
-            {look.notes && <p className="text-muted-foreground">{look.notes}</p>}
+            {editingNote ? (
+              <LookNoteEditor
+                note={look.notes ?? ''}
+                written={lookNote(outfit?.itemIds ?? [], score, data)}
+                onSave={(notes) => {
+                  changeTrip(
+                    trip,
+                    setLook(trip, at, { notes: notes || undefined }),
+                    notes ? 'Note saved' : 'Note removed',
+                  )
+                  setEditingNote(false)
+                }}
+                onCancel={() => setEditingNote(false)}
+              />
+            ) : (
+              look.notes && <p className="text-muted-foreground">{look.notes}</p>
+            )}
+            {!readOnly && !editingNote && (
+              <div className="mt-auto flex flex-wrap gap-2">
+                {outfit && (
+                  <Button size="sm" variant="ghost" icon={Replace} onClick={onPick}>
+                    Change outfit
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  icon={Pencil}
+                  onClick={() => setEditingNote(true)}
+                >
+                  {look.notes ? 'Edit note' : 'Add a note'}
+                </Button>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>

@@ -2,11 +2,12 @@ import type { ReactNode } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Ellipsis, MapPin, Pencil, Trash2, TrendingUp, WandSparkles } from 'lucide-react'
-import { useState } from 'react'
-import type { Trip, TripDay } from '#shared/model/schema.ts'
+import { useEffect, useRef, useState } from 'react'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import type { Trip, TripDay, TripLook } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
-import { toneText } from '@/components/ui/display'
+import { Badge, toneText } from '@/components/ui/display'
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@/components/ui/menu'
 import { queryKeys, tripsQuery } from '@/lib/api/queries'
 import { usePendingDeletes } from '@/lib/pending-deletes'
@@ -24,7 +25,15 @@ import { formatScore, ScoreBadge } from '@/common/score-badge'
 import { scoreTone } from '@/common/tones'
 import { tripPrompt } from './look-prompt'
 import type { TripDate } from './trip-utils'
-import { lookAnchor, lookOutfit, tripDates, tripDays, tripLooks, tripStatus } from './trip-utils'
+import {
+  lookAnchor,
+  lookOutfit,
+  tripDates,
+  tripDays,
+  tripLooks,
+  tripOutfits,
+  tripStatus,
+} from './trip-utils'
 import type { TripScores } from './use-trip-scores'
 import { useTripScores } from './use-trip-scores'
 import type { TripUpgrades } from './use-trip-upgrades'
@@ -73,6 +82,10 @@ function TripView({ trip, data, back }: { trip: Trip; data: ClosetData; back: Re
   const [editing, setEditing] = useState(false)
   const { start, end, count } = tripDates(trip)
   const status = tripStatus(trip)
+  const today = toLocalIsoDate()
+  const usesWishlist = tripOutfits(trip, data).some((outfit) =>
+    outfitItems(outfit, data).some((item) => item.status === 'wishlist'),
+  )
 
   return (
     <Page
@@ -147,13 +160,19 @@ function TripView({ trip, data, back }: { trip: Trip; data: ClosetData; back: Re
       }
     >
       <div className="flex flex-col gap-10">
-        {trip.notes && <p className="max-w-4xl text-sm text-muted-foreground">{trip.notes}</p>}
+        {(trip.notes || usesWishlist) && (
+          <div className="flex max-w-4xl flex-col gap-2 text-sm text-muted-foreground">
+            {trip.notes && <p>{trip.notes}</p>}
+            {usesWishlist && <p>Pieces in grey are still on your wishlist.</p>}
+          </div>
+        )}
         <ol className="flex flex-col">
           {tripDays(trip).map((day) => (
             <TimelineDay
               key={day.date}
               trip={trip}
               day={day}
+              today={today}
               data={data}
               scores={scores}
               upgrades={upgrades}
@@ -173,11 +192,24 @@ type TimelineProps = {
   upgrades: TripUpgrades
 }
 
-function TimelineDay({ trip, day, ...props }: TimelineProps & { day: TripDate }) {
+function TimelineDay({
+  trip,
+  day,
+  today,
+  ...props
+}: TimelineProps & { day: TripDate; today: string }) {
   const score = props.scores.day(day.date)
   const name = `${formatWeekday(day.date)} ${formatShortDate(day.date)}`
+  const isToday = day.date === today
+  const ref = useRef<HTMLLIElement>(null)
+  useEffect(() => {
+    if (isToday) ref.current?.scrollIntoView({ block: 'start' })
+  }, [isToday])
   return (
-    <li className="grid grid-cols-[9rem_minmax(0,1fr)] gap-8 border-t py-8 first:border-t-0 first:pt-0">
+    <li
+      ref={ref}
+      className="grid scroll-mt-6 grid-cols-[9rem_minmax(0,1fr)] gap-8 border-t py-8 first:border-t-0 first:pt-0"
+    >
       <div className="flex flex-col items-start gap-1.5">
         <Link
           to="/trips/$tripId/$date"
@@ -187,6 +219,7 @@ function TimelineDay({ trip, day, ...props }: TimelineProps & { day: TripDate })
           {name}
         </Link>
         {score && <ScoreBadge score={score} label="Day score" subject={`${trip.name} · ${name}`} />}
+        {isToday && <Badge tone="success">Today</Badge>}
       </div>
       <div className="flex flex-col gap-8">
         {day.rows.map((row, index) => (
@@ -197,10 +230,10 @@ function TimelineDay({ trip, day, ...props }: TimelineProps & { day: TripDate })
   )
 }
 
-function TimelinePart({ trip, row, data, scores, upgrades }: TimelineProps & { row: TripDay }) {
+function TimelinePart({ trip, row, ...props }: TimelineProps & { row: TripDay }) {
   return (
-    <div className="grid grid-cols-[minmax(0,32rem)_minmax(0,1fr)] items-start gap-10">
-      <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-4">
+      <div className="flex max-w-4xl flex-col gap-1">
         {row.label && (
           <span className="text-xs font-medium text-muted-foreground">{row.label}</span>
         )}
@@ -213,43 +246,75 @@ function TimelinePart({ trip, row, data, scores, upgrades }: TimelineProps & { r
           </p>
         )}
       </div>
-      <div className="flex flex-wrap gap-3">
-        {row.looks.map((look, index) => {
-          const outfit = lookOutfit(look.outfitId, data)
-          const score = scores.look(look)
-          const gain = upgrades.of(look)?.gain ?? 0
-          return (
-            <Link
-              key={`${look.label}-${index}`}
-              to="/trips/$tripId/$date"
-              params={{ tripId: trip.id, date: row.date }}
-              hash={lookAnchor(trip, row, look)}
-              className="flex w-32 flex-col gap-1.5 rounded-lg"
-            >
-              {outfit ? (
-                <OutfitCollage items={outfitItems(outfit, data)} className="aspect-[4/5]" />
-              ) : (
-                <span className="flex aspect-[4/5] items-center justify-center rounded-lg border border-dashed border-muted-foreground/40 text-xs text-muted-foreground">
-                  No outfit
-                </span>
-              )}
-              <span className="flex items-baseline justify-between gap-2 text-xs">
-                <span className="truncate font-medium">{look.label}</span>
-                {score && (
-                  <span className={cn('tabular-nums', toneText[scoreTone(score.value)])}>
-                    {formatScore(score.value)}
-                  </span>
-                )}
-              </span>
-              {gain > 0 && (
-                <span className="text-xs text-success tabular-nums">
-                  +{formatScore(gain)} better look
-                </span>
-              )}
-            </Link>
-          )
-        })}
-      </div>
+      <ul className="grid grid-cols-3 gap-6">
+        {row.looks.map((look, index) => (
+          <li key={`${look.label}-${index}`}>
+            <TimelineLook trip={trip} row={row} look={look} {...props} />
+          </li>
+        ))}
+      </ul>
     </div>
+  )
+}
+
+function TimelineLook({
+  trip,
+  row,
+  look,
+  data,
+  scores,
+  upgrades,
+}: TimelineProps & { row: TripDay; look: TripLook }) {
+  const outfit = lookOutfit(look.outfitId, data)
+  const items = outfit ? outfitItems(outfit, data) : []
+  const score = scores.look(look)
+  const gain = upgrades.of(look)?.gain ?? 0
+  return (
+    <Link
+      to="/trips/$tripId/$date"
+      params={{ tripId: trip.id, date: row.date }}
+      hash={lookAnchor(trip, row, look)}
+      className="group/look flex gap-4 rounded-lg"
+    >
+      <div className="w-28 shrink-0">
+        {outfit ? (
+          <OutfitCollage items={items} className="aspect-[4/5]" />
+        ) : (
+          <span className="flex aspect-[4/5] items-center justify-center rounded-lg border border-dashed border-muted-foreground/40 text-xs text-muted-foreground">
+            No outfit
+          </span>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
+        <span className="flex items-baseline justify-between gap-3 text-sm">
+          <span className="truncate font-medium underline-offset-4 group-hover/look:underline">
+            {look.label}
+          </span>
+          {score && (
+            <span className={cn('tabular-nums', toneText[scoreTone(score.value)])}>
+              {formatScore(score.value)}
+            </span>
+          )}
+        </span>
+        {items.length > 0 && (
+          <ul className="flex flex-col gap-1 text-xs">
+            {items.map((item) => (
+              <li
+                key={item.id}
+                title={item.status === 'wishlist' ? `${item.name} · On your wishlist` : item.name}
+                className={cn('truncate', item.status === 'wishlist' && 'text-muted-foreground')}
+              >
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        )}
+        {gain > 0 && (
+          <span className="text-xs text-success tabular-nums">
+            +{formatScore(gain)} better look
+          </span>
+        )}
+      </div>
+    </Link>
   )
 }

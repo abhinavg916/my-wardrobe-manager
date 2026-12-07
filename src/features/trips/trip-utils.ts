@@ -1,6 +1,7 @@
 import * as z from 'zod'
 import { daysBetween, toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
+import type { Score } from '#shared/scores/score.ts'
 import type { ClosetData } from '@/common/closet-data'
 
 export const tripsSearchSchema = z.object({
@@ -61,3 +62,34 @@ export function tripStatus(trip: Pick<Trip, 'days'>, today = toLocalIsoDate()): 
 
 export const lookAnchor = (trip: Pick<Trip, 'days'>, row: TripDay, look: TripLook) =>
   `look-${trip.days.indexOf(row)}-${row.looks.indexOf(look)}`
+
+const GENERIC_PARTS = new Set(['quality', 'taste'])
+
+const sentenceCase = (name: string) =>
+  /^[A-Z][a-z]/.test(name) && !/\s[A-Z]/.test(name)
+    ? name.charAt(0).toLowerCase() + name.slice(1)
+    : name
+
+function listed(names: readonly string[]) {
+  const [first, ...rest] = names
+  if (!first) return ''
+  const tail = rest.map(sentenceCase)
+  const last = tail.pop()
+  return last ? [first, ...tail].join(', ') + ` and ${last}` : first
+}
+
+export function lookNote(
+  itemIds: readonly string[],
+  score: Score | undefined,
+  data: Pick<ClosetData, 'items'>,
+) {
+  const names = itemIds.flatMap((id) => data.items.find((item) => item.id === id)?.name ?? [])
+  const reason = score?.parts
+    .filter((part) => part.note && part.value !== undefined && !GENERIC_PARTS.has(part.key))
+    .sort((a, b) => b.weight * (b.value ?? 0) - a.weight * (a.value ?? 0))[0]?.note
+  return [listed(names), reason]
+    .filter(Boolean)
+    .map((text) => text?.replace(/\.$/, ''))
+    .join('. ')
+    .concat('.')
+}

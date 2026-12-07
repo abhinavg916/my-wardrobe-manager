@@ -9,40 +9,13 @@ import { plural } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import { useStylistContext } from '@/common/stylist-context'
 import { outfitInput, outfitUses, tripInput } from './trip-edits'
-import { lookOutfit } from './trip-utils'
+import { lookNote, lookOutfit } from './trip-utils'
 import { tripLookInputs } from './use-trip-scores'
 
 export type TripUpgrades = {
   count: number
   of: (look: TripLook) => LookUpgrade | undefined
   apply: (looks: readonly TripLook[]) => Promise<void>
-}
-
-const GENERIC_PARTS = new Set(['quality', 'taste'])
-
-const sentenceCase = (name: string) =>
-  /^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name
-
-function listed(names: readonly string[]) {
-  const [first, ...rest] = names
-  if (!first) return ''
-  const tail = rest.map(sentenceCase)
-  const last = tail.pop()
-  return last ? [first, ...tail].join(', ') + ` and ${last}` : first
-}
-
-function upgradeNote(upgrade: LookUpgrade, data: ClosetData) {
-  const names = upgrade.itemIds.flatMap(
-    (id) => data.items.find((item) => item.id === id)?.name ?? [],
-  )
-  const reason = upgrade.to.parts
-    .filter((part) => part.note && part.value !== undefined && !GENERIC_PARTS.has(part.key))
-    .sort((a, b) => b.weight * (b.value ?? 0) - a.weight * (a.value ?? 0))[0]?.note
-  return [listed(names), reason]
-    .filter(Boolean)
-    .map((text) => text?.replace(/\.$/, ''))
-    .join('. ')
-    .concat('.')
 }
 
 export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
@@ -90,7 +63,7 @@ export function useTripUpgrades(trip: Trip, data: ClosetData): TripUpgrades {
         })
         repointed.set(look, created.id)
       }
-      if (look.notes) notes.set(look, upgradeNote(upgrade, data))
+      if (look.notes) notes.set(look, lookNote(upgrade.itemIds, upgrade.to, data))
       updated++
     }
     if (repointed.size > 0 || notes.size > 0) {

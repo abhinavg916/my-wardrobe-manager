@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { PlusIcon } from '@/components/icons/animated-icons'
 import { MapPin } from 'lucide-react'
 import { useState } from 'react'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Trip } from '#shared/model/schema.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
@@ -17,7 +18,7 @@ import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems } from '@/common/outfit-items'
 import { ScoreBadge } from '@/common/score-badge'
 import type { TripStatus } from './trip-utils'
-import { lookOutfit, tripDates, tripLooks, tripOutfits, tripStatus } from './trip-utils'
+import { lookOutfit, tripDates, tripDays, tripLooks, tripOutfits, tripStatus } from './trip-utils'
 import {
   Badge,
   Card,
@@ -145,7 +146,7 @@ function TripCard({ trip, status, data }: { trip: Trip; status: TripStatus; data
           />
         ))}
       </CardContent>
-      {status.when !== 'past' && !readOnly && <TripToDo trip={trip} data={data} />}
+      {status.when !== 'past' && <TripToDo trip={trip} data={data} />}
       <Link
         to="/trips/$tripId"
         params={{ tripId: trip.id }}
@@ -158,18 +159,31 @@ function TripCard({ trip, status, data }: { trip: Trip; status: TripStatus; data
 
 function TripToDo({ trip, data }: { trip: Trip; data: ClosetData }) {
   const upgrades = useTripUpgrades(trip, data)
-  const missing = tripLooks(trip).filter((look) => !lookOutfit(look.outfitId, data)).length
-  if (missing === 0 && upgrades.count === 0) return null
+  const today = tripDays(trip).find((day) => day.date === toLocalIsoDate())
+  const missing = readOnly
+    ? 0
+    : tripLooks(trip).filter((look) => !lookOutfit(look.outfitId, data)).length
+  const better = readOnly ? 0 : upgrades.count
+  if (!today && missing === 0 && better === 0) return null
   return (
     <CardFooter className="gap-4 text-xs">
+      {today && (
+        <Link
+          to="/trips/$tripId/$date"
+          params={{ tripId: trip.id, date: today.date }}
+          className="relative z-10 font-medium underline-offset-4 hover:underline"
+        >
+          Today: {today.looks.map(({ look }) => look.label).join(' · ')}
+        </Link>
+      )}
       {missing > 0 && (
         <span>{missing === 1 ? '1 look needs an outfit' : `${missing} looks need an outfit`}</span>
       )}
-      {upgrades.count > 0 && (
+      {better > 0 && (
         <span className="text-success">
-          {upgrades.count === 1
+          {better === 1
             ? 'The stylist found a better look'
-            : `The stylist found ${upgrades.count} better looks`}
+            : `The stylist found ${better} better looks`}
         </span>
       )}
     </CardFooter>
