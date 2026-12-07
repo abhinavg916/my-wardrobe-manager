@@ -582,9 +582,7 @@ export function ProfilePage() {
         </div>
 
         <div className={cn(view !== 'physique' && 'hidden')}>
-          <Section aside="Drawn to scale from Body; put clothes on to see the proportions">
-            <GoalVisualizer control={control} data={data} />
-          </Section>
+          <GoalVisualizer control={control} data={data} />
         </div>
       </form>
     </Page>

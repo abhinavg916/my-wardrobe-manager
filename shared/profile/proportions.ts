@@ -23,10 +23,17 @@ export type Proportion = {
   /** The range the rule aims for. */
   ideal: string
   good: boolean
+  /**
+   * How far outside the aim's range the value sits, as a share of the nearest end (0 inside it),
+   * so the screen can say on target, close or far like the Body table's changes.
+   */
+  gap: number
 }
 
 const round = (value: number, places = 2) => Math.round(value * 10 ** places) / 10 ** places
 const within = (value: number, low: number, high: number) => value >= low && value <= high
+const gapFrom = (value: number, low: number, high: number) =>
+  value < low ? (low - value) / low : value > high ? (value - high) / high : 0
 
 export function proportions(body: BodyStats): Proportion[] {
   const list: Proportion[] = []
@@ -43,6 +50,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio),
       ideal: 'about 1.60',
       good: within(ratio, 1.55, 1.7),
+      gap: gapFrom(ratio, 1.55, 1.7),
     })
   }
   if (chestIn && waistIn) {
@@ -53,6 +61,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio),
       ideal: '1.30–1.40',
       good: within(ratio, 1.28, 1.42),
+      gap: gapFrom(ratio, 1.28, 1.42),
     })
   }
   if (heightIn && waistIn) {
@@ -63,6 +72,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio, 3),
       ideal: '0.43–0.45',
       good: within(ratio, 0.42, 0.455),
+      gap: gapFrom(ratio, 0.42, 0.455),
     })
   }
   if (body.thighIn && waistIn) {
@@ -73,6 +83,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio),
       ideal: '0.70–0.75',
       good: within(ratio, 0.69, 0.76),
+      gap: gapFrom(ratio, 0.69, 0.76),
     })
   }
   const trio = [body.armIn, body.calfIn, body.neckIn].filter((value) => value !== undefined)
@@ -84,6 +95,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio),
       ideal: '1.00 (even)',
       good: ratio <= 1.05,
+      gap: gapFrom(ratio, 1, 1.05),
     })
   }
   if (heightCm && weightKg) {
@@ -94,6 +106,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(bmi, 1),
       ideal: '18.5–25',
       good: bmi >= 18.5 && bmi < 25,
+      gap: gapFrom(bmi, 18.5, 25),
     })
   }
   if (heightIn && inseamIn) {
@@ -104,6 +117,7 @@ export function proportions(body: BodyStats): Proportion[] {
       value: round(ratio),
       ideal: '0.45 or more',
       good: ratio >= 0.45,
+      gap: gapFrom(ratio, 0.45, Infinity),
     })
   }
   return list

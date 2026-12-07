@@ -2,12 +2,21 @@ import { useState } from 'react'
 import type { Control } from 'react-hook-form'
 import { useWatch } from 'react-hook-form'
 import type { BodyStats } from '#shared/model/schema.ts'
+import type { Proportion } from '#shared/profile/proportions.ts'
 import { proportions } from '#shared/profile/proportions.ts'
 import { profileLookup } from '#shared/stylist/context.ts'
 import { Switch } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Select } from '@/components/ui/select'
-import { cn } from '@/lib/utils'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  toneText,
+} from '@/components/ui/display'
 import type { ClosetData } from '@/common/closet-data'
 import type { FigureOutfit } from './body-figure'
 import {
@@ -76,6 +85,8 @@ export function GoalVisualizer({
       }
     : undefined
 
+  const wearing = outfit !== undefined && Object.values(outfit).some(Boolean)
+
   const fromOutfit = (outfitId: string | null) => {
     const saved = data.outfits.find((entry) => entry.id === outfitId)
     if (!saved) return
@@ -115,68 +126,65 @@ export function GoalVisualizer({
   )
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_20rem] gap-12">
-      <div className="sticky top-10 flex flex-col gap-8 self-start">
-        <div className="grid grid-cols-2 gap-6">
-          {[
-            { label: 'Now', figure: body },
-            { label: 'Target', figure: goal },
-          ].map(({ label, figure }) => (
-            <figure key={label} className="flex flex-col items-center gap-3">
-              <div className="h-[42rem] w-full rounded-lg border">
-                <BodyFigure body={figure} outfit={outfit} label={`${label} physique`} />
-              </div>
-              <figcaption className="text-sm font-medium text-muted-foreground">{label}</figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {rows.length > 0 && (
-          <Table className="tabular-nums">
-            <TableHeader>
-              <TableRow className="text-xs text-muted-foreground">
-                <TableHead>Proportion</TableHead>
-                <TableHead className="text-right">Now</TableHead>
-                <TableHead className="text-right">Target</TableHead>
-                <TableHead className="text-right">Balanced</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((row) => (
-                <TableRow key={row.key}>
-                  <TableCell>{row.label}</TableCell>
-                  <TableCell
-                    className={cn(
-                      'text-right',
-                      row.now && !row.now.good && 'text-muted-foreground',
-                    )}
-                  >
-                    {row.now?.value ?? '—'}
-                  </TableCell>
-                  <TableCell
-                    className={cn(
-                      'text-right',
-                      row.target && !row.target.good && 'text-muted-foreground',
-                    )}
-                  >
-                    {row.target?.value ?? '—'}
-                  </TableCell>
-                  <TableCell className="text-right text-muted-foreground">{row.ideal}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        )}
+    <div className="grid grid-cols-[minmax(0,1fr)_24rem] gap-10">
+      <div className="sticky top-8 grid grid-cols-2 gap-6 self-start">
+        <FigureCard title="Now" body={body} outfit={outfit} />
+        <FigureCard title="Target" body={goal} ghost={wearing ? undefined : body} outfit={outfit} />
       </div>
 
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-4">
-          <Switch label="Add outfit" checked={dressed} onCheckedChange={setDressed} />
+        {rows.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Proportions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table className="tabular-nums">
+                <TableHeader>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead />
+                    <TableHead className="text-right">Now</TableHead>
+                    <TableHead className="text-right">Target</TableHead>
+                    <TableHead className="text-right">Aim</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {rows.map((row) => (
+                    <TableRow key={row.key} className="hover:bg-transparent">
+                      <TableCell className="whitespace-normal">{row.label}</TableCell>
+                      <TableCell className="text-right">
+                        <ProportionValue entry={row.now} />
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <ProportionValue entry={row.target} />
+                      </TableCell>
+                      <TableCell className="text-right text-muted-foreground">
+                        {row.ideal}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        )}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Outfit</CardTitle>
+            <CardAction>
+              <Switch
+                aria-label="Dress the figures"
+                checked={dressed}
+                onCheckedChange={setDressed}
+              />
+            </CardAction>
+          </CardHeader>
           {dressed && (
-            <>
+            <CardContent className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
               {data.outfits.length > 0 && (
                 <Select
-                  label="From a saved outfit"
+                  label="Saved outfit"
                   options={data.outfits.map((entry) => ({
                     value: entry.id,
                     label: entry.name ?? 'Untitled outfit',
@@ -199,10 +207,64 @@ export function GoalVisualizer({
                   clearable
                 />
               ))}
-            </>
+            </CardContent>
           )}
-        </div>
+        </Card>
       </div>
     </div>
   )
+}
+
+const amount = (value: number) => Number(value.toFixed(1))
+
+function FigureCard({
+  title,
+  body,
+  ghost,
+  outfit,
+}: {
+  title: string
+  body: BodyStats
+  ghost?: BodyStats
+  outfit?: FigureOutfit
+}) {
+  const facts = [
+    body.weightKg !== undefined && `${amount(body.weightKg)} kg`,
+    body.bodyFatPct !== undefined && `${amount(body.bodyFatPct)} % body fat`,
+  ].filter(Boolean)
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        {facts.length > 0 && <CardDescription>{facts.join(' · ')}</CardDescription>}
+        {ghost && (
+          <CardAction className="flex items-center gap-2 text-xs text-muted-foreground">
+            <svg width="20" height="2" aria-hidden className="text-foreground/70">
+              <line
+                x1="0"
+                y1="1"
+                x2="20"
+                y2="1"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeDasharray="5 4"
+              />
+            </svg>
+            Now
+          </CardAction>
+        )}
+      </CardHeader>
+      <CardContent>
+        <div className="h-[32rem]">
+          <BodyFigure body={body} ghost={ghost} outfit={outfit} label={`${title} physique`} />
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function ProportionValue({ entry }: { entry: Proportion | undefined }) {
+  if (!entry) return null
+  const tone = entry.gap === 0 ? 'success' : entry.gap <= 0.1 ? 'warning' : 'serious'
+  return <span className={toneText[tone]}>{entry.value.toFixed(entry.key === 'bmi' ? 1 : 2)}</span>
 }

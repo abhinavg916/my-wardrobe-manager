@@ -61,12 +61,10 @@ const HEIGHT = 570
 const pathOf = (points: readonly Point[]) =>
   `M ${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')} Z`
 
-function smoothPath(points: readonly Point[]): string {
-  const count = points.length
-  const at = (index: number) => points[(index + count) % count] ?? [0, 0]
+function curveThrough(at: (index: number) => Point, segments: number): string {
   const [startX, startY] = at(0)
   let path = `M ${startX.toFixed(1)} ${startY.toFixed(1)}`
-  for (let index = 0; index < count; index++) {
+  for (let index = 0; index < segments; index++) {
     const [x0, y0] = at(index - 1)
     const [x1, y1] = at(index)
     const [x2, y2] = at(index + 1)
@@ -77,7 +75,17 @@ function smoothPath(points: readonly Point[]): string {
     const c2y = y2 - (y3 - y1) / 6
     path += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`
   }
-  return `${path} Z`
+  return path
+}
+
+function smoothPath(points: readonly Point[]): string {
+  const count = points.length
+  return `${curveThrough((index) => points[(index + count) % count] ?? [0, 0], count)} Z`
+}
+
+function openPath(points: readonly Point[]): string {
+  const last = points.length - 1
+  return curveThrough((index) => points[Math.min(Math.max(index, 0), last)] ?? [0, 0], last)
 }
 
 const flip = ([x, y]: Point): Point => [2 * CX - x, y]
@@ -201,9 +209,9 @@ function neckOutline(g: Geometry): string {
   ])
 }
 
-function torsoOutline(g: Geometry): string {
+function torsoSide(g: Geometry): Point[] {
   const { levels, height } = g
-  const right: Point[] = [
+  return [
     [CX + g.neck, levels.neck],
     [CX + g.neck + (g.acromion - g.neck) * 0.5, levels.neck + height * 0.013],
     [CX + g.acromion, levels.shoulder],
@@ -214,8 +222,14 @@ function torsoOutline(g: Geometry): string {
     [CX + g.waist, levels.waist],
     [CX + g.lowWaist, levels.pelvis],
     [CX + g.hips, levels.hip],
-    [CX + g.hips * 0.95, levels.crotch - height * 0.01],
-    [CX, levels.crotch + 2],
+  ]
+}
+
+function torsoOutline(g: Geometry): string {
+  const right: Point[] = [
+    ...torsoSide(g),
+    [CX + g.hips * 0.95, g.levels.crotch - g.height * 0.01],
+    [CX, g.levels.crotch + 2],
   ]
   return smoothPath([...right, ...mirror(right.slice(0, -1))])
 }
@@ -391,27 +405,47 @@ function shoeOutline(g: Geometry, side: 1 | -1): string {
   return smoothPath(sided(points, side))
 }
 
+const bodyShapes = (g: Geometry) => [
+  headOutline(g),
+  neckOutline(g),
+  armOutline(g, 1),
+  armOutline(g, -1),
+  legOutline(g, 1),
+  legOutline(g, -1),
+  torsoOutline(g),
+]
+
+function GhostTorso({ body }: { body: BodyStats }) {
+  const side = torsoSide(geometry(withTypical(body)))
+  return (
+    <g
+      fill="none"
+      stroke="var(--color-foreground)"
+      strokeOpacity={0.75}
+      strokeWidth={1.4}
+      strokeDasharray="5 4"
+    >
+      <path d={openPath(side)} />
+      <path d={openPath(side.map(flip))} />
+    </g>
+  )
+}
+
 const garmentStroke = { stroke: 'var(--color-foreground)', strokeWidth: 0.8, strokeOpacity: 0.55 }
 
 export function BodyFigure({
   body,
+  ghost,
   outfit,
   label,
 }: {
   body: BodyStats
+  ghost?: BodyStats
   outfit?: FigureOutfit
   label: string
 }) {
   const g = geometry(withTypical(body))
-  const shapes = [
-    headOutline(g),
-    neckOutline(g),
-    armOutline(g, 1),
-    armOutline(g, -1),
-    legOutline(g, 1),
-    legOutline(g, -1),
-    torsoOutline(g),
-  ]
+  const shapes = bodyShapes(g)
   const definition = Math.min(1, Math.max(0, (22 - g.bodyFatPct) / 9)) * 0.4
   const top = outfit?.top
   const layer = outfit?.layer
@@ -492,6 +526,7 @@ export function BodyFigure({
           <path d={shoeOutline(g, -1)} />
         </g>
       )}
+      {ghost && <GhostTorso body={ghost} />}
     </svg>
   )
 }
