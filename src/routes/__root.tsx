@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { createRootRouteWithContext, Outlet, useRouter } from '@tanstack/react-router'
 import { CircleAlert, ServerCrash } from 'lucide-react'
-import { MotionConfig } from 'motion/react'
+import { IconMotion } from '@/components/icons/icon-motion'
 import { AppShell } from '@/components/layout/app-shell'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
@@ -21,7 +21,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   return (
-    <MotionConfig reducedMotion="user">
+    <IconMotion>
       <ToastProvider>
         <TooltipProvider>
           <AppShell search={<CommandMenu />}>
@@ -29,7 +29,7 @@ function RootLayout() {
           </AppShell>
         </TooltipProvider>
       </ToastProvider>
-    </MotionConfig>
+    </IconMotion>
   )
 }
 

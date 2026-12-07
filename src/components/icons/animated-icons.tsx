@@ -1,5 +1,5 @@
 import type { Transition, Variants } from 'motion/react'
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { animatedIcon, svgProps } from './animated-icon'
 
 const fadeInInTurn: Variants = {
@@ -31,28 +31,10 @@ export const ChartColumnIncreasingIcon = animatedIcon('ChartColumnIncreasingIcon
   stop: (controls) => controls.start('visible'),
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.path
-        animate={controls}
-        custom={1}
-        d="M13 17V9"
-        initial="visible"
-        variants={barGrow}
-      />
-      <motion.path
-        animate={controls}
-        custom={2}
-        d="M18 17V5"
-        initial="visible"
-        variants={barGrow}
-      />
+      <m.path animate={controls} custom={1} d="M13 17V9" initial="visible" variants={barGrow} />
+      <m.path animate={controls} custom={2} d="M18 17V5" initial="visible" variants={barGrow} />
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <motion.path
-        animate={controls}
-        custom={0}
-        d="M8 17v-3"
-        initial="visible"
-        variants={barGrow}
-      />
+      <m.path animate={controls} custom={0} d="M8 17v-3" initial="visible" variants={barGrow} />
     </svg>
   ),
 })
@@ -71,11 +53,11 @@ export const CloudRainIcon = animatedIcon('CloudRainIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
       <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-      <motion.g animate={controls} initial="normal" variants={rainFalls}>
-        <motion.path d="M16 14v6" variants={rainDrop} />
-        <motion.path d="M8 14v6" variants={rainDrop} />
-        <motion.path d="M12 16v6" variants={rainDrop} />
-      </motion.g>
+      <m.g animate={controls} initial="normal" variants={rainFalls}>
+        <m.path d="M16 14v6" variants={rainDrop} />
+        <m.path d="M8 14v6" variants={rainDrop} />
+        <m.path d="M12 16v6" variants={rainDrop} />
+      </m.g>
     </svg>
   ),
 })
@@ -100,11 +82,11 @@ const CLOUD_SUN_RAYS = [
 export const CloudSunIcon = animatedIcon('CloudSunIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)} style={{ overflow: 'visible' }}>
-      <motion.g animate={controls} initial="normal" variants={cloudDrift}>
+      <m.g animate={controls} initial="normal" variants={cloudDrift}>
         <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
-      </motion.g>
+      </m.g>
       {CLOUD_SUN_RAYS.map((d, index) => (
-        <motion.path
+        <m.path
           key={d}
           animate={controls}
           custom={index + 1}
@@ -119,14 +101,14 @@ export const CloudSunIcon = animatedIcon('CloudSunIcon', {
 
 export const HeartIcon = animatedIcon('HeartIcon', {
   draw: (controls, size) => (
-    <motion.svg
+    <m.svg
       {...svgProps(size)}
       animate={controls}
       transition={{ duration: 0.45, repeat: 2 }}
       variants={{ normal: { scale: 1 }, animate: { scale: [1, 1.08, 1] } }}
     >
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-    </motion.svg>
+    </m.svg>
   ),
 })
 
@@ -150,7 +132,7 @@ export const LayoutGridIcon = animatedIcon('LayoutGridIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
       {GRID_TILES.map((tile) => (
-        <motion.rect
+        <m.rect
           key={`${tile.x}-${tile.y}`}
           animate={controls}
           initial="normal"
@@ -183,16 +165,16 @@ const pinDot: Variants = {
 
 export const MapPinIcon = animatedIcon('MapPinIcon', {
   draw: (controls, size) => (
-    <motion.svg {...svgProps(size)} animate={controls} initial="normal" variants={pinHop}>
+    <m.svg {...svgProps(size)} animate={controls} initial="normal" variants={pinHop}>
       <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-      <motion.circle animate={controls} cx="12" cy="10" r="3" initial="normal" variants={pinDot} />
-    </motion.svg>
+      <m.circle animate={controls} cx="12" cy="10" r="3" initial="normal" variants={pinDot} />
+    </m.svg>
   ),
 })
 
 export const PlusIcon = animatedIcon('PlusIcon', {
   draw: (controls, size) => (
-    <motion.svg
+    <m.svg
       {...svgProps(size)}
       animate={controls}
       transition={{ type: 'spring', stiffness: 100, damping: 15 }}
@@ -200,13 +182,13 @@ export const PlusIcon = animatedIcon('PlusIcon', {
     >
       <path d="M5 12h14" />
       <path d="M12 5v14" />
-    </motion.svg>
+    </m.svg>
   ),
 })
 
 export const SearchIcon = animatedIcon('SearchIcon', {
   draw: (controls, size) => (
-    <motion.svg
+    <m.svg
       {...svgProps(size)}
       animate={controls}
       transition={{ duration: 1, bounce: 0.3 }}
@@ -217,7 +199,7 @@ export const SearchIcon = animatedIcon('SearchIcon', {
     >
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
-    </motion.svg>
+    </m.svg>
   ),
 })
 
@@ -239,7 +221,7 @@ export const SlidersHorizontalIcon = animatedIcon('SlidersHorizontalIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
       {SLIDER_LINES.map(({ normal, animate, ...line }, index) => (
-        <motion.line
+        <m.line
           key={`${line.x1}-${line.y1}`}
           {...line}
           animate={controls}
@@ -269,7 +251,7 @@ const SNOWFLAKE_PATHS = [
 
 export const SnowflakeIcon = animatedIcon('SnowflakeIcon', {
   draw: (controls, size) => (
-    <motion.svg
+    <m.svg
       {...svgProps(size)}
       animate={controls}
       style={{ transformOrigin: 'center' }}
@@ -284,7 +266,7 @@ export const SnowflakeIcon = animatedIcon('SnowflakeIcon', {
       {SNOWFLAKE_PATHS.map((d) => (
         <path key={d} d={d} />
       ))}
-    </motion.svg>
+    </m.svg>
   ),
 })
 
@@ -301,13 +283,13 @@ const starBlink: Variants = {
 export const SparklesIcon = animatedIcon('SparklesIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.path
+      <m.path
         animate={controls}
         d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
         variants={sparkleFill}
       />
       {['M20 3v4', 'M22 5h-4', 'M4 17v2', 'M5 18H3'].map((d) => (
-        <motion.path key={d} animate={controls} d={d} variants={starBlink} />
+        <m.path key={d} animate={controls} d={d} variants={starBlink} />
       ))}
     </svg>
   ),
@@ -317,7 +299,7 @@ export const SquarePenIcon = animatedIcon('SquarePenIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)} style={{ overflow: 'visible' }}>
       <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-      <motion.path
+      <m.path
         animate={controls}
         d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
         variants={{
@@ -349,19 +331,19 @@ const stampInk: Variants = {
 export const StampIcon = animatedIcon('StampIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.path
+      <m.path
         animate={controls}
         d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"
         initial="normal"
         variants={stampPress}
       />
-      <motion.path
+      <m.path
         animate={controls}
         d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"
         initial="normal"
         variants={stampPress}
       />
-      <motion.path
+      <m.path
         animate={controls}
         d="M5 22h14"
         initial="normal"
@@ -388,7 +370,7 @@ export const SunIcon = animatedIcon('SunIcon', {
     <svg {...svgProps(size)}>
       <circle cx="12" cy="12" r="4" />
       {SUN_RAYS.map((d, index) => (
-        <motion.path key={d} animate={controls} custom={index + 1} d={d} variants={fadeInInTurn} />
+        <m.path key={d} animate={controls} custom={index + 1} d={d} variants={fadeInInTurn} />
       ))}
     </svg>
   ),
@@ -399,7 +381,7 @@ const undoEase: Transition = { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }
 export const UndoIcon = animatedIcon('UndoIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.path
+      <m.path
         animate={controls}
         d="M3 7v6h6"
         transition={undoEase}
@@ -408,7 +390,7 @@ export const UndoIcon = animatedIcon('UndoIcon', {
           animate: { translateX: [0, 2.1, 0], translateY: [0, -1.4, 0], rotate: [0, 12, 0] },
         }}
       />
-      <motion.path
+      <m.path
         animate={controls}
         d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"
         transition={undoEase}
@@ -421,7 +403,7 @@ export const UndoIcon = animatedIcon('UndoIcon', {
 export const UserIcon = animatedIcon('UserIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.circle
+      <m.circle
         animate={controls}
         cx="12"
         cy="8"
@@ -431,7 +413,7 @@ export const UserIcon = animatedIcon('UserIcon', {
           animate: { pathLength: [0, 1], pathOffset: [1, 0], scale: [0.5, 1] },
         }}
       />
-      <motion.path
+      <m.path
         animate={controls}
         d="M20 21a8 8 0 0 0-16 0"
         transition={{ delay: 0.2, duration: 0.4 }}
@@ -447,7 +429,7 @@ export const UserIcon = animatedIcon('UserIcon', {
 export const WashingMachineIcon = animatedIcon('WashingMachineIcon', {
   draw: (controls, size) => (
     <svg {...svgProps(size)}>
-      <motion.g
+      <m.g
         animate={controls}
         variants={{
           normal: { x: 0 },
@@ -460,8 +442,8 @@ export const WashingMachineIcon = animatedIcon('WashingMachineIcon', {
         <path d="M3 6h3" />
         <path d="M17 6h.01" />
         <rect height="20" rx="2" width="18" x="3" y="2" />
-      </motion.g>
-      <motion.g
+      </m.g>
+      <m.g
         animate={controls}
         variants={{
           normal: { rotate: 0, y: 0, transition: { duration: 0.5, ease: 'linear' } },
@@ -477,7 +459,7 @@ export const WashingMachineIcon = animatedIcon('WashingMachineIcon', {
       >
         <circle cx="12" cy="13" r="5" />
         <path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5" />
-      </motion.g>
+      </m.g>
     </svg>
   ),
 })
