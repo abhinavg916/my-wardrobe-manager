@@ -61,7 +61,13 @@ function Gallery({ item, photos }: { item: Item; photos: ReturnType<typeof usePh
   return (
     <div className="flex flex-col gap-3">
       <div className="relative" {...photos.dropProps}>
-        <ItemVisual item={item} size="full" imageId={current} className="aspect-[2/3] rounded-xl" />
+        <ItemVisual
+          item={item}
+          size="full"
+          imageId={current}
+          natural
+          className={cn('rounded-xl', !current && 'aspect-[2/3]')}
+        />
         {(photos.dragging || photos.uploading) && (
           <div className="absolute inset-0 grid place-items-center rounded-xl border-2 border-dashed border-muted-foreground/40 bg-background/80 text-sm font-medium">
             <span className="inline-flex items-center gap-2">
@@ -253,7 +259,8 @@ function Details({ item, data, editable }: { item: Item; data: ClosetData; edita
     ),
   )
   add('Product', item.productName)
-  add('Article no.', item.articleNo)
+  const bareCode = (code?: string) => code?.replace(/[^a-z0-9]/gi, '').toLowerCase()
+  add('Article no.', bareCode(item.articleNo) !== bareCode(item.productName) && item.articleNo)
   add('Size', item.size)
   add('Fit', item.fit && fitLabels[item.fit])
   add('Sleeve', item.sleeve && sleeveLabels[item.sleeve])

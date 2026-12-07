@@ -34,6 +34,7 @@ type ItemVisualProps = {
   size?: 'thumb' | 'full'
   imageId?: string
   swapOnHover?: boolean
+  natural?: boolean
   className?: string
 }
 
@@ -42,11 +43,20 @@ export function ItemVisual({
   size = 'thumb',
   imageId,
   swapOnHover = false,
+  natural = false,
   className,
 }: ItemVisualProps) {
   const cover = imageId ?? item.imageIds[0]
   const second = swapOnHover ? item.imageIds[1] : undefined
   const src = (id: string) => (size === 'thumb' ? thumbnailUrl(id) : imageUrl(id))
+
+  if (natural && cover) {
+    return (
+      <div className={cn('relative overflow-hidden rounded-lg bg-muted', className)}>
+        <img src={src(cover)} alt={item.name} draggable={false} className="block h-auto w-full" />
+      </div>
+    )
+  }
 
   return (
     <div className={cn('relative overflow-hidden rounded-lg bg-muted', className)}>

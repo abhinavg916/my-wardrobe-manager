@@ -235,9 +235,12 @@ export function StatsPage() {
         <Panel title="Brands">
           <BarList
             limit={LIMIT}
-            rows={balance.brands.map(({ key, count }) => ({
+            rows={[
+              ...balance.brands.filter(({ key }) => key),
+              ...balance.brands.filter(({ key }) => !key),
+            ].map(({ key, count }) => ({
               key: key ?? 'none',
-              label: key ? (data.lookups.brands.get(key)?.name ?? 'Unknown') : 'No brand',
+              label: key ? (data.lookups.brands.get(key)?.name ?? 'Unknown') : 'Unbranded',
               value: count,
               filter: key ? { brand: [key] } : undefined,
             }))}
