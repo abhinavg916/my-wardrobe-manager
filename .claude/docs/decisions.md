@@ -310,3 +310,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     Needs details chip mixed "no photo" with "no brand"; the owner chose two chips, **Needs
     photo** and **No brand**, and Stats' Unbranded row opens the second. Photos can now be pasted
     into the item dialog too.
+62. **Today, the first tab and the home address** (2026-12-07). The UI/UX story's main point: with
+    one wear logged and no feedback, the wear stats, rotation and taste learning had nothing to
+    work on, because nothing greeted the owner with "here's today". The owner chose a Today tab
+    first, opening the app (the closet moved from `/` to `/closet`; old `/?status=` and `/?open=`
+    links redirect), showing today's look at once with Wear this and Another look, and only
+    today's look (the weekly planner stays off the screen, decision 28). The look appears without
+    a Generate step because there are no picks to make first; the Stylist keeps its button
+    (decision 57). A quiet "What did you wear yesterday?" row logs yesterday from likely pieces.
+    Wear this records `worn` feedback, so learning can start. Wardrobe gaps stay on the Stylist.

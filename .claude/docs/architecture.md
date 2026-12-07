@@ -48,10 +48,10 @@ src/components/icons/   Animated icons copied from lucide-animated, on one `anim
 src/components/layout/  App shell (sidebar nav), Page, EmptyState
 src/common/             What several pages use: closet-data, closet-lookups, labels, colors,
                         density, weather-icons, item-visual, garment-outlines, item-picker, options, outfit-items,
-                        outfit-collage, image-prompt, use-wear-today, stylist-context, score-badge,
+                        outfit-collage, image-prompt, use-wear-today, use-look-feedback, stylist-context, score-badge,
                         tones, facet-filter, item-changes, use-photo-drop, request-item-dialog,
                         command-menu
-src/features/           One folder per page, named like the nav: closet/ (+ item-form/),
+src/features/           One folder per page, named like the nav: today/, closet/ (+ item-form/),
                         stylist/ (+ generator/), outfits/ (saved-outfit pages), trips/, stats/, brands/,
                         settings/ (+ kit/). Features never import each other.
 src/lib/                cn() (utils.ts), form helpers, formatting (₹, dates), read-only flag
@@ -98,14 +98,14 @@ with the shared Zod schemas. Errors are `ApiErrorBody` (`shared/model/api.ts`):
 
 - **The window never scrolls.** The shell (`components/layout/app-shell.tsx`) is exactly the
   viewport's height (`h-dvh`, body `overflow: hidden`): the top navigation bar (`h-12`) holds the
-  tabs Stylist, Brands, Closet, Wishlist, Trips, Stats, Laundry and My profile (Settings is reached by its address
+  tabs Today, Stylist, Brands, Closet, Wishlist, Trips, Stats, Laundry and My profile (Settings is reached by its address
   or the ⌘K palette; there is no sidebar), then the page's actions and the search icon (`search`
   slot: the ⌘K palette), and each page fills the rest.
 - `Page` stacks three parts: the header, a locked `toolbar` slot for the page's second section
   (summary line, search and filters, tabs, overview figures), and the content, which is the only
   part that scrolls (vertically; never horizontally). Put anything that should stay in view in
   `toolbar`; sticky elements inside the content are relative to the scrolling area (`top-10`).
-- Top-level pages (closet, outfits, stylist, trips, log, stats, brands, settings) are `bare`: no
+- Top-level pages (today, closet, outfits, stylist, trips, log, stats, brands, settings) are `bare`: no
   page header, their actions render in the top bar through `TopBarActions` (a portal into the
   bar's slot) and their subtitle becomes the summary line above the toolbar. Detail pages (item,
   outfit, outfit builder, trip) have a `Page` header (`h-16`) for the back button and title.

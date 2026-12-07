@@ -15,13 +15,32 @@ focus (queries go stale after 30 s).
   colour and tags; retired pieces left out), brands, saved outfits and trips too, eight per group;
   every word must match. Arrow keys move, Enter runs, Escape closes. Its data loads only once it
   opens.
-- Actions open their dialog through the URL, so they work from any page: `/?open=add`,
-  `/?status=wishlist&open=add`, `/?status=wishlist&open=request` and `/trips?open=new`. Closing
-  the dialog drops `open`. The read-only copy shows only the pages and the search.
+- Actions open their dialog through the URL, so they work from any page: `/closet?open=add`,
+  `/closet?status=wishlist&open=add`, `/closet?status=wishlist&open=request` and
+  `/trips?open=new`. Closing the dialog drops `open`. The read-only copy shows only the pages and
+  the search.
+
+## Today
+
+- `/` is **Today**, the first tab and where the app opens (`features/today/`): the daily loop in
+  one screen. The toolbar gives the date and the season, and Hot day / Cold day / Rainy day chips
+  (`?weather=`) for when the weather beats the calendar.
+- **Today's look** shows straight away (there's nothing to pick first, unlike the Stylist's
+  Generate outfits): `exploreIdeas` for the day, an Everyday look on weekdays and a Weekend look on
+  Saturday and Sunday, from active owned pieces only (never the wishlist; pieces in the wash wait),
+  seeded by the date so the day keeps its order. The card has the collage, the pieces, two
+  distinctive reasons, **Wear this** (one wear log with Undo and Send to laundry, plus `worn`
+  feedback for learning) and **Another look**, which steps through the day's eight (`?look=`).
+  Once anything is logged for today, the card shows what was worn instead.
+- **What did you wear yesterday?** appears while yesterday has no wear log: the pieces of the look
+  Today would have suggested yesterday and the most-worn pieces, as tiles to tick, a "Something
+  else…" picker for any owned piece, and Log (a wear log dated yesterday). Not now hides it until
+  the next visit.
+- Old addresses keep working: `/?status=…` and `/?open=…` redirect to the closet.
 
 ## Closet and items
 
-- `/` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
+- `/closet` is the closet (and `?status=wishlist` the wishlist; both are top-bar links), built to show as
   much as possible in as few clicks as possible: no page header (Add item sits in the top bar), a
   toolbar with the item summary, search, **Brand**, **Occasion** and **Season** dropdown filters
   (`FacetFilter`, each option with a live count from `facetCounts`), the Filters sheet for
