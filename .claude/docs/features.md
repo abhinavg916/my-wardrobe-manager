@@ -237,15 +237,21 @@ focus (queries go stale after 30 s).
   the wash…** (any active piece) and **All washed**; Wear today's toast offers Send to laundry
   too, and the stylist only suggests clean pieces. Every change has Undo. With nothing in the wash
   it says how pieces get there.
-- **Fabrics** is one table of every owned piece's textile (`fabricOf`), the most pieces first:
-  care level, then cycle, water, spin and soak for the chosen machine (spin in rpm on a front
-  load, low / medium / high with cold tap water on a top load), or how to clean cloth that never
-  goes in water. The piece count links to the closet filtered by that fabric, and "All n fabrics"
-  adds the rest of the taxonomy. A row (or a fabric's name on a load card) opens a side panel with
-  the machine settings, how to wash, dry, iron and condition it, one habit that adds the most
-  years, fibre notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in that
-  cloth list the fibre, its **Products** (each need with its budget and premium pick for that
-  machine) and a link to the pieces.
+- **Fabrics** is one table of every owned piece's textile (`fabricOf`), the most pieces first.
+  Rows are by how the cloth is made rather than by fibre, since that decides the care (a cotton
+  tee, cotton jeans and a cotton shirt wash differently). Under each name is what the owner's
+  pieces in it are (their categories: "T-shirts", "Sneakers · Formal shoes"), and **Made of**
+  says what they're made of (`fibreSummary`: "Cotton", "Leather 15, faux leather 3", "Likely
+  cotton" when no label names the fibre). Then the care level, and cycle, water, spin and soak
+  for the chosen machine (spin in rpm on a front load, low / medium / high with cold tap water on
+  a top load), or how to clean cloth that never goes in water. The piece count links to the
+  closet filtered by that fabric, and "All n fabrics" adds the rest of the taxonomy, each with
+  what it usually makes (`TEXTILE_USES`) and its usual fibre. A row (or a fabric's name on a load
+  card) opens a side panel with what it's made of, the machine settings, how to wash, dry, iron
+  and condition it, one habit that adds the most years, fibre notes (stretch, wool, silk,
+  viscose, polyester) only when the owner's pieces in that cloth list the fibre, its
+  **Products** (each need with its budget and premium pick for that machine) and a link to the
+  pieces.
 - **Shelf** lists each need the owner's fabrics have (everyday detergent, wool and delicates wash,
   fabric conditioner, activewear wash, stain pre-treat, leather, suede and sneaker care) with two
   or three products sold in India, tagged budget or premium (imports marked; no prices, they change
