@@ -18,7 +18,7 @@ import { NEUTRALS, isAccent, profileLookup, relatedOccasions } from '../stylist/
 import type { GarmentProfile } from '../stylist/garment.ts'
 import { essentialsCoverage } from '../wardrobe/gaps.ts'
 import { breathability, careOf, pieceQuality } from './pieces.ts'
-import type { Score, ScorePart } from './score.ts'
+import type { PieceFocus, Score, ScorePart } from './score.ts'
 import { average, clamp01, combine } from './score.ts'
 
 export type WardrobeScoreInput = {
@@ -113,7 +113,16 @@ const CORE_OCCASIONS: readonly OccasionRule[] = [
 const HOUSE_FITS = new Set(['regular', 'straight', 'boxy', 'relaxed'])
 const RECENT_DAYS = 90
 /** Wear habits only count once there's enough history to say something. */
-const MIN_DAYS_LOGGED = 14
+export const MIN_DAYS_LOGGED = 14
+
+const recentWears = (wearLogs: readonly WearLog[], today: string) => {
+  const since = addDays(today, -RECENT_DAYS)
+  return wearLogs.filter((log) => log.date >= since && log.date <= today)
+}
+
+/** Days with a wear logged in the window the wear habits are judged on. */
+export const daysLogged = (wearLogs: readonly WearLog[], today: string) =>
+  new Set(recentWears(wearLogs, today).map((log) => log.date)).size
 
 const percent = (share: number) => `${Math.round(share * 100)}%`
 const share = <T>(list: readonly T[], test: (value: T) => boolean) =>
@@ -233,6 +242,13 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
       .join(' ')
   }
 
+  const groupFocus = ({ item, family }: GarmentProfile): PieceFocus => ({
+    category: [item.categoryId],
+    color: family ? [family] : undefined,
+    pattern: item.pattern ? [item.pattern] : undefined,
+    fit: item.fit ? [item.fit] : undefined,
+  })
+
   const basics = share(
     clothes,
     (p) => !p.patterned && p.family !== undefined && NEUTRALS.has(p.family),
@@ -257,8 +273,7 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
   }
   const missingShoes = Object.entries(shoeKinds).flatMap(([kind, has]) => (has ? [] : [kind]))
 
-  const since = addDays(today, -RECENT_DAYS)
-  const recentLogs = wearLogs.filter((log) => log.date >= since && log.date <= today)
+  const recentLogs = recentWears(wearLogs, today)
   const ownedIds = new Set(
     items
       .filter((item) => item.status !== 'wishlist' && item.status !== 'retired')
@@ -276,7 +291,7 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
     .slice(0, Math.max(1, Math.ceil(wearCounts.length / 5)))
     .reduce((sum, count) => sum + count, 0)
   const combos = new Set(recentLogs.map((log) => [...new Set(log.itemIds)].sort().join('|'))).size
-  const logged = new Set(recentLogs.map((log) => log.date)).size >= MIN_DAYS_LOGGED
+  const logged = daysLogged(wearLogs, today) >= MIN_DAYS_LOGGED
 
   const careLoad = average(clothes.map(careOf))
   const textileCounts = new Map<string, number>()
@@ -377,6 +392,7 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
         biggest && biggest.count > 2
           ? `${biggest.count} ${describeGroup(biggest.sample)} are alike`
           : 'No more than a spare of anything',
+      focus: biggest && biggest.count > 2 ? groupFocus(biggest.sample) : undefined,
     },
     {
       key: 'rotation',
