@@ -106,7 +106,10 @@ focus (queries go stale after 30 s).
   closet can make for the current picks (a tag about half of them answer narrows the choice
   without emptying it). Picks and suggestions share one row. "All tags" lists every tag by kind; a second occasion replaces the first,
   a season replaces a weather, and conflicting moods drop out.
-- Looks show at once and follow every pick (`exploreIdeas`, already run for the suggestions). It builds looks with the stylist's scoring (`searchLooks` in
+- **Generate outfits** (the primary button beside Include wishlist, `?go=true`) shows the looks
+  for the current picks; until then the view asks for picks. Changing a pick or the wishlist
+  switch clears the looks until the next Generate, while the suggestions keep following every
+  pick (`exploreIdeas`, already run for them). It builds looks with the stylist's scoring (`searchLooks` in
   `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
   hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
   the limits loosen). Six looks show, each with its collage, pieces, two distinctive reasons and
@@ -121,7 +124,7 @@ focus (queries go stale after 30 s).
   look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
   skipped looks lower ("You've liked … with … before"). Fitting the parameter weights to it is the
   next step (product/learning-suggestions.md). Search params (`outfitIdeasSearchSchema`):
-  `view`, `tags[]`, `seed`, `wishlist`.
+  `view`, `tags[]`, `go`, `seed`, `wishlist`.
 - **Gaps** (`shared/wardrobe/gaps.ts` → `wardrobeGaps`): only core
   essentials that get most occasions dressed (headwear, upper and lower wear, footwear, innerwear,
   everyday accessories, garment care, cleaning and laundry), judged on the closet **plus the
@@ -244,7 +247,7 @@ focus (queries go stale after 30 s).
     dropdowns (`FacetFilter`, live counts) filter it (`segment[]`, `band[]`). Add brand
     sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
     the same rows as a table instead: tier (the same heading and hover, staying in view while its
-    rows scroll), brand (logo and name), category (the core), price band, every speciality, pieces, website and the
+    rows scroll), brand (logo and name), category (the core), price band, every speciality (the widest column, taking all the room the others leave), pieces, website and the
     ⋯ menu on hover.
   - **My brands**: brands with pieces, most first, each card with its logo, its core (swatch, word and the
     coloured left edge, as on the tier list), then its tier letter (hovering it shows the short

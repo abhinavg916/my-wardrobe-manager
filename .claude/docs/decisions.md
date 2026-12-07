@@ -271,3 +271,8 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     hanger left for care products and unknown categories. Decision 32 still holds: the outline is
     generic and stays in the muted text colour, so it can't be mistaken for the piece's photo or
     colours, and the "No photo" label stays where the card is wide enough.
+57. **Looks wait for Generate outfits** (2026-12-07). The Stylist's split into views had made
+    looks appear at once and follow every pick, dropping the Generate outfits button. The owner
+    wants the button kept: picks are made first and the looks appear when asked for (`?go=true`),
+    so they don't shift while tags are being chosen. Changing a pick clears them until the next
+    Generate, as before the split; the next-tag suggestions still update live.
