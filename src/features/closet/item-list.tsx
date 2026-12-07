@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { useState } from 'react'
 import { Check, Shirt, ShoppingBag } from 'lucide-react'
 import type { Item } from '#shared/model/schema.ts'
 import { wearStatsFor } from '#shared/stats/wear-stats.ts'
@@ -35,6 +36,126 @@ function wearCell(item: Item, data: ClosetData) {
   return [`${stats.count}×`, stats.lastWorn && formatRelativeDay(stats.lastWorn)]
     .filter(Boolean)
     .join(' · ')
+}
+
+type ItemRowProps = {
+  item: Item
+  data: ClosetData
+  actions: ItemActions
+  onEdit: (item: Item) => void
+  onWear: (item: Item) => void
+  selecting: boolean
+  selected: boolean
+  onToggleSelect: (item: Item, range: boolean) => void
+  showLastColumn: boolean
+  lastCell: string | undefined
+}
+
+function ItemRow({
+  item,
+  data,
+  actions,
+  onEdit,
+  onWear,
+  selecting,
+  selected,
+  onToggleSelect,
+  showLastColumn,
+  lastCell,
+}: ItemRowProps) {
+  const [reached, setReached] = useState(false)
+  const reach = () => setReached(true)
+  const badge = item.status === 'active' || item.status === 'wishlist' ? undefined : item.status
+  const main = item.colors[0]
+  return (
+    <TableRow
+      data-state={selected ? 'selected' : undefined}
+      onClick={selecting ? (event) => onToggleSelect(item, event.shiftKey) : undefined}
+      className={cn('group', selecting && 'cursor-pointer')}
+      onPointerEnter={reach}
+      onFocus={reach}
+    >
+      <TableCell>
+        <div className="flex items-center gap-3">
+          {selecting && (
+            <span
+              aria-hidden
+              className={cn(
+                'grid size-5 shrink-0 place-items-center rounded-md border bg-background',
+                selected && 'border-primary bg-primary text-primary-foreground',
+              )}
+            >
+              {selected && <Check className="size-3.5" strokeWidth={3} />}
+            </span>
+          )}
+          <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0 rounded-md" />
+          {selecting ? (
+            <button
+              type="button"
+              aria-pressed={selected}
+              className="truncate text-left font-medium"
+            >
+              {item.name}
+            </button>
+          ) : (
+            <Link
+              to="/items/$itemId"
+              params={{ itemId: item.id }}
+              className="truncate font-medium underline-offset-4 hover:underline"
+            >
+              {item.name}
+            </Link>
+          )}
+          {badge && (
+            <Badge tone={statusTones[badge]} className="shrink-0">
+              {statusLabels[badge]}
+            </Badge>
+          )}
+        </div>
+      </TableCell>
+      <TableCell>
+        {main && (
+          <div className="flex items-center gap-2">
+            <ColorDots colors={item.colors} />
+            <span className="truncate text-muted-foreground">{colorLabel(main)}</span>
+          </div>
+        )}
+      </TableCell>
+      <TableCell className="truncate">
+        {item.brandId && data.lookups.brands.get(item.brandId)?.name}
+      </TableCell>
+      {showLastColumn && (
+        <TableCell className="truncate text-muted-foreground tabular-nums">{lastCell}</TableCell>
+      )}
+      {!readOnly && (
+        <TableCell>
+          {!selecting && reached && (
+            <div className={cn('flex justify-end gap-1', revealOnHover)}>
+              {item.status === 'wishlist' && (
+                <IconButton
+                  icon={ShoppingBag}
+                  label="Mark as bought"
+                  title="Mark as bought"
+                  variant="ghost"
+                  onClick={() => actions.setStatus(item, 'active')}
+                />
+              )}
+              {item.status === 'active' && (
+                <IconButton
+                  icon={Shirt}
+                  label="Wear today"
+                  title="Wear today"
+                  variant="ghost"
+                  onClick={() => onWear(item)}
+                />
+              )}
+              <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} />
+            </div>
+          )}
+        </TableCell>
+      )}
+    </TableRow>
+  )
 }
 
 type ItemListProps = {
@@ -88,102 +209,21 @@ export function ItemList({
               </TableCell>
             </TableRow>
           )}
-          {shelf.items.map((item) => {
-            const selected = selectedIds.has(item.id)
-            const badge =
-              item.status === 'active' || item.status === 'wishlist' ? undefined : item.status
-            const main = item.colors[0]
-            return (
-              <TableRow
-                key={item.id}
-                data-state={selected ? 'selected' : undefined}
-                onClick={selecting ? (event) => onToggleSelect(item, event.shiftKey) : undefined}
-                className={cn('group', selecting && 'cursor-pointer')}
-              >
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    {selecting && (
-                      <span
-                        aria-hidden
-                        className={cn(
-                          'grid size-5 shrink-0 place-items-center rounded-md border bg-background',
-                          selected && 'border-primary bg-primary text-primary-foreground',
-                        )}
-                      >
-                        {selected && <Check className="size-3.5" strokeWidth={3} />}
-                      </span>
-                    )}
-                    <ItemVisual item={item} className="aspect-[2/3] w-9 shrink-0 rounded-md" />
-                    {selecting ? (
-                      <button
-                        type="button"
-                        aria-pressed={selected}
-                        className="truncate text-left font-medium"
-                      >
-                        {item.name}
-                      </button>
-                    ) : (
-                      <Link
-                        to="/items/$itemId"
-                        params={{ itemId: item.id }}
-                        className="truncate font-medium underline-offset-4 hover:underline"
-                      >
-                        {item.name}
-                      </Link>
-                    )}
-                    {badge && (
-                      <Badge tone={statusTones[badge]} className="shrink-0">
-                        {statusLabels[badge]}
-                      </Badge>
-                    )}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  {main && (
-                    <div className="flex items-center gap-2">
-                      <ColorDots colors={item.colors} />
-                      <span className="truncate text-muted-foreground">{colorLabel(main)}</span>
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell className="truncate">
-                  {item.brandId && data.lookups.brands.get(item.brandId)?.name}
-                </TableCell>
-                {showLastColumn && (
-                  <TableCell className="truncate text-muted-foreground tabular-nums">
-                    {lastColumn.get(item.id)}
-                  </TableCell>
-                )}
-                {!readOnly && (
-                  <TableCell>
-                    {!selecting && (
-                      <div className={cn('flex justify-end gap-1', revealOnHover)}>
-                        {item.status === 'wishlist' && (
-                          <IconButton
-                            icon={ShoppingBag}
-                            label="Mark as bought"
-                            title="Mark as bought"
-                            variant="ghost"
-                            onClick={() => actions.setStatus(item, 'active')}
-                          />
-                        )}
-                        {item.status === 'active' && (
-                          <IconButton
-                            icon={Shirt}
-                            label="Wear today"
-                            title="Wear today"
-                            variant="ghost"
-                            onClick={() => onWear(item)}
-                          />
-                        )}
-                        <ItemMenu item={item} actions={actions} onEdit={() => onEdit(item)} />
-                      </div>
-                    )}
-                  </TableCell>
-                )}
-              </TableRow>
-            )
-          })}
+          {shelf.items.map((item) => (
+            <ItemRow
+              key={item.id}
+              item={item}
+              data={data}
+              actions={actions}
+              onEdit={onEdit}
+              onWear={onWear}
+              selecting={selecting}
+              selected={selectedIds.has(item.id)}
+              onToggleSelect={onToggleSelect}
+              showLastColumn={showLastColumn}
+              lastCell={lastColumn.get(item.id)}
+            />
+          ))}
         </TableBody>
       ))}
     </table>

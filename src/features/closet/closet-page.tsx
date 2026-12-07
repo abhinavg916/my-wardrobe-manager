@@ -527,7 +527,10 @@ export function ClosetPage() {
       ) : (
         <div className={cn('flex flex-col gap-12', selecting && 'pb-24')}>
           {shelves.map((shelf) => (
-            <section key={shelf.category?.id ?? 'other'} className="flex flex-col gap-4">
+            <section
+              key={shelf.category?.id ?? 'other'}
+              className="-m-1 flex flex-col gap-4 p-1 [contain-intrinsic-size:auto_40rem] [content-visibility:auto]"
+            >
               {showShelfTitles && (
                 <h2>
                   <ShelfTitle shelf={shelf} wishlist={isWishlist} />

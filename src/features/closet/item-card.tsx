@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Check, ImagePlus, Shirt, ShoppingBag } from 'lucide-react'
+import { useState } from 'react'
 import type { Item } from '#shared/model/schema.ts'
 import { costPerWear, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { IconButton } from '@/components/ui/button'
@@ -65,11 +66,15 @@ export function ItemCard({
   const badge = item.status === 'active' || item.status === 'wishlist' ? undefined : item.status
   const photos = usePhotoDrop(item)
   const acceptsPhoto = !readOnly && !selecting && item.imageIds.length === 0
+  const [reached, setReached] = useState(false)
+  const reach = () => setReached(true)
 
   return (
     <Card
       size="sm"
       className={cn('group relative pt-0', selected && 'ring-2 ring-primary')}
+      onPointerEnter={reach}
+      onFocus={reach}
       {...(acceptsPhoto ? photos.dropProps : {})}
     >
       <div className="relative">
@@ -126,7 +131,7 @@ export function ItemCard({
           className="absolute inset-0 rounded-xl"
         />
       )}
-      {!readOnly && !selecting && (
+      {!readOnly && !selecting && reached && (
         <div className="absolute top-2 right-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 has-data-popup-open:opacity-100">
           {item.status === 'wishlist' && (
             <IconButton
