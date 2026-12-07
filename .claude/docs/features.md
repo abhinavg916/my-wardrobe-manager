@@ -521,20 +521,38 @@ part.
 
 - `/profile` (the last tab) has three tabs in its toolbar (`?view=`): Goals and body, Clothes that
   fit and Goal physique, all one form (switching keeps edits). Unsaved changes show a badge beside
-  Save; Cmd/Ctrl+S saves and leaving asks first. In order: **Goal**, the target as a reminder in the owner's words, shown as text with Edit (a textarea until Done; saved with the rest), then the headline figures now → target with the distance to go as the Change badges colour it: weight, body fat, chest, navel waist, shoulder to waist and the body shape at the target (figures already on target are left out); **Body**, one table of Now, Target and Change with the month measured: height in cm
-  (feet and inches beside it), weight, body fat, shoulder width and girth, chest, waist at the
-  navel and at the pelvis, hips, neck, upper arm and forearm flexed and relaxed, thigh, calf and
-  inseam in inches (height and inseam have no target), then the smart-scale composition with Now and
-  Target too (fat mass worked out from weight and body fat; age stays as is). The body shape now and at the target sits under each column header, worked
-  out from the girths (`shared/profile/shape.ts`). **Clothes that fit** is one table of each
-  measurement and its size, now and at the target (chest with the top size, waist with the
-  trouser size, then shoulder, length, sleeve, waist range, hip, inseam, shoes UK and foot length
-  cm). Empty sizes and target clothes values are prefilled from the body when the page
-  opens, and the targets recompute whenever a body measurement, a target, a current clothes
-  measurement or a current size changes: each garment measurement moves with the body under it
-  (today's ease kept) and the sizes follow. Saved with Save and committed with the rest
-  of the data, by the owner's choice. The proportions use the navel waist; trouser sizes and
-  garment waists follow the pelvis waist.
+  Save; Cmd/Ctrl+S saves and leaving asks first. When the saved profile changes outside the page
+  (through the API) and nothing is unsaved, the form takes the new values.
+- **Targets are locked.** Every Target value (body, composition, clothes and sizes) shows as plain
+  text, and the target clothes don't recompute, until **Unlock targets** in the top bar (Goals and
+  body, Clothes that fit). Unlocked, they're fields again and the clothes recompute as below;
+  **Lock targets** or saving locks them again, and the page always opens locked (the lock is not
+  stored). The read-only copy is always locked.
+- **Goals and body**: **Goal**, the target as a reminder in the owner's words, shown as text with
+  Edit (a textarea until Done; saved with the rest), then the headline figures now → target with
+  the distance to go as the Change badges colour it: weight, body fat, chest, navel waist,
+  shoulder to waist and the body shape at the target (figures already on target are left out).
+  Below it, two cards side by side, each a table of Now, Target and Change: **Body** (with the
+  month measured in its header): height in cm (feet and inches beside the unit), weight, body
+  fat, shoulder width and girth, chest, waist at the navel and at the pelvis, hips, neck, upper
+  arm and forearm flexed and relaxed, thigh, calf and inseam in inches (height and inseam have no
+  target); **Composition**, the smart-scale report: fat mass (worked out from weight and body
+  fat), lean and muscle mass, skeletal muscle, subcutaneous and visceral fat, protein, hydration,
+  bone, BMR and metabolic age, with the rest (mineral salt, obesity degree, standard and best
+  visual weight, the three controls and age, which has no target) under "All 20 readings". The
+  body shape is worked out from the girths (`shared/profile/shape.ts`).
+- **Clothes that fit**: three cards, **Tops** (size, chest, shoulder, length, sleeve),
+  **Trousers** (size in UK inches with the EU size beside it, waist, waist up to, hip, inseam)
+  and **Shoes** (UK size, foot length cm), each a table of Now and Target. Empty sizes and target
+  clothes values are prefilled from the body when the page opens, and while the targets are
+  unlocked they recompute whenever a body measurement, a target, a current clothes measurement or
+  a current size changes: each garment measurement moves with the body under it (today's ease
+  kept) and the sizes follow. Saved with Save and committed with the rest of the data, by the
+  owner's choice. The proportions use the navel waist; trouser sizes and garment waists follow
+  the pelvis waist.
+- The target is 82 kg at 15 % body fat (set 7 Dec 2026): lean mass 69.7 kg, every girth and
+  scale reading worked out for it, and the target clothes and sizes computed by the app's own
+  rules (top XXL by the ease worn today, trousers UK 30).
 - **Goal physique** fits one screen: two figure cards on the left, Now and Target, each with its
   weight and body fat (`features/profile/body-figure.tsx`, front view drawn to scale from the
   Body table, typical values filling gaps): deltoid width from the shoulder width or girth,

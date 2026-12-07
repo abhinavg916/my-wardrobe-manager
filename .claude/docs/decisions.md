@@ -399,3 +399,15 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     (`Proportion.gap` in `shared/profile/proportions.ts`, the Body table's tones); and the outfit
     pickers sit in a card under them with their labels inline, so the dressed view fits too. The
     switch stays, and the explanatory line went. No schema change.
+70. **Profile targets locked; Goals and body and Clothes that fit regrouped** (2026-12-07). The
+    owner set the target to 82 kg at 15 % body fat (from 80 kg), had every target worked out for
+    it (girths, the scale readings, the target clothes and sizes), and asked for the Target values
+    to be locked. They're plain text until Unlock targets in the top bar, and the target clothes
+    stop recomputing while locked, so re-measuring the body now can't quietly move a target.
+    The lock is page state, not stored (no schema change): the page always opens locked and saving
+    locks again. The Goals and body tab was one 2,400 px table mixing tape and scale rows; Body and
+    Composition are now two cards side by side, the scale's rarely used readings fold under "All 20
+    readings", and the body shape left the column headers (the Goal card already shows it). Clothes
+    that fit was one five-column table with empty size cells on most rows and an explanatory line;
+    it's now Tops, Trousers and Shoes cards with Now and Target, each size in its own row. The form
+    also takes outside changes to the saved profile when nothing is unsaved.
