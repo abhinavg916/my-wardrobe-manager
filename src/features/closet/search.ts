@@ -54,9 +54,11 @@ export const closetSearchSchema = z.object({
   tag: list(z.string()),
   withPhoto: z.boolean().optional().catch(undefined),
   idle: z.boolean().optional().catch(undefined),
-  incomplete: z.boolean().optional().catch(undefined),
+  noPhoto: z.boolean().optional().catch(undefined),
+  noBrand: z.boolean().optional().catch(undefined),
   sort: z.enum(CLOSET_SORTS).optional().catch(undefined),
   density: DensityParamSchema,
+  layout: z.enum(['list']).optional().catch(undefined),
   open: z.enum(['add', 'request']).optional().catch(undefined),
 })
 
@@ -100,8 +102,6 @@ const oneOf = <T>(selected: readonly T[] | undefined, value: T | undefined) =>
   !selected?.length || (value !== undefined && selected.includes(value))
 
 export const IDLE_DAYS = 90
-
-export const needsDetails = (item: Item) => item.imageIds.length === 0 || !item.brandId
 
 export type WearContext = { wearIndex: WearIndex; today: string }
 
@@ -147,7 +147,8 @@ export function filterItems(
     if (!anyOf(search.tag, item.tags)) return false
     if (search.withPhoto && item.imageIds.length === 0) return false
     if (idle && !idle.has(item.id)) return false
-    if (search.incomplete && !needsDetails(item)) return false
+    if (search.noPhoto && item.imageIds.length > 0) return false
+    if (search.noBrand && item.brandId) return false
     return matchesQuery(item, search.q, lookups)
   })
 }
@@ -222,7 +223,8 @@ export const countFilters = (search: ClosetSearch) =>
   listFilterKeys.reduce((count, key) => count + (search[key]?.length ?? 0), 0) +
   (search.withPhoto ? 1 : 0) +
   (search.idle ? 1 : 0) +
-  (search.incomplete ? 1 : 0)
+  (search.noPhoto ? 1 : 0) +
+  (search.noBrand ? 1 : 0)
 
 function unlockScores(outfits: readonly Outfit[], owned: (id: string) => boolean) {
   const scores = new Map<string, number>()

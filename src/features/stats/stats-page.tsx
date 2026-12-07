@@ -242,7 +242,7 @@ export function StatsPage() {
               key: key ?? 'none',
               label: key ? (data.lookups.brands.get(key)?.name ?? 'Unknown') : 'Unbranded',
               value: count,
-              filter: key ? { brand: [key] } : undefined,
+              filter: key ? { brand: [key] } : { noBrand: true },
             }))}
           />
         </Panel>

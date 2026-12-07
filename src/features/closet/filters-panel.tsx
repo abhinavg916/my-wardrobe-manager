@@ -287,7 +287,9 @@ export function FiltersPanel({ data, search, update, clearFilters, resultCount }
             <Switch
               label="Only items with a photo"
               checked={search.withPhoto ?? false}
-              onCheckedChange={(checked) => update({ withPhoto: checked || undefined })}
+              onCheckedChange={(checked) =>
+                update({ withPhoto: checked || undefined, noPhoto: undefined })
+              }
             />
           </FilterSection>
         </div>

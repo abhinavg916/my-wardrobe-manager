@@ -5,11 +5,13 @@ import {
   Clock,
   Heart,
   ImageOff,
+  List,
   Search,
   SearchX,
   Send,
   Shirt,
   SquareCheck,
+  Stamp,
   WashingMachine,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -33,6 +35,7 @@ import { FacetFilter } from '@/common/facet-filter'
 import { ActiveFilterChips, FiltersPanel } from './filters-panel'
 import { useItemActions } from './item-actions'
 import { ItemCard } from './item-card'
+import { ItemList } from './item-list'
 import { ItemDialog } from './item-form/item-dialog'
 import { groupLabels, seasonLabels, statusLabels } from '@/common/labels'
 import { SeasonDot } from '@/common/tones'
@@ -56,6 +59,13 @@ const wishlistSortOptions: Option<ClosetSort>[] = [
   { value: 'recent', label: 'Recently added' },
   { value: 'photos', label: 'Photos first' },
   { value: 'unlocks', label: 'Unlocks most outfits' },
+]
+
+type ClosetLayout = Density | 'list'
+
+const layoutOptions: Option<ClosetLayout>[] = [
+  ...densityOptions,
+  { value: 'list', label: 'List', icon: <List size={14} /> },
 ]
 
 const isSeason = (value: string): value is Season => SEASONS.some((season) => season === value)
@@ -113,8 +123,13 @@ export function ClosetPage() {
     () => ({
       laundry: filterItems(data.items, { ...search, status: 'laundry' }, data.lookups, wear).length,
       idle: filterItems(data.items, { ...search, idle: true }, data.lookups, wear).length,
-      incomplete: filterItems(data.items, { ...search, incomplete: true }, data.lookups, wear)
-        .length,
+      noPhoto: filterItems(
+        data.items,
+        { ...search, withPhoto: undefined, noPhoto: true },
+        data.lookups,
+        wear,
+      ).length,
+      noBrand: filterItems(data.items, { ...search, noBrand: true }, data.lookups, wear).length,
     }),
     [data.items, data.lookups, search, wear],
   )
@@ -360,24 +375,39 @@ export function ClosetPage() {
                     <span className="tabular-nums opacity-60">{quickCounts.idle}</span>
                   </Chip>
                 )}
-                {(quickCounts.incomplete > 0 || search.incomplete) && (
+                {(quickCounts.noPhoto > 0 || search.noPhoto) && (
                   <Chip
-                    pressed={Boolean(search.incomplete)}
+                    pressed={Boolean(search.noPhoto)}
                     icon={<ImageOff />}
-                    title="No photo or no brand yet"
-                    onClick={() => update({ incomplete: !search.incomplete || undefined })}
+                    onClick={() =>
+                      update({ noPhoto: !search.noPhoto || undefined, withPhoto: undefined })
+                    }
                   >
-                    Needs details
-                    <span className="tabular-nums opacity-60">{quickCounts.incomplete}</span>
+                    Needs photo
+                    <span className="tabular-nums opacity-60">{quickCounts.noPhoto}</span>
+                  </Chip>
+                )}
+                {(quickCounts.noBrand > 0 || search.noBrand) && (
+                  <Chip
+                    pressed={Boolean(search.noBrand)}
+                    icon={<Stamp />}
+                    onClick={() => update({ noBrand: !search.noBrand || undefined })}
+                  >
+                    No brand
+                    <span className="tabular-nums opacity-60">{quickCounts.noBrand}</span>
                   </Chip>
                 )}
               </div>
               <SegmentedControl
-                aria-label="Cards per row"
+                aria-label="Layout"
                 iconOnly
-                options={densityOptions}
-                value={density}
-                onValueChange={(next) => update({ density: densityParam(next) })}
+                options={layoutOptions}
+                value={search.layout ?? density}
+                onValueChange={(next) =>
+                  next === 'list'
+                    ? update({ layout: 'list' })
+                    : update({ layout: undefined, density: densityParam(next) })
+                }
               />
             </div>
             {categoryChips.length > 1 && (
@@ -494,6 +524,20 @@ export function ClosetPage() {
           description="Try fewer filters or a different search."
           action={<Button onClick={resetAll}>Clear search and filters</Button>}
         />
+      ) : search.layout === 'list' ? (
+        <div className={cn(selecting && 'pb-24')}>
+          <ItemList
+            items={visible}
+            data={data}
+            actions={actions}
+            onEdit={openEdit}
+            onWear={(worn) => wearToday(worn.name, [worn.id])}
+            wishlist={isWishlist}
+            selecting={selecting}
+            selectedIds={selectedIds}
+            onToggleSelect={toggleSelect}
+          />
+        </div>
       ) : (
         <div className={cn('grid', densityGrids[density], selecting && 'pb-24')}>
           {visible.map((item) => (

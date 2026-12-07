@@ -78,6 +78,7 @@ export type ClosetFilter = {
   pattern?: Pattern[]
   fit?: Fit[]
   season?: Season[]
+  noBrand?: boolean
 }
 
 export type BarRow = {

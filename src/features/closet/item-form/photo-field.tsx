@@ -52,6 +52,24 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
     }
   }
 
+  const uploadRef = useRef(upload)
+  useEffect(() => {
+    uploadRef.current = upload
+  })
+
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const images = [...(event.clipboardData?.files ?? [])].filter((file) =>
+        file.type.startsWith('image/'),
+      )
+      if (images.length === 0) return
+      event.preventDefault()
+      uploadRef.current(images)
+    }
+    window.addEventListener('paste', onPaste)
+    return () => window.removeEventListener('paste', onPaste)
+  }, [])
+
   const onDrop = (event: DragEvent<HTMLElement>) => {
     event.preventDefault()
     setDragging(false)
@@ -136,7 +154,7 @@ export function PhotoField({ value, onChange, onUploadingChange }: PhotoFieldPro
       />
       {value.length === 0 && pending.length === 0 && (
         <p className="col-span-4 self-center pl-2 text-sm text-muted-foreground">
-          Drop or browse. The first is the cover.
+          Drop, paste or browse. The first is the cover.
         </p>
       )}
     </div>

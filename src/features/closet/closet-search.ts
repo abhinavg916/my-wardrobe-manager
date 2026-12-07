@@ -24,6 +24,7 @@ export function useClosetSearch() {
           sort: previous.sort,
           q: previous.q,
           density: previous.density,
+          layout: previous.layout,
         }),
       replace: true,
     })
@@ -31,7 +32,12 @@ export function useClosetSearch() {
   const resetAll = () =>
     void navigate({
       search: (previous) =>
-        clean({ status: previous.status, sort: previous.sort, density: previous.density }),
+        clean({
+          status: previous.status,
+          sort: previous.sort,
+          density: previous.density,
+          layout: previous.layout,
+        }),
       replace: true,
     })
 
