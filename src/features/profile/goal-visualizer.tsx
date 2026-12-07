@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import type { Control } from 'react-hook-form'
 import { useWatch } from 'react-hook-form'
-import type * as z from 'zod'
-import type { BodyStats, ProfileSchema } from '#shared/model/schema.ts'
+import type { BodyStats } from '#shared/model/schema.ts'
 import { proportions } from '#shared/profile/proportions.ts'
 import { profileLookup } from '#shared/stylist/context.ts'
 import { Switch } from '@/components/ui/choice'
@@ -20,8 +19,8 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { BodyFigure } from './body-figure'
+import type { ProfileValues } from './form-values'
 
-type ProfileValues = z.input<typeof ProfileSchema>
 type Slot = 'top' | 'layer' | 'bottom' | 'shoes'
 
 const SLOT_LABELS: Record<Slot, string> = {

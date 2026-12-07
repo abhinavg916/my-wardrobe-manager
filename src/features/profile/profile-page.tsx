@@ -6,7 +6,6 @@ import type { ReactNode } from 'react'
 import { Fragment, useEffect, useRef } from 'react'
 import type { Control, UseFormSetValue } from 'react-hook-form'
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import type * as z from 'zod'
 import type {
   BodyShape,
   ClothingSizes,
@@ -27,7 +26,6 @@ import {
 import { Page } from '@/components/layout/page'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/choice'
-import { Field, Textarea } from '@/components/ui/field'
 import { NumberField } from '@/components/ui/number-field'
 import { Select } from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
@@ -52,11 +50,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/display'
+import { Change } from './change-badge'
+import type { ProfileOutput, ProfileValues } from './form-values'
+import { filled } from './form-values'
+import { GoalSection } from './goal-section'
 import { GoalVisualizer } from './goal-visualizer'
 import type { ProfileView } from './search'
-
-type ProfileValues = z.input<typeof ProfileSchema>
-type ProfileOutput = z.output<typeof ProfileSchema>
 
 const BODY_ROWS: readonly {
   key: keyof BodyStats
@@ -202,25 +201,6 @@ function Measure({
         />
       )}
     />
-  )
-}
-
-function distanceTone(now: number, target: number) {
-  const share = Math.abs(target - now) / Math.max(Math.abs(target), 1)
-  if (share <= 0.02) return 'success'
-  if (share <= 0.1) return 'warning'
-  return 'serious'
-}
-
-function Change({ now, target, unit }: { now?: number; target?: number; unit: string }) {
-  if (now === undefined || target === undefined) return null
-  if (now === target) return <Badge tone="success">On target</Badge>
-  const difference = Math.round((target - now) * 100) / 100
-  return (
-    <Badge tone={distanceTone(now, target)} className="tabular-nums">
-      {difference > 0 ? '+' : '−'}
-      {Math.abs(difference)} {unit}
-    </Badge>
   )
 }
 
@@ -399,11 +379,6 @@ function SizeInput({
   )
 }
 
-const filled = <T extends object>(stored: T, worked: T): T => ({
-  ...worked,
-  ...Object.fromEntries(Object.entries(stored).filter(([, value]) => value !== undefined)),
-})
-
 function prefilled(profile: Profile): ProfileValues {
   const now = profile.body
   const target = filled(profile.goalBody, now)
@@ -530,26 +505,7 @@ export function ProfilePage() {
         className="flex flex-col gap-6"
       >
         <div className={cn('flex flex-col gap-6', view !== 'body' && 'hidden')}>
-          <Section title="Goals">
-            <Controller
-              name="goalNotes"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Field error={fieldState.error?.message} invalid={fieldState.invalid}>
-                  <Textarea
-                    ref={field.ref}
-                    value={field.value ?? ''}
-                    onValueChange={field.onChange}
-                    onBlur={field.onBlur}
-                    placeholder="The target you're working towards, in your words…"
-                    rows={3}
-                    disabled={readOnly}
-                    className="text-base leading-7"
-                  />
-                </Field>
-              )}
-            />
-          </Section>
+          <GoalSection control={control} />
 
           <Section
             title="Body"
