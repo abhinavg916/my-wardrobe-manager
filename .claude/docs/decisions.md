@@ -330,3 +330,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     the Basics. The machine switch, All washed and the per-piece Washed stay. The view isn't
     remembered (only the machine is), so the tab always opens on what's in the wash. Loads are
     worked out in `shared/fabrics/wash-loads.ts`; no schema change.
+64. **Laundry without wash day: Fabrics, Products and a routine** (2026-12-07). The owner didn't
+    need Wash day (decision 63), so it went with its load planner: the tab opens on the Fabrics
+    table, and pieces in the wash are handled from the closet (In the wash chip, Back in closet).
+    The Shelf became **Products**, a table like Fabrics (product type, the owner's fabrics that need
+    it, pieces covered, budget and premium picks with where to buy), so it reads as what to buy
+    and why rather than a wall of cards; the name matches the Fabrics column "Products and how
+    often". Basics became a routine in four steps (before the wash, in the machine, after the
+    wash, between wears), each habit where it's used and the machine's own habits badged; two
+    habits joined Between wears (treat stains at once, store clean and dry). No schema change.

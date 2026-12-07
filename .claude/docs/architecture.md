@@ -32,7 +32,7 @@
 ```text
 shared/                 Pure TS for client AND server (shared/README.md maps it):
                         model/ (schemas, API error), calendar/ (dates, seasons), stats/,
-                        fabrics/ (taxonomy, read-fabric, fabric-map, care, wash-loads), stylist/ (context,
+                        fabrics/ (taxonomy, read-fabric, fabric-map, care), stylist/ (context,
                         garment, day types, candidates, scoring, look search, week plan,
                         shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore), brands/ (tiers, cores),
                         wardrobe/ (essential gaps, balance, style brief), requests/ (prompt,

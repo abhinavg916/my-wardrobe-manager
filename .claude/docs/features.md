@@ -219,24 +219,13 @@ focus (queries go stale after 30 s).
 
 ## Laundry
 
-- `/laundry` (a tab after Stats, kept on the read-only copy) is wash day first, then a care guide
-  for long-term quality (`shared/fabrics/care.ts`). Four views in the toolbar (`?view=`, not
-  remembered, so the tab always opens on Wash day): **Wash day**, **Fabrics**, **Shelf** and
-  **Basics**, with a Front load / Top load switch at the end (`?machine=`, remembered like filters;
-  front by default) that sets every machine instruction.
-- **Wash day** (the default; its tab counts what's in the wash) sorts the pieces with the laundry
-  status into loads (`planLoads` in `shared/fabrics/wash-loads.ts`): darks apart from lights (the
-  piece's colour lightness), and each shade split by care class (everyday cottons and denim,
-  gentle, hand wash, activewear). A load runs at its gentlest member's settings (lowest spin,
-  coolest water, the cycle most of those pieces use), so it never harms the sturdier pieces. Each
-  load card shows its title (Darks, Lights · gentle…), cycle, water, spin and the soak when every
-  cloth agrees, the pieces (hover one for its own Washed), each fabric's wash and dry, the wash
-  product only when it isn't the everyday detergent, and **Washed** for the whole load. Leather,
-  suede and suiting get a card per textile with how to clean them, their product and **Cleaned**;
-  pieces whose cloth can't be read are left to their care label. The toolbar has **Add a piece to
-  the wash…** (any active piece) and **All washed**; Wear today's toast offers Send to laundry
-  too, and the stylist only suggests clean pieces. Every change has Undo. With nothing in the wash
-  it says how pieces get there.
+- `/laundry` (a tab after Stats, kept on the read-only copy) is a care guide for long-term quality
+  (`shared/fabrics/care.ts`). Three views in the toolbar (`?view=`, not remembered, so the tab
+  opens on Fabrics): **Fabrics**, **Products** and **Basics**, with a Front load / Top load switch
+  at the end (`?machine=`, remembered like filters; front by default) that sets every machine
+  instruction and product pick. Pieces in the wash are handled in the closet (the In the wash
+  chip, and Back in closet in select mode); Wear today's toast offers Send to laundry, so the
+  stylist only suggests clean pieces.
 - **Fabrics** is one table of every textile: the owner's first (`fabricOf`, the most pieces
   first), then the rest of the taxonomy under "Not in your closet yet". Rows are by how the cloth
   is made rather than by fibre, since that decides the care (a cotton tee, cotton jeans and a
@@ -250,24 +239,29 @@ focus (queries go stale after 30 s).
   a top load); **Soak**; and **Products and how often** (the fabric's `routine`: each product type
   with how often, where the wash product's is how often to wash the piece: "Everyday detergent:
   after every wear", "Leather care: cream or polish every 2–3 months"). Cloth that never goes in
-  water says how to clean it across Machine and Soak. Long cells wrap. A row (or a fabric's name
-  on a load card) opens a side panel with the machine settings, what it's made of, its season and
+  water says how to clean it across Machine and Soak. Long cells wrap. A row opens a side panel with the machine settings, what it's made of, its season and
   occasions, how to wash, dry, iron and condition it, one habit that adds the most years, fibre
   notes (stretch, wool, silk, viscose, polyester) only when the owner's pieces in that cloth list
   the fibre, **Products and how often** (each step with its budget and premium pick for that
   machine) and a link to the pieces.
-- **Shelf** lists each need the owner's fabrics have (everyday detergent, wool and delicates wash,
-  fabric conditioner, activewear wash, stain pre-treat, leather, suede and sneaker care) with two
-  or three products sold in India, tagged budget or premium (imports marked; no prices, they change
-  weekly), each with where to buy it: Amazon.in and Flipkart always (the product page when one was
-  checked, otherwise a search for the product, marked with a search icon), then any other shop
-  whose page was checked (BigBasket, Ubuy for imports, the brand's own shop). Product pages are
-  stored on the product (`pages`, product id only, no tracking parameters) and searches are built
-  by `shopLinks`.
-- **Basics** are two machine habits (the right Matic detergent; door ajar after a front-load wash,
-  or don't overfill a top loader) and eight general ones written for the owner's conditions (sort
-  and prep, 30 °C, less detergent in hard water, unload within 30 minutes, shade rather than sun,
-  monsoon drying, conditioner selectively, wash less).
+- **Products** is one table of the product types laundry calls for (everyday detergent, wool and
+  delicates wash, fabric conditioner, activewear wash, stain and collar pre-treat, leather, suede
+  and sneaker care), the ones the owner's fabrics need first (most pieces first), then the rest
+  under "Not needed by your fabrics yet". Each row has the product type with the owner's fabrics
+  that need it as secondary text, how many pieces that covers, and the **Budget** and **Premium**
+  picks for the chosen machine: real products sold in India (imports marked; no prices, they
+  change weekly), each with where to buy it: Amazon.in and Flipkart always (the product page when
+  one was checked, otherwise a search for the product, marked with a search icon), then any other
+  shop whose page was checked (BigBasket, Ubuy for imports, the brand's own shop). Product pages
+  are stored on the product (`pages`, product id only, no tracking parameters) and searches are
+  built by `shopLinks`. How often to use each is on Fabrics, per cloth.
+- **Basics** is the laundry routine in four numbered steps, side by side (`LAUNDRY_STAGES`):
+  **Before the wash** (sort and prep, less detergent, the machine's detergent), **In the machine**
+  (30 °C is enough, conditioner selectively; don't overfill a top loader), **After the wash**
+  (unload promptly, shade rather than sun, monsoon drying; door ajar after a front-load wash) and
+  **Between wears** (wash less, treat stains at once, store clean and dry). The habits that change
+  with the machine switch carry its name as a badge. Written for the owner's conditions: hard
+  water, strong sun and the monsoon.
 - `TEXTILE_CARE` is typed by the textile list in `taxonomy.ts`, so a new textile won't compile
   without its care.
 
