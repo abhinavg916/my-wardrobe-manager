@@ -535,13 +535,18 @@ part.
   (today's ease kept) and the sizes follow. Saved with Save and committed with the rest
   of the data, by the owner's choice. The proportions use the navel waist; trouser sizes and
   garment waists follow the pelvis waist.
-- **Goal physique**: two SVG figures, Now and Target (`features/profile/body-figure.tsx`, front
-  view drawn to scale from the Body table, typical values filling gaps): deltoid width from the
-  shoulder width or girth, chest, the navel and pelvis waists (the belly shows), hips, thigh,
-  calf, relaxed upper arm and forearm; chest, ab and deltoid definition appears as body fat
-  drops below about 22 %. Then the proportions now vs target, and
-  **Add outfit** to dress both figures in a saved outfit or chosen top, layer, bottoms and shoes
-  (their colours, fits, sleeves and lengths). The clothes follow the body under them: shoulder
+- **Goal physique** fits one screen: two figure cards on the left, Now and Target, each with its
+  weight and body fat (`features/profile/body-figure.tsx`, front view drawn to scale from the
+  Body table, typical values filling gaps): deltoid width from the shoulder width or girth,
+  chest, the navel and pelvis waists (the belly shows), hips, thigh, calf, relaxed upper arm and
+  forearm; chest, ab and deltoid definition appears as body fat drops below about 22 %. The
+  Target figure carries the sides of today's torso as a dashed line (legend "Now"), so the
+  narrower shoulders and wider waist of now read against the target; it goes while the figures
+  wear clothes. On the right, **Proportions** (Now, Target and the aim, each value coloured by
+  its distance from the aim's range like the Body table's changes: on target green, within 10 %
+  amber, further orange; ratios to two decimals, BMI to one), then **Outfit**, whose switch
+  dresses both figures in a saved outfit or a chosen top, layer, bottoms and shoes (labels beside
+  the pickers; their colours, fits, sleeves and lengths). The clothes follow the body under them: shoulder
   seams on the deltoids, the chest plus the fit's room, then a little drape from chest to waist
   (5 % of the step for slim, 15 % regular, 35 % relaxed; boxy and oversized hang straight from the
   chest), so the target's broader chest and narrower waist show through the outfit. A target navel

@@ -388,3 +388,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     the collage previews, the footer and its Today link (today's row is highlighted instead), and
     the "1 trip" count line went. Past trips keep only their header. Decisions 18, 59 and 66 still
     hold: no packing or to-buy list, one timeline and a page per day. No schema change.
+69. **Goal physique on one screen, with today's torso on the target** (2026-12-07). The view was
+    two 42rem figures in frames with the proportions below the fold, a right column holding only
+    the Add outfit switch, an explanatory line, and proportions shown without colour (off-target
+    values faded, mixed decimals). Side by side, the figures hid the change that matters: the
+    waist moves about 7px a side, 350px apart. The owner asked to rethink this view alone: the
+    figures became two cards with their weight and body fat; the Target figure carries the sides
+    of today's torso dashed (the whole outline was tried first, but the arms hang over the waist
+    and hid it); the proportions moved beside them, coloured by distance from the aim
+    (`Proportion.gap` in `shared/profile/proportions.ts`, the Body table's tones); and the outfit
+    pickers sit in a card under them with their labels inline, so the dressed view fits too. The
+    switch stays, and the explanatory line went. No schema change.
