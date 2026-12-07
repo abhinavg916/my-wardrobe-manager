@@ -83,7 +83,10 @@ export function garmentFitForBody(target: BodyStats, now: BodyStats, fit: Garmen
   }
 }
 
-export const waistLabel = (waistIn: number) => `EU ${waistIn + 10} (UK ${waistIn})`
+/** The EU size for a UK (inch) trouser waist. */
+export const euWaist = (waistIn: number) => `EU ${waistIn + 10}`
+
+export const waistLabel = (waistIn: number) => `${euWaist(waistIn)} (UK ${waistIn})`
 
 export const shoeLabel = (sizes: ClothingSizes) =>
   [sizes.shoeUk && `UK ${sizes.shoeUk}`, sizes.footCm && `${sizes.footCm} cm foot`]
