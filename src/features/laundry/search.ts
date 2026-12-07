@@ -1,7 +1,7 @@
 import * as z from 'zod'
 import { MACHINES } from '#shared/fabrics/care.ts'
 
-export const LAUNDRY_VIEWS = ['fabrics', 'shelf', 'basics'] as const
+export const LAUNDRY_VIEWS = ['products', 'basics'] as const
 
 export type LaundryView = (typeof LAUNDRY_VIEWS)[number]
 

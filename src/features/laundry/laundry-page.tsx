@@ -1,33 +1,20 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
-import type { CareNeed, Machine } from '#shared/fabrics/care.ts'
-import {
-  CARE_NEED_LABELS,
-  CARE_NEEDS,
-  careNeeds,
-  LAUNDRY_BASICS,
-  MACHINE_BASICS,
-  MACHINE_LABELS,
-  MACHINES,
-  TEXTILE_CARE,
-  productsFor,
-} from '#shared/fabrics/care.ts'
+import { MACHINE_LABELS, MACHINES } from '#shared/fabrics/care.ts'
 import type { FabricProfile } from '#shared/fabrics/read-fabric.ts'
 import { fabricOf, fibreSummary } from '#shared/fabrics/read-fabric.ts'
 import type { Fibre, Textile } from '#shared/fabrics/taxonomy.ts'
-import { planLoads } from '#shared/fabrics/wash-loads.ts'
 import { isOwned } from '#shared/stats/wear-stats.ts'
 import { Page } from '@/components/layout/page'
 import { SegmentedControl } from '@/components/ui/choice'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/display'
 import { useClosetData } from '@/common/closet-data'
-import { ProductEntry, productName } from './care-parts'
+import { Basics } from './basics'
 import type { FabricPanel, OwnedFabric } from './fabrics'
 import { FabricSheet, FabricTable } from './fabrics'
 import type { LaundrySearch, LaundryView } from './search'
-import { WashDay, WashDayControls } from './wash-day'
+import { ProductsTable } from './products'
 
-type ViewValue = LaundryView | 'wash'
+type ViewValue = LaundryView | 'fabrics'
 
 const KIND_SHARE = 0.2
 
@@ -45,50 +32,12 @@ const machineOptions = MACHINES.map((machine) => ({
   label: MACHINE_LABELS[machine],
 }))
 
-function Shelf({ needs, machine }: { needs: readonly CareNeed[]; machine: Machine }) {
-  return (
-    <div className="grid grid-cols-4 items-start gap-4">
-      {needs.map((need) => (
-        <Card key={need} size="sm">
-          <CardHeader>
-            <CardTitle>{CARE_NEED_LABELS[need]}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="flex flex-col divide-y text-sm">
-              {productsFor(need, machine).map((product) => (
-                <li key={productName(product)} className="py-2 first:pt-0 last:pb-0">
-                  <ProductEntry product={product} withNote />
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  )
-}
-
-function Basics({ machine }: { machine: Machine }) {
-  return (
-    <div className="grid grid-cols-5 gap-4">
-      {[...MACHINE_BASICS[machine], ...LAUNDRY_BASICS].map((basic) => (
-        <Card key={basic.title} size="sm">
-          <CardHeader>
-            <CardTitle>{basic.title}</CardTitle>
-            <CardDescription>{basic.text}</CardDescription>
-          </CardHeader>
-        </Card>
-      ))}
-    </div>
-  )
-}
-
 export function LaundryPage() {
   const { items, lookups } = useClosetData()
   const navigate = useNavigate()
   const search = useSearch({ from: '/laundry' })
   const machine = search.machine ?? 'front'
-  const view: ViewValue = search.view ?? 'wash'
+  const view: ViewValue = search.view ?? 'fabrics'
   const [panel, setPanel] = useState<FabricPanel>({ open: false })
 
   const update = (patch: Partial<LaundrySearch>) =>
@@ -125,24 +74,9 @@ export function LaundryPage() {
       .sort((a, b) => b.pieces - a.pieces)
   }, [items, lookups])
 
-  const inTheWash = useMemo(() => items.filter((item) => item.status === 'laundry'), [items])
-  const ready = useMemo(
-    () =>
-      items.filter((item) => item.status === 'active').sort((a, b) => a.name.localeCompare(b.name)),
-    [items],
-  )
-  const loads = useMemo(
-    () => planLoads(inTheWash, (item) => lookups.categories.get(item.categoryId), machine),
-    [inTheWash, lookups, machine],
-  )
-  const shelfNeeds = CARE_NEEDS.filter((need) =>
-    owned.some((entry) => careNeeds(TEXTILE_CARE[entry.textile]).includes(need)),
-  )
-
-  const viewOptions: { value: ViewValue; label: string; count?: number }[] = [
-    { value: 'wash', label: 'Wash day', count: inTheWash.length || undefined },
+  const viewOptions: { value: ViewValue; label: string }[] = [
     { value: 'fabrics', label: 'Fabrics' },
-    { value: 'shelf', label: 'Shelf' },
+    { value: 'products', label: 'Products' },
     { value: 'basics', label: 'Basics' },
   ]
 
@@ -159,23 +93,19 @@ export function LaundryPage() {
             aria-label="View"
             options={viewOptions}
             value={view}
-            onValueChange={(next) => update({ view: next === 'wash' ? undefined : next })}
+            onValueChange={(next) => update({ view: next === 'fabrics' ? undefined : next })}
           />
-          <div className="flex items-center gap-6">
-            {view === 'wash' && <WashDayControls inTheWash={inTheWash} ready={ready} />}
-            <SegmentedControl
-              aria-label="Washing machine"
-              options={machineOptions}
-              value={machine}
-              onValueChange={(next) => update({ machine: next })}
-            />
-          </div>
+          <SegmentedControl
+            aria-label="Washing machine"
+            options={machineOptions}
+            value={machine}
+            onValueChange={(next) => update({ machine: next })}
+          />
         </div>
       }
     >
-      {view === 'wash' && <WashDay loads={loads} machine={machine} onOpenFabric={openFabric} />}
       {view === 'fabrics' && <FabricTable owned={owned} machine={machine} onOpen={openFabric} />}
-      {view === 'shelf' && <Shelf needs={shelfNeeds} machine={machine} />}
+      {view === 'products' && <ProductsTable owned={owned} machine={machine} />}
       {view === 'basics' && <Basics machine={machine} />}
       <FabricSheet
         panel={panel}

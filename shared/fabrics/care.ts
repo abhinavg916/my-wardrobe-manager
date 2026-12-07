@@ -674,41 +674,70 @@ export const FIBRE_CARE: Partial<Record<Fibre, string>> = {
   nylon: 'With nylon: a low iron setting, or none.',
 }
 
-export type LaundryBasic = { title: string; text: string }
+/** Where a habit belongs in a laundry day, in the order they come. */
+export const LAUNDRY_STAGES = ['before', 'machine', 'after', 'between'] as const
+export type LaundryStage = (typeof LAUNDRY_STAGES)[number]
+
+export const LAUNDRY_STAGE_LABELS: Record<LaundryStage, string> = {
+  before: 'Before the wash',
+  machine: 'In the machine',
+  after: 'After the wash',
+  between: 'Between wears',
+}
+
+export type LaundryBasic = { stage: LaundryStage; title: string; text: string }
 
 /** Habits that keep every piece looking new for longer, whatever the machine. */
 export const LAUNDRY_BASICS: readonly LaundryBasic[] = [
   {
+    stage: 'before',
     title: 'Sort and prep',
     text: 'Darks, lights and whites apart; prints, darks and knits inside out; zips closed, shirt buttons undone, pockets empty.',
   },
   {
-    title: '30 °C is enough',
-    text: 'Cold washes clean everyday wear and keep colour and shape. Save 60 °C for whites, innerwear and towels.',
-  },
-  {
+    stage: 'before',
     title: 'Less detergent',
     text: 'Hard water plus too much detergent leaves a residue that stiffens and greys clothes. Measure it, and prefer liquid.',
   },
   {
-    title: 'Unload promptly',
-    text: 'Take clothes out within 30 minutes of the cycle ending: left in the drum, they crease and start to smell.',
+    stage: 'machine',
+    title: '30 °C is enough',
+    text: 'Cold washes clean everyday wear and keep colour and shape. Save 60 °C for whites, innerwear and towels.',
   },
   {
-    title: 'Shade, not sun',
-    text: 'Indian sun fades darks in hours: dry inside out in the shade. Only whites gain from the sun.',
-  },
-  {
-    title: 'Monsoon drying',
-    text: 'Dry indoors under a fan with space between hangers, never leave clothes damp, and add an antibacterial rinse if they smell musty.',
-  },
-  {
+    stage: 'machine',
     title: 'Conditioner, selectively',
     text: 'Half a dose for cotton tees, flannel and shirts; never for denim, dry-fit, fleece, shells or wool.',
   },
   {
+    stage: 'after',
+    title: 'Unload promptly',
+    text: 'Take clothes out within 30 minutes of the cycle ending: left in the drum, they crease and start to smell.',
+  },
+  {
+    stage: 'after',
+    title: 'Shade, not sun',
+    text: 'Indian sun fades darks in hours: dry inside out in the shade. Only whites gain from the sun.',
+  },
+  {
+    stage: 'after',
+    title: 'Monsoon drying',
+    text: 'Dry indoors under a fan with space between hangers, never leave clothes damp, and add an antibacterial rinse if they smell musty.',
+  },
+  {
+    stage: 'between',
     title: 'Wash less',
     text: 'Air clothes overnight between wears; jeans, knits and suits last years longer washed rarely.',
+  },
+  {
+    stage: 'between',
+    title: 'Treat stains at once',
+    text: 'Blot, don’t rub, and rinse from the back in cold water the same day; a stain left to set rarely comes out fully.',
+  },
+  {
+    stage: 'between',
+    title: 'Store clean and dry',
+    text: 'Put away only clean, fully dry clothes: knits folded, shirts on wide hangers, and silica gel in the wardrobe through the monsoon.',
   },
 ]
 
@@ -716,20 +745,24 @@ export const LAUNDRY_BASICS: readonly LaundryBasic[] = [
 export const MACHINE_BASICS: Record<Machine, readonly LaundryBasic[]> = {
   front: [
     {
+      stage: 'before',
       title: 'Front-load detergent',
       text: 'Use a low-suds “Matic Front Load” liquid in the drawer; hand-wash powders over-foam and leave residue.',
     },
     {
+      stage: 'after',
       title: 'Door ajar after',
       text: 'Leave the door and drawer open after each wash and wipe the rubber seal weekly, or it grows mould.',
     },
   ],
   top: [
     {
+      stage: 'before',
       title: 'Top-load detergent',
       text: 'Use a “Matic Top Load” liquid, dissolved in the water before the clothes go in.',
     },
     {
+      stage: 'machine',
       title: 'Don’t overfill',
       text: 'Fill the drum about three quarters and choose the water level for the load: clothes need room to turn.',
     },

@@ -92,9 +92,11 @@ function ShopLinks({ product }: { product: CareProduct }) {
 export function ProductEntry({
   product,
   withNote = false,
+  withTier = true,
 }: {
   product: CareProduct
   withNote?: boolean
+  withTier?: boolean
 }) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -102,9 +104,11 @@ export function ProductEntry({
         <span>
           <ProductLink product={product} />
         </span>
-        <Badge tone={product.tier === 'premium' ? 'violet' : 'info'} className="shrink-0">
-          {product.tier}
-        </Badge>
+        {withTier && (
+          <Badge tone={product.tier === 'premium' ? 'violet' : 'info'} className="shrink-0">
+            {product.tier}
+          </Badge>
+        )}
       </span>
       {withNote && product.note && (
         <span className="text-xs text-muted-foreground">{product.note}</span>
