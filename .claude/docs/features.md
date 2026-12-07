@@ -240,8 +240,8 @@ focus (queries go stale after 30 s).
 - **Fabrics** is one table of every textile: the owner's first (`fabricOf`, the most pieces
   first), then the rest of the taxonomy under "Not in your closet yet". Rows are by how the cloth
   is made rather than by fibre, since that decides the care (a cotton tee, cotton jeans and a
-  cotton shirt wash differently). Columns: **Fabric**; **Garments** (the categories of the
-  owner's pieces in it, "Sneakers · Formal shoes", or what it usually makes); **Made of**
+  cotton shirt wash differently). Columns: **Fabric** (with what's made of it as secondary text: the categories of the owner's
+  pieces in it, "Sneakers · Formal shoes", or what it usually makes); **Made of**
   (`fibreSummary`: "Cotton", "Leather 15, faux leather 3", "Likely cotton" when no label names
   the fibre, "Usually wool" for cloth not owned); **Pieces** (linking to the closet filtered by
   that fabric); **Season** and **Occasion** (what the cloth suits, from `TEXTILE_WEAR`: "All
