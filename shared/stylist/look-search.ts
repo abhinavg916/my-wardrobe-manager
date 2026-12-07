@@ -3,6 +3,7 @@
  * The weekly plan uses it day by day; searchLooks runs one-off searches for the outfit generator
  * (outfit-ideas/), with hooks to pull wanted pieces in and drop looks that miss a request.
  */
+import { meanBy } from 'es-toolkit'
 import type { CategoryGroup, Season, Weather } from '../model/schema.ts'
 import { blendSeason, seasonOf } from '../calendar/seasons.ts'
 import type { Day, Env } from './candidates.ts'
@@ -220,8 +221,8 @@ export function searchLooks(ctx: StylistContext, search: LookSearch, limit = 60)
 export function dayFit(look: LookPieces, type: DayType, formality?: number) {
   const style = DAY_STYLES[type]
   const pieces = corePieces(look)
-  const vibe = pieces.reduce((sum, p) => sum + style.vibe(p), 0) / pieces.length
-  const dress = pieces.reduce((sum, p) => sum + p.formality, 0) / pieces.length
+  const vibe = meanBy(pieces, (p) => style.vibe(p))
+  const dress = meanBy(pieces, (p) => p.formality)
   const gap = Math.abs(dress - (formality ?? style.formality))
   return Math.max(0, Math.min(1, 0.6 * vibe + 0.4 * (1 - gap / 2)))
 }

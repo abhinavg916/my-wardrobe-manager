@@ -30,9 +30,3 @@ function parseIsoDate(date: string): number {
 export function addDays(date: string, days: number): string {
   return new Date(parseIsoDate(date) + days * DAY_MS).toISOString().slice(0, 10)
 }
-
-/** The Monday on or before `date`. */
-export function startOfWeek(date: string): string {
-  const weekday = new Date(parseIsoDate(date)).getUTCDay() // 0 = Sunday
-  return addDays(date, -((weekday + 6) % 7))
-}

@@ -4,6 +4,7 @@
  * Oxford" and "59% linen, 41% cotton"). When a guess is wrong, a "Fabric" attribute naming a
  * textile ("Oxford", "fine-knit", "Dry-fit") pins it.
  */
+import { sumBy } from 'es-toolkit'
 import type { Category, Item } from '../model/schema.ts'
 import type { Blend, Fibre, FibreClass, FibreShare, Textile } from './taxonomy.ts'
 import {
@@ -89,11 +90,12 @@ function listedFibres(materials: readonly string[]): FibreShare[] {
 }
 
 function blendOf(fibres: readonly FibreShare[]): Blend {
-  const total = fibres.reduce((sum, entry) => sum + entry.share, 0) || 1
+  const total = sumBy(fibres, (entry) => entry.share) || 1
   const share = (fibreClass: FibreClass) =>
-    fibres
-      .filter((entry) => FIBRE_CLASSES[entry.fibre] === fibreClass)
-      .reduce((sum, entry) => sum + entry.share, 0) / total
+    sumBy(
+      fibres.filter((entry) => FIBRE_CLASSES[entry.fibre] === fibreClass),
+      (entry) => entry.share,
+    ) / total
   if (share('hide') >= 0.5) return 'hide'
   if (share('synthetic') >= 0.7) return 'synthetic'
   if (share('cellulosic') >= 0.5) return 'cellulosic'

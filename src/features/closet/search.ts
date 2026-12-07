@@ -1,8 +1,9 @@
+import { sumBy } from 'es-toolkit'
 import * as z from 'zod'
 import type { Textile } from '#shared/fabrics/taxonomy.ts'
 import { fabricOf } from '#shared/fabrics/read-fabric.ts'
 import { TEXTILE_TRAITS, TEXTILES } from '#shared/fabrics/taxonomy.ts'
-import type { Category, Item } from '#shared/model/schema.ts'
+import type { Item } from '#shared/model/schema.ts'
 import {
   CategoryGroupSchema,
   ColorFamilySchema,
@@ -20,14 +21,7 @@ import type { ClosetLookups } from '@/common/closet-lookups'
 import { matchesQuery, occasionLabel } from '@/common/closet-lookups'
 import { colorLabel } from '@/common/colors'
 import { DensityParamSchema } from '@/common/density'
-import {
-  fitLabels,
-  groupLabels,
-  patternLabels,
-  seasonLabels,
-  tierLabels,
-  weatherLabels,
-} from '@/common/labels'
+import { fitLabels, patternLabels, seasonLabels, tierLabels, weatherLabels } from '@/common/labels'
 
 const list = <T extends z.ZodType>(schema: T) => z.array(schema).optional().catch(undefined)
 
@@ -220,7 +214,7 @@ export function activeFilters(search: ClosetSearch, lookups: ClosetLookups): Act
 }
 
 export const countFilters = (search: ClosetSearch) =>
-  listFilterKeys.reduce((count, key) => count + (search[key]?.length ?? 0), 0) +
+  sumBy(listFilterKeys, (key) => search[key]?.length ?? 0) +
   (search.withPhoto ? 1 : 0) +
   (search.idle ? 1 : 0) +
   (search.noPhoto ? 1 : 0) +
@@ -258,5 +252,3 @@ export function sortCloset(
   }
   return sortItems(items, context.wearIndex, sort)
 }
-
-export const groupLabel = (group: Category['group']) => groupLabels[group]

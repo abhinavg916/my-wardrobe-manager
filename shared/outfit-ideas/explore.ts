@@ -10,6 +10,7 @@
  *
  * Like the planner, everything is a pure function of the closet data, the tags and the seed.
  */
+import { sum, sumBy } from 'es-toolkit'
 import { seasonOf } from '../calendar/seasons.ts'
 import type { Feedback, Item, Season } from '../model/schema.ts'
 import type { StylistContext } from '../stylist/context.ts'
@@ -205,10 +206,9 @@ function predictTags(
   const top = result.looks.slice(0, 40)
   if (top.length === 0) return []
   const weights = top.map((_, index) => 1 / (1 + index / 8))
-  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  const total = sum(weights)
   const share = (test: (look: LookPieces) => boolean) =>
-    top.reduce((sum, look, index) => sum + (test(look.pieces) ? (weights[index] ?? 0) : 0), 0) /
-    total
+    sumBy(top, (look, index) => (test(look.pieces) ? (weights[index] ?? 0) : 0)) / total
   const selected = new Set(options.tags)
   const chosenMoods = new Set(request.moods)
   const blocked = new Set(request.moods.flatMap((key) => IDEA_MOODS[key]?.conflicts ?? []))
@@ -227,10 +227,10 @@ function predictTags(
       const occasion = IDEA_OCCASIONS[key]
       if (!occasion) continue
       value =
-        top.reduce(
-          (sum, look, index) =>
-            sum + dayFit(look.pieces, occasion.type, occasion.formality) * (weights[index] ?? 0),
-          0,
+        sumBy(
+          top,
+          (look, index) =>
+            dayFit(look.pieces, occasion.type, occasion.formality) * (weights[index] ?? 0),
         ) / total
     } else if (kind === 'season') {
       if (when) continue

@@ -8,6 +8,7 @@
  * code and notes set the kind of day (party, date, everyday, street) and the occasions that
  * suit it; a trip's climate overrides the calendar season (Goa in December is hot).
  */
+import { maxBy, sumBy } from 'es-toolkit'
 import { blendSeason, seasonOf } from '../calendar/seasons.ts'
 import type { Feedback, Item, Weather } from '../model/schema.ts'
 import { tasteNote, tasteOf } from '../outfit-ideas/taste.ts'
@@ -208,10 +209,11 @@ export function itemScorer(ctx: StylistContext, feedback: readonly Feedback[]): 
       totals.set(note.parameter, (totals.get(note.parameter) ?? 0) + note.score)
 
     const parts: ScorePart[] = MAPPED.map((mapped) => {
-      const total = mapped.from.reduce((sum, key) => sum + (totals.get(key) ?? 0), 0)
-      const strongest = reasons
-        .filter((reason) => mapped.from.includes(reason.parameter))
-        .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))[0]
+      const total = sumBy(mapped.from, (key) => totals.get(key) ?? 0)
+      const strongest = maxBy(
+        reasons.filter((reason) => mapped.from.includes(reason.parameter)),
+        (reason) => Math.abs(reason.score),
+      )
       return {
         key: mapped.key,
         label: mapped.label,

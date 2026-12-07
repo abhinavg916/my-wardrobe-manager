@@ -1,3 +1,4 @@
+import { sumBy } from 'es-toolkit'
 import type { CareNeed, Machine } from '#shared/fabrics/care.ts'
 import {
   CARE_NEED_LABELS,
@@ -61,7 +62,7 @@ export function ProductsTable({
 }) {
   const rows: NeedRow[] = CARE_NEEDS.map((need) => {
     const fabrics = owned.filter(({ textile }) => careNeeds(TEXTILE_CARE[textile]).includes(need))
-    return { need, fabrics, pieces: fabrics.reduce((sum, fabric) => sum + fabric.pieces, 0) }
+    return { need, fabrics, pieces: sumBy(fabrics, (fabric) => fabric.pieces) }
   })
   const needed = rows.filter((row) => row.pieces > 0).sort((a, b) => b.pieces - a.pieces)
   const notYet = rows.filter((row) => row.pieces === 0)

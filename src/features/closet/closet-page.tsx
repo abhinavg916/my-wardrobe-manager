@@ -1,3 +1,4 @@
+import { sum, sumBy } from 'es-toolkit'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { PlusIcon } from '@/components/icons/animated-icons'
@@ -14,7 +15,7 @@ import {
   Stamp,
   WashingMachine,
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { CategoryGroup, Item, Season } from '#shared/model/schema.ts'
 import { CATEGORY_GROUPS, SEASONS } from '#shared/model/schema.ts'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
@@ -27,6 +28,7 @@ import { Select } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { formatPrice, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
+import { useShortcut } from '@/lib/shortcuts'
 import { requestsQuery } from '@/lib/api/queries'
 import { RequestItemDialog } from '@/common/request-item-dialog'
 import { useWearToday } from '@/common/use-wear-today'
@@ -69,13 +71,6 @@ const layoutOptions: Option<ClosetLayout>[] = [
 ]
 
 const isSeason = (value: string): value is Season => SEASONS.some((season) => season === value)
-
-function isTyping(target: EventTarget | null) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
-  )
-}
 
 export function ClosetPage() {
   const data = useClosetData()
@@ -139,6 +134,7 @@ export function ClosetPage() {
     setSelectedIds(new Set())
     setAnchorId(undefined)
   }
+  const toggleSelecting = () => (selecting ? stopSelecting() : setSelecting(true))
   const toggleSelect = (item: Item, range: boolean) => {
     const anchor = anchorId ? visible.findIndex((entry) => entry.id === anchorId) : -1
     const index = visible.findIndex((entry) => entry.id === item.id)
@@ -182,7 +178,7 @@ export function ClosetPage() {
     {
       value: 'all',
       label: 'All',
-      count: [...groupCounts.values()].reduce((sum, count) => sum + count, 0),
+      count: sum([...groupCounts.values()]),
     },
     ...CATEGORY_GROUPS.map((group) => ({
       value: group,
@@ -241,31 +237,12 @@ export function ClosetPage() {
   const openAdd = () => setDialog({ open: true })
   const openEdit = (item: Item) => setDialog({ open: true, item })
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return
-      if (event.key === 'Escape') {
-        setSelecting(false)
-        setSelectedIds(new Set())
-      } else if (event.key === 's' && !readOnly) {
-        event.preventDefault()
-        setSelecting((current) => !current)
-        setSelectedIds(new Set())
-      } else if (event.key === '/') {
-        event.preventDefault()
-        searchRef.current?.focus()
-      } else if (event.key === 'n' && !readOnly) {
-        event.preventDefault()
-        setDialog({ open: true })
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  useShortcut('escape', stopSelecting)
+  useShortcut('s', toggleSelecting, { enabled: !readOnly, preventDefault: true })
+  useShortcut('/', () => searchRef.current?.focus(), { preventDefault: true })
+  useShortcut('n', openAdd, { enabled: !readOnly, preventDefault: true })
 
-  const wishlistTotal = isWishlist
-    ? scoped.reduce((sum, item) => sum + (item.price ?? 0) * item.quantity, 0)
-    : 0
+  const wishlistTotal = isWishlist ? sumBy(scoped, (item) => (item.price ?? 0) * item.quantity) : 0
   const summary = [
     search.status && !isWishlist ? statusLabels[search.status] : null,
     filtering
@@ -452,7 +429,7 @@ export function ClosetPage() {
                 variant={selecting ? 'soft' : 'secondary'}
                 icon={SquareCheck}
                 title="Select several pieces (S)"
-                onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
+                onClick={toggleSelecting}
               >
                 {selecting ? 'Done' : 'Select'}
               </Button>

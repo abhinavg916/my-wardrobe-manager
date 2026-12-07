@@ -13,6 +13,7 @@
  * Care checks only apply when they're relevant (shoe trees once there are leather shoes,
  * suede care once there's suede). Within a rank the list keeps the order below.
  */
+import { sumBy } from 'es-toolkit'
 import type { Category, Item } from '../model/schema.ts'
 import { profileLookup } from '../stylist/context.ts'
 import type { GarmentProfile } from '../stylist/garment.ts'
@@ -70,7 +71,7 @@ const plainTee = (p: Piece) => p.noun === 'tee' && !p.patterned
 const collared = (p: Piece) =>
   p.neckline === 'collar' || p.neckline === 'camp-collar' || p.neckline === 'open-collar'
 const quantity = (pieces: readonly Piece[], test: (p: Piece) => boolean) =>
-  pieces.filter(test).reduce((sum, p) => sum + p.item.quantity, 0)
+  sumBy(pieces.filter(test), (p) => p.item.quantity)
 
 const WEEK = 7
 const underwear = inCategory('underwear')
@@ -429,8 +430,7 @@ export function essentialsCoverage(
   const pieces = piecesOf(items, categories)
   const checks = CHECKS.filter((check) => !check.skip?.(pieces))
   const done = checks.filter((check) => check.covered(pieces))
-  const weigh = (list: readonly Check[]) =>
-    list.reduce((sum, check) => sum + PRIORITY_WEIGHTS[check.priority], 0)
+  const weigh = (list: readonly Check[]) => sumBy(list, (check) => PRIORITY_WEIGHTS[check.priority])
   const total = weigh(checks)
   return {
     value: total === 0 ? 1 : weigh(done) / total,

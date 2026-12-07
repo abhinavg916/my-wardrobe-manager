@@ -1,3 +1,4 @@
+import { countBy } from 'es-toolkit'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
@@ -99,8 +100,7 @@ export function CategorySettings({ data }: { data: ClosetData }) {
   const undoableDelete = useUndoableDelete()
   const [editing, setEditing] = useState<Editing | null>(null)
 
-  const usage = new Map<string, number>()
-  for (const item of data.items) usage.set(item.categoryId, (usage.get(item.categoryId) ?? 0) + 1)
+  const usage = countBy(data.items, (item) => item.categoryId)
 
   const byGroup = (group: CategoryGroup) =>
     sortCategories(data.categories.filter((category) => category.group === group))
@@ -140,7 +140,7 @@ export function CategorySettings({ data }: { data: ClosetData }) {
               ) : (
                 <ul>
                   {categories.map((category, index) => {
-                    const used = usage.get(category.id) ?? 0
+                    const used = usage[category.id] ?? 0
                     return (
                       <SettingsRow
                         key={category.id}

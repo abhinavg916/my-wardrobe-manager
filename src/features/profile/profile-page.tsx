@@ -31,6 +31,7 @@ import { Select } from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
 import { profileQuery, useSaveProfile } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
+import { useShortcut } from '@/lib/shortcuts'
 import { cn } from '@/lib/utils'
 import { useClosetData } from '@/common/closet-data'
 import { purchaseMonthOptions } from '@/common/options'
@@ -446,24 +447,21 @@ export function ProfilePage() {
   })
   const dirty = Object.keys(formState.dirtyFields).length > 0
 
+  useShortcut(
+    ['meta+s', 'ctrl+s'],
+    () => {
+      if (dirty) void submit()
+    },
+    { enabled: !readOnly, preventDefault: true, inFields: true },
+  )
   useEffect(() => {
     if (readOnly) return
-    const onKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === 's') {
-        event.preventDefault()
-        if (dirty) void submit()
-      }
-    }
     const onLeave = (event: BeforeUnloadEvent) => {
       if (dirty) event.preventDefault()
     }
-    window.addEventListener('keydown', onKey)
     window.addEventListener('beforeunload', onLeave)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      window.removeEventListener('beforeunload', onLeave)
-    }
-  }, [dirty, submit])
+    return () => window.removeEventListener('beforeunload', onLeave)
+  }, [dirty])
 
   return (
     <Page

@@ -77,15 +77,6 @@ export const feedbackQuery = queryOptions({
   queryFn: () => api.get<Feedback[]>('/feedback'),
 })
 
-export const closetQueries = [
-  itemsQuery,
-  categoriesQuery,
-  occasionsQuery,
-  brandsQuery,
-  outfitsQuery,
-  wearLogsQuery,
-] as const
-
 function upsert<T extends { id: string }>(list: T[] | undefined, entity: T): T[] | undefined {
   if (!list) return list
   const index = list.findIndex((existing) => existing.id === entity.id)

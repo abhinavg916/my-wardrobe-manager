@@ -7,6 +7,7 @@
  * "Mid-waist", "Boxy fit"). When a guess is wrong, an item attribute with the same name pins it:
  * Neckline, Rise, Leg, Length, Weight, Stripes, Formality (1–5) or Fabric (see fabrics/read-fabric.ts).
  */
+import { mean } from 'es-toolkit'
 import type { FabricProfile } from '../fabrics/read-fabric.ts'
 import { fabricOf } from '../fabrics/read-fabric.ts'
 import type { FabricWeight } from '../fabrics/taxonomy.ts'
@@ -340,7 +341,7 @@ export function garmentProfile(item: Item, category: Category | undefined): Garm
     const score = breathability[material]
     return score === undefined ? [] : [score]
   })
-  let breathable = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 0.5
+  let breathable = known.length ? mean(known) : 0.5
   if (openKnit || seersucker) breathable = Math.max(breathable, 0.9)
   if (has('quick-dry')) breathable = Math.max(breathable, 0.75)
 

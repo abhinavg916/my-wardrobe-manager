@@ -4,6 +4,7 @@
  * its share, so a missing signal never drags a score down. A cap stops a score that's missing
  * something basic (a look with no shoes) from looking better than it is.
  */
+import { mean, sumBy } from 'es-toolkit'
 import type { ColorFamily, Fit, Pattern } from '../model/schema.ts'
 
 /** The pieces a part's note is about, as closet filters, so a screen can open them. */
@@ -37,11 +38,11 @@ export const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 
 export function combine(parts: readonly ScorePart[], cap?: { max: number; reason: string }): Score {
   const used = parts.filter((part) => part.value !== undefined && part.weight > 0)
-  const weights = used.reduce((sum, part) => sum + part.weight, 0)
+  const weights = sumBy(used, (part) => part.weight)
   const raw =
     weights === 0
       ? 0
-      : (10 * used.reduce((sum, part) => sum + part.weight * clamp01(part.value ?? 0), 0)) / weights
+      : (10 * sumBy(used, (part) => part.weight * clamp01(part.value ?? 0))) / weights
   const capped = cap !== undefined && raw > cap.max
   return {
     value: Math.round((capped ? cap.max : raw) * 10) / 10,
@@ -52,9 +53,7 @@ export function combine(parts: readonly ScorePart[], cap?: { max: number; reason
 
 export function average(values: readonly (number | undefined)[]): number | undefined {
   const known = values.filter((value): value is number => value !== undefined)
-  return known.length === 0
-    ? undefined
-    : known.reduce((sum, value) => sum + value, 0) / known.length
+  return known.length === 0 ? undefined : mean(known)
 }
 
 /**
@@ -63,18 +62,9 @@ export function average(values: readonly (number | undefined)[]): number | undef
  */
 export function scoreGains(score: Score): { part: ScorePart; gain: number }[] {
   const used = score.parts.filter((part) => part.value !== undefined && part.weight > 0)
-  const weights = used.reduce((sum, part) => sum + part.weight, 0)
+  const weights = sumBy(used, (part) => part.weight)
   if (weights === 0) return []
   return used
     .map((part) => ({ part, gain: (10 * part.weight * (1 - clamp01(part.value ?? 0))) / weights }))
     .sort((a, b) => b.gain - a.gain)
-}
-
-export type ScoreBand = 'excellent' | 'good' | 'fine' | 'weak'
-
-export function scoreBand(value: number): ScoreBand {
-  if (value >= 9) return 'excellent'
-  if (value >= 7) return 'good'
-  if (value >= 5) return 'fine'
-  return 'weak'
 }

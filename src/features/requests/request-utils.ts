@@ -42,9 +42,3 @@ export function requestProgress(request: ItemRequest): string | undefined {
     .filter(Boolean)
     .join(' · ')
 }
-
-export const toReview = (requests: readonly ItemRequest[]) =>
-  requests.filter(
-    (request) =>
-      request.status === 'ready' && request.suggestions.some((suggestion) => !suggestion.verdict),
-  ).length

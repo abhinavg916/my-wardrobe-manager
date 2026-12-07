@@ -4,6 +4,7 @@
  * and addIdeaTag keeps a selection consistent (one occasion, a season or a weather, no
  * conflicting moods).
  */
+import { mean } from 'es-toolkit'
 import type { Textile } from '../fabrics/taxonomy.ts'
 import { TEXTILE_TRAITS, TEXTILES } from '../fabrics/taxonomy.ts'
 import type { ColorFamily, Season, Weather } from '../model/schema.ts'
@@ -157,15 +158,14 @@ type Mood = {
 export const clothes = (look: LookPieces) =>
   look.layer ? [look.layer, look.top, look.bottom] : [look.top, look.bottom]
 export const allPieces = (look: LookPieces) => [...clothes(look), look.shoes]
-const mean = (values: readonly number[]) =>
-  values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0
+const average = (values: readonly number[]) => (values.length ? mean(values) : 0)
 const textured = (p: GarmentProfile) =>
   p.textured || (p.fabric ? TEXTILE_TRAITS[p.fabric.textile].texture === 2 : false)
 
 export const IDEA_MOODS: Readonly<Record<string, Mood>> = {
   resort: {
     label: 'Resort',
-    test: (look) => mean(allPieces(look).map((p) => p.resort)) >= 0.55,
+    test: (look) => average(allPieces(look).map((p) => p.resort)) >= 0.55,
     text: 'A relaxed resort feel, as asked',
   },
   minimal: {
@@ -190,25 +190,25 @@ export const IDEA_MOODS: Readonly<Record<string, Mood>> = {
   light: {
     label: 'Light and airy',
     conflicts: ['dark'],
-    test: (look) => mean(clothes(look).map((p) => p.value)) >= 0.6,
+    test: (look) => average(clothes(look).map((p) => p.value)) >= 0.6,
     text: 'A light, airy palette',
   },
   dark: {
     label: 'Dark palette',
     conflicts: ['light'],
-    test: (look) => mean(clothes(look).map((p) => p.value)) <= 0.35,
+    test: (look) => average(clothes(look).map((p) => p.value)) <= 0.35,
     text: 'A deep, dark palette',
   },
   smart: {
     label: 'Smart',
     conflicts: ['relaxed'],
-    test: (look) => mean(allPieces(look).map((p) => p.formality)) >= 2.9,
+    test: (look) => average(allPieces(look).map((p) => p.formality)) >= 2.9,
     text: 'Smart, as asked',
   },
   relaxed: {
     label: 'Relaxed',
     conflicts: ['smart'],
-    test: (look) => mean(allPieces(look).map((p) => p.formality)) <= 2.6,
+    test: (look) => average(allPieces(look).map((p) => p.formality)) <= 2.6,
     text: 'Relaxed, as asked',
   },
   textured: {

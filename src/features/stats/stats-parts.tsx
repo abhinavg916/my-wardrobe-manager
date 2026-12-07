@@ -65,10 +65,6 @@ export function Panel({
   )
 }
 
-export function Quiet({ children }: { children: ReactNode }) {
-  return <p className="py-2 text-sm text-muted-foreground">{children}</p>
-}
-
 export type ClosetFilter = {
   color?: ColorFamily[]
   category?: string[]

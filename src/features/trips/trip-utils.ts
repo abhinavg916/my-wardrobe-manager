@@ -1,3 +1,4 @@
+import { maxBy } from 'es-toolkit'
 import * as z from 'zod'
 import { daysBetween, toLocalIsoDate } from '#shared/calendar/dates.ts'
 import type { Outfit, Trip, TripDay, TripLook } from '#shared/model/schema.ts'
@@ -84,9 +85,10 @@ export function lookNote(
   data: Pick<ClosetData, 'items'>,
 ) {
   const names = itemIds.flatMap((id) => data.items.find((item) => item.id === id)?.name ?? [])
-  const reason = score?.parts
-    .filter((part) => part.note && part.value !== undefined && !GENERIC_PARTS.has(part.key))
-    .sort((a, b) => b.weight * (b.value ?? 0) - a.weight * (a.value ?? 0))[0]?.note
+  const telling = (score?.parts ?? []).filter(
+    (part) => part.note && part.value !== undefined && !GENERIC_PARTS.has(part.key),
+  )
+  const reason = maxBy(telling, (part) => part.weight * (part.value ?? 0))?.note
   return [listed(names), reason]
     .filter(Boolean)
     .map((text) => text?.replace(/\.$/, ''))

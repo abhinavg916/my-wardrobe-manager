@@ -10,6 +10,7 @@
  * shoes for each dress level, care, comfort, the Indian climate and a coherent style. Wear
  * habits (rotation, evenness, repeating outfits) count once wears are logged.
  */
+import { countBy, maxBy, meanBy, minBy, sum, sumBy } from 'es-toolkit'
 import { addDays } from '../calendar/dates.ts'
 import { bodyEffect, fabricPairing } from '../fabrics/fabric-map.ts'
 import type { Brand, Category, Item, Occasion, WearLog } from '../model/schema.ts'
@@ -175,9 +176,7 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
   const styled = (p: GarmentProfile) => p.specialist === undefined
   const partners = tops.filter(styled).map((top) => {
     const options = bottoms.filter(styled)
-    return options.length === 0
-      ? 0
-      : options.reduce((sum, bottom) => sum + combines(top, bottom), 0) / options.length
+    return options.length === 0 ? 0 : meanBy(options, (bottom) => combines(top, bottom))
   })
 
   const neutralShare = share(clothes, (p) => p.family !== undefined && NEUTRALS.has(p.family))
@@ -199,7 +198,7 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
         3,
     }
   })
-  const thinnest = [...seasonCover].sort((a, b) => a.value - b.value)[0]
+  const thinnest = minBy(seasonCover, (entry) => entry.value)
 
   const undressed = CORE_OCCASIONS.filter((rule) => {
     const tagIds = new Set(
@@ -228,11 +227,8 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
     const group = groups.get(key)
     groups.set(key, { count: (group?.count ?? 0) + 1, sample: group?.sample ?? p })
   }
-  const duplicates = [...groups.values()].reduce(
-    (sum, group) => sum + Math.max(0, group.count - 2),
-    0,
-  )
-  const biggest = [...groups.values()].sort((a, b) => b.count - a.count)[0]
+  const duplicates = sumBy([...groups.values()], (group) => Math.max(0, group.count - 2))
+  const biggest = maxBy([...groups.values()], (group) => group.count)
   const categoryNames = new Map(categories.map((category) => [category.id, category.name]))
   const describeGroup = (p: GarmentProfile) => {
     const category = categoryNames.get(p.item.categoryId) ?? 'pieces'
@@ -254,12 +250,12 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
     (p) => !p.patterned && p.family !== undefined && NEUTRALS.has(p.family),
   )
 
-  const brandCounts = new Map<string, number>()
-  for (const item of items) {
-    if (item.brandId) brandCounts.set(item.brandId, (brandCounts.get(item.brandId) ?? 0) + 1)
-  }
-  const branded = [...brandCounts.values()].reduce((sum, count) => sum + count, 0)
-  const [leadId, leadCount = 0] = [...brandCounts].sort((a, b) => b[1] - a[1])[0] ?? []
+  const brandCounts = countBy(
+    items.flatMap((item) => item.brandId ?? []),
+    (brandId) => brandId,
+  )
+  const branded = sum(Object.values(brandCounts))
+  const [leadId, leadCount = 0] = maxBy(Object.entries(brandCounts), ([, count]) => count) ?? []
   const lead = brands.find((brand) => brand.id === leadId)
   const leadShare = branded === 0 ? 0 : leadCount / branded
 
@@ -279,31 +275,27 @@ export function wardrobeScore(input: WardrobeScoreInput): Score {
       .filter((item) => item.status !== 'wishlist' && item.status !== 'retired')
       .map((i) => i.id),
   )
-  const wears = new Map<string, number>()
-  for (const log of recentLogs) {
-    for (const id of new Set(log.itemIds)) wears.set(id, (wears.get(id) ?? 0) + 1)
-  }
+  const wears = countBy(
+    recentLogs.flatMap((log) => [...new Set(log.itemIds)]),
+    (id) => id,
+  )
   const ownedWorn = worn.filter((p) => ownedIds.has(p.item.id))
-  const rotation = share(ownedWorn, (p) => wears.has(p.item.id))
-  const wearCounts = ownedWorn.map((p) => wears.get(p.item.id) ?? 0).sort((a, b) => b - a)
-  const totalWears = wearCounts.reduce((sum, count) => sum + count, 0)
-  const topFifth = wearCounts
-    .slice(0, Math.max(1, Math.ceil(wearCounts.length / 5)))
-    .reduce((sum, count) => sum + count, 0)
+  const rotation = share(ownedWorn, (p) => wears[p.item.id] !== undefined)
+  const wearCounts = ownedWorn.map((p) => wears[p.item.id] ?? 0).sort((a, b) => b - a)
+  const totalWears = sum(wearCounts)
+  const topFifth = sum(wearCounts.slice(0, Math.max(1, Math.ceil(wearCounts.length / 5))))
   const combos = new Set(recentLogs.map((log) => [...new Set(log.itemIds)].sort().join('|'))).size
   const logged = daysLogged(wearLogs, today) >= MIN_DAYS_LOGGED
 
   const careLoad = average(clothes.map(careOf))
-  const textileCounts = new Map<string, number>()
-  for (const p of clothes) {
-    if (p.fabric)
-      textileCounts.set(p.fabric.textile, (textileCounts.get(p.fabric.textile) ?? 0) + 1)
-  }
-  const mainTextiles = [...textileCounts.values()]
-    .sort((a, b) => b - a)
-    .slice(0, 6)
-    .reduce((sum, count) => sum + count, 0)
-  const withFabric = [...textileCounts.values()].reduce((sum, count) => sum + count, 0)
+  const textileCounts = Object.values(
+    countBy(
+      clothes.flatMap((p) => p.fabric?.textile ?? []),
+      (textile) => textile,
+    ),
+  )
+  const mainTextiles = sum(textileCounts.sort((a, b) => b - a).slice(0, 6))
+  const withFabric = sum(textileCounts)
   const fitted = clothes.filter((p) => p.item.fit)
   const houseFits = share(fitted, (p) => p.item.fit !== undefined && HOUSE_FITS.has(p.item.fit))
   const breathable = share(clothes, (p) => breathability(p) >= 0.6)

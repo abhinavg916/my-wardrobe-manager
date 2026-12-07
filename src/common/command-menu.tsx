@@ -19,7 +19,7 @@ import {
   WashingMachine,
   Wrench,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { IconButton } from '@/components/ui/button'
 import type { Command } from '@/components/ui/command'
 import { CommandPalette } from '@/components/ui/command'
@@ -32,6 +32,7 @@ import {
   tripsQuery,
 } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
+import { useShortcut } from '@/lib/shortcuts'
 import { colorFamilyLabels, statusLabels } from './labels'
 import { outfitTitle } from './outfit-items'
 
@@ -248,16 +249,10 @@ export function CommandMenu() {
   const [open, setOpen] = useState(false)
   const commands = useCommands(open)
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        setOpen((current) => !current)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  useShortcut(['meta+k', 'ctrl+k'], () => setOpen((current) => !current), {
+    preventDefault: true,
+    inFields: true,
+  })
 
   return (
     <>

@@ -93,16 +93,6 @@ export const BLENDS = [
 ] as const
 export type Blend = (typeof BLENDS)[number]
 
-export const BLEND_LABELS: Record<Blend, string> = {
-  pure: 'Pure natural fibre',
-  'natural-blend': 'Natural blend',
-  stretch: 'Natural with stretch',
-  'natural-synthetic': 'Natural–synthetic blend',
-  cellulosic: 'Viscose, modal or lyocell',
-  synthetic: 'Synthetic',
-  hide: 'Leather or suede',
-}
-
 export type FibreShare = { fibre: Fibre; share: number }
 
 // ---------------------------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+import { sumBy } from 'es-toolkit'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useMemo } from 'react'
 import * as z from 'zod'
@@ -120,7 +121,7 @@ export function StatsPage() {
 
   const groupCount = (group: CategoryGroup) =>
     balance.groups.find((entry) => entry.key === group)?.count ?? 0
-  const fitted = balance.fits.reduce((sum, entry) => sum + entry.count, 0)
+  const fitted = sumBy(balance.fits, (entry) => entry.count)
 
   return (
     <Page

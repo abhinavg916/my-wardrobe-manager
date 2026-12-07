@@ -7,6 +7,7 @@
  * a 40 in garment chest, L 42, XL 44). Trouser waists move with the body waist from the size worn now (a 34 in waist wearing
  * 32 in trousers keeps that offset); EU waist sizes are 10 above UK (32 → 42).
  */
+import { minBy } from 'es-toolkit'
 import type {
   BodyStats,
   CategoryGroup,
@@ -18,7 +19,7 @@ import type {
 const DEFAULT_EASE = 3
 
 /** The garment chest (in) each top size is cut for on common charts. */
-const TOP_CHESTS: readonly [TopSize, number][] = [
+const TOP_CHESTS: readonly [[TopSize, number], ...[TopSize, number][]] = [
   ['XS', 36],
   ['S', 38],
   ['M', 40],
@@ -30,9 +31,7 @@ const TOP_CHESTS: readonly [TopSize, number][] = [
 
 /** The nearest size for a garment chest; halfway between two goes to the smaller one. */
 export const topSizeForGarmentChest = (chestIn: number): TopSize =>
-  TOP_CHESTS.reduce((best, entry) =>
-    Math.abs(entry[1] - chestIn) < Math.abs(best[1] - chestIn) ? entry : best,
-  )[0]
+  minBy(TOP_CHESTS, ([, chest]) => Math.abs(chest - chestIn))[0]
 
 /** The ease the owner wears: garment chest minus body chest. */
 export const chestEase = (now: BodyStats, fit: GarmentFit) =>

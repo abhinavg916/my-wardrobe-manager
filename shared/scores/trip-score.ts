@@ -10,6 +10,7 @@
  * pieces mix and match, whether every planned activity is dressed, the climate, how much is
  * owned and how much care the pieces need on the road.
  */
+import { countBy } from 'es-toolkit'
 import type { Feedback, Weather } from '../model/schema.ts'
 import { seasonOf } from '../calendar/seasons.ts'
 import type { StylistContext } from '../stylist/context.ts'
@@ -194,10 +195,11 @@ export function scoreTrip(
   const colours = unique(tops.flatMap((p) => (p?.family ? [p.family] : [])))
   const shoes = pieces.filter((p) => p.slot === 'shoes').length
   const heavy = worn.filter((p) => p.weight === 'heavy').length
-  const uses = new Map<string, number>()
-  for (const look of dressed)
-    for (const id of look.itemIds ?? []) uses.set(id, (uses.get(id) ?? 0) + 1)
-  const reused = ids.filter((id) => (uses.get(id) ?? 0) >= 2).length
+  const uses = countBy(
+    dressed.flatMap((look) => look.itemIds ?? []),
+    (id) => id,
+  )
+  const reused = ids.filter((id) => (uses[id] ?? 0) >= 2).length
   const neutral = worn.filter((p) => p.family !== undefined && NEUTRALS.has(p.family)).length
   const covered = looks.filter((look) => {
     if (!look.itemIds) return false

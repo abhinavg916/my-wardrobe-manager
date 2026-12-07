@@ -9,6 +9,7 @@
  * added or changed, and the same week, closet and seed always give the same plan. Wear logs only
  * count up to the Monday, so logging this week's wears doesn't reshuffle the week.
  */
+import { maxBy, sumBy } from 'es-toolkit'
 import { addDays, daysBetween } from '../calendar/dates.ts'
 import { blendSeason, seasonOf } from '../calendar/seasons.ts'
 import type { CategoryGroup, Season, Weather } from '../model/schema.ts'
@@ -227,8 +228,8 @@ function assemble(order: readonly number[], options: readonly DayOptions[], rera
         ids: corePieces(choice.look).map((p) => p.item.id),
       })
   }
-  const bent = (levels: Levels) => RELAX_ORDER.reduce((sum, slot) => sum + levels[slot], 0)
-  const total = picks.reduce((sum, pick) => sum + pick.scored.score - bent(pick.levels) * 1.5, 0)
+  const bent = (levels: Levels) => sumBy(RELAX_ORDER, (slot) => levels[slot])
+  const total = sumBy(picks, (pick) => pick.scored.score - bent(pick.levels) * 1.5)
   return { picks, total }
 }
 
@@ -395,8 +396,8 @@ export function planWeek(ctx: StylistContext, options: PlanOptions): WeekPlan {
   const attempts = [
     assemble(weekendFirst, dayOptions, rerank),
     assemble(calendar, dayOptions, rerank),
-  ]
-  const best = attempts.reduce((a, b) => (b.total > a.total ? b : a))
+  ] as const
+  const best = maxBy(attempts, (attempt) => attempt.total)
 
   const relaxed = new Map<number, Relaxation[]>()
   const planned: PlannedDay[] = days.map((day, index) => {

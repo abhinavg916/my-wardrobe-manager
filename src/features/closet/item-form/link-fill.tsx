@@ -1,3 +1,4 @@
+import { maxBy } from 'es-toolkit'
 import { Link2 } from 'lucide-react'
 import { useState } from 'react'
 import type { Brand, ColorFamily } from '#shared/model/schema.ts'
@@ -22,9 +23,10 @@ export type ProductDraft = {
 export function matchBrand(name: string | undefined, brands: readonly Brand[]) {
   if (!name) return undefined
   const wanted = name.toLowerCase()
-  return brands
-    .filter((brand) => wanted.includes(brand.name.toLowerCase()))
-    .sort((a, b) => b.name.length - a.name.length)[0]
+  return maxBy(
+    brands.filter((brand) => wanted.includes(brand.name.toLowerCase())),
+    (brand) => brand.name.length,
+  )
 }
 
 export function matchFamily(color: string | undefined): ColorFamily | undefined {

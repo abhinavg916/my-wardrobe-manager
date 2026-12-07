@@ -1,3 +1,4 @@
+import { countBy } from 'es-toolkit'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { MACHINE_LABELS, MACHINES } from '#shared/fabrics/care.ts'
@@ -19,9 +20,8 @@ type ViewValue = LaundryView | 'fabrics'
 const KIND_SHARE = 0.2
 
 function pieceKinds(names: readonly string[]) {
-  const counts = new Map<string, number>()
-  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1)
-  const [first, second] = [...counts].sort((a, b) => b[1] - a[1])
+  const counts = countBy(names, (name) => name)
+  const [first, second] = Object.entries(counts).sort((a, b) => b[1] - a[1])
   if (!first) return ''
   if (!second || second[1] < names.length * KIND_SHARE) return first[0]
   return `${first[0]} · ${second[0]}`

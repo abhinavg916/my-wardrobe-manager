@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, MapPin, Pencil, Replace, WandSparkles } from 'lucide-react'
@@ -10,6 +10,7 @@ import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { tripsQuery } from '@/lib/api/queries'
 import { readOnly } from '@/lib/read-only'
+import { useShortcut } from '@/lib/shortcuts'
 import { cn } from '@/lib/utils'
 import { formatShortDate, formatWeekday } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
@@ -112,26 +113,17 @@ function DayView({ trip, day, days, previous, next, back }: DayViewProps) {
   const tripId = trip.id
   const [editingDay, setEditingDay] = useState(false)
   const [picking, setPicking] = useState<LookAt | null>(null)
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return
-      const target = event.target
-      if (target instanceof HTMLElement && target.closest('input, textarea, [role=combobox]'))
-        return
-      if (document.querySelector('[role=dialog]')) return
-      const to =
-        event.key === 'ArrowLeft' ? previous : event.key === 'ArrowRight' ? next : undefined
-      if (to) {
-        void navigate({
-          to: '/trips/$tripId/$date',
-          params: { tripId, date: to.date },
-          replace: true,
-        })
-      }
+  const stepTo = (to: { date: string } | undefined) => {
+    if (to) {
+      void navigate({
+        to: '/trips/$tripId/$date',
+        params: { tripId, date: to.date },
+        replace: true,
+      })
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [navigate, tripId, previous, next])
+  }
+  useShortcut('arrowleft', () => stepTo(previous), { outsideDialogs: true })
+  useShortcut('arrowright', () => stepTo(next), { outsideDialogs: true })
   const isToday = day.date === toLocalIsoDate()
 
   return (

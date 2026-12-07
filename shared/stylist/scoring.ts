@@ -16,6 +16,7 @@
  * The owner's measurements live in their profile (db.json, My profile); the scoring itself works
  * from these rules. The fabric parameter reads the fabric map (fabrics/fabric-map.ts).
  */
+import { maxBy, meanBy, minBy, sumBy } from 'es-toolkit'
 import { daysBetween } from '../calendar/dates.ts'
 import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'
 import { bodyEffect, fabricPairing, layerPairing } from '../fabrics/fabric-map.ts'
@@ -276,7 +277,7 @@ function scoreFabric(look: Look, add: Add) {
   // One shiny piece at most.
   const worn = layer ? [layer, top, bottom] : [top, bottom]
   const shiny = worn.filter((p) => (clothOf(p)?.sheen ?? 0) > 0)
-  if (shiny.reduce((sum, p) => sum + (clothOf(p)?.sheen ?? 0), 0) >= 3)
+  if (sumBy(shiny, (p) => clothOf(p)?.sheen ?? 0) >= 3)
     add('fabric', -0.5, `${cap(list(shiny.map((p) => piece(p))))} all shine: keep it to one`)
 
   // Several surfaces give a plain palette depth.
@@ -332,7 +333,7 @@ function scoreColour(look: Look, day: Day, add: Add) {
       `A darker ${layer.noun} open over a lighter ${top.noun} makes a slimming vertical column`,
     )
   if (day.style.evening) {
-    const mean = pieces.reduce((sum, p) => sum + p.value, 0) / pieces.length
+    const mean = meanBy(pieces, (p) => p.value)
     if (mean <= 0.35) add('colour', 0.35, 'A deep, dark palette for the evening')
     else if (mean >= 0.7) add('colour', -0.2, 'Very light for a night out')
   }
@@ -415,7 +416,7 @@ function scoreFormality(look: Look, day: Day, add: Add) {
       -0.35 * (spread - 1.75),
       `${cap(piece(low))} is much more casual than ${piece(high)}`,
     )
-  const mean = pieces.reduce((sum, p) => sum + p.formality, 0) / pieces.length
+  const mean = meanBy(pieces, (p) => p.formality)
   const gap = mean - day.style.formality
   if (Math.abs(gap) > 0.5)
     add(
@@ -458,7 +459,7 @@ function scoreOccasion(look: Look, day: Day, env: Env, add: Add) {
       `${cap(piece(p))} is tagged for the gym; it works off duty on a street day`,
     )
   const vibe = pieces.map((p) => ({ p, v: day.style.vibe(p) }))
-  const mean = vibe.reduce((sum, entry) => sum + entry.v, 0) / vibe.length
+  const mean = meanBy(vibe, (entry) => entry.v)
   const leaders = vibe
     .filter((entry) => entry.v >= 0.55)
     .sort((a, b) => b.v - a.v)
@@ -497,7 +498,7 @@ function scoreSeason(look: Look, day: Day, env: Env, add: Add) {
   const { layer, top, bottom } = look
   const worn = layer ? [layer, top, bottom] : [top, bottom]
   if (season === 'summer' || season === 'monsoon') {
-    const breath = worn.reduce((sum, p) => sum + breathOf(p), 0) / worn.length
+    const breath = meanBy(worn, (p) => breathOf(p))
     const airy = [...new Set(worn.filter((p) => breathOf(p) >= 0.7).map(clothNoun))]
     if (breath >= 0.65 && airy.length > 0)
       add(
@@ -510,9 +511,10 @@ function scoreSeason(look: Look, day: Day, env: Env, add: Add) {
       add('season', -0.35, `Light ${bottom.noun} pick up monsoon splashes`)
   }
   if (season === 'winter') {
-    const warmest = [layer, top]
-      .filter((p) => p !== undefined)
-      .sort((a, b) => b.warmth - a.warmth)[0]
+    const warmest = maxBy(
+      [layer, top].filter((p) => p !== undefined),
+      (p) => p.warmth,
+    )
     if (warmest && warmest.warmth >= 0.6)
       add('season', 0.4, `${cap(piece(warmest))} keeps winter evenings warm`)
     else if (!layer)
@@ -585,9 +587,9 @@ function scoreBrand(look: Look, day: Day, env: Env, add: Add) {
 
 function scoreAesthetic(look: Look, day: Day, add: Add) {
   const pieces = corePieces(look)
-  const mean = pieces.reduce((sum, p) => sum + p.resort, 0) / pieces.length
+  const mean = meanBy(pieces, (p) => p.resort)
   const weight = day.type === 'party' ? 0.4 : 0.8
-  const resortiest = [...pieces].sort((a, b) => b.resort - a.resort)[0]
+  const resortiest = maxBy(pieces, (p) => p.resort)
   if (mean >= 0.55 && resortiest)
     add('aesthetic', (mean - 0.4) * weight, `A relaxed resort feel, led by ${piece(resortiest)}`)
   else if (mean <= 0.3) add('aesthetic', (mean - 0.4) * weight, 'Leans city rather than resort')
@@ -671,7 +673,7 @@ export function scoreLook(look: Look, day: Day, env: Env, noise: number): Scored
   scoreAesthetic(look, day, add)
   scoreRotation(look, env, add)
   scoreHistory(look, env, add)
-  const score = notes.reduce((sum, note) => sum + note.score, 0) + noise
+  const score = sumBy(notes, (note) => note.score) + noise
   return { look, score, notes }
 }
 
@@ -681,12 +683,9 @@ export function summarise(notes: readonly LookReason[]): LookReason[] {
   for (const parameter of STYLE_PARAMETERS) {
     const own = notes.filter((note) => note.parameter === parameter)
     if (own.length === 0) continue
-    const total = own.reduce((sum, note) => sum + note.score, 0)
-    const pick =
-      total < -0.05
-        ? own.reduce((worst, note) => (note.score < worst.score ? note : worst))
-        : own.reduce((best, note) => (note.score > best.score ? note : best))
-    reasons.push({ parameter, score: Math.round(total * 100) / 100, text: pick.text })
+    const total = sumBy(own, (note) => note.score)
+    const pick = total < -0.05 ? minBy(own, (note) => note.score) : maxBy(own, (note) => note.score)
+    if (pick) reasons.push({ parameter, score: Math.round(total * 100) / 100, text: pick.text })
   }
   return reasons
 }

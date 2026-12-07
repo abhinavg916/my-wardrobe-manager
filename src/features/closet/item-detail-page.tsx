@@ -28,6 +28,7 @@ import { Badge, Card, CardHeader, CardTitle } from '@/components/ui/display'
 import { cn } from '@/lib/utils'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
+import { useShortcut } from '@/lib/shortcuts'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
 import { useStylistContext } from '@/common/stylist-context'
@@ -455,27 +456,28 @@ function ItemDetail({ item, data }: { item: Item; data: ClosetData }) {
 
   const { previous, next } = neighbours
   const { addPhotos } = photos
+  useShortcut(
+    'arrowleft',
+    () => {
+      if (previous) goTo(previous)
+    },
+    { outsideDialogs: true },
+  )
+  useShortcut(
+    'arrowright',
+    () => {
+      if (next) goTo(next)
+    },
+    { outsideDialogs: true },
+  )
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target
-      if (event.metaKey || event.ctrlKey || event.altKey) return
-      if (target instanceof HTMLElement && target.closest('input, textarea, [role=combobox]'))
-        return
-      if (document.querySelector('[role=dialog]')) return
-      if (event.key === 'ArrowLeft' && previous) goTo(previous)
-      else if (event.key === 'ArrowRight' && next) goTo(next)
-    }
     const onPaste = (event: ClipboardEvent) => {
       if (readOnly || document.querySelector('[role=dialog]')) return
       const files = event.clipboardData?.files
       if (files && files.length > 0) void addPhotos(files)
     }
-    window.addEventListener('keydown', onKeyDown)
     window.addEventListener('paste', onPaste)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('paste', onPaste)
-    }
+    return () => window.removeEventListener('paste', onPaste)
   })
 
   return (

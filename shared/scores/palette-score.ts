@@ -17,6 +17,7 @@
  * mid-tone jeans a shorter leg line. A palette without a layer is judged without a column. Winter
  * wants warm cloth rather than breathable cloth, and the monsoon marks suede down.
  */
+import { maxBy, meanBy, minBy, sumBy } from 'es-toolkit'
 import type { Textile } from '../fabrics/taxonomy.ts'
 import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'
 import type { Category, CategoryGroup, ColorFamily, Item } from '../model/schema.ts'
@@ -171,8 +172,7 @@ function harmony(palette: ColourPalette) {
 
 function occasionFit(palette: ColourPalette, values: Values) {
   const entries = paletteEntries(palette)
-  const mean =
-    entries.reduce((sum, { colour }) => sum + valueOf(colour), 0) / Math.max(1, entries.length)
+  const mean = sumBy(entries, ({ colour }) => valueOf(colour)) / Math.max(1, entries.length)
   const accent = entries.some(({ slot, colour }) => isAccent(colour.family, SLOT_GROUPS[slot]))
   const suede = entries.some(({ colour }) => /suede/i.test(colour.name))
   switch (palette.occasion) {
@@ -252,25 +252,23 @@ function buildAndClimate(palette: ColourPalette) {
     const effect = slot === 'lower' ? traits.lower : traits.upper
     return effect ? [effect] : []
   })
-  const best = [...effects].sort((a, b) => b.score - a.score)[0]
-  const worst = [...effects].sort((a, b) => a.score - b.score)[0]
+  const best = maxBy(effects, (effect) => effect.score)
+  const worst = minBy(effects, (effect) => effect.score)
   const build: Pick<ScorePart, 'value' | 'note'> =
     effects.length === 0
       ? {}
       : {
-          value: clamp01(
-            effects.reduce((sum, effect) => sum + effect.score, 0) / effects.length + 0.5,
-          ),
+          value: clamp01(meanBy(effects, (effect) => effect.score) + 0.5),
           note: worst && worst.score < 0 ? worst.text : best?.text,
         }
 
-  const total = worn.reduce((sum, { slot }) => sum + SHARES[slot], 0)
+  const total = sumBy(worn, ({ slot }) => SHARES[slot])
   const breath =
     total === 0
       ? undefined
-      : worn.reduce((sum, { slot, traits }) => sum + SHARES[slot] * traits.breathability, 0) / total
-  const warmest = [...worn].sort((a, b) => a.traits.breathability - b.traits.breathability)[0]
-  const coolest = [...worn].sort((a, b) => b.traits.breathability - a.traits.breathability)[0]
+      : sumBy(worn, ({ slot, traits }) => SHARES[slot] * traits.breathability) / total
+  const warmest = minBy(worn, ({ traits }) => traits.breathability)
+  const coolest = maxBy(worn, ({ traits }) => traits.breathability)
   if (breath === undefined) return { build, climate: {} }
   if (palette.occasion === 'Winter')
     return {
@@ -402,7 +400,7 @@ function inCloset(palette: ColourPalette, closet: PaletteCloset) {
     .filter(Boolean)
     .join('; ')
   return {
-    value: found.reduce((sum, entry) => sum + entry.credit, 0) / found.length,
+    value: meanBy(found, (entry) => entry.credit),
     note: note.charAt(0).toUpperCase() + note.slice(1),
   }
 }
