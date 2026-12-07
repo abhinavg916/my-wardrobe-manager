@@ -11,7 +11,7 @@ import { SegmentedControl } from '@/components/ui/choice'
 import { useClosetData } from '@/common/closet-data'
 import { Basics } from './basics'
 import type { FabricPanel, OwnedFabric } from './fabrics'
-import { FabricSheet, FabricTable } from './fabrics'
+import { FabricGroups, FabricSheet } from './fabrics'
 import type { LaundrySearch, LaundryView } from './search'
 import { ProductsTable } from './products'
 
@@ -104,7 +104,7 @@ export function LaundryPage() {
         </div>
       }
     >
-      {view === 'fabrics' && <FabricTable owned={owned} machine={machine} onOpen={openFabric} />}
+      {view === 'fabrics' && <FabricGroups owned={owned} machine={machine} onOpen={openFabric} />}
       {view === 'products' && <ProductsTable owned={owned} machine={machine} />}
       {view === 'basics' && <Basics machine={machine} />}
       <FabricSheet

@@ -1,16 +1,39 @@
 import { Link } from '@tanstack/react-router'
+import { useState } from 'react'
 import type { Machine } from '#shared/fabrics/care.ts'
-import { CARE_LEVEL_LABELS, careStepLabel, FIBRE_CARE, TEXTILE_CARE } from '#shared/fabrics/care.ts'
+import {
+  CARE_LEVEL_LABELS,
+  CARE_LEVELS,
+  careStepLabel,
+  FIBRE_CARE,
+  TEXTILE_CARE,
+} from '#shared/fabrics/care.ts'
 import type { Fibre, Textile } from '#shared/fabrics/taxonomy.ts'
 import { TEXTILE_TRAITS, TEXTILE_WEAR, TEXTILES } from '#shared/fabrics/taxonomy.ts'
 import { usualFibre } from '#shared/fabrics/read-fabric.ts'
 import type { Season } from '#shared/model/schema.ts'
 import { SEASONS } from '#shared/model/schema.ts'
-import { Alert, AlertDescription } from '@/components/ui/display'
+import { Button } from '@/components/ui/button'
+import {
+  Alert,
+  AlertDescription,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/display'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 import { seasonLabels } from '@/common/labels'
 import { capitalize, plural } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import { CareProducts, MachineLine, WaterTemperature } from './care-parts'
 
 export type OwnedFabric = {
@@ -38,9 +61,6 @@ function seasonPhrase(seasons: readonly Season[]) {
 
 export type FabricPanel = { textile?: Textile; open: boolean }
 
-const headCell =
-  'sticky top-0 z-10 bg-background after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border'
-
 const cell = 'align-top whitespace-normal'
 
 const CARE_ROWS = [
@@ -50,7 +70,15 @@ const CARE_ROWS = [
   { key: 'conditioner', label: 'Conditioner' },
 ] as const
 
-export function FabricName({ textile, onOpen }: { textile: Textile; onOpen: () => void }) {
+export function FabricName({
+  textile,
+  muted = false,
+  onOpen,
+}: {
+  textile: Textile
+  muted?: boolean
+  onOpen: () => void
+}) {
   return (
     <button
       type="button"
@@ -58,7 +86,10 @@ export function FabricName({ textile, onOpen }: { textile: Textile; onOpen: () =
         event.stopPropagation()
         onOpen()
       }}
-      className="text-left font-medium underline-offset-4 hover:underline"
+      className={cn(
+        'text-left font-medium underline-offset-4 hover:underline',
+        muted && 'text-muted-foreground',
+      )}
     >
       {TEXTILE_TRAITS[textile].label}
     </button>
@@ -74,17 +105,15 @@ function FabricRow({
   machine: Machine
   onOpen: (textile: Textile) => void
 }) {
-  const { textile, pieces, madeOf, kinds } = fabric
+  const { textile, pieces, kinds } = fabric
   const care = TEXTILE_CARE[textile]
-  const wear = TEXTILE_WEAR[textile]
   const settings = care.method?.[machine]
   return (
     <TableRow onClick={() => onOpen(textile)} className="cursor-pointer">
       <TableCell className={cell}>
-        <FabricName textile={textile} onOpen={() => onOpen(textile)} />
+        <FabricName textile={textile} muted={pieces === 0} onOpen={() => onOpen(textile)} />
         <span className="block text-xs text-muted-foreground">{kinds}</span>
       </TableCell>
-      <TableCell className={cell}>{capitalize(madeOf)}</TableCell>
       <TableCell className={cell}>
         {pieces > 0 && (
           <Link
@@ -97,8 +126,6 @@ function FabricRow({
           </Link>
         )}
       </TableCell>
-      <TableCell className={cell}>{seasonPhrase(wear.seasons)}</TableCell>
-      <TableCell className={cell}>{wear.occasions}</TableCell>
       {settings && care.method ? (
         <>
           <TableCell className={cell}>
@@ -130,7 +157,57 @@ function FabricRow({
   )
 }
 
-export function FabricTable({
+function FabricGroup({
+  title,
+  fabrics,
+  machine,
+  onOpen,
+}: {
+  title: string
+  fabrics: readonly OwnedFabric[]
+  machine: Machine
+  onOpen: (textile: Textile) => void
+}) {
+  const washed = fabrics.some((fabric) => TEXTILE_CARE[fabric.textile].method)
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Table className="table-fixed">
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="w-60">Fabric</TableHead>
+              <TableHead className="w-20">Pieces</TableHead>
+              {washed ? (
+                <>
+                  <TableHead className="w-52">Machine</TableHead>
+                  <TableHead className="w-64">Soak</TableHead>
+                </>
+              ) : (
+                <TableHead colSpan={2} className="w-116">
+                  How to clean
+                </TableHead>
+              )}
+              <TableHead>Products and how often</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {fabrics.map((fabric) => (
+              <FabricRow key={fabric.textile} fabric={fabric} machine={machine} onOpen={onOpen} />
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
+  )
+}
+
+const byLabel = (a: OwnedFabric, b: OwnedFabric) =>
+  TEXTILE_TRAITS[a.textile].label.localeCompare(TEXTILE_TRAITS[b.textile].label)
+
+export function FabricGroups({
   owned,
   machine,
   onOpen,
@@ -139,39 +216,41 @@ export function FabricTable({
   machine: Machine
   onOpen: (textile: Textile) => void
 }) {
+  const [showOthers, setShowOthers] = useState(owned.length === 0)
   const ownedTextiles = new Set(owned.map((entry) => entry.textile))
-  const others = TEXTILES.filter((textile) => !ownedTextiles.has(textile)).map(unownedFabric)
+  const others = TEXTILES.filter((textile) => !ownedTextiles.has(textile))
+    .map(unownedFabric)
+    .sort(byLabel)
+  const levelOf = (fabric: OwnedFabric) => TEXTILE_CARE[fabric.textile].level
+  const groups = CARE_LEVELS.map((level) => ({
+    level,
+    fabrics: [
+      ...owned.filter((fabric) => levelOf(fabric) === level),
+      ...(showOthers ? others.filter((fabric) => levelOf(fabric) === level) : []),
+    ],
+  })).filter((group) => group.fabrics.length > 0)
 
   return (
-    <table className="w-full table-fixed caption-bottom text-sm">
-      <TableHeader>
-        <TableRow className="hover:bg-transparent">
-          <TableHead className={`${headCell} w-44`}>Fabric</TableHead>
-          <TableHead className={`${headCell} w-32`}>Made of</TableHead>
-          <TableHead className={`${headCell} w-16`}>Pieces</TableHead>
-          <TableHead className={`${headCell} w-32`}>Season</TableHead>
-          <TableHead className={`${headCell} w-36`}>Occasion</TableHead>
-          <TableHead className={`${headCell} w-40`}>Machine</TableHead>
-          <TableHead className={`${headCell} w-36`}>Soak</TableHead>
-          <TableHead className={headCell}>Products and how often</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {owned.map((fabric) => (
-          <FabricRow key={fabric.textile} fabric={fabric} machine={machine} onOpen={onOpen} />
-        ))}
-        {owned.length > 0 && others.length > 0 && (
-          <TableRow className="hover:bg-transparent">
-            <TableCell colSpan={8} className="pt-8 font-medium text-muted-foreground">
-              Not in your closet yet
-            </TableCell>
-          </TableRow>
-        )}
-        {others.map((fabric) => (
-          <FabricRow key={fabric.textile} fabric={fabric} machine={machine} onOpen={onOpen} />
-        ))}
-      </TableBody>
-    </table>
+    <div className="flex flex-col gap-6">
+      {groups.map((group) => (
+        <FabricGroup
+          key={group.level}
+          title={CARE_LEVEL_LABELS[group.level]}
+          fabrics={group.fabrics}
+          machine={machine}
+          onOpen={onOpen}
+        />
+      ))}
+      {owned.length > 0 && others.length > 0 && (
+        <div>
+          <Button size="sm" variant="ghost" onClick={() => setShowOthers((shown) => !shown)}>
+            {showOthers
+              ? "Hide fabrics you don't own"
+              : `Show ${plural(others.length, 'fabric')} you don't own`}
+          </Button>
+        </div>
+      )}
+    </div>
   )
 }
 
