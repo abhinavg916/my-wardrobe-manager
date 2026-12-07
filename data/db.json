@@ -13412,9 +13412,9 @@
       "muscleControlKg": 0
     },
     "goalComposition": {
-      "bmrKcal": 1839,
-      "muscleMassKg": 64.6,
-      "muscleMassPct": 80.8,
+      "bmrKcal": 1876,
+      "muscleMassKg": 66.2,
+      "muscleMassPct": 80.7,
       "skeletalMusclePct": 55,
       "proteinPct": 19.5,
       "boneMassPct": 3,
@@ -13422,13 +13422,13 @@
       "subcutaneousFatPct": 13.3,
       "visceralFat": 6,
       "metabolicAgeYears": 24,
-      "leanMassKg": 68,
+      "leanMassKg": 69.7,
       "obesityDegreePct": 0,
-      "mineralKg": 1,
+      "mineralKg": 1.1,
       "bestVisualWeightKg": 69.3,
       "standardWeightKg": 71.8,
-      "weightControlKg": -8,
-      "fatControlKg": -1,
+      "weightControlKg": -10.2,
+      "fatControlKg": -1.5,
       "muscleControlKg": 0
     },
     "garmentFit": {
@@ -13441,12 +13441,12 @@
       "hipIn": 42
     },
     "targetGarmentFit": {
-      "chestIn": 42,
-      "shoulderIn": 17,
+      "chestIn": 45.75,
+      "shoulderIn": 18.25,
       "lengthIn": 29,
       "sleeveIn": 25,
-      "waistIn": 32,
-      "waistMaxIn": 34,
+      "waistIn": 30,
+      "waistMaxIn": 32,
       "hipIn": 42
     },
     "sizes": {
@@ -13455,24 +13455,28 @@
       "shoeUk": 10
     },
     "targetSizes": {
-      "top": "L",
-      "waistIn": 32,
+      "top": "XXL",
+      "waistIn": 30,
       "shoeUk": 10
     },
-    "goalNotes": "80 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 50.5 in around, chest 42 in, navel waist 31.5 in, so shoulder to waist 1.6 : 1 and chest to waist 1.33. Arms, calves and neck even at 15.5 in. About 9 kg of fat off and 7 kg of muscle on.",
+    "goalNotes": "82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on.",
     "goalBody": {
-      "weightKg": 80,
+      "weightKg": 82,
       "bodyFatPct": 15,
-      "shoulderIn": 18,
-      "shouldersAroundIn": 50.5,
-      "chestIn": 42,
-      "waistIn": 31.5,
-      "hipsIn": 38,
-      "neckIn": 15.5,
-      "armIn": 15.5,
-      "thighIn": 23,
-      "calfIn": 15.5
+      "shoulderIn": 18.25,
+      "shouldersAroundIn": 51,
+      "chestIn": 42.5,
+      "waistIn": 31.75,
+      "lowWaistIn": 32.5,
+      "hipsIn": 38.5,
+      "neckIn": 15.75,
+      "armIn": 15.75,
+      "armRelaxedIn": 14.25,
+      "forearmIn": 12.25,
+      "forearmRelaxedIn": 11.75,
+      "thighIn": 23.25,
+      "calfIn": 15.75
     },
-    "updatedAt": "2026-12-01T22:08:20.415Z"
+    "updatedAt": "2026-12-07T12:36:46.623Z"
   }
 }
