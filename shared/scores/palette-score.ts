@@ -20,7 +20,7 @@
 import { maxBy, meanBy, minBy, sumBy } from 'es-toolkit'
 import type { Textile } from '../fabrics/taxonomy.ts'
 import { TEXTILE_TRAITS } from '../fabrics/taxonomy.ts'
-import type { Category, CategoryGroup, ColorFamily, Item } from '../model/schema.ts'
+import type { Category, CategoryGroup, ColorFamily, Item, Weather } from '../model/schema.ts'
 import { isAccent } from '../stylist/context.ts'
 import { lightness } from '../stylist/garment.ts'
 import type { ColourPalette, PaletteColour, PaletteSlot } from '../wardrobe/colour-palettes.ts'
@@ -88,7 +88,8 @@ const TEXTILE_WORDS: readonly [readonly string[], Textile][] = [
   [['shirt', 'kurta', 'pyjama'], 'poplin'],
 ]
 
-function textileOf(colour: PaletteColour): Textile | undefined {
+/** The cloth a palette piece names ("White linen shirt"), read like the stylist reads items. */
+export function textileOf(colour: PaletteColour): Textile | undefined {
   const name = colour.name.toLowerCase()
   return TEXTILE_WORDS.find(([words]) => words.some((word) => name.includes(word)))?.[1]
 }
@@ -242,7 +243,7 @@ const SHARES: Record<'outerwear' | 'upper' | 'lower', number> = {
   lower: 0.35,
 }
 
-function buildAndClimate(palette: ColourPalette) {
+function buildAndClimate(palette: ColourPalette, warmth: boolean) {
   const worn = paletteEntries(palette).flatMap(({ slot, colour }) => {
     if (slot === 'footwear') return []
     const textile = textileOf(colour)
@@ -270,7 +271,7 @@ function buildAndClimate(palette: ColourPalette) {
   const warmest = minBy(worn, ({ traits }) => traits.breathability)
   const coolest = maxBy(worn, ({ traits }) => traits.breathability)
   if (breath === undefined) return { build, climate: {} }
-  if (palette.occasion === 'Winter')
+  if (warmth)
     return {
       build,
       climate: {
@@ -405,7 +406,16 @@ function inCloset(palette: ColourPalette, closet: PaletteCloset) {
   }
 }
 
-export function paletteScore(palette: ColourPalette, closet: PaletteCloset): Score {
+/**
+ * `weather` is the weather the palette is shown for (palette-weather.ts): on a cold day the climate
+ * part asks for warm cloth, as it always does for a winter palette.
+ */
+export function paletteScore(
+  palette: ColourPalette,
+  closet: PaletteCloset,
+  weather?: Weather,
+): Score {
+  const warmth = palette.occasion === 'Winter' || weather === 'cold'
   const { outerwear, upper, lower, footwear } = palette.colours
   const values: Values = {
     outerwear: outerwear ? valueOf(outerwear) : undefined,
@@ -413,7 +423,7 @@ export function paletteScore(palette: ColourPalette, closet: PaletteCloset): Sco
     lower: valueOf(lower),
     footwear: valueOf(footwear),
   }
-  const { build, climate } = buildAndClimate(palette)
+  const { build, climate } = buildAndClimate(palette, warmth)
   const parts: ScorePart[] = [
     { key: 'lift', label: 'Shoulder lift', weight: 15, ...shoulderLift(values, palette) },
     { key: 'leg', label: 'Leg line', weight: 15, ...legLine(values, palette) },
@@ -424,7 +434,7 @@ export function paletteScore(palette: ColourPalette, closet: PaletteCloset): Sco
     { key: 'build', label: 'Flatters your build', weight: 10, ...build },
     {
       key: 'climate',
-      label: palette.occasion === 'Winter' ? 'Warmth' : 'Indian climate',
+      label: warmth ? 'Warmth' : 'Indian climate',
       weight: 8,
       ...climate,
     },

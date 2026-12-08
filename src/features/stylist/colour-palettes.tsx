@@ -1,14 +1,18 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { Layers, Search, Shirt, WandSparkles } from 'lucide-react'
+import { CircleDashed, Layers, Search, Shirt, WandSparkles } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useMemo, useState } from 'react'
-import type { Category, Profile } from '#shared/model/schema.ts'
+import type { Category, Profile, Weather } from '#shared/model/schema.ts'
+import { toLocalIsoDate } from '#shared/calendar/dates.ts'
+import { seasonOf } from '#shared/calendar/seasons.ts'
 import type { Score } from '#shared/scores/score.ts'
 import type { PalettePiece } from '#shared/scores/palette-score.ts'
 import { palettePieces, paletteScore } from '#shared/scores/palette-score.ts'
 import type {
   ColourPalette,
   OccasionGroup,
+  PaletteColour,
   PaletteSlot,
   PaletteStyle,
   PaletteTone,
@@ -28,8 +32,10 @@ import {
   paletteStyles,
 } from '#shared/wardrobe/colour-palettes.ts'
 import { palettePrompt } from '#shared/wardrobe/palette-prompt.ts'
+import { SEASON_WEATHER, paletteInWeather } from '#shared/wardrobe/palette-weather.ts'
 import { Button, IconButton } from '@/components/ui/button'
 import { Chip, SegmentedControl } from '@/components/ui/choice'
+import { Select } from '@/components/ui/select'
 import {
   Card,
   CardAction,
@@ -48,6 +54,7 @@ import { useClosetData } from '@/common/closet-data'
 import { copyPrompt } from '@/common/image-prompt'
 import { ScoreBadge } from '@/common/score-badge'
 import { statusTones } from '@/common/labels'
+import { weatherIcons } from '@/common/weather-icons'
 
 const FIRST_PER_SHELF = 4
 
@@ -57,6 +64,16 @@ const slotLabels: Record<PaletteSlot, string> = {
   lower: 'Lower',
   footwear: 'Footwear',
 }
+
+type WeatherChoice = Weather | 'any'
+
+const WEATHER_OPTIONS: { value: WeatherChoice; label: string; icon?: ReactNode }[] = [
+  { value: 'hot', label: 'Hot day', icon: weatherIcons.hot },
+  { value: 'mild', label: 'Mild day', icon: weatherIcons.mild },
+  { value: 'cold', label: 'Cold day', icon: weatherIcons.cold },
+  { value: 'rainy', label: 'Rainy day', icon: weatherIcons.rainy },
+  { value: 'any', label: 'Any weather', icon: <CircleDashed size={15} /> },
+]
 
 const owns = (piece: PalettePiece) => piece.item !== undefined && piece.item.status !== 'wishlist'
 
@@ -72,6 +89,7 @@ function PaletteCard({
   profile,
   score,
   pieces,
+  offInHeat,
   onBuild,
   find,
 }: {
@@ -79,6 +97,7 @@ function PaletteCard({
   profile: Profile
   score: Score
   pieces: readonly PalettePiece[]
+  offInHeat?: PaletteColour
   onBuild?: () => void
   find?: { label: string; onClick: () => void }
 }) {
@@ -130,7 +149,9 @@ function PaletteCard({
                   <div key={slot} className="flex h-11 flex-col justify-center">
                     <dt className="text-xs leading-4 text-muted-foreground">{slotLabels[slot]}</dt>
                     <dd className="truncate text-xs leading-5 text-muted-foreground">
-                      No layer: too hot for one
+                      {offInHeat
+                        ? `${offInHeat.name}: off in the heat`
+                        : 'No layer: too hot for one'}
                     </dd>
                   </div>
                 )
@@ -204,20 +225,30 @@ type OccasionTab = OccasionGroup | 'all'
 
 export function usePaletteFilters() {
   const { items, categories } = useClosetData()
+  const [weather, setWeather] = useState<WeatherChoice>(
+    () => SEASON_WEATHER[seasonOf(toLocalIsoDate())],
+  )
   const details = useMemo(() => {
     const closet = { items, categories }
     return new Map(
-      COLOUR_PALETTES.map((palette) => [
-        palette.id,
-        {
-          palette,
-          score: paletteScore(palette, closet),
-          pieces: palettePieces(palette, closet),
-          styles: paletteStyles(palette),
-        },
-      ]),
+      COLOUR_PALETTES.flatMap((curated) => {
+        const worn = weather === 'any' ? { palette: curated } : paletteInWeather(curated, weather)
+        if (!worn) return []
+        const { palette } = worn
+        return [
+          [
+            palette.id,
+            {
+              ...worn,
+              score: paletteScore(palette, closet, weather === 'any' ? undefined : weather),
+              pieces: palettePieces(palette, closet),
+              styles: paletteStyles(palette),
+            },
+          ] as const,
+        ]
+      }),
     )
-  }, [items, categories])
+  }, [items, categories, weather])
   const palettes = useMemo(() => [...details.values()].map((entry) => entry.palette), [details])
   const ranked = useMemo(
     () =>
@@ -283,6 +314,8 @@ export function usePaletteFilters() {
   return {
     details,
     matching,
+    weather,
+    setWeather,
     styles,
     setStyles,
     tones,
@@ -314,6 +347,13 @@ export function PaletteFilters({ filters }: { filters: PaletteFilterState }) {
         options={filters.toneOptions}
         value={filters.tones}
         onValueChange={filters.setTones}
+      />
+      <Select
+        options={WEATHER_OPTIONS}
+        value={filters.weather}
+        onValueChange={(next) => {
+          if (next) filters.setWeather(next)
+        }}
       />
     </div>
   )
@@ -391,6 +431,7 @@ export function ColourPalettes({
         profile={profile}
         score={entry.score}
         pieces={pieces}
+        offInHeat={entry.offInHeat}
         onBuild={
           found.length >= 2
             ? () =>
