@@ -26,7 +26,12 @@ import { TagPicker } from './generator/tag-picker'
 import { useLookFeedback } from '@/common/use-look-feedback'
 import { GapsList } from './gaps-list'
 import { SavedOutfitCard } from './saved-outfit-card'
-import { ColourPalettes, PaletteFilters, usePaletteFilters } from './colour-palettes'
+import {
+  ColourPalettes,
+  PaletteFilters,
+  PaletteOccasions,
+  usePaletteFilters,
+} from './colour-palettes'
 import type { RequestValues } from '@/common/request-item-dialog'
 import { RequestItemDialog } from '@/common/request-item-dialog'
 import { StyleBrief } from './style-brief'
@@ -270,6 +275,7 @@ export function StylistPage() {
               onClear={() => changeTags([])}
             />
           )}
+          {view === 'colours' && <PaletteOccasions filters={paletteFilters} />}
         </div>
       }
       actions={
