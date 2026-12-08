@@ -236,17 +236,27 @@ export function splitTag(id: string): [IdeaTagKind, string] | undefined {
 
 const SLOT_ORDER: Record<string, number> = { top: 0, layer: 1, bottom: 2, shoes: 3 }
 
-/** Pieces a look can use: owned and active, plus the wishlist when asked. */
-function stylable(ctx: StylistContext, includeWishlist: boolean) {
+/** Where a look's pieces come from: the closet (active pieces) unless left out, and the wishlist
+ * when asked. */
+export type PieceSources = { includeCloset?: boolean; includeWishlist?: boolean }
+
+function stylable(
+  ctx: StylistContext,
+  { includeCloset = true, includeWishlist = false }: PieceSources,
+) {
   const profileOf = profileLookup(ctx.categories)
   return ctx.items
-    .filter((item) => item.status === 'active' || (includeWishlist && item.status === 'wishlist'))
+    .filter(
+      (item) =>
+        (includeCloset && item.status === 'active') ||
+        (includeWishlist && item.status === 'wishlist'),
+    )
     .map(profileOf)
     .filter((p) => p.slot in SLOT_ORDER && !p.specialist)
 }
 
-/** Every tag the closet can answer, in a stable order (kinds, then each kind's own order). */
-export function ideaTags(ctx: StylistContext, includeWishlist = false): IdeaTag[] {
+/** Every tag the pieces can answer, in a stable order (kinds, then each kind's own order). */
+export function ideaTags(ctx: StylistContext, sources: PieceSources = {}): IdeaTag[] {
   const tags: IdeaTag[] = []
   for (const [key, occasion] of Object.entries(IDEA_OCCASIONS))
     tags.push({ id: tagId('occasion', key), kind: 'occasion', label: occasion.label })
@@ -257,7 +267,7 @@ export function ideaTags(ctx: StylistContext, includeWishlist = false): IdeaTag[
   for (const [key, mood] of Object.entries(IDEA_MOODS))
     tags.push({ id: tagId('mood', key), kind: 'mood', label: mood.label })
 
-  const pieces = stylable(ctx, includeWishlist)
+  const pieces = stylable(ctx, sources)
   const categoryIds = new Set(pieces.map((p) => p.item.categoryId))
   const categories = ctx.categories
     .filter((category) => categoryIds.has(category.id))

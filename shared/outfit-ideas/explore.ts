@@ -8,6 +8,12 @@
  * found, and a tag is worth suggesting when it narrows them without emptying them (about half the
  * good looks have it), so every suggested tag leads somewhere.
  *
+ * Pieces come from the closet, the wishlist or both (`PieceSources`). With both, every look mixes
+ * them: at least one owned piece and one from the wishlist, so it shows what a wishlist piece
+ * would be worn with. The closet alone and the wishlist alone already cover the pure looks, and
+ * without the rule the curated wishlist crowds the closet out of every result. Owned pieces still
+ * win a close call (candidates.ts), so the looks lean on as few new pieces as they can.
+ *
  * Like the planner, everything is a pure function of the closet data, the tags and the seed.
  */
 import { sum, sumBy } from 'es-toolkit'
@@ -18,7 +24,7 @@ import type { GarmentProfile } from '../stylist/garment.ts'
 import type { LookPieces, LookSearchResult } from '../stylist/look-search.ts'
 import { dayFit, searchLooks } from '../stylist/look-search.ts'
 import type { LookReason } from '../stylist/scoring.ts'
-import type { IdeaRequest, IdeaTag, IdeaTagKind } from './tags.ts'
+import type { IdeaRequest, IdeaTag, IdeaTagKind, PieceSources } from './tags.ts'
 import {
   IDEA_MOODS,
   IDEA_OCCASIONS,
@@ -30,11 +36,10 @@ import {
 } from './tags.ts'
 import { clamp, tasteNote, tasteOf } from './taste.ts'
 
-export type IdeaOptions = {
+export type IdeaOptions = PieceSources & {
   tags: readonly string[]
   /** YYYY-MM-DD, the owner's local date. */
   today: string
-  includeWishlist?: boolean
   feedback?: readonly Feedback[]
   seed?: number
   /** How many different looks to return, best first. */
@@ -103,6 +108,7 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
   const taste = tasteOf(options.feedback ?? [])
   const wanted = requestTags(request)
   const { occasion } = request
+  const mixed = (options.includeCloset ?? true) && (options.includeWishlist ?? false)
 
   const result = searchLooks(
     ctx,
@@ -116,6 +122,7 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
       season: request.season,
       weather: request.weather,
       includeWishlist: options.includeWishlist,
+      includeCloset: options.includeCloset,
       seed: options.seed ?? 1,
       boost: (p) => {
         let boost = 0.2 * clamp(taste.items.get(p.item.id) ?? 0, -3, 3)
@@ -128,6 +135,11 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
         return boost
       },
       judge: (look) => {
+        if (mixed) {
+          const pieces = allPieces(look)
+          const wished = pieces.filter((p) => p.item.status === 'wishlist').length
+          if (wished === 0 || wished === pieces.length) return undefined
+        }
         const notes: LookReason[] = []
         for (const [kind, key] of wanted) {
           if (!answers(look, kind, key)) return undefined
@@ -217,7 +229,7 @@ function predictTags(
   const byId = new Map<string, Item>(ctx.items.map((item) => [item.id, item]))
 
   const scored: { tag: IdeaTag; value: number }[] = []
-  for (const tag of ideaTags(ctx, options.includeWishlist)) {
+  for (const tag of ideaTags(ctx, options)) {
     if (selected.has(tag.id)) continue
     const [kind, key] = splitTag(tag.id) ?? []
     if (!kind || key === undefined) continue

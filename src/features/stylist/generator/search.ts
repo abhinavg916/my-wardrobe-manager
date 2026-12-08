@@ -9,6 +9,7 @@ export const outfitIdeasSearchSchema = z.object({
   go: z.boolean().optional().catch(undefined),
   seed: z.int().min(1).optional().catch(undefined),
   wishlist: z.boolean().optional().catch(undefined),
+  closet: z.boolean().optional().catch(undefined),
 })
 
 export type OutfitIdeasSearch = z.infer<typeof outfitIdeasSearchSchema>

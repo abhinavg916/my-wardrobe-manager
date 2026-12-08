@@ -610,8 +610,9 @@ function scoreRotation(look: Look, env: Env, add: Add) {
       add('rotation', 0.35, `New in the closet: ${piece(p)}'s first outing`)
     else if (env.hasHistory) add('rotation', 0.2, `Gives ${piece(p)} its first wear`)
   }
+  // Only when owned pieces could have stood in: a look from the wishlist alone is all wishlist.
   const wishlist = corePieces(look).filter((p) => p.item.status === 'wishlist').length
-  if (wishlist > 0)
+  if (wishlist > 0 && env.includeCloset)
     add(
       'rotation',
       -0.35 * wishlist,

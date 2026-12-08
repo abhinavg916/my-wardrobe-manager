@@ -9,7 +9,7 @@ import { listNouns } from '#shared/stylist/gaps.ts'
 import { wardrobeGaps } from '#shared/wardrobe/gaps.ts'
 import { EmptyState, Page } from '@/components/layout/page'
 import { Button, buttonClasses } from '@/components/ui/button'
-import { SegmentedControl, Switch } from '@/components/ui/choice'
+import { ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { toast } from '@/components/ui/toast'
 import { feedbackQuery, tripsQuery } from '@/lib/api/queries'
 import { plural } from '@/lib/format'
@@ -40,10 +40,46 @@ type IdeaRun = {
   hidden: string[]
 }
 
+type PieceSource = 'closet' | 'wishlist'
+
+type Sources = { includeCloset: boolean; includeWishlist: boolean }
+
 const VISIBLE = 6
 
-const runKey = (tags: readonly string[], wishlist: boolean, seed: number) =>
-  JSON.stringify([tags, wishlist, seed])
+const SOURCE_OPTIONS: { value: PieceSource; label: string; hint: string }[] = [
+  { value: 'closet', label: 'Closet', hint: 'Pieces you own' },
+  {
+    value: 'wishlist',
+    label: 'Wishlist',
+    hint: 'Pieces to buy. With Closet on too, every look mixes the two.',
+  },
+]
+
+const runKey = (tags: readonly string[], sources: Sources, seed: number) =>
+  JSON.stringify([tags, sources.includeCloset, sources.includeWishlist, seed])
+
+function sourceWords({ includeCloset, includeWishlist }: Sources) {
+  if (includeCloset && includeWishlist)
+    return {
+      from: 'mixing your closet and wishlist',
+      nothing: 'No mix of your closet and wishlist fits all of these',
+      otherSeason: 'Pick another season.',
+      fewerPicks: 'Remove a pick.',
+    }
+  if (includeWishlist)
+    return {
+      from: 'from your wishlist',
+      nothing: 'Nothing on your wishlist fits all of these',
+      otherSeason: 'Include the closet or pick another season.',
+      fewerPicks: 'Remove a pick, or include the closet.',
+    }
+  return {
+    from: 'from your closet',
+    nothing: 'Nothing in your closet fits all of these',
+    otherSeason: 'Include the wishlist or pick another season.',
+    fewerPicks: 'Remove a pick, or include the wishlist.',
+  }
+}
 
 function clean(search: OutfitIdeasSearch): OutfitIdeasSearch {
   return {
@@ -52,6 +88,7 @@ function clean(search: OutfitIdeasSearch): OutfitIdeasSearch {
     go: search.go || undefined,
     seed: search.seed,
     wishlist: search.wishlist || undefined,
+    closet: search.closet === false && search.wishlist ? false : undefined,
   }
 }
 
@@ -68,20 +105,26 @@ export function StylistPage() {
   const view: StylistView = search.view ?? 'looks'
   const selected = useMemo(() => search.tags ?? [], [search.tags])
   const includeWishlist = search.wishlist ?? false
+  const includeCloset = search.closet !== false || !includeWishlist
+  const sources = useMemo(
+    () => ({ includeCloset, includeWishlist }),
+    [includeCloset, includeWishlist],
+  )
+  const words = sourceWords(sources)
   const seed = search.seed ?? 1
   const { record, remove } = useLookFeedback(selected)
 
   const update = (patch: Partial<OutfitIdeasSearch>) =>
     void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })
 
-  const allTags = useMemo(() => ideaTags(ctx, includeWishlist), [ctx, includeWishlist])
+  const allTags = useMemo(() => ideaTags(ctx, sources), [ctx, sources])
   const selectedTags = useMemo(() => {
     const byId = new Map(allTags.map((tag) => [tag.id, tag]))
     return selected.flatMap((id) => byId.get(id) ?? [])
   }, [allTags, selected])
   const exploration = useMemo(
-    () => exploreIdeas(ctx, { tags: selected, today: ctx.today, includeWishlist, feedback, seed }),
-    [ctx, selected, includeWishlist, feedback, seed],
+    () => exploreIdeas(ctx, { tags: selected, today: ctx.today, ...sources, feedback, seed }),
+    [ctx, selected, sources, feedback, seed],
   )
 
   const catalogue = useMemo(
@@ -93,7 +136,7 @@ export function StylistPage() {
     [data.items, data.categories],
   )
   const snapshot = (found: IdeaExploration, runSeed: number): IdeaRun => ({
-    key: runKey(selected, includeWishlist, runSeed),
+    key: runKey(selected, sources, runSeed),
     catalogue,
     looks: found.looks,
     context: {
@@ -105,7 +148,7 @@ export function StylistPage() {
     hidden: [],
   })
   const current = (found: IdeaRun | undefined) =>
-    found?.key === runKey(selected, includeWishlist, seed) && found.catalogue === catalogue
+    found?.key === runKey(selected, sources, seed) && found.catalogue === catalogue
   if (search.go && !current(run)) setRun(snapshot(exploration, seed))
   const shown = search.go ? (run && current(run) ? run : snapshot(exploration, seed)) : undefined
   const visible = shown
@@ -131,7 +174,7 @@ export function StylistPage() {
     const fresh = exploreIdeas(ctx, {
       tags: selected,
       today: ctx.today,
-      includeWishlist,
+      ...sources,
       feedback,
       seed: nextSeed,
     })
@@ -195,10 +238,20 @@ export function StylistPage() {
             />
             {view === 'looks' && (
               <div className="flex items-center gap-6">
-                <Switch
-                  label="Include wishlist"
-                  checked={includeWishlist}
-                  onCheckedChange={(wishlist) => update({ wishlist, go: undefined })}
+                <ChipGroup
+                  aria-label="Pieces from"
+                  options={SOURCE_OPTIONS}
+                  value={SOURCE_OPTIONS.flatMap(({ value }) =>
+                    (value === 'closet' ? includeCloset : includeWishlist) ? [value] : [],
+                  )}
+                  onValueChange={(next) => {
+                    if (next.length === 0) return
+                    update({
+                      closet: next.includes('closet'),
+                      wishlist: next.includes('wishlist'),
+                      go: undefined,
+                    })
+                  }}
                 />
                 <Button variant="primary" icon={Sparkles} onClick={generate}>
                   Generate outfits
@@ -231,7 +284,7 @@ export function StylistPage() {
         <EmptyState
           icon={Sparkles}
           title="Pick tags, then generate outfits"
-          description="Six looks from your closet, scored for your build. Generate now for looks without picks."
+          description={`Six looks ${words.from}, scored for your build. Generate now for looks without picks.`}
         />
       )}
 
@@ -267,11 +320,11 @@ export function StylistPage() {
           {visible.length === 0 ? (
             <EmptyState
               icon={SearchX}
-              title="Nothing in your closet fits all of these"
+              title={words.nothing}
               description={
                 exploration.missing.length > 0
-                  ? `No ${listNouns(exploration.missing)} for ${exploration.season}. Include the wishlist or pick another season.`
-                  : 'Remove a pick, or include the wishlist.'
+                  ? `No ${listNouns(exploration.missing)} for ${exploration.season}. ${words.otherSeason}`
+                  : words.fewerPicks
               }
             />
           ) : (

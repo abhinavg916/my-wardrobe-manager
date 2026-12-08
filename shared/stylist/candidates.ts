@@ -16,6 +16,8 @@ export type EnvOptions = {
   /** The Monday (or the day) whose earlier wears count as recent, YYYY-MM-DD. */
   weekStart: string
   includeWishlist?: boolean
+  /** Owned pieces; true unless the caller asks for the wishlist alone. */
+  includeCloset?: boolean
   weather?: Weather
 }
 
@@ -38,6 +40,7 @@ export type Env = {
   weekStart: string
   weather?: Weather
   includeWishlist: boolean
+  includeCloset: boolean
   profileOf: (item: Item) => GarmentProfile
   affinity: (a: string, b: string) => number
   lastWorn: Map<string, string>
@@ -108,6 +111,7 @@ export function buildEnv(ctx: StylistContext, options: EnvOptions): Env {
     weekStart: options.weekStart,
     weather: options.weather,
     includeWishlist: options.includeWishlist ?? false,
+    includeCloset: options.includeCloset ?? true,
     profileOf: profileLookup(ctx.categories),
     affinity: buildAffinity(ctx.outfits, ctx.wearLogs),
     lastWorn,
@@ -136,7 +140,9 @@ export function seasonFit(item: Item, day: Day): SeasonFit | undefined {
 
 export function eligible(p: GarmentProfile, day: Day, env: Env): boolean {
   const item = p.item
-  const available = item.status === 'active' || (env.includeWishlist && item.status === 'wishlist')
+  const available =
+    (env.includeCloset && item.status === 'active') ||
+    (env.includeWishlist && item.status === 'wishlist')
   if (!available || p.specialist) return false
   if (!['top', 'layer', 'bottom', 'shoes', 'accessory'].includes(p.slot)) return false
   if (env.houseOnly.has(item.id)) return false
@@ -177,7 +183,9 @@ export function pieceScore(p: GarmentProfile, day: Day, env: Env, rand: () => nu
   }
   if (seasonFit(item, day) === 'blend') score -= 0.3
   score += rotationScore(item, env)
-  if (item.status === 'wishlist') score -= 0.4
+  // Owned pieces win a close call; with the closet left out every piece is on the wishlist, and
+  // the penalty would only lower them all.
+  if (item.status === 'wishlist' && env.includeCloset) score -= 0.4
   return score + rand() * 0.5
 }
 

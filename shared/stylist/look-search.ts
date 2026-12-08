@@ -144,6 +144,7 @@ export type LookSearch = {
   season?: Season
   weather?: Weather
   includeWishlist?: boolean
+  includeCloset?: boolean
   seed: number
   boost?: SearchHooks['boost']
   judge?: SearchHooks['judge']
@@ -167,6 +168,7 @@ export function searchLooks(ctx: StylistContext, search: LookSearch, limit = 60)
   const env = buildEnv(ctx, {
     weekStart: search.date,
     includeWishlist: search.includeWishlist,
+    includeCloset: search.includeCloset,
     weather: search.weather,
   })
   const base = DAY_STYLES[search.type]

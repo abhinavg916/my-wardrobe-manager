@@ -62,6 +62,9 @@ export function IdeaCard({
   const [savedId, setSavedId] = useState(idea.outfitId)
   const [worn, setWorn] = useState(false)
   const items = outfitItems({ itemIds: idea.itemIds }, data)
+  const mixesWishlist =
+    items.some((item) => item.status === 'wishlist') &&
+    items.some((item) => item.status !== 'wishlist')
   const isAccessory = (item: Item) =>
     data.lookups.categories.get(item.categoryId)?.group === 'accessories'
   const strongest = idea.reasons
@@ -140,7 +143,9 @@ export function IdeaCard({
                 params={{ itemId: item.id }}
                 className={cn(
                   'block truncate underline-offset-4 hover:underline',
-                  item.status === 'wishlist' ? 'text-muted-foreground' : 'text-foreground',
+                  mixesWishlist && item.status === 'wishlist'
+                    ? 'text-muted-foreground'
+                    : 'text-foreground',
                 )}
               >
                 {item.name}
