@@ -134,12 +134,22 @@ focus (queries go stale after 30 s).
   (Resort, Minimal, Layered, Tonal, Light and airy, Dark palette, Smart, Relaxed, Textured, One
   print), pieces (categories), colours and fabrics. With no picks it starts with the occasions;
   after each pick it suggests the five tags most worth adding next, judged on the best looks the
-  closet can make for the current picks (a tag about half of them answer narrows the choice
+  chosen pieces can make for the current picks (a tag about half of them answer narrows the choice
   without emptying it). Picks and suggestions share one row. "All tags" lists every tag by kind; a second occasion replaces the first,
   a season replaces a weather, and conflicting moods drop out.
-- **Generate outfits** (the primary button beside Include wishlist, `?go=true`) shows the looks
-  for the current picks; until then the view asks for picks. Changing a pick or the wishlist
-  switch clears the looks until the next Generate, while the suggestions keep following every
+- **Where the pieces come from**: two toggles beside Generate outfits, **Closet** and
+  **Wishlist** (`?wishlist=true`, `?closet=false`; at least one stays on, so clicking the only
+  one left does nothing). Closet alone (the default) uses active owned pieces. Wishlist alone uses
+  only wishlist pieces, scored as if owned: the small penalty that lets an owned piece win a close
+  call and the "still on the wishlist" note are dropped, since every piece is on it. Both makes
+  every look a mix, at least one owned piece and one from the wishlist (the two alone already
+  give the pure looks, and the curated wishlist would otherwise crowd the closet out of every
+  look), with owned pieces still winning close calls so each look needs as few new pieces as it
+  can. The tags and suggestions follow the chosen pieces, and the empty states name them. Wishlist
+  pieces are greyed in a look only when it mixes owned and wishlist pieces.
+- **Generate outfits** (the primary button, `?go=true`) shows the looks
+  for the current picks; until then the view asks for picks. Changing a pick or where the pieces
+  come from clears the looks until the next Generate, while the suggestions keep following every
   pick (`exploreIdeas`, already run for them). It builds looks with the stylist's scoring (`searchLooks` in
   `shared/stylist/look-search.ts`): picked pieces, colours and fabrics must appear, moods must
   hold, and the results vary (each top once, a layer or bottoms twice, shoes three times before
@@ -155,7 +165,7 @@ focus (queries go stale after 30 s).
   look never comes back, and pieces and pairs from saved or worn looks rank higher, those from
   skipped looks lower ("You've liked … with … before"). Fitting the parameter weights to it is the
   next step (product/learning-suggestions.md). Search params (`outfitIdeasSearchSchema`):
-  `view`, `tags[]`, `go`, `seed`, `wishlist`.
+  `view`, `tags[]`, `go`, `seed`, `wishlist`, `closet`.
 - **Gaps** (`shared/wardrobe/gaps.ts` → `wardrobeGaps`): only core
   essentials that get most occasions dressed (headwear, upper and lower wear, footwear, innerwear,
   everyday accessories, garment care, cleaning and laundry), judged on the closet **plus the
@@ -173,30 +183,58 @@ focus (queries go stale after 30 s).
   `stylist/shoes.ts`.
 - **Colours** (colour combinations, `features/stylist/colour-palettes.tsx`): 119 palettes (`shared/wardrobe/colour-palettes.ts`),
   each one colour for outerwear (left out on days too hot for a layer; the card then shows "No
-  layer"), upper, lower and footwear with its hex code and a brand the owner shops for that piece
+  layer" beside a dashed empty swatch), upper, lower and footwear with its hex code and a brand the owner shops for that piece
   and shade (Zara, H&M, Uniqlo, Rare Rabbit, Jockey, Mango, Deployed; Massimo Dutti for old-money
   pieces and suits, Raymond and Louis Philippe for suits, Manyavar and Tasva for ethnic wear,
   Decathlon, Nike, Adidas, PUMA, Gymshark and Fuaark for gym, running and trail gear: where to look,
   not a product), the occasion and why it works. Some are built around what the owner owns most
   (black tees, white sneakers, grey and black jeans, beige suede boots, white shirts) and reuse
   those pieces' hex codes. Each card has a score out of 10 (`shared/scores/palette-score.ts`, see
-  Scores) and palettes are listed best first. Three dropdowns in the toolbar filter them
-  (`FacetFilter`), each option with a live count given the others and hidden when empty: Style (several: suits, old money, streetwear, printed
+  Scores) and palettes are listed best first. A **Weather** select at the end of the toolbar (Hot,
+  Mild, Cold or Rainy day, or Any weather; not remembered) starts on the current season's weather
+  (summer hot, monsoon rainy, winter cold, spring and autumn mild) and shows each palette as worn
+  in it (`paletteInWeather` in `shared/wardrobe/palette-weather.ts`), with the tabs, counts, Ready
+  to wear, Build, Find, the score and the image prompt all following:
+  - **Hot day**: a light layer (a shirt worn open, linen) stays, and the tailored layer a formal
+    occasion asks for (suit, blazer, Nehru jacket, bandhgala, for office, conference, interview,
+    semi-formal, wedding, engagement and festive) stays in linen ("Navy suit jacket, in linen",
+    the suit trousers too; velvet or wool becomes linen). Any other layer comes off when the
+    palette holds without it; the card keeps the row as "Black overshirt: off in the heat", since
+    the palette's why often names it. The palette is left out instead when the layer bridges a
+    hard light–dark break at the waist, is its only accent or what it's named for ("Black
+    leather", "Olive and sand"), or keeps an evening dark enough, and when the top or bottoms are
+    cloth for the cold (fleece joggers, flannel, velvet), as are the winter and monsoon palettes.
+  - **Cold day**: every palette needs a layer; linen and seersucker, shorts (except for the gym or
+    a run) and sandals, and the beach, resort and monsoon palettes are left out. The climate part
+    of the score asks for warmth.
+  - **Rainy day**: palettes with any suede are left out (it spots), as are winter, beach and resort
+    ones.
+  - **Mild day**: everything except the winter and monsoon palettes.
+  - **Any weather**: every palette as curated.
+
+  Under the view switch, a row of occasion tabs with
+  live counts (All, then the groups by `occasionGroup`, a group with nothing in it left out) and,
+  at its end, **Ready to wear** (palettes whose every piece is already owned, wishlist not counted);
+  two dropdowns beside the view switch (`FacetFilter`, each option with a live count given the
+  others and hidden when empty) filter by Style (several: suits, old money, streetwear, printed
   shirts, ethnic, pastels, Indo-western, athleisure, preppy and smart sporty as tagged; monochrome,
   denim and linen read off the pieces by `paletteStyles`; hovering a style shows what it is, how it
   looks, what it emphasises and when to wear it, from `PALETTE_STYLE_NOTES`), Colour (any of red,
   maroon, butter and mustard, lavender, pink, off-white, blues, blacks, olive greens, teal and
-  emerald, peach and coral, greys, earth tones) and Occasion (several groups by `occasionGroup`:
-  casual for everyday, weekend and street; work for office, conference, interview and smart casual;
-  night out for date night, evening and party; events for semi-formal, wedding, engagement (ring
-  ceremony) and festive; holiday and travel for resort, beach and travel; monsoon and winter; sport
-  for gym (eight palettes, a six-day week with spares), running and trek; hovering a group lists
-  what it holds). The card keeps the specific occasion, and the prompt and score use it. With
-  nothing picked four show, the rest under "All". Each card's footer counts the slots the closet
-  already answers (`palettePieces`: the same kind of piece in that colour, owned before wishlist),
-  with **Build** (the outfit builder with those pieces, from two) and **Find** (Request item
-  prefilled for the first missing piece: its name, hex, category, colour family and the pieces it
-  goes with). Every palette must pass what the stylist
+  emerald, peach and coral, greys, earth tones). The occasion groups: casual for everyday, weekend
+  and street; work for office, conference, interview and smart casual; night out for date night,
+  evening and party; events for semi-formal, wedding, engagement (ring ceremony) and festive;
+  holiday and travel for resort, beach and travel; monsoon and winter; sport for gym (eight
+  palettes, a six-day week with spares), running and trek. On All, the palettes sit on a shelf per
+  group, each headed by its name, count and what it holds (`OCCASION_GROUP_HINTS`) and showing its
+  best four, with **All n** opening that group's tab (and scrolling back to the top); a picked
+  group shows all of its palettes without a heading. The card keeps the specific occasion, and the
+  prompt and score use it. Each piece's line says where it stands (`palettePieces`: the same kind
+  of piece in that colour, owned before wishlist): **In your closet**, **On your wishlist** (in the
+  wishlist's violet) or, when neither has it, the brand to look in. The footer has **Build** (the
+  outfit builder with the pieces found, owned or wishlist, from two) and **Find** (Request item
+  prefilled for the first piece neither has: its name, hex, category, colour family and the pieces
+  it goes with). Every palette must pass what the stylist
   penalises: at most one accent, never a dark top over light bottoms, a hard light–dark break at the
   waist only under a darker layer that bridges it, shoes that never cut the leg and no brown under
   black, and evenings not very light. What the stylist only rewards is graded by the score instead
@@ -209,6 +247,7 @@ focus (queries go stale after 30 s).
   idealised), with his sizes and fit rules, how each piece sits, the occasion's setting, the styling
   aims and the exact hex codes (and says when there's no layer); an attached photo keeps his face.
   Keep the palettes and their score in step with `stylist/scoring.ts`.
+
 - **Saved**: outfits made with Build your own (or saved from a generated look), newest first;
   outfits used by a trip stay with their trip. `/outfits/new` (`?item=` preselects a piece) and
   `/outfits/$outfitId/edit` are full pages built on `OutfitBuilder`: `ItemPicker` on the left, a
@@ -424,7 +463,9 @@ part.
   a kurta, loafers for loafers; owned counts fully, on the wishlist half, and the note names the
   owner's pieces), slimming column 10 (the layer against the top; left out without a layer),
   flatters the build 10 (the fabric map's body effect, the cloth read off each piece's name) and
-  Indian climate 8 (breathability; warmth instead for winter palettes).
+  Indian climate 8 (breathability; warmth instead for winter palettes and on a cold day). The
+  palette is scored as worn in the weather picked on the Colours view, so a layer left off in the
+  heat doesn't count.
 - **Wardrobe** (`wardrobe-score.ts`, Stats toolbar, owned or with the wishlist; the hint shows
   the other): essentials 12 (`essentialsCoverage`, must 3 / should 2 / could 1), versatility 12,
   flatters the build 10, balance 8, colour cohesion 8, season coverage 8, occasion coverage 8

@@ -460,3 +460,46 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     React Compiler (`oxc-transform-react`, experimental) took typing in the closet search from
     about 57 to 40 ms of script, but it's a new dependency, so it waits for the owner. No schema
     change.
+75. **Looks from the closet, the wishlist or both** (2026-12-08). The owner asked for toggles to
+    include the closet and the wishlist when generating outfits, with the generator adapting to
+    them. The Include wishlist switch didn't add the wishlist so much as swap the closet out: with
+    it on, all six looks carried wishlist pieces for every pick tried, and none of the 18 found
+    was owned pieces alone, because the curated wishlist outscores most of the closet. Two toggle
+    chips, Closet and Wishlist, replace the switch (`?closet=false` joins `?wishlist=true`, so old
+    links still work). Each combination now answers its own question: Closet, what to wear;
+    Wishlist, what the wishlist makes on its own (scored as if owned, without the owned-first
+    penalty or the "still on the wishlist" note, which would only lower every look); both, what
+    the wishlist pieces go with in the closet (every look mixes the two, and owned pieces still
+    win close calls, so looks need as few new pieces as they can). Wear today stays disabled on
+    looks with wishlist pieces. The closet-only looks, trip scores and Goes well with are
+    byte-identical before and after. No schema change.
+76. **Colour combinations by occasion, with what's owned on every piece** (2026-12-08). The owner
+    asked to rethink the Colours view. It opened on 4 of 119 palettes, three of them date nights,
+    with the rest behind a quiet "All 119" and most of the screen empty; the occasion, the usual
+    way in ("what do I wear to a wedding"), was hidden in a dropdown; and the footer's "4/4 in
+    your closet" counted wishlist pieces as owned (only 7 palettes are wholly owned) without
+    saying which piece was missing, so Find's target was a guess. A palette without a layer drew
+    an empty white swatch that read as a white jacket. Now the occasion groups are tabs with
+    counts under the view switch (Style and Colour stay dropdowns), All shows a shelf per group
+    with its best four and an All n that opens the group, Ready to wear lists the palettes the
+    closet answers today, each piece's line says In your closet, On your wishlist or the brand to
+    look in (so the footer's count went), and a missing layer is a dashed empty box. The score,
+    its modal, the wand, Build and Find stay. The occasion filter went from several groups at once
+    to one tab at a time, like the closet's category tabs. No schema change.
+77. **Colour combinations as worn in the weather** (2026-12-08). The owner noted that summer
+    outfits shouldn't lean on layers. 105 of the 119 palettes carry one (64 jackets, bombers or
+    blazers, 25 overshirts), palettes had no season, and the score favoured layers: no-layer
+    palettes averaged 7.8 against 8.1–8.2, since a layer earns the slimming column and helps the
+    shoulder lift while costing little climate (a quarter of the breathability blend, weight 8).
+    Rather than store a version per season, the Colours view gained a Weather select (Hot, Mild,
+    Cold, Rainy, the words trips use, or Any weather) that starts on the current season's weather
+    and adapts each palette (`shared/wardrobe/palette-weather.ts`). On a hot day light layers stay,
+    formal occasions keep their tailored layer in linen, and any other layer comes off when the
+    palette holds without it, shown on the card as off in the heat because the palette's why
+    often names it; palettes that need their layer (a bridged waist, the only accent, the piece
+    they're named for, an evening that would turn light) are left out rather than given an
+    invented replacement. Cold, rainy and mild days leave out what doesn't suit them (summer cloth
+    and no layer in the cold, suede in the rain, winter and monsoon palettes out of their
+    weather). The score follows the palette as worn, asking for warmth on a cold day. Any weather
+    gives every palette and score as before, byte for byte. The Monsoon and winter tab stays until
+    the owner decides whether the weather select replaces it. No schema change.
