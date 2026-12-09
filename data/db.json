@@ -13370,7 +13370,533 @@
     }
   ],
   "feedback": [],
-  "requests": [],
+  "requests": [
+    {
+      "text": "Chunky New Balance Shoes to be paired with straight black, blue, biege and white denims for my phsique",
+      "filters": {
+        "occasionIds": [],
+        "seasons": [],
+        "colors": [],
+        "textiles": [],
+        "fits": [],
+        "patterns": [],
+        "tiers": [],
+        "brandIds": [],
+        "pairsWith": [],
+        "retailers": [],
+        "count": 4
+      },
+      "id": "24b8f1db-4149-4c72-a585-b3ec69f82f0f",
+      "createdAt": "2026-12-09T09:26:17.002Z",
+      "prompt": "You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best 4 options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.\n\n<request>\n\"Chunky New Balance Shoes to be paired with straight black, blue, biege and white denims for my phsique\"\n</request>\n\n<wearer>\n- Sizes: tops L, bottoms EU 42 (UK 32), shoes UK 10. Only suggest pieces that come in this size when the page lists sizes.\n- Fits he buys: regular, straight or boxy; no skinny or slim cuts, oversized only if asked.\n- Style: core essentials in natural fibres (Zara, Uniqlo and the like), relaxed and resort-leaning rather than office-formal, mostly neutral colours.\n- Climate: India, hot and humid for most of the year, so breathable cloth matters.\n- Styling aims every look is scored on:\n  - Shoulders: build the shoulder line. Wear: Collars that stand: Oxford button-downs, camp and open collars, Structured cloth: twill, denim, leather, Boxy cuts and open overshirts. Skip: Dropped shoulder seams and oversized tees, Limp, thin cloth on its own.\n  - Chest: keep the chest clean. Wear: Cloth with body: Oxford, piqué, waffle, open knit, A heavier tee, or an open shirt over it, Vertical stripes up top. Skip: Thin, clingy jersey on its own, Rib knit, and dry-fit outside the gym.\n  - Waist: skim the waist. Wear: Regular cuts with a little ease, Hems that stop at the hip, worn untucked, Top and trousers close in tone. Skip: Banded or ribbed hems that gather at the waist, A hard colour break there, like a dark top over light trousers.\n  - Legs: lengthen the leg. Wear: Straight or regular legs, mid or high rise, Ankle-length hems that show the shoe, Tops that sit short rather than long. Skip: Slim legs, cuffed joggers and bulky cargo pockets, Shine or leather below the waist.\n  - Footwear: finish the leg line. Wear: Shoes close in tone to the trousers, so the leg reads long, Loafers with linen, drawstrings and shorts: the resort classic, Chelsea boots or chunky soles under straight jeans. Skip: Brown shoes under black trousers, Sporty sneakers with tailored trousers, loafers with ripped denim.\n  - Mood: relaxed, not formal. Wear: Resort over office: linen, seersucker and open knit in the heat, Cloth that suits the season, so you stay comfortable, One pattern and one accent colour per look at most. Skip: Suiting outside events, Gym fabrics on the street.\n</wearer>\n\n<brands>\nHis own tier list, S best and E worst (price band; what each brand is known for):\n- S, rebuy without thinking: Adidas (premium; Samba and Gazelle sneakers, Ultraboost and Adizero shoes, Track pants and jackets); Massimo Dutti (premium; Tailored shirts and chinos, 100% linen shirts, Wool and cashmere knits, Suits); Nike (premium; Air Force 1 and Dunks, Pegasus running shoes, Dri-FIT training wear); Uniqlo (mid; Supima cotton tees, AIRism innerwear, Oxford and linen shirts, Extra fine merino knits); Zara (mid; Trousers and knit polos, Straight-leg jeans, Linen shirts, Night-out shirts and knits)\n- A, trusted specialists: Andamen (premium; Premium casual shirts, European linen shirts, Formal shirts); Aristobrat (premium; Contrast-collar piqué polos, Knit polos, Henleys and shackets); Craft and Glory (premium; Goodyear-welted leather boots, Full-grain leather bags and belts, Selvedge denim); Decathlon (value; Quechua hiking gear, Kiprun running kit, Budget dri-fit tees, Packable jackets and bags, Adventure); Deployed (value; Armed-forces graphic tees, Military camo polos); Fuaark (mid; Compression tees, Running tees and tanks, Oversized gym tees, Sportswear); Gymshark (premium; Fitted training tees, Lifting shorts and joggers, Rest-day hoodies); Jockey (value; Cotton trunks and vests, Combed-cotton crew tees, Lounge shorts and joggers); Levi's (mid; 501 and 511 jeans, Trucker jackets, Logo tees); Linen Club (mid; Pure linen shirts, Linen trousers, Linen formal shirts); Mango (premium; Suit shirts and trousers, Linen shirts, Knit polos); Manyavar (mid; Kurta sets, Sherwanis and wedding wear, Nehru jacket sets); Marks & Spencer (mid; Easy-iron cotton shirts, Pure cotton tees and polos, Cotton trunks); New Balance (premium; 550 and 9060 sneakers, Fresh Foam running shoes); PUMA (mid; Suede and retro sneakers, Logo tees and trackpants, Nitro running shoes, Informal); Rare Rabbit (premium; Casual cotton shirts, Linen shirts, Satin and velvet shirts, Polos and tees); SBD Apparel (premium; Powerlifting knee sleeves and belts, Competition singlets and shirts); Selected Homme (premium; Minimal shirts and trousers, Cotton and merino knits, Suits and blazers); Snitch (mid; Trend-led casual shirts, Oversized tees, Linen-blend shirts, Jeans and cargos, Footwear, Formal, Informal, Night, Travel); Tasva (mid; Kurta sets, Bandhgalas and bundi sets, Wedding sherwanis); Under Armour (premium; Compression and Tech tees, Charged running shoes, Training shorts)\n- B, good for a specific need: Aesthetic Nation (mid; Compression and oversized tees, Stringers and tank tops, Gym joggers and shorts); AllSaints (luxury; Leather biker jackets, Washed crew tees, Merino knits); Arrow (mid; Formal shirts, Auto Flex trousers, Suits and blazers); Athflex (mid; Compression tees, Stringers and tank tops, Training henleys and shorts); Banana Club (mid; Jacquard and modal shirts, Linen shirts, Embroidered designer shirts, Gurkha trousers); Beyours (mid; Overshirts and corduroy jackets, Minimal everyday shirts, Cargos and linen-blend pants); Blackberrys (mid; Formal shirts, Suits and blazers, Non-iron shirts); Calvin Klein (premium; Logo-waistband trunks, CK Jeans denim, Minimal logo tees); Comet (mid; Chunky everyday sneakers, Statement low-top sneakers); Cult (value; Dry-fit training tees, Joggers and shorts, Budget running shoes, Sportswear); French Crown (mid; Formal shirts, Casual and printed shirts, Festive and party shirts); H&M (mid; Multipack basic tees, Linen-blend shirts, Overshirts, Travel); Harfun (mid; Stretch work shirts, Work polos, Machine-washable blazers, Wrinkle-free travel wear); HRX (value; Budget training tees, Track pants and shorts, Active innerwear); Jack & Jones (mid; Glenn slim-fit jeans, Graphic and basic tees, Bomber and denim jackets); Kalki Fashion (premium; Kurta jacket sets, Embroidered sherwanis, Festive kurta sets); Louis Philippe (mid; Formal shirts, Suits and blazers); Neeman's (mid; Knit comfort sneakers, Merino wool shoes, Lightweight walking shoes); Nobero (value; Joggers and track pants, Oversized tees); Outerworld (premium; Textured knit polos, Occasion polos and shirts, Band-collar polos); Raymond (mid; Suiting fabric and tailoring, Suits and blazers, Formal shirts); SAADAA (mid; Pure linen shirts, Airy cotton-linen shirts, Everyday cotton pants); Senses (premium; Logo-free fitted polos, Crew-neck tees, Quiet-luxury shirts); Terractive (premium; Ultra-soft activewear tees, Cuddle tees, Shorts for walks and runs); The Hamptons (mid; Embroidered shirts, Quirky printed shirts, Linen shirts and trousers, Old-money polos); The Minimal Closet (mid; Heavyweight cotton tees, Terry sweatpants and shorts, 400 GSM oversized hoodies); The North Face (premium; Waterproof shell jackets, Down puffer jackets, Backpacks and duffels); The Unbranded Brand (premium; Raw selvedge jeans, Logo-free denim jackets); Tommy Hilfiger (premium; Piqué polos, Oxford and poplin shirts, Tommy Jeans denim); Turms (mid; Stain-proof, anti-odour shirts, No-wash travel jeans, Anti-odour tees and polos); Van Heusen (mid; Formal shirts, Formal trousers, Innerwear and athleisure); Vincent Chase (value; Polarised sunglasses, Prescription frames); Wellbi (mid; Bamboo crew-neck tees, Bamboo performance tees, Bamboo trunks and briefs); Woodland (mid; Rugged leather boots, Nubuck casual shoes, Outdoor jackets)\n- C, budget and occasional: Asian (value; Budget sports shoes); Highlander (value; Casual shirts, Budget jeans, Graphic tees); MyDesignation (mid; Embroidered relaxed shirts, Oversized graphic tees); NIVIA (value; Football studs, Budget sports gear); Peter England (value; Affordable formal shirts, Formal trousers); Sojanya (value; Silk-blend kurta pyjama sets, Kurta sets with Nehru jacket); Sparx (value; Budget sneakers); Teamspirit (value; Budget polos and tees); The Indian Garage Co (value; Casual shirts, Cargo pants, Relaxed and boxy tees); U.S. Polo Assn. (mid; Piqué polos, Casual shirts, Trunks and vests); Vastramay (mid; Kurta pyjama sets, Festive embroidered kurtas, Sherwanis and Nehru jackets); Westside (value; Affordable casual shirts, Ascot linen-blend shirts, Everyday tees and polos)\n- D, only if nothing else: AhankarWear (mid; Spiritual oversized graphic tees, Heavyweight French terry tees); Coitonic (value; Compression tees, Baggy gym joggers, Dry-fit training tees); Cover It Up (value; Plain 300 GSM hoodies, Custom printed hoodies and tees); DressJet (mid; Premium solid shirts, Safari-style jackets, Knit polos); GymX (mid; Stringers and gym tees, Gym jackets and hoodies, Track pants and shorts); Nexstep Apparel (value; Budget muscle and oversized tees, Joggers and track pants); RedTape (value; Leather formal shoes, Budget everyday sneakers); Samaajik (mid; Embroidered Indian-state tees, Relaxed heavyweight tees); The Souled Store (mid; Licensed Marvel and anime tees, Oversized tees, Joggers and shorts)\n- E, avoid: ASTR (mid; Spiritual oversized graphic tees, Heavyweight oversized tees); Redwolf (mid; Licensed pop-culture tees); THRD (value; Discounted branded tees and polos); Warsan Styles (value; Ties and pocket squares, Cotton-lycra basic tees, Waffle-knit sweaters)\nPrefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.\n</brands>\n\n<physique>\n- Now (measured 2026-07): height 179.5 cm (5′10½″), weight 81.45 kg, body fat 25.4%, shoulder width (across the back) 17 in, chest 38.7 in, waist at the navel 37.5 in, waist at the pelvis 34.5 in, hips 38.5 in, neck 15 in, upper arm flexed 14.5 in, upper arm relaxed 13 in, forearm flexed 11.4 in, thigh 22.5 in, calf 14.5 in.\n- Body composition (smart scale): age 27, lean mass 60.7 kg, muscle mass 57.67 kg, skeletal muscle 48.1%, subcutaneous fat 22.5%, visceral fat 9.\n- Composition he is aiming for: lean mass 69.7 kg, muscle mass 66.2 kg, skeletal muscle 54.8%, subcutaneous fat 13.3%, visceral fat 5.5.\n- Clothes that fit him well measure: chest 42 in, shoulder 17 in, length 29 in, sleeve 25 in, waist 32–34 in, hip 42 in. Compare against size charts where the page has one.\n- At his target body those clothes will measure: chest 45.75 in, shoulder 18.25 in, length 29 in, sleeve 25 in, waist 30–32 in, hip 42 in.\n- Body shape: rectangle now, trapezoid (v) at the target.\n- Proportions now: shoulder to waist (by width) 1.36 (balanced: about 1.60), chest to waist 1.03 (balanced: 1.30–1.40), waist to height 0.531 (balanced: 0.43–0.45), thigh to waist 0.6 (balanced: 0.70–0.75), arm = calf = neck 1.03 (balanced: 1.00 (even)), bmi 25.3 (balanced: 18.5–25).\n- Wears now: tops L, trousers EU 42 (UK 32), shoes UK 10.\n- Sizes he is working towards: tops XXL, trousers EU 40 (UK 30), shoes UK 10. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.\n- Goal physique: weight 82 kg, body fat 15%, shoulder width (across the back) 18.25 in, shoulders around 51 in, chest 42.5 in, waist at the navel 31.75 in, waist at the pelvis 32.5 in, hips 38.5 in, neck 15.75 in, upper arm flexed 15.75 in, upper arm relaxed 14.25 in, forearm flexed 12.25 in, thigh 23.25 in, calf 15.75 in.\n- His goal, in his words: 82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on. Choose cuts, cloths and colours that create that look now.\n</physique>\n\n<already_owned>\nIn the closet or on the wishlist already; do not suggest the same piece again:\n- White tee (Uniqlo, White, cotton)\n- Navy tee (Uniqlo, Navy, cotton)\n- Grey tee (Uniqlo, Heather grey, cotton)\n- Olive tee (Uniqlo, Olive, cotton)\n- Stripe half-sleeve shirt (H&M, Beige/white stripe, linen)\n- Navy linen half-sleeve shirt (H&M, Navy, linen)\n- White linen camp-collar shirt (Zara, White, linen)\n- Brown/taupe linen shirt (Zara, Brown/Taupe, linen)\n- Deep blue linen-cotton shirt (Zara, Deep blue, linen/cotton)\n- Navy zip polo (Zara, Dark navy, knit/cotton)\n- Grey zip polo (Zara, Grey, knit)\n- Khaki zip polo (Mango, Khaki, polyester)\n- White knit zip polo (Snitch, White, knit)\n- Ecru half-sleeve zip polo (Zara, Ecru/Beige, knit/cotton)\n- Camel half-sleeve zip polo (Zara, Camel, cotton/knit)\n- Brown contrast-collar zip polo (Snitch, Brown, knit/cotton)\n- Ecru linen polo (Zara, Ecru, linen)\n- Anthracite chinos (Zara, Anthracite grey, cotton)\n- Beige chinos (Zara, Beige, cotton)\n- Brown chinos (Zara, Brown, cotton)\n- Dark navy linen trousers (Zara, Navy blue, linen)\n- Linen Bermuda shorts (Zara, Light beige, linen)\n- Camel suede jacket (Zara, Camel, faux suede)\n- Olive bomber (H&M, Dark khaki green)\n- Navy varsity (Zara, Navy, faux suede)\n- Taupe boxy overshirt (Zara, Brown/Taupe)\n- Dark grey boxy overshirt (H&M, Dark grey)\n- Charcoal beanie (Uniqlo, Charcoal, knit)\n- Navy cap (Uniqlo, Navy)\n- Penny loafers (Zara, Brown, leather)\n- White leather trainers (Zara, White, leather)\n- Black woven slip-ons (HRX, Black)\n- Delta-20 running shoes (Asian, White)\n- Cult gym shoes (Cult, Black)\n- RXN powerlifting shoes (RXN, White)\n- Cult running shoes (Cult, Black)\n- NIVIA Carbonite football studs (NIVIA, Red)\n- White Sparx sneakers (Sparx, White, synthetic)\n- PUMA C-Block sneakers (PUMA, White, synthetic/mesh)\n- Black RS Surge (PUMA, Black)\n- White RS Surge (PUMA, White)\n- Beige chunky sneakers (Beige)\n- BMW M Motorsport Caven 2.0 (PUMA, White)\n- BMW M Motorsport CA Match (PUMA, Black)\n- Adidas Grand Court Base 2.0 (Adidas, Cloud white, synthetic)\n- Porsche Court Classic (PUMA, Beige)\n- Nike Air Force 1 ’07 (Nike, White, leather)\n- PUMA Suede Charles F. Stead II (PUMA, PUMA White (cream suede), suede)\n- Ferrari Suede OG (PUMA, Black, suede)\n- Tan Oxfords (RedTape, Tan)\n- Brown Oxfords (RedTape, Brown)\n- Black loafers (Zara, Black)\n- Beige high-top suede boots (Zara, Beige suede, suede)\n- Beige suede Chelsea boots (Snitch, Beige suede, suede)\n- Brown leather Chelsea boots (Zara, Brown, leather/suede)\n- Black leather Chelsea boots (Zara, Black, leather)\n- Beige suede chukka boots (Zara, Beige suede, suede)\n- Brown sandals (Snitch, Brown)\n- Brown juttis (Zara, Brown)\n- Black derbies (Zara, Black)\n</already_owned>\n\n<rules>\n1. Start with the brand's official India site, then Amazon.in, Flipkart, Myntra and AJIO. Open product pages, not just search results.\n2. Many retail sites refuse automated visits. Amazon.in and brands' own Shopify shops usually open; Myntra, AJIO, H&M and Zara often refuse or time out. Try a site at most twice, then move on.\n3. When a product page will not open, you may still suggest the product from what search results show (its name, brand, price and link). Start its why with \"Unverified:\" and leave imageUrls empty unless you have real product image URLs.\n4. Only suggest products sold in India now, at their listed price in ₹ (not a coupon price).\n5. Links: the product page only, without tracking, ref, tag or utm parameters (Amazon: https://www.amazon.in/dp/<ASIN>).\n6. Photos: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots. Never another product's photo.\n7. Check the colour in the photos, not just the colour name. Read the composition; prefer natural fibres.\n8. Skip unbranded marketplace items and anything rated under 3.8 stars.\n9. Vary the options across brands or retailers where you can, and return your best options even when some are unverified; an empty list is only right when nothing at all matches.\n</rules>\n\n<output>\nAnswer with the structured result only.\n- summary: one or two sentences on what you found and any trade-offs.\n- suggestions, each with: name (short: colour + garment, e.g. \"Navy linen camp-collar shirt\"), productName (as the retailer names it), brand, retailer, link, articleNo (if the page shows one), price (₹ number, or null), category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"cotton\"]), fit, sleeve, pattern, tier, seasons, why and imageUrls.\n- why: one or two sentences on why it suits the request and what it does for his physique and goal.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter.\n</output>",
+      "status": "ready",
+      "suggestions": [
+        {
+          "id": "6f3f734f-debc-427e-911b-1e2ccba6e757",
+          "name": "Slate grey chunky 9060 sneakers",
+          "productName": "New Balance 9060 Slate Grey",
+          "brand": "New Balance",
+          "retailer": "VegNonVeg",
+          "link": "https://www.vegnonveg.com/products/new-balance-9060-slate-grey_1",
+          "articleNo": "U9060IRD",
+          "price": 17999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "grey",
+              "name": "Slate Grey",
+              "hex": "#7b7f84"
+            }
+          ],
+          "materials": [
+            "suede",
+            "mesh",
+            "rubber"
+          ],
+          "pattern": "textured",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Mid grey sits halfway between black and white, so it works with all four of your denim colours. The tall, stacked 9060 sole fills out the bottom of a straight leg, which makes your shoulders look wider by contrast. It adds height too, and the suede and mesh upper is cooler in the heat than solid leather.",
+          "imageIds": [
+            "e6ea9ca1-de7e-4b28-acf7-48e622b1b1dc",
+            "ac660800-66c1-4085-971c-0d37e71cb69f",
+            "869da73e-2b85-4895-9fa4-b87268e23194",
+            "4a39bd5a-27e2-4816-af23-ebda073130c3"
+          ]
+        },
+        {
+          "id": "f1bee97c-7fae-40e9-8fe1-30e876ccb84f",
+          "name": "Black chunky 9060 sneakers",
+          "productName": "New Balance 9060 Black",
+          "brand": "New Balance",
+          "retailer": "Superkicks",
+          "link": "https://www.superkicks.in/products/9060-black",
+          "price": 17999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "black",
+              "name": "Black"
+            }
+          ],
+          "materials": [
+            "suede",
+            "mesh",
+            "rubber"
+          ],
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: Superkicks blocked me, so stock and UK 10 aren't confirmed; ₹17,999 is the usual 9060 price there. Under black denim the shoe matches the jeans, so the leg reads as one long line, and the chunky sole fills out a straight hem. Unlike your sleek black RS Surge pair, this is the bulky silhouette you asked for.",
+          "imageIds": [
+            "ba64b49e-b03b-415c-9e97-4898ba7fc3bd"
+          ]
+        },
+        {
+          "id": "1452d005-f842-40ff-9d13-ea9f3eb66e21",
+          "name": "Pearl grey and linen chunky 9060 sneakers",
+          "productName": "New Balance 9060 Pearl Grey Linen",
+          "brand": "New Balance",
+          "retailer": "Superkicks",
+          "link": "https://www.superkicks.in/products/new-balance-9060-pearl-grey-linen",
+          "price": 17999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "cream",
+              "name": "Pearl Grey / Linen"
+            }
+          ],
+          "materials": [
+            "suede",
+            "mesh",
+            "rubber"
+          ],
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: Superkicks blocked me, so stock and UK 10 aren't confirmed; ₹17,999 is the usual 9060 price there. The pale grey and cream are close to white and beige denim, so the leg looks longer, and with blue jeans they keep things light and summery. The big sole carries the weight of a straight leg.",
+          "imageIds": [
+            "6054e8f5-6730-41c2-b527-7066cd6a5a08"
+          ]
+        },
+        {
+          "id": "2fd1c24b-c0e6-47b2-b7e1-5094f4fe762b",
+          "name": "Grey 1906 sneakers",
+          "productName": "New Balance 1906 Grey",
+          "brand": "New Balance",
+          "retailer": "Superkicks",
+          "link": "https://www.superkicks.in/products/new-balance-1906-grey",
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "grey",
+              "name": "Grey"
+            }
+          ],
+          "materials": [
+            "mesh",
+            "synthetic",
+            "rubber"
+          ],
+          "pattern": "textured",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: Superkicks blocked me, so price, stock and UK 10 aren't confirmed (other 1906 pairs in India list at ₹16,999). This is a slimmer chunky shoe with a sportier 2000s running look. Grey goes with all four denim colours, and the all-mesh upper is the most breathable option here, though it looks a bit lighter under a wide straight hem than the 9060.",
+          "imageIds": [
+            "1a6bda54-b454-43e6-b158-c68c3df5d821"
+          ]
+        }
+      ],
+      "startedAt": "2026-12-09T09:26:17.067Z",
+      "finishedAt": "2026-12-09T09:27:58.743Z",
+      "summary": "I could only fully check one pair. The New Balance 9060 in Slate Grey is on VegNonVeg for ₹17,999 and UK 10 is in its size list, so it's my first pick. Superkicks kept blocking me, so I couldn't check stock, sizes or photos for the 9060 in Black, the 9060 in Pearl Grey/Linen or the 1906 in Grey. Those three are marked Unverified. Your beige and white denim are already covered by the beige chunky sneakers, white Air Force 1s and PUMA RS Surge pairs you own. That's why I put grey first: it's the one colour that goes with all four denim washes. The cream 9060s on VegNonVeg (Sea Salt and Linen) are sold out, and the Incense colourway isn't offered in UK 10.",
+      "costUsd": 0.4525190999999999
+    },
+    {
+      "text": "Chunky New Balance Shoes to be paired with straight fit black, grey, blue, beige and white denim jeans for my physique but look only on Myntra, preferably white, off white, beige colours. Can list upto 10 products. I wear UK10 size.",
+      "filters": {
+        "occasionIds": [],
+        "seasons": [],
+        "colors": [],
+        "textiles": [],
+        "fits": [],
+        "patterns": [],
+        "tiers": [],
+        "brandIds": [],
+        "pairsWith": [],
+        "retailers": [],
+        "count": 4
+      },
+      "id": "f9d9b640-0876-478f-8297-9e8abea186c2",
+      "createdAt": "2026-12-09T09:29:38.262Z",
+      "prompt": "You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best 4 options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.\n\n<request>\n\"Chunky New Balance Shoes to be paired with straight fit black, grey, blue, beige and white denim jeans for my physique but look only on Myntra, preferably white, off white, beige colours. Can list upto 10 products. I wear UK10 size.\"\n</request>\n\n<wearer>\n- Sizes: tops L, bottoms EU 42 (UK 32), shoes UK 10. Only suggest pieces that come in this size when the page lists sizes.\n- Fits he buys: regular, straight or boxy; no skinny or slim cuts, oversized only if asked.\n- Style: core essentials in natural fibres (Zara, Uniqlo and the like), relaxed and resort-leaning rather than office-formal, mostly neutral colours.\n- Climate: India, hot and humid for most of the year, so breathable cloth matters.\n- Styling aims every look is scored on:\n  - Shoulders: build the shoulder line. Wear: Collars that stand: Oxford button-downs, camp and open collars, Structured cloth: twill, denim, leather, Boxy cuts and open overshirts. Skip: Dropped shoulder seams and oversized tees, Limp, thin cloth on its own.\n  - Chest: keep the chest clean. Wear: Cloth with body: Oxford, piqué, waffle, open knit, A heavier tee, or an open shirt over it, Vertical stripes up top. Skip: Thin, clingy jersey on its own, Rib knit, and dry-fit outside the gym.\n  - Waist: skim the waist. Wear: Regular cuts with a little ease, Hems that stop at the hip, worn untucked, Top and trousers close in tone. Skip: Banded or ribbed hems that gather at the waist, A hard colour break there, like a dark top over light trousers.\n  - Legs: lengthen the leg. Wear: Straight or regular legs, mid or high rise, Ankle-length hems that show the shoe, Tops that sit short rather than long. Skip: Slim legs, cuffed joggers and bulky cargo pockets, Shine or leather below the waist.\n  - Footwear: finish the leg line. Wear: Shoes close in tone to the trousers, so the leg reads long, Loafers with linen, drawstrings and shorts: the resort classic, Chelsea boots or chunky soles under straight jeans. Skip: Brown shoes under black trousers, Sporty sneakers with tailored trousers, loafers with ripped denim.\n  - Mood: relaxed, not formal. Wear: Resort over office: linen, seersucker and open knit in the heat, Cloth that suits the season, so you stay comfortable, One pattern and one accent colour per look at most. Skip: Suiting outside events, Gym fabrics on the street.\n</wearer>\n\n<brands>\nHis own tier list, S best and E worst (price band; what each brand is known for):\n- S, rebuy without thinking: Adidas (premium; Samba and Gazelle sneakers, Ultraboost and Adizero shoes, Track pants and jackets); Massimo Dutti (premium; Tailored shirts and chinos, 100% linen shirts, Wool and cashmere knits, Suits); Nike (premium; Air Force 1 and Dunks, Pegasus running shoes, Dri-FIT training wear); Uniqlo (mid; Supima cotton tees, AIRism innerwear, Oxford and linen shirts, Extra fine merino knits); Zara (mid; Trousers and knit polos, Straight-leg jeans, Linen shirts, Night-out shirts and knits)\n- A, trusted specialists: Andamen (premium; Premium casual shirts, European linen shirts, Formal shirts); Aristobrat (premium; Contrast-collar piqué polos, Knit polos, Henleys and shackets); Craft and Glory (premium; Goodyear-welted leather boots, Full-grain leather bags and belts, Selvedge denim); Decathlon (value; Quechua hiking gear, Kiprun running kit, Budget dri-fit tees, Packable jackets and bags, Adventure); Deployed (value; Armed-forces graphic tees, Military camo polos); Fuaark (mid; Compression tees, Running tees and tanks, Oversized gym tees, Sportswear); Gymshark (premium; Fitted training tees, Lifting shorts and joggers, Rest-day hoodies); Jockey (value; Cotton trunks and vests, Combed-cotton crew tees, Lounge shorts and joggers); Levi's (mid; 501 and 511 jeans, Trucker jackets, Logo tees); Linen Club (mid; Pure linen shirts, Linen trousers, Linen formal shirts); Mango (premium; Suit shirts and trousers, Linen shirts, Knit polos); Manyavar (mid; Kurta sets, Sherwanis and wedding wear, Nehru jacket sets); Marks & Spencer (mid; Easy-iron cotton shirts, Pure cotton tees and polos, Cotton trunks); New Balance (premium; 550 and 9060 sneakers, Fresh Foam running shoes); PUMA (mid; Suede and retro sneakers, Logo tees and trackpants, Nitro running shoes, Informal); Rare Rabbit (premium; Casual cotton shirts, Linen shirts, Satin and velvet shirts, Polos and tees); SBD Apparel (premium; Powerlifting knee sleeves and belts, Competition singlets and shirts); Selected Homme (premium; Minimal shirts and trousers, Cotton and merino knits, Suits and blazers); Snitch (mid; Trend-led casual shirts, Oversized tees, Linen-blend shirts, Jeans and cargos, Footwear, Formal, Informal, Night, Travel); Tasva (mid; Kurta sets, Bandhgalas and bundi sets, Wedding sherwanis); Under Armour (premium; Compression and Tech tees, Charged running shoes, Training shorts)\n- B, good for a specific need: Aesthetic Nation (mid; Compression and oversized tees, Stringers and tank tops, Gym joggers and shorts); AllSaints (luxury; Leather biker jackets, Washed crew tees, Merino knits); Arrow (mid; Formal shirts, Auto Flex trousers, Suits and blazers); Athflex (mid; Compression tees, Stringers and tank tops, Training henleys and shorts); Banana Club (mid; Jacquard and modal shirts, Linen shirts, Embroidered designer shirts, Gurkha trousers); Beyours (mid; Overshirts and corduroy jackets, Minimal everyday shirts, Cargos and linen-blend pants); Blackberrys (mid; Formal shirts, Suits and blazers, Non-iron shirts); Calvin Klein (premium; Logo-waistband trunks, CK Jeans denim, Minimal logo tees); Comet (mid; Chunky everyday sneakers, Statement low-top sneakers); Cult (value; Dry-fit training tees, Joggers and shorts, Budget running shoes, Sportswear); French Crown (mid; Formal shirts, Casual and printed shirts, Festive and party shirts); H&M (mid; Multipack basic tees, Linen-blend shirts, Overshirts, Travel); Harfun (mid; Stretch work shirts, Work polos, Machine-washable blazers, Wrinkle-free travel wear); HRX (value; Budget training tees, Track pants and shorts, Active innerwear); Jack & Jones (mid; Glenn slim-fit jeans, Graphic and basic tees, Bomber and denim jackets); Kalki Fashion (premium; Kurta jacket sets, Embroidered sherwanis, Festive kurta sets); Louis Philippe (mid; Formal shirts, Suits and blazers); Neeman's (mid; Knit comfort sneakers, Merino wool shoes, Lightweight walking shoes); Nobero (value; Joggers and track pants, Oversized tees); Outerworld (premium; Textured knit polos, Occasion polos and shirts, Band-collar polos); Raymond (mid; Suiting fabric and tailoring, Suits and blazers, Formal shirts); SAADAA (mid; Pure linen shirts, Airy cotton-linen shirts, Everyday cotton pants); Senses (premium; Logo-free fitted polos, Crew-neck tees, Quiet-luxury shirts); Terractive (premium; Ultra-soft activewear tees, Cuddle tees, Shorts for walks and runs); The Hamptons (mid; Embroidered shirts, Quirky printed shirts, Linen shirts and trousers, Old-money polos); The Minimal Closet (mid; Heavyweight cotton tees, Terry sweatpants and shorts, 400 GSM oversized hoodies); The North Face (premium; Waterproof shell jackets, Down puffer jackets, Backpacks and duffels); The Unbranded Brand (premium; Raw selvedge jeans, Logo-free denim jackets); Tommy Hilfiger (premium; Piqué polos, Oxford and poplin shirts, Tommy Jeans denim); Turms (mid; Stain-proof, anti-odour shirts, No-wash travel jeans, Anti-odour tees and polos); Van Heusen (mid; Formal shirts, Formal trousers, Innerwear and athleisure); Vincent Chase (value; Polarised sunglasses, Prescription frames); Wellbi (mid; Bamboo crew-neck tees, Bamboo performance tees, Bamboo trunks and briefs); Woodland (mid; Rugged leather boots, Nubuck casual shoes, Outdoor jackets)\n- C, budget and occasional: Asian (value; Budget sports shoes); Highlander (value; Casual shirts, Budget jeans, Graphic tees); MyDesignation (mid; Embroidered relaxed shirts, Oversized graphic tees); NIVIA (value; Football studs, Budget sports gear); Peter England (value; Affordable formal shirts, Formal trousers); Sojanya (value; Silk-blend kurta pyjama sets, Kurta sets with Nehru jacket); Sparx (value; Budget sneakers); Teamspirit (value; Budget polos and tees); The Indian Garage Co (value; Casual shirts, Cargo pants, Relaxed and boxy tees); U.S. Polo Assn. (mid; Piqué polos, Casual shirts, Trunks and vests); Vastramay (mid; Kurta pyjama sets, Festive embroidered kurtas, Sherwanis and Nehru jackets); Westside (value; Affordable casual shirts, Ascot linen-blend shirts, Everyday tees and polos)\n- D, only if nothing else: AhankarWear (mid; Spiritual oversized graphic tees, Heavyweight French terry tees); Coitonic (value; Compression tees, Baggy gym joggers, Dry-fit training tees); Cover It Up (value; Plain 300 GSM hoodies, Custom printed hoodies and tees); DressJet (mid; Premium solid shirts, Safari-style jackets, Knit polos); GymX (mid; Stringers and gym tees, Gym jackets and hoodies, Track pants and shorts); Nexstep Apparel (value; Budget muscle and oversized tees, Joggers and track pants); RedTape (value; Leather formal shoes, Budget everyday sneakers); Samaajik (mid; Embroidered Indian-state tees, Relaxed heavyweight tees); The Souled Store (mid; Licensed Marvel and anime tees, Oversized tees, Joggers and shorts)\n- E, avoid: ASTR (mid; Spiritual oversized graphic tees, Heavyweight oversized tees); Redwolf (mid; Licensed pop-culture tees); THRD (value; Discounted branded tees and polos); Warsan Styles (value; Ties and pocket squares, Cotton-lycra basic tees, Waffle-knit sweaters)\nPrefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.\n</brands>\n\n<physique>\n- Now (measured 2026-07): height 179.5 cm (5′10½″), weight 81.45 kg, body fat 25.4%, shoulder width (across the back) 17 in, chest 38.7 in, waist at the navel 37.5 in, waist at the pelvis 34.5 in, hips 38.5 in, neck 15 in, upper arm flexed 14.5 in, upper arm relaxed 13 in, forearm flexed 11.4 in, thigh 22.5 in, calf 14.5 in.\n- Body composition (smart scale): age 27, lean mass 60.7 kg, muscle mass 57.67 kg, skeletal muscle 48.1%, subcutaneous fat 22.5%, visceral fat 9.\n- Composition he is aiming for: lean mass 69.7 kg, muscle mass 66.2 kg, skeletal muscle 54.8%, subcutaneous fat 13.3%, visceral fat 5.5.\n- Clothes that fit him well measure: chest 42 in, shoulder 17 in, length 29 in, sleeve 25 in, waist 32–34 in, hip 42 in. Compare against size charts where the page has one.\n- At his target body those clothes will measure: chest 45.75 in, shoulder 18.25 in, length 29 in, sleeve 25 in, waist 30–32 in, hip 42 in.\n- Body shape: rectangle now, trapezoid (v) at the target.\n- Proportions now: shoulder to waist (by width) 1.36 (balanced: about 1.60), chest to waist 1.03 (balanced: 1.30–1.40), waist to height 0.531 (balanced: 0.43–0.45), thigh to waist 0.6 (balanced: 0.70–0.75), arm = calf = neck 1.03 (balanced: 1.00 (even)), bmi 25.3 (balanced: 18.5–25).\n- Wears now: tops L, trousers EU 42 (UK 32), shoes UK 10.\n- Sizes he is working towards: tops XXL, trousers EU 40 (UK 30), shoes UK 10. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.\n- Goal physique: weight 82 kg, body fat 15%, shoulder width (across the back) 18.25 in, shoulders around 51 in, chest 42.5 in, waist at the navel 31.75 in, waist at the pelvis 32.5 in, hips 38.5 in, neck 15.75 in, upper arm flexed 15.75 in, upper arm relaxed 14.25 in, forearm flexed 12.25 in, thigh 23.25 in, calf 15.75 in.\n- His goal, in his words: 82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on. Choose cuts, cloths and colours that create that look now.\n</physique>\n\n<already_owned>\nIn the closet or on the wishlist already; do not suggest the same piece again:\n- White tee (Uniqlo, White, cotton)\n- Navy tee (Uniqlo, Navy, cotton)\n- Grey tee (Uniqlo, Heather grey, cotton)\n- Olive tee (Uniqlo, Olive, cotton)\n- Stripe half-sleeve shirt (H&M, Beige/white stripe, linen)\n- Navy linen half-sleeve shirt (H&M, Navy, linen)\n- White linen camp-collar shirt (Zara, White, linen)\n- Brown/taupe linen shirt (Zara, Brown/Taupe, linen)\n- Deep blue linen-cotton shirt (Zara, Deep blue, linen/cotton)\n- Navy zip polo (Zara, Dark navy, knit/cotton)\n- Grey zip polo (Zara, Grey, knit)\n- Khaki zip polo (Mango, Khaki, polyester)\n- White knit zip polo (Snitch, White, knit)\n- Ecru half-sleeve zip polo (Zara, Ecru/Beige, knit/cotton)\n- Camel half-sleeve zip polo (Zara, Camel, cotton/knit)\n- Brown contrast-collar zip polo (Snitch, Brown, knit/cotton)\n- Ecru linen polo (Zara, Ecru, linen)\n- Anthracite chinos (Zara, Anthracite grey, cotton)\n- Beige chinos (Zara, Beige, cotton)\n- Brown chinos (Zara, Brown, cotton)\n- Dark navy linen trousers (Zara, Navy blue, linen)\n- Linen Bermuda shorts (Zara, Light beige, linen)\n- Camel suede jacket (Zara, Camel, faux suede)\n- Olive bomber (H&M, Dark khaki green)\n- Navy varsity (Zara, Navy, faux suede)\n- Taupe boxy overshirt (Zara, Brown/Taupe)\n- Dark grey boxy overshirt (H&M, Dark grey)\n- Charcoal beanie (Uniqlo, Charcoal, knit)\n- Navy cap (Uniqlo, Navy)\n- Penny loafers (Zara, Brown, leather)\n- White leather trainers (Zara, White, leather)\n- Black woven slip-ons (HRX, Black)\n- Delta-20 running shoes (Asian, White)\n- Cult gym shoes (Cult, Black)\n- RXN powerlifting shoes (RXN, White)\n- Cult running shoes (Cult, Black)\n- NIVIA Carbonite football studs (NIVIA, Red)\n- White Sparx sneakers (Sparx, White, synthetic)\n- PUMA C-Block sneakers (PUMA, White, synthetic/mesh)\n- Black RS Surge (PUMA, Black)\n- White RS Surge (PUMA, White)\n- Beige chunky sneakers (Beige)\n- BMW M Motorsport Caven 2.0 (PUMA, White)\n- BMW M Motorsport CA Match (PUMA, Black)\n- Adidas Grand Court Base 2.0 (Adidas, Cloud white, synthetic)\n- Porsche Court Classic (PUMA, Beige)\n- Nike Air Force 1 ’07 (Nike, White, leather)\n- PUMA Suede Charles F. Stead II (PUMA, PUMA White (cream suede), suede)\n- Ferrari Suede OG (PUMA, Black, suede)\n- Tan Oxfords (RedTape, Tan)\n- Brown Oxfords (RedTape, Brown)\n- Black loafers (Zara, Black)\n- Beige high-top suede boots (Zara, Beige suede, suede)\n- Beige suede Chelsea boots (Snitch, Beige suede, suede)\n- Brown leather Chelsea boots (Zara, Brown, leather/suede)\n- Black leather Chelsea boots (Zara, Black, leather)\n- Beige suede chukka boots (Zara, Beige suede, suede)\n- Brown sandals (Snitch, Brown)\n- Brown juttis (Zara, Brown)\n- Black derbies (Zara, Black)\n</already_owned>\n\n<rules>\n1. Start with the brand's official India site, then Amazon.in, Flipkart, Myntra and AJIO. Open product pages, not just search results.\n2. Many retail sites refuse automated visits. Amazon.in and brands' own Shopify shops usually open; Myntra, AJIO, H&M and Zara often refuse or time out. Try a site at most twice, then move on.\n3. When a product page will not open, you may still suggest the product from what search results show (its name, brand, price and link). Start its why with \"Unverified:\" and leave imageUrls empty unless you have real product image URLs.\n4. Only suggest products sold in India now, at their listed price in ₹ (not a coupon price).\n5. Links: the product page only, without tracking, ref, tag or utm parameters (Amazon: https://www.amazon.in/dp/<ASIN>).\n6. Photos: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots. Never another product's photo.\n7. Check the colour in the photos, not just the colour name. Read the composition; prefer natural fibres.\n8. Skip unbranded marketplace items and anything rated under 3.8 stars.\n9. Vary the options across brands or retailers where you can, and return your best options even when some are unverified; an empty list is only right when nothing at all matches.\n</rules>\n\n<output>\nAnswer with the structured result only.\n- summary: one or two sentences on what you found and any trade-offs.\n- suggestions, each with: name (short: colour + garment, e.g. \"Navy linen camp-collar shirt\"), productName (as the retailer names it), brand, retailer, link, articleNo (if the page shows one), price (₹ number, or null), category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"cotton\"]), fit, sleeve, pattern, tier, seasons, why and imageUrls.\n- why: one or two sentences on why it suits the request and what it does for his physique and goal.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter.\n</output>",
+      "status": "ready",
+      "suggestions": [
+        {
+          "id": "a42d941c-0ea8-43ab-97ef-84a4ee122b56",
+          "name": "White chunky 9060 sneakers",
+          "productName": "New Balance 9060 WHITE Unisex Casual Shoes",
+          "brand": "New Balance",
+          "retailer": "Myntra",
+          "link": "https://www.myntra.com/sports-shoes/newbalance/new-balance-unisex-woven-design-training-or-gym-shoes/24418424/buy",
+          "articleNo": "24418424",
+          "price": 19999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "white",
+              "name": "White"
+            }
+          ],
+          "materials": [
+            "leather",
+            "mesh",
+            "synthetic"
+          ],
+          "fit": "regular",
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: search results show a 4.6★ rating, a leather and mesh upper, and ₹19,999; I couldn't check the photos or UK 10 stock. The tall, stepped 9060 sole gives a straight jean leg a solid base so it doesn't look thin at the hem, and the white upper works with all five of your denim colours, best of all white, beige and light blue, where the leg reads as one long line.",
+          "imageIds": [
+            "8a4d97a9-4732-4782-87ef-07734ef0e73e"
+          ]
+        },
+        {
+          "id": "40bd4a98-a79c-4a64-997e-b710e464ffa1",
+          "name": "Sea-salt and silver 1906R sneakers",
+          "productName": "New Balance Men 1906R Sneakers",
+          "brand": "New Balance",
+          "retailer": "Myntra",
+          "link": "https://www.myntra.com/casual-shoes/newbalance/new-balance-men-1906r-sneakers/34940703/buy",
+          "articleNo": "34940703",
+          "price": 8499,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "cream",
+              "name": "Metallic silver / Sea salt"
+            }
+          ],
+          "materials": [
+            "mesh",
+            "synthetic"
+          ],
+          "fit": "regular",
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "why": "Unverified: search results show a cream mesh upper with silver overlays at ₹8,499 (MRP ₹16,999), sold by Truecom Retail, but I couldn't confirm UK 10 stock. The breathable mesh suits the humidity, and the off-white base with silver trim goes with both grey and blue denim, so the shoe still finishes the leg cleanly without competing with it.",
+          "imageIds": [
+            "b415f3dc-12a7-4bef-b324-2fb41f78ba92"
+          ]
+        },
+        {
+          "id": "2ea26d9b-e902-43fd-b9ce-dde297578f59",
+          "name": "Off-white chunky 2002R sneakers",
+          "productName": "New Balance Men Woven Design 2002 Sneakers",
+          "brand": "New Balance",
+          "retailer": "Myntra",
+          "link": "https://www.myntra.com/casual-shoes/new+balance/new-balance-men-woven-design-2002-sneakers/34940713/buy",
+          "articleNo": "34940713",
+          "price": 8499,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "white",
+              "name": "White / Off-white"
+            }
+          ],
+          "materials": [
+            "suede",
+            "mesh",
+            "synthetic"
+          ],
+          "fit": "regular",
+          "pattern": "textured",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: search results show buyer reviews calling it a white/off-white pair, at about ₹8,499; I couldn't confirm the exact colour, the price or UK 10 stock. The 2002R has a solid, lower-profile chunky sole that fills out a straight jean hem without looking over the top. The off-white and suede mix sits especially well with beige and ecru denim, so your polos, jeans and shoes stay close in tone.",
+          "imageIds": [
+            "712456ea-d917-4244-bae0-d0d8f0548fb3"
+          ]
+        },
+        {
+          "id": "47c8d711-3bdb-4f83-a2c9-efeb9bb38e04",
+          "name": "White 530 retro runner sneakers",
+          "productName": "New Balance Unisex 530 Sneakers",
+          "brand": "New Balance",
+          "retailer": "Myntra",
+          "link": "https://www.myntra.com/casual-shoes/newbalance/new-balance-unisex-530-sneakers/36427561/buy",
+          "articleNo": "36427561",
+          "price": 5999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "white",
+              "name": "White"
+            }
+          ],
+          "materials": [
+            "synthetic",
+            "mesh"
+          ],
+          "fit": "regular",
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "why": "Unverified: search results list the brand colour as White at ₹5,999 (MRP ₹11,999); I couldn't confirm UK 10 stock. This is the cheapest and lightest of the chunky options, with an airy mesh upper and enough sole to sit cleanly under ankle-length straight jeans in any of your five colours.",
+          "imageIds": [
+            "04b2f64e-2a95-4a8b-8a45-18f62c5c7f70"
+          ]
+        },
+        {
+          "id": "45dbbcb9-c701-4d00-88d5-e0bd7da5cee8",
+          "name": "Grey 9060 sneakers",
+          "productName": "New Balance Men Woven Design 9060 Sneakers",
+          "brand": "New Balance",
+          "retailer": "Myntra",
+          "link": "https://www.myntra.com/casual-shoes/newbalance/new-balance-men-woven-design-9060-sneakers/28873260/buy",
+          "articleNo": "28873260",
+          "price": 17999,
+          "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
+          "colors": [
+            {
+              "family": "grey",
+              "name": "Grey"
+            }
+          ],
+          "materials": [
+            "leather",
+            "mesh"
+          ],
+          "fit": "regular",
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "why": "Unverified: search results show a 4.4★ rating, a leather and mesh upper, and ₹17,999, with the brand colour listed as grey rather than white or beige; I couldn't check the photos or UK 10 stock. Pick this if your grey and black jeans get the most wear: a grey shoe under grey denim makes the leg look longer, and it still has the full 9060 chunk.",
+          "imageIds": [
+            "6657733b-2d06-4a5a-b714-aaf955944d22"
+          ]
+        }
+      ],
+      "startedAt": "2026-12-09T09:29:38.277Z",
+      "finishedAt": "2026-12-09T09:33:33.811Z",
+      "summary": "I found five chunky New Balance pairs on Myntra in white, sea-salt, off-white and pale grey, but I couldn't check any of them myself: Myntra's product pages timed out every time I tried. That means UK 10 stock, current prices and the colours in the photos are all unconfirmed, so check each before buying. The best pick is the white 9060 (₹19,999): it has the biggest sole and is a different shape from the RS Surge and beige chunky pairs you already own. The 1906R and 2002R give a similar chunky look for under half the price, and the grey 9060 is an option if you lean towards your black and grey jeans.",
+      "costUsd": 0.3499361
+    },
+    {
+      "text": "Look for cargo denims as straight fit UK32",
+      "filters": {
+        "occasionIds": [],
+        "seasons": [],
+        "colors": [],
+        "textiles": [],
+        "fits": [],
+        "patterns": [],
+        "tiers": [],
+        "brandIds": [],
+        "pairsWith": [],
+        "retailers": [],
+        "count": 4
+      },
+      "id": "bff251f4-48a1-49cb-8be8-4d2b807d4e87",
+      "createdAt": "2026-12-09T09:36:43.090Z",
+      "prompt": "You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best 4 options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.\n\n<request>\n\"Look for cargo denims as straight fit UK32\"\n</request>\n\n<wearer>\n- Sizes: tops L, bottoms EU 42 (UK 32), shoes UK 10. Only suggest pieces that come in this size when the page lists sizes.\n- Fits he buys: regular, straight or boxy; no skinny or slim cuts, oversized only if asked.\n- Style: core essentials in natural fibres (Zara, Uniqlo and the like), relaxed and resort-leaning rather than office-formal, mostly neutral colours.\n- Climate: India, hot and humid for most of the year, so breathable cloth matters.\n- Styling aims every look is scored on:\n  - Shoulders: build the shoulder line. Wear: Collars that stand: Oxford button-downs, camp and open collars, Structured cloth: twill, denim, leather, Boxy cuts and open overshirts. Skip: Dropped shoulder seams and oversized tees, Limp, thin cloth on its own.\n  - Chest: keep the chest clean. Wear: Cloth with body: Oxford, piqué, waffle, open knit, A heavier tee, or an open shirt over it, Vertical stripes up top. Skip: Thin, clingy jersey on its own, Rib knit, and dry-fit outside the gym.\n  - Waist: skim the waist. Wear: Regular cuts with a little ease, Hems that stop at the hip, worn untucked, Top and trousers close in tone. Skip: Banded or ribbed hems that gather at the waist, A hard colour break there, like a dark top over light trousers.\n  - Legs: lengthen the leg. Wear: Straight or regular legs, mid or high rise, Ankle-length hems that show the shoe, Tops that sit short rather than long. Skip: Slim legs, cuffed joggers and bulky cargo pockets, Shine or leather below the waist.\n  - Footwear: finish the leg line. Wear: Shoes close in tone to the trousers, so the leg reads long, Loafers with linen, drawstrings and shorts: the resort classic, Chelsea boots or chunky soles under straight jeans. Skip: Brown shoes under black trousers, Sporty sneakers with tailored trousers, loafers with ripped denim.\n  - Mood: relaxed, not formal. Wear: Resort over office: linen, seersucker and open knit in the heat, Cloth that suits the season, so you stay comfortable, One pattern and one accent colour per look at most. Skip: Suiting outside events, Gym fabrics on the street.\n</wearer>\n\n<brands>\nHis own tier list, S best and E worst (price band; what each brand is known for):\n- S, rebuy without thinking: Adidas (premium; Samba and Gazelle sneakers, Ultraboost and Adizero shoes, Track pants and jackets); Massimo Dutti (premium; Tailored shirts and chinos, 100% linen shirts, Wool and cashmere knits, Suits); Nike (premium; Air Force 1 and Dunks, Pegasus running shoes, Dri-FIT training wear); Uniqlo (mid; Supima cotton tees, AIRism innerwear, Oxford and linen shirts, Extra fine merino knits); Zara (mid; Trousers and knit polos, Straight-leg jeans, Linen shirts, Night-out shirts and knits)\n- A, trusted specialists: Andamen (premium; Premium casual shirts, European linen shirts, Formal shirts); Aristobrat (premium; Contrast-collar piqué polos, Knit polos, Henleys and shackets); Craft and Glory (premium; Goodyear-welted leather boots, Full-grain leather bags and belts, Selvedge denim); Decathlon (value; Quechua hiking gear, Kiprun running kit, Budget dri-fit tees, Packable jackets and bags, Adventure); Deployed (value; Armed-forces graphic tees, Military camo polos); Fuaark (mid; Compression tees, Running tees and tanks, Oversized gym tees, Sportswear); Gymshark (premium; Fitted training tees, Lifting shorts and joggers, Rest-day hoodies); Jockey (value; Cotton trunks and vests, Combed-cotton crew tees, Lounge shorts and joggers); Levi's (mid; 501 and 511 jeans, Trucker jackets, Logo tees); Linen Club (mid; Pure linen shirts, Linen trousers, Linen formal shirts); Mango (premium; Suit shirts and trousers, Linen shirts, Knit polos); Manyavar (mid; Kurta sets, Sherwanis and wedding wear, Nehru jacket sets); Marks & Spencer (mid; Easy-iron cotton shirts, Pure cotton tees and polos, Cotton trunks); New Balance (premium; 550 and 9060 sneakers, Fresh Foam running shoes); PUMA (mid; Suede and retro sneakers, Logo tees and trackpants, Nitro running shoes, Informal); Rare Rabbit (premium; Casual cotton shirts, Linen shirts, Satin and velvet shirts, Polos and tees); SBD Apparel (premium; Powerlifting knee sleeves and belts, Competition singlets and shirts); Selected Homme (premium; Minimal shirts and trousers, Cotton and merino knits, Suits and blazers); Snitch (mid; Trend-led casual shirts, Oversized tees, Linen-blend shirts, Jeans and cargos, Footwear, Formal, Informal, Night, Travel); Tasva (mid; Kurta sets, Bandhgalas and bundi sets, Wedding sherwanis); Under Armour (premium; Compression and Tech tees, Charged running shoes, Training shorts)\n- B, good for a specific need: Aesthetic Nation (mid; Compression and oversized tees, Stringers and tank tops, Gym joggers and shorts); AllSaints (luxury; Leather biker jackets, Washed crew tees, Merino knits); Arrow (mid; Formal shirts, Auto Flex trousers, Suits and blazers); Athflex (mid; Compression tees, Stringers and tank tops, Training henleys and shorts); Banana Club (mid; Jacquard and modal shirts, Linen shirts, Embroidered designer shirts, Gurkha trousers); Beyours (mid; Overshirts and corduroy jackets, Minimal everyday shirts, Cargos and linen-blend pants); Blackberrys (mid; Formal shirts, Suits and blazers, Non-iron shirts); Calvin Klein (premium; Logo-waistband trunks, CK Jeans denim, Minimal logo tees); Comet (mid; Chunky everyday sneakers, Statement low-top sneakers); Cult (value; Dry-fit training tees, Joggers and shorts, Budget running shoes, Sportswear); French Crown (mid; Formal shirts, Casual and printed shirts, Festive and party shirts); H&M (mid; Multipack basic tees, Linen-blend shirts, Overshirts, Travel); Harfun (mid; Stretch work shirts, Work polos, Machine-washable blazers, Wrinkle-free travel wear); HRX (value; Budget training tees, Track pants and shorts, Active innerwear); Jack & Jones (mid; Glenn slim-fit jeans, Graphic and basic tees, Bomber and denim jackets); Kalki Fashion (premium; Kurta jacket sets, Embroidered sherwanis, Festive kurta sets); Louis Philippe (mid; Formal shirts, Suits and blazers); Neeman's (mid; Knit comfort sneakers, Merino wool shoes, Lightweight walking shoes); Nobero (value; Joggers and track pants, Oversized tees); Outerworld (premium; Textured knit polos, Occasion polos and shirts, Band-collar polos); Raymond (mid; Suiting fabric and tailoring, Suits and blazers, Formal shirts); SAADAA (mid; Pure linen shirts, Airy cotton-linen shirts, Everyday cotton pants); Senses (premium; Logo-free fitted polos, Crew-neck tees, Quiet-luxury shirts); Terractive (premium; Ultra-soft activewear tees, Cuddle tees, Shorts for walks and runs); The Hamptons (mid; Embroidered shirts, Quirky printed shirts, Linen shirts and trousers, Old-money polos); The Minimal Closet (mid; Heavyweight cotton tees, Terry sweatpants and shorts, 400 GSM oversized hoodies); The North Face (premium; Waterproof shell jackets, Down puffer jackets, Backpacks and duffels); The Unbranded Brand (premium; Raw selvedge jeans, Logo-free denim jackets); Tommy Hilfiger (premium; Piqué polos, Oxford and poplin shirts, Tommy Jeans denim); Turms (mid; Stain-proof, anti-odour shirts, No-wash travel jeans, Anti-odour tees and polos); Van Heusen (mid; Formal shirts, Formal trousers, Innerwear and athleisure); Vincent Chase (value; Polarised sunglasses, Prescription frames); Wellbi (mid; Bamboo crew-neck tees, Bamboo performance tees, Bamboo trunks and briefs); Woodland (mid; Rugged leather boots, Nubuck casual shoes, Outdoor jackets)\n- C, budget and occasional: Asian (value; Budget sports shoes); Highlander (value; Casual shirts, Budget jeans, Graphic tees); MyDesignation (mid; Embroidered relaxed shirts, Oversized graphic tees); NIVIA (value; Football studs, Budget sports gear); Peter England (value; Affordable formal shirts, Formal trousers); Sojanya (value; Silk-blend kurta pyjama sets, Kurta sets with Nehru jacket); Sparx (value; Budget sneakers); Teamspirit (value; Budget polos and tees); The Indian Garage Co (value; Casual shirts, Cargo pants, Relaxed and boxy tees); U.S. Polo Assn. (mid; Piqué polos, Casual shirts, Trunks and vests); Vastramay (mid; Kurta pyjama sets, Festive embroidered kurtas, Sherwanis and Nehru jackets); Westside (value; Affordable casual shirts, Ascot linen-blend shirts, Everyday tees and polos)\n- D, only if nothing else: AhankarWear (mid; Spiritual oversized graphic tees, Heavyweight French terry tees); Coitonic (value; Compression tees, Baggy gym joggers, Dry-fit training tees); Cover It Up (value; Plain 300 GSM hoodies, Custom printed hoodies and tees); DressJet (mid; Premium solid shirts, Safari-style jackets, Knit polos); GymX (mid; Stringers and gym tees, Gym jackets and hoodies, Track pants and shorts); Nexstep Apparel (value; Budget muscle and oversized tees, Joggers and track pants); RedTape (value; Leather formal shoes, Budget everyday sneakers); Samaajik (mid; Embroidered Indian-state tees, Relaxed heavyweight tees); The Souled Store (mid; Licensed Marvel and anime tees, Oversized tees, Joggers and shorts)\n- E, avoid: ASTR (mid; Spiritual oversized graphic tees, Heavyweight oversized tees); Redwolf (mid; Licensed pop-culture tees); THRD (value; Discounted branded tees and polos); Warsan Styles (value; Ties and pocket squares, Cotton-lycra basic tees, Waffle-knit sweaters)\nPrefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.\n</brands>\n\n<physique>\n- Now (measured 2026-07): height 179.5 cm (5′10½″), weight 81.45 kg, body fat 25.4%, shoulder width (across the back) 17 in, chest 38.7 in, waist at the navel 37.5 in, waist at the pelvis 34.5 in, hips 38.5 in, neck 15 in, upper arm flexed 14.5 in, upper arm relaxed 13 in, forearm flexed 11.4 in, thigh 22.5 in, calf 14.5 in.\n- Body composition (smart scale): age 27, lean mass 60.7 kg, muscle mass 57.67 kg, skeletal muscle 48.1%, subcutaneous fat 22.5%, visceral fat 9.\n- Composition he is aiming for: lean mass 69.7 kg, muscle mass 66.2 kg, skeletal muscle 54.8%, subcutaneous fat 13.3%, visceral fat 5.5.\n- Clothes that fit him well measure: chest 42 in, shoulder 17 in, length 29 in, sleeve 25 in, waist 32–34 in, hip 42 in. Compare against size charts where the page has one.\n- At his target body those clothes will measure: chest 45.75 in, shoulder 18.25 in, length 29 in, sleeve 25 in, waist 30–32 in, hip 42 in.\n- Body shape: rectangle now, trapezoid (v) at the target.\n- Proportions now: shoulder to waist (by width) 1.36 (balanced: about 1.60), chest to waist 1.03 (balanced: 1.30–1.40), waist to height 0.531 (balanced: 0.43–0.45), thigh to waist 0.6 (balanced: 0.70–0.75), arm = calf = neck 1.03 (balanced: 1.00 (even)), bmi 25.3 (balanced: 18.5–25).\n- Wears now: tops L, trousers EU 42 (UK 32), shoes UK 10.\n- Sizes he is working towards: tops XXL, trousers EU 40 (UK 30), shoes UK 10. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.\n- Goal physique: weight 82 kg, body fat 15%, shoulder width (across the back) 18.25 in, shoulders around 51 in, chest 42.5 in, waist at the navel 31.75 in, waist at the pelvis 32.5 in, hips 38.5 in, neck 15.75 in, upper arm flexed 15.75 in, upper arm relaxed 14.25 in, forearm flexed 12.25 in, thigh 23.25 in, calf 15.75 in.\n- His goal, in his words: 82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on. Choose cuts, cloths and colours that create that look now.\n</physique>\n\n<already_owned>\nIn the closet or on the wishlist already; do not suggest the same piece again:\n- White tee (Uniqlo, White, cotton)\n- Navy tee (Uniqlo, Navy, cotton)\n- Grey tee (Uniqlo, Heather grey, cotton)\n- Olive tee (Uniqlo, Olive, cotton)\n- Stripe half-sleeve shirt (H&M, Beige/white stripe, linen)\n- Navy linen half-sleeve shirt (H&M, Navy, linen)\n- White linen camp-collar shirt (Zara, White, linen)\n- Brown/taupe linen shirt (Zara, Brown/Taupe, linen)\n- Deep blue linen-cotton shirt (Zara, Deep blue, linen/cotton)\n- Navy zip polo (Zara, Dark navy, knit/cotton)\n- Grey zip polo (Zara, Grey, knit)\n- Khaki zip polo (Mango, Khaki, polyester)\n- White knit zip polo (Snitch, White, knit)\n- Ecru half-sleeve zip polo (Zara, Ecru/Beige, knit/cotton)\n- Camel half-sleeve zip polo (Zara, Camel, cotton/knit)\n- Brown contrast-collar zip polo (Snitch, Brown, knit/cotton)\n- Ecru linen polo (Zara, Ecru, linen)\n- Anthracite chinos (Zara, Anthracite grey, cotton)\n- Beige chinos (Zara, Beige, cotton)\n- Brown chinos (Zara, Brown, cotton)\n- Dark navy linen trousers (Zara, Navy blue, linen)\n- Linen Bermuda shorts (Zara, Light beige, linen)\n- Camel suede jacket (Zara, Camel, faux suede)\n- Olive bomber (H&M, Dark khaki green)\n- Navy varsity (Zara, Navy, faux suede)\n- Taupe boxy overshirt (Zara, Brown/Taupe)\n- Dark grey boxy overshirt (H&M, Dark grey)\n- Charcoal beanie (Uniqlo, Charcoal, knit)\n- Navy cap (Uniqlo, Navy)\n- Penny loafers (Zara, Brown, leather)\n- White leather trainers (Zara, White, leather)\n- Black woven slip-ons (HRX, Black)\n- Delta-20 running shoes (Asian, White)\n- Cult gym shoes (Cult, Black)\n- RXN powerlifting shoes (RXN, White)\n- Cult running shoes (Cult, Black)\n- NIVIA Carbonite football studs (NIVIA, Red)\n- White Sparx sneakers (Sparx, White, synthetic)\n- PUMA C-Block sneakers (PUMA, White, synthetic/mesh)\n- Black RS Surge (PUMA, Black)\n- White RS Surge (PUMA, White)\n- Beige chunky sneakers (Beige)\n- BMW M Motorsport Caven 2.0 (PUMA, White)\n- BMW M Motorsport CA Match (PUMA, Black)\n- Adidas Grand Court Base 2.0 (Adidas, Cloud white, synthetic)\n- Porsche Court Classic (PUMA, Beige)\n- Nike Air Force 1 ’07 (Nike, White, leather)\n- PUMA Suede Charles F. Stead II (PUMA, PUMA White (cream suede), suede)\n- Ferrari Suede OG (PUMA, Black, suede)\n- Tan Oxfords (RedTape, Tan)\n- Brown Oxfords (RedTape, Brown)\n- Black loafers (Zara, Black)\n- Beige high-top suede boots (Zara, Beige suede, suede)\n- Beige suede Chelsea boots (Snitch, Beige suede, suede)\n- Brown leather Chelsea boots (Zara, Brown, leather/suede)\n- Black leather Chelsea boots (Zara, Black, leather)\n- Beige suede chukka boots (Zara, Beige suede, suede)\n- Brown sandals (Snitch, Brown)\n- Brown juttis (Zara, Brown)\n- Black derbies (Zara, Black)\n</already_owned>\n\n<rules>\n1. Start with the brand's official India site, then Amazon.in, Flipkart, Myntra and AJIO. Open product pages, not just search results.\n2. Many retail sites refuse automated visits. Amazon.in and brands' own Shopify shops usually open; Myntra, AJIO, H&M and Zara often refuse or time out. Try a site at most twice, then move on.\n3. When a product page will not open, you may still suggest the product from what search results show (its name, brand, price and link). Start its why with \"Unverified:\" and leave imageUrls empty unless you have real product image URLs.\n4. Only suggest products sold in India now, at their listed price in ₹ (not a coupon price).\n5. Links: the product page only, without tracking, ref, tag or utm parameters (Amazon: https://www.amazon.in/dp/<ASIN>).\n6. Photos: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots. Never another product's photo.\n7. Check the colour in the photos, not just the colour name. Read the composition; prefer natural fibres.\n8. Skip unbranded marketplace items and anything rated under 3.8 stars.\n9. Vary the options across brands or retailers where you can, and return your best options even when some are unverified; an empty list is only right when nothing at all matches.\n</rules>\n\n<output>\nAnswer with the structured result only.\n- summary: one or two sentences on what you found and any trade-offs.\n- suggestions, each with: name (short: colour + garment, e.g. \"Navy linen camp-collar shirt\"), productName (as the retailer names it), brand, retailer, link, articleNo (if the page shows one), price (₹ number, or null), category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"cotton\"]), fit, sleeve, pattern, tier, seasons, why and imageUrls.\n- why: one or two sentences on why it suits the request and what it does for his physique and goal.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter.\n</output>",
+      "status": "ready",
+      "suggestions": [
+        {
+          "id": "7eb7514c-178b-47ba-8183-c43f39424e94",
+          "name": "Navy straight cargo jeans",
+          "productName": "Men's Straight Fit Navy Cargo Jeans (003XV0001)",
+          "brand": "Levi's",
+          "retailer": "Levi's India",
+          "link": "https://levi.in/products/mens-straight-fit-navy-cargo-jeans-003xv0001",
+          "articleNo": "003XV0001",
+          "price": 2959,
+          "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+          "colors": [
+            {
+              "family": "navy",
+              "name": "Navy"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "autumn",
+            "winter",
+            "monsoon"
+          ],
+          "why": "Unverified: Levi's India blocked my visits, so this is from search results only: straight leg, mid rise, ₹2,959 (MRP ₹3,699), waists listed from 28 to 42. Levi's is one of his A-tier brands, and the dark navy wash with a straight, mid-rise leg makes his legs look longer. Wear it with his navy tee or navy zip polo so there's no colour break at the waist, plus his black Chelsea boots.",
+          "imageIds": [
+            "1d89d892-4358-45d8-abef-eb8b738523db"
+          ]
+        },
+        {
+          "id": "79d9421d-6f55-417a-8e87-9aa4ba8e043c",
+          "name": "Vintage-wash denim cargo jeans",
+          "productName": "Straight Fit Denim Cargo Jeans",
+          "brand": "Marks & Spencer",
+          "retailer": "Marks & Spencer India",
+          "link": "https://www.marksandspencer.in/straight-fit-denim-cargo-jeans/p/000000060634445008.html",
+          "articleNo": "T17/1626M",
+          "price": 1599,
+          "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+          "colors": [
+            {
+              "family": "blue",
+              "name": "Vintage wash blue"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "plain",
+          "seasons": [
+            "spring",
+            "autumn",
+            "winter",
+            "monsoon"
+          ],
+          "why": "The leg pockets are flat flaps rather than bellows pockets, so the thigh stays clean and the line runs straight. It's 100% cotton with a five-pocket base, from an A-tier brand. The page shows ₹1,599 against a ₹3,999 MRP. The 34-31L was sold out and the page doesn't say whether a 32 waist is in stock, so check before ordering.",
+          "imageIds": [
+            "97cef10b-7c68-4b34-a1b9-68067d14e3d4",
+            "20bfc58d-9b28-402c-8e0c-5a919f4da715",
+            "6f62da39-ea99-4634-9f0f-fa03a1a0f523",
+            "fcbe4556-7083-4612-b9ad-eae674ed09e5"
+          ]
+        },
+        {
+          "id": "dff5f2e6-3bda-4c56-b398-b7ca4987706f",
+          "name": "Black straight cargo jeans",
+          "productName": "Men Black Mid Rise Multi-pocket Cargo Jeans",
+          "brand": "Pepe Jeans",
+          "retailer": "Pepe Jeans India",
+          "link": "https://www.pepejeans.in/men-black-mid-rise-multi-pocket-cargo-jeans/PM2084169Q011.html",
+          "articleNo": "PM2084169Q011",
+          "price": 2499,
+          "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+          "colors": [
+            {
+              "family": "black",
+              "name": "Washed black",
+              "hex": "#2b2b2d"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "autumn",
+            "winter",
+            "monsoon"
+          ],
+          "why": "It's 100% cotton denim with a regular thigh, straight knee and leg, and a mid rise, and a 32 shows in the size list. Washed black under his black Chelsea boots, black loafers or black derbies matches the trousers to the shoes, so his legs look longer. Pair it with his grey or navy tops rather than white to avoid a hard break at the waist. There are no reviews yet, and it has several pockets, so go for the darker look and keep the pockets empty.",
+          "imageIds": [
+            "cd112eeb-dd23-49f7-926b-2b7b8b27eae7",
+            "2a08fa21-8bb8-4841-b69e-e49f061f476c",
+            "67737668-a3fb-4e60-a8f8-84a793c69e42",
+            "b12bbc03-a169-487f-9ce8-cf6046da8ba4"
+          ]
+        },
+        {
+          "id": "f902f97d-d0a2-4f89-b0aa-4388aecf7116",
+          "name": "Navy straight cargo jeans",
+          "productName": "Cargo Jeans For Men Straight Fit Navy Blue",
+          "brand": "The Indian Threads",
+          "retailer": "The Indian Threads",
+          "link": "https://theindianthreads.com/products/ripped-jeans-charcoal-black-straight-fit-copy",
+          "price": 2099,
+          "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+          "colors": [
+            {
+              "family": "navy",
+              "name": "Navy blue"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "plain",
+          "seasons": [
+            "spring",
+            "autumn",
+            "winter",
+            "monsoon"
+          ],
+          "why": "Unverified: the page wouldn't load, so this is from search results only: 100% cotton, low stretch, straight fit, six pockets, ₹2,099. It's a backup in case the Levi's isn't available in a 32. The dark navy goes with his navy tops and brown Chelsea boots, and the straight leg suits his 22.5-inch thighs.",
+          "imageIds": [
+            "dc6645d7-b8ee-4a7d-ab5e-e4eee6cc5409"
+          ]
+        }
+      ],
+      "startedAt": "2026-12-09T09:36:43.103Z",
+      "finishedAt": "2026-12-09T09:39:09.083Z",
+      "summary": "I found four straight-leg denim cargos, all 100% cotton, best first, but I couldn't confirm stock in size 32 for any of them. Levi's India blocked my automated visits, so the top pick is unverified and has no photos. The M&S page doesn't say whether the 32 is in stock. Pepe's black pair shows a 32 but has no reviews yet. I left out Pepe's green cargo jeans because its only review gives it 1 star. Cargo pockets add width at the thigh, which works against making his legs look longer, so I ranked flat flap pockets and dark washes first. These fit his UK 32 waist now. At his target UK 30 they will be a size too big, so take them in or keep the rise snug with a belt.",
+      "costUsd": 0.6196931
+    }
+  ],
   "profile": {
     "body": {
       "heightCm": 179.5,
