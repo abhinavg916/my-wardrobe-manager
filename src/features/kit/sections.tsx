@@ -27,6 +27,7 @@ import {
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Button, IconButton } from '@/components/ui/button'
+import { Reveal, RevealToggle } from '@/components/ui/reveal'
 import type { Command } from '@/components/ui/command'
 import { CommandPalette } from '@/components/ui/command'
 import {
@@ -480,6 +481,29 @@ const demoWears = [
   { date: 'Thu 3 Dec', look: 'Navy linen shirt, beige trousers' },
 ]
 
+function RevealDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-1 text-sm">
+        <li>Supima cotton</li>
+        <li>AIRism</li>
+      </ul>
+      <Reveal open={open}>
+        <ul className="flex flex-col gap-1 text-sm">
+          <li>HEATTECH</li>
+          <li>Extra Fine Merino</li>
+        </ul>
+      </Reveal>
+      <div>
+        <RevealToggle open={open} onOpenChange={setOpen}>
+          {open ? 'Fewer lines' : 'All 4 lines'}
+        </RevealToggle>
+      </div>
+    </div>
+  )
+}
+
 export function SurfacesSection() {
   return (
     <Section title="Cards, lists, tables, alerts">
@@ -525,6 +549,7 @@ export function SurfacesSection() {
           ))}
         </TableBody>
       </Table>
+      <RevealDemo />
       <Alert>
         <Info />
         <AlertTitle>Stretch cotton</AlertTitle>

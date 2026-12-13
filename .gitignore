@@ -12,6 +12,10 @@ data/**/*.tmp
 # Personal Claude Code settings (shared conventions live in .claude/docs)
 .claude/settings.local.json
 
+# The Transitions.dev agent skill: free to use, but its licence forbids republishing the library,
+# and this repository is public (see .claude/docs/workflow.md to install it)
+.claude/skills/transitions-dev/
+
 # Env
 .env
 .env.*
