@@ -11,4 +11,7 @@ export const brandsSearchSchema = z.object({
 
 export type BrandsSearch = z.infer<typeof brandsSearchSchema>
 
-export const brandSearchSchema = z.object({ density: DensityParamSchema })
+export const brandSearchSchema = z.object({
+  density: DensityParamSchema,
+  line: z.string().optional().catch(undefined),
+})

@@ -1,5 +1,6 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { BRAND_CORE_LABELS, brandCore } from '#shared/brands/tiers.ts'
+import { guideFor } from '#shared/brands/labels.ts'
 import { ArrowLeft, ExternalLink, Pencil, Stamp } from 'lucide-react'
 import { useState } from 'react'
 import type { Item } from '#shared/model/schema.ts'
@@ -26,6 +27,7 @@ import {
   CardTitle,
 } from '@/components/ui/display'
 import { priceBandLabels } from './brand-labels'
+import { LabelGuide, LineSheet } from './label-guide'
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
 
@@ -122,6 +124,14 @@ export function BrandPage({ brandId }: { brandId: string }) {
   const wishlist = pieces.filter((item) => item.status === 'wishlist')
 
   const core = brandCore(brand)
+  const guide = guideFor(brand)
+  const showLine = (line: string | undefined) =>
+    void navigate({
+      to: '/brands/$brandId',
+      params: { brandId },
+      search: (previous) => ({ ...previous, line }),
+      replace: true,
+    })
   return (
     <Page
       width="full"
@@ -189,6 +199,14 @@ export function BrandPage({ brandId }: { brandId: string }) {
             )}
           </section>
         )}
+        {guide && (
+          <LabelGuide
+            guide={guide}
+            pieces={pieces}
+            brand={brand}
+            onOpen={(line) => showLine(line.name)}
+          />
+        )}
         {pieces.length === 0 ? (
           <p className="text-sm text-muted-foreground">No {brand.name} pieces yet.</p>
         ) : (
@@ -199,6 +217,15 @@ export function BrandPage({ brandId }: { brandId: string }) {
         )}
       </div>
       <BrandDialog open={editing} brand={brand} onOpenChange={setEditing} />
+      {guide && (
+        <LineSheet
+          guide={guide}
+          lineName={search.line}
+          brand={brand}
+          pieces={pieces}
+          onClose={() => showLine(undefined)}
+        />
+      )}
     </Page>
   )
 }

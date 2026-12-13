@@ -30,6 +30,7 @@ import {
 import { readOnly } from '@/lib/read-only'
 import { colorFamilyLabels, statusLabels } from './labels'
 import { outfitTitle } from './outfit-items'
+import { guideFor, lineOf } from '#shared/brands/labels.ts'
 
 const GO = 'Go to'
 const ACTIONS = 'Actions'
@@ -190,6 +191,7 @@ function useCommands(open: boolean): Command[] {
     .filter((item) => item.status !== 'retired')
     .map((item) => {
       const brand = item.brandId ? brandName.get(item.brandId) : undefined
+      const line = lineOf(item, brand === undefined ? undefined : { name: brand })
       return {
         id: `item-${item.id}`,
         group: 'Pieces',
@@ -200,6 +202,7 @@ function useCommands(open: boolean): Command[] {
           brand,
           categoryName.get(item.categoryId),
           item.productName,
+          line?.name,
           ...item.colors.map((color) => colorFamilyLabels[color.family]),
           ...item.tags,
         ]
@@ -215,7 +218,10 @@ function useCommands(open: boolean): Command[] {
     label: brand.name,
     icon: <Stamp />,
     hint: brand.rank ? `Tier ${brand.rank}` : undefined,
-    keywords: brand.knownFor.map((entry) => entry.segment).join(' '),
+    keywords: [
+      ...brand.knownFor.map((entry) => entry.segment),
+      ...(guideFor(brand)?.lines.map((line) => line.name) ?? []),
+    ].join(' '),
     run: () => void navigate({ to: '/brands/$brandId', params: { brandId: brand.id } }),
   }))
 

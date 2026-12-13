@@ -19,6 +19,7 @@ import type { FabricPartners } from '#shared/fabrics/fabric-map.ts'
 import type { Textile } from '#shared/fabrics/taxonomy.ts'
 import { fabricPartners } from '#shared/fabrics/fabric-map.ts'
 import { describeFabric, fabricOf } from '#shared/fabrics/read-fabric.ts'
+import { lineOf } from '#shared/brands/labels.ts'
 import { TEXTILE_TRAITS } from '#shared/fabrics/taxonomy.ts'
 import { costPerWear, isOwned, wearStatsFor } from '#shared/stats/wear-stats.ts'
 import { pairsWellWith } from '#shared/stylist/pairs-well-with.ts'
@@ -29,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { formatDate, formatMonth, formatPrice, formatRelativeDay, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { useShortcut } from '@/lib/shortcuts'
+import { LineLink } from '@/common/brand-lines'
 import { OutfitCollage } from '@/common/outfit-collage'
 import { outfitItems, outfitTitle } from '@/common/outfit-items'
 import { useStylistContext } from '@/common/stylist-context'
@@ -272,6 +274,9 @@ function Details({ item, data, editable }: { item: Item; data: ClosetData; edita
   add('Fabric', fabric && describeFabric(fabric))
   if (!fabric?.known)
     add('Materials', item.materials.length > 0 && <Chips values={item.materials} />)
+  const brand = item.brandId ? data.lookups.brands.get(item.brandId) : undefined
+  const line = lineOf(item, brand)
+  add('Line', line && brand && <LineLink line={line} brandId={brand.id} />)
   add('Pairs best with', partners && bestFabrics(partners))
   add(
     'Occasions',
@@ -316,7 +321,10 @@ function Details({ item, data, editable }: { item: Item; data: ClosetData; edita
       </a>
     ),
   )
-  for (const [label, value] of Object.entries(item.attributes)) add(label, value || '—')
+  for (const [label, value] of Object.entries(item.attributes)) {
+    if (!rows.some(([shown]) => shown.toLowerCase() === label.toLowerCase()))
+      add(label, value || '—')
+  }
 
   return (
     <dl className="divide-y divide-border">

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import type { Brand, Item } from '#shared/model/schema.ts'
 import { brandCore } from '#shared/brands/tiers.ts'
+import { guideFor, worthPayingFor } from '#shared/brands/labels.ts'
 import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { Badge } from '@/components/ui/display'
 import { HoverCard } from '@/components/ui/hover-card'
@@ -53,6 +54,7 @@ function BrandPreview({
   const core = brandCore(brand)
   const specialties = specialtiesOf(brand)
   const pieces = brandPieces(brand, items)
+  const better = worthPayingFor(guideFor(brand))
 
   return (
     <div className="flex flex-col gap-4">
@@ -90,6 +92,13 @@ function BrandPreview({
             </p>
           )}
         </div>
+      )}
+
+      {better.length > 0 && (
+        <p className="text-xs">
+          <span className="text-muted-foreground">Worth paying for: </span>
+          {better.map((line) => line.name).join(' · ')}
+        </p>
       )}
 
       {brand.notes && (
