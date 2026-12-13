@@ -86,6 +86,12 @@
   only each page's content does (see architecture.md, App shell).
 - Charts are plain bars drawn with the `Progress` wrapper (the bar lists on Stats, score
   breakdowns), which takes a `color`; don't hand-draw bars.
+- **Motion**: shadcn's components keep their own open and close animations (`tw-animate-css`).
+  Motion added beyond them comes from Transitions.dev (the `transitions-dev` skill in
+  `.claude/skills/`, decision 79). Its snippets are adapted rather than pasted: no comments, its
+  variables in `:root` in `styles.css` and its classes under `@layer components`, state from React
+  or Base UI's data attributes instead of its JavaScript, and its `prefers-reduced-motion` guard
+  kept. In use: the accordion expand behind `Reveal`.
 - Everything clickable shows the pointer cursor (links, nav, buttons, tabs, chips, filters, menu
   and select options, switches): a base rule in `styles.css` sets it, so don't add
   `cursor-default` to clickable elements.
@@ -135,7 +141,7 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
   (tones neutral, accent, outline, success, info, warning, danger), shadcn's `Card` parts
   (`CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`),
   `Alert`, `Progress`, `Table` parts (`ui/table`), `Item` parts (`ui/item`), `Empty` parts
-  (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value), `CommandPalette` (`ui/command`: a
+  (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value), `Reveal`/`RevealToggle` (`ui/reveal`: the rest of a list on demand, behind an "All …" toggle, growing open with Transitions.dev's accordion), `CommandPalette` (`ui/command`: a
   search dialog of grouped `Command`s, each with a label, icon, hint, keywords and `run`). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
   the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep

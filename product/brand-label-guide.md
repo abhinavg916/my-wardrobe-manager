@@ -1,6 +1,26 @@
 # Brand label guide: what each label, line and tag means
 
-**Status:** Future · **Written:** 9 Dec 2026
+**Status:** Phases 1–3 done (13 Dec 2026), 4–5 future · **Written:** 9 Dec 2026
+
+## Outcome (13 Dec 2026)
+
+- **Researched:** Levi's, Zara, H&M, Uniqlo and Snitch, one research agent each. The field guides
+  with every source are in [brand-labels/](brand-labels/), and the app's data is in
+  `shared/brands/label-guides.ts`. Levi's and Uniqlo document their lines; Zara, H&M and Snitch do
+  in part. Zara's and H&M's sites refuse automated visits, so their pages were read through search
+  results.
+- **Built:** the Labels and lines card and line panel on the brand page, "Worth paying for" in the
+  brand hover card, the piece's line on the item page, and ⌘K search by line (decision 78). "All n
+  lines" opens with Transitions.dev's accordion (decision 79).
+- **Changed from the plan:** the hover card names quality steps and fabric programmes worth paying
+  for and sold in India, not quality steps alone, since Uniqlo's best pieces are fabric programmes.
+- **Found:** Zara's article number is model / quality / colour, where quality is the cloth or
+  finish version of a model, not a fibre code. Three Zara wishlist jeans (3991/301, 3991/345,
+  5585/358) are Origins, but their names don't say so: a `Line` attribute would pin them. In
+  India, "Selvedge" in a Levi's name and "Linen Blend" at Snitch say little, so read the
+  composition.
+- **Left:** phase 4 (the other 19 brands with pieces) and phase 5 (the research prompt and the
+  quality score).
 
 ## Story
 

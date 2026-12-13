@@ -12,7 +12,7 @@ focus (queries go stale after 30 s).
   the wishlist, Request an item from Claude, Build an outfit, New trip) and the pages, including
   views like Colour combinations, Wardrobe gaps and Saved outfits, and Settings and the UI kit,
   which aren't in the nav. Typing searches pieces (by name, brand, category, product name,
-  colour and tags; retired pieces left out), brands, saved outfits and trips too, eight per group;
+  brand line, colour and tags; retired pieces left out), brands (by their lines' names too), saved outfits and trips too, eight per group;
   every word must match. Arrow keys move, Enter runs, Escape closes. Its data loads only once it
   opens.
 - Actions open their dialog through the URL, so they work from any page: `/closet?open=add`,
@@ -98,7 +98,8 @@ focus (queries go stale after 30 s).
   piece (arrow keys) in the order of the closet's remembered filters and sort, outfit tiles (only
   when there are some), wear history (only once worn), "Goes well with" (`pairsWellWith`), and
   the derived fabric ("Oxford cloth · pure cotton") with the cloths it pairs best with from the
-  fabric map. The photo shows whole, at its own shape (a square shoe shot isn't cropped to the
+  fabric map, and the brand line it belongs to ("Supima Cotton · Fabric", from the brand label
+  guide; hovering shows what it means, clicking opens it on the brand's page). The photo shows whole, at its own shape (a square shoe shot isn't cropped to the
   card's 2:3). Seasons, occasions and tags are edited in place; photos can be added, dropped or
   pasted. Rows that repeat the header (category, brand), the price, or an article number that only
   repeats the product name ("SM 439" under "SM-439") are left out, as are empty sections. Marking a wishlist item as bought sets `purchasedAt` to the current month.
@@ -352,7 +353,9 @@ focus (queries go stale after 30 s).
     owned. Hovering a logo, or tabbing to it, opens a hover card: the name and core (swatch and
     word), the tier with its short line, the price band with what it means in rupees for that kind
     of brand (`priceBandRange`: tees, shoes or ethnic sets), the first four specialities (the rest
-    on one "Also" line), the notes, up to six of the owner's pieces with the owned / wishlist counts
+    on one "Also" line), the lines worth paying for from the label guide ("Worth paying for: Zara
+    Origins · Supima": quality steps and fabric programmes rated worth it and sold in India), the
+    notes, up to six of the owner's pieces with the owned / wishlist counts
     and spend, and the website. Clicking a logo opens the brand; its ⋯ menu (in the corner on
     hover) edits it, moves it to another tier or deletes it, and a logo can be dragged onto another
     tier's row (moves show an Undo toast). Known for and Price
@@ -382,9 +385,26 @@ focus (queries go stale after 30 s).
     the segment field suggests the standard segments (`features/brands/brand-labels.ts`) and those
     in use. Brands used by any item can't be deleted.
 - Clicking a brand opens `/brands/$brandId`: tier, core, price band and counts in the header, the
-  known-for chips and notes, then every piece of the brand in a grid, owned first and then the
+  known-for chips and notes, the **Labels and lines** card when the brand has a label guide (see
+  below), then every piece of the brand in a grid, owned first and then the
   wishlist (each in category order), with the shared cards-per-row switch (`?density=`), the
   website link and Edit.
+- **Brand label guide** (`shared/brands/labels.ts`, the researched data in `label-guides.ts`): what
+  each brand's labels, tabs, sub-lines and fabric programmes mean and which mark a better-made
+  piece, for Levi's, Zara, H&M, Uniqlo and Snitch so far (researched 13 Dec 2026; the readable
+  field guides with every source are in `product/brand-labels/`). On the brand page, the card has
+  the brand's summary, a table of its lines (the strongest four, then "All n lines": line, how to
+  spot it, what it is as a word (Quality step, Fabric, Category, Heritage, Collaboration,
+  Marketing), worth it (Yes green, Sometimes amber, No muted) and, when any are, how many of the
+  owner's pieces are in it), then **What to check** on any piece of the brand and **Hidden
+  details** (what article numbers, care labels and tags reveal; three, then "All n details"), each
+  with its sources' sites, and a word when it's an interpretation or community knowledge rather
+  than the brand's own. A line opens a side panel (`?line=`): what it means, how to spot it, worth
+  it, how sure the claim is, whether it's sold in India, the owner's pieces in it and its sources.
+  A piece's line is read off its product name, name and tags (`lineOf`, each line's `match`) and
+  can be pinned with a `Line` attribute. Brands without a guide show nothing; a researched brand
+  that names no lines still gets its summary and checks. Every claim carries the page it came from
+  and the day it was checked.
 
 ## Weekly planner (logic only, not on screen)
 

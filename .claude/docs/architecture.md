@@ -40,7 +40,7 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
                         model/ (schemas, API error), calendar/ (dates, seasons), stats/,
                         fabrics/ (taxonomy, read-fabric, fabric-map, care), stylist/ (context,
                         garment, day types, candidates, scoring, look search, week plan,
-                        shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore), brands/ (tiers, cores),
+                        shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore), brands/ (tiers, cores, label guides),
                         wardrobe/ (essential gaps, balance, style brief), requests/ (prompt,
                         research result), profile/ (sizes, proportions), scores/ (look, trip day, trip and
                         wardrobe scores out of 10)
@@ -66,7 +66,8 @@ src/lib/api/            Typed fetch client (client.ts) + query options/mutations
 src/routes/             TanStack Router file routes (thin: validateSearch + loader + a feature component;
                         each schema comes from the feature's small search.ts, see Client data flow)
 data/                   db.json + images/ + archive/ (pre-migration backups) (DATA_DIR; committed to git)
-product/                Future feature stories in Markdown (README.md lists them)
+product/                Future feature stories in Markdown (README.md lists them), brand-labels/ (the
+                        researched label guides)
 .github/workflows/      pages.yml: builds and deploys the read-only copy
 ```
 

@@ -23,6 +23,13 @@ Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy
 `RESEARCH=off` (never start research; use it for throwaway copies of the data). Item research
 needs Claude Code installed and logged in on this laptop.
 
+Agent skill: **Transitions.dev** (`.claude/skills/transitions-dev/`) gives Claude Code its CSS
+transitions and motion tokens. It's git-ignored: its licence allows using it in any project but
+not republishing the library, and this repository is public. To set it up on another machine,
+copy `skills/transitions-dev/` from github.com/jakubantalik/transitions.dev into
+`.claude/skills/` (`npx skills add Jakubantalik/transitions.dev` also works, but installs its
+other skills too).
+
 ## Every change
 
 - **`typecheck`, `lint` and `prettier --check .` must all pass** before a change is done.

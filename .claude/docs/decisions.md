@@ -503,3 +503,30 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     weather). The score follows the palette as worn, asking for warmth on a cold day. Any weather
     gives every palette and score as before, byte for byte. The Monsoon and winter tab stays until
     the owner decides whether the weather select replaces it. No schema change.
+78. **The brand label guide, researched and built** (2026-12-13). The owner asked to build the
+    story (`product/brand-label-guide.md`) through its first three phases. One research agent per
+    pilot brand (Levi's, Zara, H&M, Uniqlo, Snitch) wrote a sourced field guide
+    (`product/brand-labels/`) and the data for the app, which was checked, lightly curated (shorter
+    line names, the owner addressed as "you", no match for H&M's fit names, which only repeated the
+    item's Fit) and generated into `shared/brands/label-guides.ts`. It's kept in code like the
+    laundry products, since it's research rather than the owner's data, so there's no schema
+    change. It shows on the brand page (a Labels and lines card, a side panel per line at
+    `?line=`), in the brand hover card, on the item page (the piece's line, read off its product
+    name) and in ⌘K. The hover card names the lines **worth paying for**: quality steps and fabric
+    programmes rated worth it and sold in India, widened from the story's quality steps alone
+    because Uniqlo's best pieces are its fabric programmes (Supima Cotton, Premium Linen). Eight
+    Uniqlo pieces match their line by name and nothing matches falsely; three Zara wishlist jeans
+    are Origins by their article numbers, which their names don't carry. Zara's and H&M's own
+    sites refuse automated visits, so their pages were read through search results, as their
+    guides say. The other brands (phase 4) and feeding the research prompt and quality score
+    (phase 5) wait for the owner.
+79. **Transitions.dev for motion** (2026-12-13). The owner asked to add Transitions.dev, a
+    collection of CSS transitions that ships as an agent skill. It's installed as a project skill
+    in `.claude/skills/transitions-dev/`, read first and checked for anything beyond CSS guidance,
+    and git-ignored: its licence allows using it in any project but not republishing the library,
+    and the repository is public (workflow.md says how to install it again). shadcn's components
+    keep their own animations (decision 53); motion beyond them comes from the skill, adapted to
+    the code rules (no comments, state from React or Base UI rather than its JavaScript, the
+    reduced-motion guard kept). First use: the accordion expand behind the new `Reveal` wrapper,
+    which opens the label guide's "All n lines" and "All n details". Reviewing the rest of the app
+    for it (`transitions review`) waits for the owner. No new dependency.
