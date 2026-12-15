@@ -2266,6 +2266,451 @@
       "notes": "Gurugram heritage leather label (2017): full-grain Indian leather with a vintage, utilitarian look.",
       "logoId": "a7a488ee-d15f-4b8f-9301-fdbb365419e3",
       "id": "9f815529-59d8-41a6-bc65-cb0689086115"
+    },
+    {
+      "id": "25f7e523-ecaa-424e-8cb1-18e89586fe21",
+      "name": "ACRU",
+      "rank": "C",
+      "priceBand": "mid",
+      "core": "casual",
+      "knownFor": [
+        {
+          "segment": "Knitwear",
+          "specialty": "Ribbed cotton knit polos"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Boxy textured tees"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Washed ribbed sweatshirts"
+        }
+      ],
+      "website": "https://acru.co.in/",
+      "notes": "A 2025 label sold only on its own site; most pieces are on sale.",
+      "logoId": "0dfc067c-b009-495e-b54f-526426d0f63b"
+    },
+    {
+      "id": "c07be90d-1b14-442e-917a-4659291505ae",
+      "name": "Subtle",
+      "rank": "B",
+      "priceBand": "premium",
+      "core": "basics",
+      "knownFor": [
+        {
+          "segment": "Basics",
+          "specialty": "Heavyweight cotton tees"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Mercerised Supima polos"
+        }
+      ],
+      "website": "https://subtlestore.com/",
+      "notes": "Bengaluru label (2025) with a tiny range, sold only on its own site and never discounted.",
+      "logoId": "530926a4-67a8-4f66-8b1a-5edd962f1b83"
+    },
+    {
+      "id": "c9c4ac47-2e83-4857-a24d-839abd6ec5e2",
+      "name": "The Pant Project",
+      "rank": "B",
+      "priceBand": "mid",
+      "core": "formal",
+      "knownFor": [
+        {
+          "segment": "Officewear",
+          "specialty": "Stretch formal trousers"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Made-to-measure trousers"
+        },
+        {
+          "segment": "Travel",
+          "specialty": "Power-stretch pants"
+        }
+      ],
+      "website": "https://pantproject.com/",
+      "notes": "Always 33–50% off MRP, so banded by the real price; the formal trousers are poly-viscose, the chinos 93% cotton.",
+      "logoId": "b0a6a888-66d6-40bd-8b20-3f7ba8fd008d"
+    },
+    {
+      "id": "def00320-4929-4d62-b08d-7d9a423763eb",
+      "name": "Vahro",
+      "rank": "B",
+      "priceBand": "premium",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Officewear",
+          "specialty": "Giza cotton shirts"
+        },
+        {
+          "segment": "Linen",
+          "specialty": "Pure linen shirts"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Gurkha and pleated trousers"
+        }
+      ],
+      "website": "https://vahro.in/",
+      "notes": "New Mumbai label on its own site and app; check each label, as one 'pure cotton' chino is poly-viscose.",
+      "logoId": "00a710f2-d472-4eb5-ae5a-30f18cc9e039"
+    },
+    {
+      "id": "5b115459-be46-4be1-82a1-21649454d012",
+      "name": "March Tee",
+      "rank": "A",
+      "priceBand": "premium",
+      "core": "basics",
+      "knownFor": [
+        {
+          "segment": "Basics",
+          "specialty": "Supima cotton tees"
+        },
+        {
+          "segment": "Basics",
+          "specialty": "Heavyweight cotton tees"
+        },
+        {
+          "segment": "Innerwear",
+          "specialty": "Supima trunks and Suvin boxers"
+        }
+      ],
+      "website": "https://www.marchtee.com/",
+      "notes": "Often on sale (Supima crew ₹790 against ₹1,800); restocking after a factory pause in Dec 2026."
+    },
+    {
+      "id": "368d3053-9042-4553-bdfa-b2fb97482d0c",
+      "name": "The Bear House",
+      "rank": "B",
+      "priceBand": "mid",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Smart casual",
+          "specialty": "Textured and check shirts"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Flannel check shirts"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Smart casual trousers"
+        }
+      ],
+      "website": "https://thebearhouse.com/",
+      "notes": "Mostly slim fits, and many shirts are poly or viscose blends: pick the cotton and linen ones. Usually 20–30% off.",
+      "logoId": "1821d6ea-1fcb-4048-b327-c4bd459c3bcd"
+    },
+    {
+      "id": "15b77651-0815-4662-8936-c892ed883e36",
+      "name": "Superdry",
+      "rank": "B",
+      "priceBand": "premium",
+      "core": "casual",
+      "knownFor": [
+        {
+          "segment": "Graphic tees",
+          "specialty": "Vintage logo tees"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Windcheaters and puffer jackets"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Hoodies and sweatshirts"
+        }
+      ],
+      "website": "https://superdry.in/",
+      "notes": "Run in India by Reliance Brands since 2023; 45–55% sales are common, so don't pay MRP.",
+      "logoId": "c780393f-ed36-47db-a3b8-a6ed89d84ecd"
+    },
+    {
+      "id": "01563e35-e8ef-4972-8e9f-ebc452b025c2",
+      "name": "Echolope",
+      "rank": "C",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Graphic tees",
+          "specialty": "Oversized graphic tees"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Heavyweight fleece hoodies"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Baggy terry joggers"
+        }
+      ],
+      "website": "https://echolope.com/",
+      "notes": "Everything is cut oversized or baggy (unisex); no regular fits."
+    },
+    {
+      "id": "97536be4-382c-4ebc-8fd9-a89e3bdd90b8",
+      "name": "Merken Laurel",
+      "rank": "D",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Streetwear",
+          "specialty": "Embroidered oversized tees"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Embroidered long-sleeve tees"
+        }
+      ],
+      "website": "https://merkenlaurel.com/",
+      "notes": "Oversized and relaxed fits only; several designs embroider anime characters with no licence stated.",
+      "logoId": "26390028-e545-44a9-8031-cf1bac9da59e"
+    },
+    {
+      "id": "0aa9b4c7-0835-4a2f-a385-9c028ba027e6",
+      "name": "SuperSaint",
+      "rank": "B",
+      "priceBand": "mid",
+      "core": "active",
+      "knownFor": [
+        {
+          "segment": "Gymwear",
+          "specialty": "Fitted cotton-stretch tees"
+        },
+        {
+          "segment": "Gymwear",
+          "specialty": "Fitted gym tanks"
+        }
+      ],
+      "website": "https://supersaint.co/",
+      "notes": "A tiny new range (about 11 pieces) on its own site; 7-day exchanges."
+    },
+    {
+      "id": "7a1a7250-0eb3-4bf3-a79b-5df468858a14",
+      "name": "Basico",
+      "rank": "E",
+      "priceBand": "value",
+      "core": "basics",
+      "knownFor": [
+        {
+          "segment": "Basics",
+          "specialty": "Heavyweight plain tees"
+        },
+        {
+          "segment": "Basics",
+          "specialty": "Plain knit polos"
+        }
+      ],
+      "website": "https://basico.in/",
+      "notes": "The store has closed (its site said so in Dec 2026); it sold tee 3-packs at about ₹600 a tee.",
+      "logoId": "127e721a-3bcb-4132-baf8-991b0d5e1fde"
+    },
+    {
+      "id": "ecd97450-df61-4a67-b4b8-939b9d2fa816",
+      "name": "Mufti",
+      "rank": "C",
+      "priceBand": "mid",
+      "core": "casual",
+      "knownFor": [
+        {
+          "segment": "Denim",
+          "specialty": "Stretch denim jeans"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Casual shirts and cargos"
+        },
+        {
+          "segment": "Knitwear",
+          "specialty": "Flat-knit polos"
+        }
+      ],
+      "website": "https://www.muftijeans.in/",
+      "notes": "Almost always about 50% off MRP, so banded by the real price; mostly stretch blends and slim cuts.",
+      "logoId": "ff29cf79-c11b-434e-8cdf-a4084e697d02"
+    },
+    {
+      "id": "3c67a846-b8d8-4a71-8ca2-71ff125bfdf7",
+      "name": "Timeluxe",
+      "rank": "C",
+      "priceBand": "value",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Linen",
+          "specialty": "Relaxed linen pants"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Oxford and linen shirts"
+        },
+        {
+          "segment": "Knitwear",
+          "specialty": "Fine-knit polos"
+        }
+      ],
+      "website": "https://www.timeluxe.in/",
+      "notes": "A clothing label despite the watch-like name; most 'linen blend' shirts don't say what the blend is.",
+      "logoId": "d36aaab6-31e9-4ac3-ae33-a1bbaa8348f9"
+    },
+    {
+      "id": "f6982e70-04df-41a6-948e-65e7d1af0df3",
+      "name": "FineLegends",
+      "rank": "D",
+      "priceBand": "value",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Smart casual",
+          "specialty": "Matching shirt and trouser sets"
+        },
+        {
+          "segment": "Smart casual",
+          "specialty": "Gurkha trousers"
+        },
+        {
+          "segment": "Linen",
+          "specialty": "Linen-blend shirts"
+        }
+      ],
+      "website": "https://www.finelegends.com/",
+      "notes": "Fabric claims contradict each other (a 'linen' shirt listed as 100% cotton); always 35–50% off MRP.",
+      "logoId": "89278aaa-1f1f-40b7-81ff-ff43ef0419f6"
+    },
+    {
+      "id": "1fe0cf58-8ed9-4eb4-a215-5c9967aabdb6",
+      "name": "Under Attack",
+      "rank": "D",
+      "priceBand": "mid",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Partywear",
+          "specialty": "Stonework party shirts"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Wrinkle-free stretch shirts"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Co-ord sets"
+        }
+      ],
+      "website": "https://underattackapparel.com/",
+      "notes": "Always 45–50% off MRP; its 'Turkey Linen' is crushed cotton and the 'butter fabric' shirts are stretch synthetic.",
+      "logoId": "035ee8af-5aa3-468b-952f-b7d843df1741"
+    },
+    {
+      "id": "bbfac4ca-4a6a-49fe-a3b4-ba480f7b05fb",
+      "name": "Rawayi",
+      "rank": "C",
+      "priceBand": "mid",
+      "core": "ethnic",
+      "knownFor": [
+        {
+          "segment": "Ethnicwear",
+          "specialty": "Embroidered and printed kurtas"
+        },
+        {
+          "segment": "Linen",
+          "specialty": "Linen-blend shirts"
+        }
+      ],
+      "website": "https://rawayi.com/",
+      "notes": "Returns must be asked for within 2 days, and the product pages don't give exact fabric content.",
+      "logoId": "595fc310-acbe-4321-8814-1884a333ade9"
+    },
+    {
+      "id": "84da79d6-1355-4ea8-863e-512d4d882adc",
+      "name": "Reid & Taylor",
+      "rank": "C",
+      "priceBand": "value",
+      "core": "formal",
+      "knownFor": [
+        {
+          "segment": "Officewear",
+          "specialty": "Formal shirts and trousers"
+        },
+        {
+          "segment": "Officewear",
+          "specialty": "Suits and blazers"
+        }
+      ],
+      "website": "https://reidandtaylor.in/",
+      "notes": "Its site sells nearly everything 40–50% off MRP (banded by that); mostly slim cuts, poly-viscose trousers. Also on Myntra.",
+      "logoId": "c9e6b5c5-fb18-47a0-899d-fdc5b39f2355"
+    },
+    {
+      "id": "4f5c8964-4235-4a6b-aae6-ca868c9e5d8d",
+      "name": "Bombay Shirt Company",
+      "rank": "A",
+      "priceBand": "mid",
+      "core": "smart",
+      "knownFor": [
+        {
+          "segment": "Smart casual",
+          "specialty": "Made-to-measure shirts"
+        },
+        {
+          "segment": "Officewear",
+          "specialty": "Giza cotton business shirts"
+        },
+        {
+          "segment": "Linen",
+          "specialty": "Linen and cotton-linen shirts"
+        }
+      ],
+      "website": "https://bombayshirts.com/",
+      "notes": "Made-to-measure costs the same as ready-made (from ₹2,590); free alterations, exchange or refund within 30 days.",
+      "logoId": "db232701-770e-4cf8-b50c-347b7e733838"
+    },
+    {
+      "id": "17f1d9c6-ab30-4bf9-a836-9b253af35f40",
+      "name": "Hashway",
+      "rank": "D",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Streetwear",
+          "specialty": "Embroidered boxy shirts and hoodies"
+        },
+        {
+          "segment": "Casualwear",
+          "specialty": "Waffle and ringer tees"
+        }
+      ],
+      "website": "https://hashway.in/",
+      "notes": "Exchange only, within 3 days (no returns); most pieces are boxy or oversized, so they advise sizing down.",
+      "logoId": "da25081a-0208-40a7-b9db-c2695ae83c5c"
+    },
+    {
+      "id": "2217afb1-c695-4ef4-a39c-27fc10dc4636",
+      "name": "Upper Celestials",
+      "rank": "D",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Streetwear",
+          "specialty": "Faux-leather cropped jackets"
+        },
+        {
+          "segment": "Graphic tees",
+          "specialty": "Boxy heavyweight logo tees"
+        }
+      ],
+      "website": "https://uppercelestials.com/",
+      "notes": "Returns only for damage or sizing, approved over email; the site gives no company name or address.",
+      "logoId": "99d5a4b5-a1c3-496b-b0e1-1b2525cb664c"
     }
   ],
   "items": [
@@ -13955,6 +14400,10 @@
       "createdAt": "2026-12-13T07:05:21.721Z",
       "prompt": "You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best 4 options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.\n\n<request>\n\"White Shirt to be paired with zara straight fit ice blue, light blue and blue jeans\"\n</request>\n\n<wearer>\n- Sizes: tops L, bottoms EU 42 (UK 32), shoes UK 10. Only suggest pieces that come in this size when the page lists sizes.\n- Fits he buys: regular, straight or boxy; no skinny or slim cuts, oversized only if asked.\n- Style: core essentials in natural fibres (Zara, Uniqlo and the like), relaxed and resort-leaning rather than office-formal, mostly neutral colours.\n- Climate: India, hot and humid for most of the year, so breathable cloth matters.\n- Styling aims every look is scored on:\n  - Shoulders: build the shoulder line. Wear: Collars that stand: Oxford button-downs, camp and open collars, Structured cloth: twill, denim, leather, Boxy cuts and open overshirts. Skip: Dropped shoulder seams and oversized tees, Limp, thin cloth on its own.\n  - Chest: keep the chest clean. Wear: Cloth with body: Oxford, piqué, waffle, open knit, A heavier tee, or an open shirt over it, Vertical stripes up top. Skip: Thin, clingy jersey on its own, Rib knit, and dry-fit outside the gym.\n  - Waist: skim the waist. Wear: Regular cuts with a little ease, Hems that stop at the hip, worn untucked, Top and trousers close in tone. Skip: Banded or ribbed hems that gather at the waist, A hard colour break there, like a dark top over light trousers.\n  - Legs: lengthen the leg. Wear: Straight or regular legs, mid or high rise, Ankle-length hems that show the shoe, Tops that sit short rather than long. Skip: Slim legs, cuffed joggers and bulky cargo pockets, Shine or leather below the waist.\n  - Footwear: finish the leg line. Wear: Shoes close in tone to the trousers, so the leg reads long, Loafers with linen, drawstrings and shorts: the resort classic, Chelsea boots or chunky soles under straight jeans. Skip: Brown shoes under black trousers, Sporty sneakers with tailored trousers, loafers with ripped denim.\n  - Mood: relaxed, not formal. Wear: Resort over office: linen, seersucker and open knit in the heat, Cloth that suits the season, so you stay comfortable, One pattern and one accent colour per look at most. Skip: Suiting outside events, Gym fabrics on the street.\n</wearer>\n\n<brands>\nHis own tier list, S best and E worst (price band; what each brand is known for):\n- S, rebuy without thinking: Adidas (premium; Samba and Gazelle sneakers, Ultraboost and Adizero shoes, Track pants and jackets); Massimo Dutti (premium; Tailored shirts and chinos, 100% linen shirts, Wool and cashmere knits, Suits); Nike (premium; Air Force 1 and Dunks, Pegasus running shoes, Dri-FIT training wear); Uniqlo (mid; Supima cotton tees, AIRism innerwear, Oxford and linen shirts, Extra fine merino knits); Zara (mid; Trousers and knit polos, Straight-leg jeans, Linen shirts, Night-out shirts and knits)\n- A, trusted specialists: Andamen (premium; Premium casual shirts, European linen shirts, Formal shirts); Aristobrat (premium; Contrast-collar piqué polos, Knit polos, Henleys and shackets); Craft and Glory (premium; Goodyear-welted leather boots, Full-grain leather bags and belts, Selvedge denim); Decathlon (value; Quechua hiking gear, Kiprun running kit, Budget dri-fit tees, Packable jackets and bags, Adventure); Deployed (value; Armed-forces graphic tees, Military camo polos); Fuaark (mid; Compression tees, Running tees and tanks, Oversized gym tees, Sportswear); Gymshark (premium; Fitted training tees, Lifting shorts and joggers, Rest-day hoodies); Jockey (value; Cotton trunks and vests, Combed-cotton crew tees, Lounge shorts and joggers); Levi's (mid; 501 and 511 jeans, Trucker jackets, Logo tees); Linen Club (mid; Pure linen shirts, Linen trousers, Linen formal shirts); Mango (premium; Suit shirts and trousers, Linen shirts, Knit polos); Manyavar (mid; Kurta sets, Sherwanis and wedding wear, Nehru jacket sets); Marks & Spencer (mid; Easy-iron cotton shirts, Pure cotton tees and polos, Cotton trunks); New Balance (premium; 550 and 9060 sneakers, Fresh Foam running shoes); PUMA (mid; Suede and retro sneakers, Logo tees and trackpants, Nitro running shoes, Informal); Rare Rabbit (premium; Casual cotton shirts, Linen shirts, Satin and velvet shirts, Polos and tees); SBD Apparel (premium; Powerlifting knee sleeves and belts, Competition singlets and shirts); Selected Homme (premium; Minimal shirts and trousers, Cotton and merino knits, Suits and blazers); Snitch (mid; Trend-led casual shirts, Oversized tees, Linen-blend shirts, Jeans and cargos, Footwear, Formal, Informal, Night, Travel); Tasva (mid; Kurta sets, Bandhgalas and bundi sets, Wedding sherwanis); Under Armour (premium; Compression and Tech tees, Charged running shoes, Training shorts)\n- B, good for a specific need: Aesthetic Nation (mid; Compression and oversized tees, Stringers and tank tops, Gym joggers and shorts); AllSaints (luxury; Leather biker jackets, Washed crew tees, Merino knits); Arrow (mid; Formal shirts, Auto Flex trousers, Suits and blazers); Athflex (mid; Compression tees, Stringers and tank tops, Training henleys and shorts); Banana Club (mid; Jacquard and modal shirts, Linen shirts, Embroidered designer shirts, Gurkha trousers); Beyours (mid; Overshirts and corduroy jackets, Minimal everyday shirts, Cargos and linen-blend pants); Blackberrys (mid; Formal shirts, Suits and blazers, Non-iron shirts); Calvin Klein (premium; Logo-waistband trunks, CK Jeans denim, Minimal logo tees); Comet (mid; Chunky everyday sneakers, Statement low-top sneakers); Cult (value; Dry-fit training tees, Joggers and shorts, Budget running shoes, Sportswear); French Crown (mid; Formal shirts, Casual and printed shirts, Festive and party shirts); H&M (mid; Multipack basic tees, Linen-blend shirts, Overshirts, Travel); Harfun (mid; Stretch work shirts, Work polos, Machine-washable blazers, Wrinkle-free travel wear); HRX (value; Budget training tees, Track pants and shorts, Active innerwear); Jack & Jones (mid; Glenn slim-fit jeans, Graphic and basic tees, Bomber and denim jackets); Kalki Fashion (premium; Kurta jacket sets, Embroidered sherwanis, Festive kurta sets); Louis Philippe (mid; Formal shirts, Suits and blazers); Neeman's (mid; Knit comfort sneakers, Merino wool shoes, Lightweight walking shoes); Nobero (value; Joggers and track pants, Oversized tees); Outerworld (premium; Textured knit polos, Occasion polos and shirts, Band-collar polos); Raymond (mid; Suiting fabric and tailoring, Suits and blazers, Formal shirts); SAADAA (mid; Pure linen shirts, Airy cotton-linen shirts, Everyday cotton pants); Senses (premium; Logo-free fitted polos, Crew-neck tees, Quiet-luxury shirts); Terractive (premium; Ultra-soft activewear tees, Cuddle tees, Shorts for walks and runs); The Hamptons (mid; Embroidered shirts, Quirky printed shirts, Linen shirts and trousers, Old-money polos); The Minimal Closet (mid; Heavyweight cotton tees, Terry sweatpants and shorts, 400 GSM oversized hoodies); The North Face (premium; Waterproof shell jackets, Down puffer jackets, Backpacks and duffels); The Unbranded Brand (premium; Raw selvedge jeans, Logo-free denim jackets); Tommy Hilfiger (premium; Piqué polos, Oxford and poplin shirts, Tommy Jeans denim); Turms (mid; Stain-proof, anti-odour shirts, No-wash travel jeans, Anti-odour tees and polos); Van Heusen (mid; Formal shirts, Formal trousers, Innerwear and athleisure); Vincent Chase (value; Polarised sunglasses, Prescription frames); Wellbi (mid; Bamboo crew-neck tees, Bamboo performance tees, Bamboo trunks and briefs); Woodland (mid; Rugged leather boots, Nubuck casual shoes, Outdoor jackets)\n- C, budget and occasional: Asian (value; Budget sports shoes); Highlander (value; Casual shirts, Budget jeans, Graphic tees); MyDesignation (mid; Embroidered relaxed shirts, Oversized graphic tees); NIVIA (value; Football studs, Budget sports gear); Peter England (value; Affordable formal shirts, Formal trousers); Sojanya (value; Silk-blend kurta pyjama sets, Kurta sets with Nehru jacket); Sparx (value; Budget sneakers); Teamspirit (value; Budget polos and tees); The Indian Garage Co (value; Casual shirts, Cargo pants, Relaxed and boxy tees); U.S. Polo Assn. (mid; Piqué polos, Casual shirts, Trunks and vests); Vastramay (mid; Kurta pyjama sets, Festive embroidered kurtas, Sherwanis and Nehru jackets); Westside (value; Affordable casual shirts, Ascot linen-blend shirts, Everyday tees and polos)\n- D, only if nothing else: AhankarWear (mid; Spiritual oversized graphic tees, Heavyweight French terry tees); Coitonic (value; Compression tees, Baggy gym joggers, Dry-fit training tees); Cover It Up (value; Plain 300 GSM hoodies, Custom printed hoodies and tees); DressJet (mid; Premium solid shirts, Safari-style jackets, Knit polos); GymX (mid; Stringers and gym tees, Gym jackets and hoodies, Track pants and shorts); Nexstep Apparel (value; Budget muscle and oversized tees, Joggers and track pants); RedTape (value; Leather formal shoes, Budget everyday sneakers); Samaajik (mid; Embroidered Indian-state tees, Relaxed heavyweight tees); The Souled Store (mid; Licensed Marvel and anime tees, Oversized tees, Joggers and shorts)\n- E, avoid: ASTR (mid; Spiritual oversized graphic tees, Heavyweight oversized tees); Redwolf (mid; Licensed pop-culture tees); THRD (value; Discounted branded tees and polos); Warsan Styles (value; Ties and pocket squares, Cotton-lycra basic tees, Waffle-knit sweaters)\nPrefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.\n</brands>\n\n<physique>\n- Now (measured 2026-07): height 179.5 cm (5′10½″), weight 81.45 kg, body fat 25.4%, shoulder width (across the back) 17 in, chest 38.7 in, waist at the navel 37.5 in, waist at the pelvis 34.5 in, hips 38.5 in, neck 15 in, upper arm flexed 14.5 in, upper arm relaxed 13 in, forearm flexed 11.4 in, thigh 22.5 in, calf 14.5 in.\n- Body composition (smart scale): age 27, lean mass 60.7 kg, muscle mass 57.67 kg, skeletal muscle 48.1%, subcutaneous fat 22.5%, visceral fat 9.\n- Composition he is aiming for: lean mass 69.7 kg, muscle mass 66.2 kg, skeletal muscle 54.8%, subcutaneous fat 13.3%, visceral fat 5.5.\n- Clothes that fit him well measure: chest 42 in, shoulder 17 in, length 29 in, sleeve 25 in, waist 32–34 in, hip 42 in. Compare against size charts where the page has one.\n- At his target body those clothes will measure: chest 45.75 in, shoulder 18.25 in, length 29 in, sleeve 25 in, waist 30–32 in, hip 42 in.\n- Body shape: rectangle now, trapezoid (v) at the target.\n- Proportions now: shoulder to waist (by width) 1.36 (balanced: about 1.60), chest to waist 1.03 (balanced: 1.30–1.40), waist to height 0.531 (balanced: 0.43–0.45), thigh to waist 0.6 (balanced: 0.70–0.75), arm = calf = neck 1.03 (balanced: 1.00 (even)), bmi 25.3 (balanced: 18.5–25).\n- Wears now: tops L, trousers EU 42 (UK 32), shoes UK 10.\n- Sizes he is working towards: tops XXL, trousers EU 40 (UK 30), shoes UK 10. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.\n- Goal physique: weight 82 kg, body fat 15%, shoulder width (across the back) 18.25 in, shoulders around 51 in, chest 42.5 in, waist at the navel 31.75 in, waist at the pelvis 32.5 in, hips 38.5 in, neck 15.75 in, upper arm flexed 15.75 in, upper arm relaxed 14.25 in, forearm flexed 12.25 in, thigh 23.25 in, calf 15.75 in.\n- His goal, in his words: 82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on. Choose cuts, cloths and colours that create that look now.\n</physique>\n\n<already_owned>\nIn the closet or on the wishlist already; do not suggest the same piece again:\n- White tee (Uniqlo, White, cotton)\n- Navy tee (Uniqlo, Navy, cotton)\n- Grey tee (Uniqlo, Heather grey, cotton)\n- Olive tee (Uniqlo, Olive, cotton)\n- Stripe half-sleeve shirt (H&M, Beige/white stripe, linen)\n- Navy linen half-sleeve shirt (H&M, Navy, linen)\n- White linen camp-collar shirt (Zara, White, linen)\n- Brown/taupe linen shirt (Zara, Brown/Taupe, linen)\n- Deep blue linen-cotton shirt (Zara, Deep blue, linen/cotton)\n- Navy zip polo (Zara, Dark navy, knit/cotton)\n- Grey zip polo (Zara, Grey, knit)\n- Khaki zip polo (Mango, Khaki, polyester)\n- White knit zip polo (Snitch, White, knit)\n- Ecru half-sleeve zip polo (Zara, Ecru/Beige, knit/cotton)\n- Camel half-sleeve zip polo (Zara, Camel, cotton/knit)\n- Brown contrast-collar zip polo (Snitch, Brown, knit/cotton)\n- Ecru linen polo (Zara, Ecru, linen)\n- Anthracite chinos (Zara, Anthracite grey, cotton)\n- Beige chinos (Zara, Beige, cotton)\n- Brown chinos (Zara, Brown, cotton)\n- Dark navy linen trousers (Zara, Navy blue, linen)\n- Linen Bermuda shorts (Zara, Light beige, linen)\n- Camel suede jacket (Zara, Camel, faux suede)\n- Olive bomber (H&M, Dark khaki green)\n- Navy varsity (Zara, Navy, faux suede)\n- Taupe boxy overshirt (Zara, Brown/Taupe)\n- Dark grey boxy overshirt (H&M, Dark grey)\n- Charcoal beanie (Uniqlo, Charcoal, knit)\n- Navy cap (Uniqlo, Navy)\n- Penny loafers (Zara, Brown, leather)\n- White leather trainers (Zara, White, leather)\n- Black woven slip-ons (HRX, Black)\n- Delta-20 running shoes (Asian, White)\n- Cult gym shoes (Cult, Black)\n- RXN powerlifting shoes (RXN, White)\n- Cult running shoes (Cult, Black)\n- NIVIA Carbonite football studs (NIVIA, Red)\n- White Sparx sneakers (Sparx, White, synthetic)\n- PUMA C-Block sneakers (PUMA, White, synthetic/mesh)\n- Black RS Surge (PUMA, Black)\n- White RS Surge (PUMA, White)\n- Beige chunky sneakers (Beige)\n- BMW M Motorsport Caven 2.0 (PUMA, White)\n- BMW M Motorsport CA Match (PUMA, Black)\n- Adidas Grand Court Base 2.0 (Adidas, Cloud white, synthetic)\n- Porsche Court Classic (PUMA, Beige)\n- Nike Air Force 1 ’07 (Nike, White, leather)\n- PUMA Suede Charles F. Stead II (PUMA, PUMA White (cream suede), suede)\n- Ferrari Suede OG (PUMA, Black, suede)\n- Tan Oxfords (RedTape, Tan)\n- Brown Oxfords (RedTape, Brown)\n- Black loafers (Zara, Black)\n- Beige high-top suede boots (Zara, Beige suede, suede)\n- Beige suede Chelsea boots (Snitch, Beige suede, suede)\n- Brown leather Chelsea boots (Zara, Brown, leather/suede)\n- Black leather Chelsea boots (Zara, Black, leather)\n- Beige suede chukka boots (Zara, Beige suede, suede)\n- Brown sandals (Snitch, Brown)\n- Brown juttis (Zara, Brown)\n- Black derbies (Zara, Black)\n</already_owned>\n\n<already_suggested>\nSuggested before for this request; look for different options:\n- White cotton Oxford button-down shirt · Andamen · https://www.andamen.com/products/lily-white-cotton-oxford-shirt\n- White Ultimate Oxford button-down shirt · Marks & Spencer · https://www.marksandspencer.in/pure-cotton-ultimate-oxford-shirt/p/P60708918.html\n- White Oxford button-down shirt · Andamen · https://luxury.tatacliq.com/andamen-white-oxford-full-sleeve-button-down-shirt--regular-fit/p-mp000000020983026\n</already_suggested>\n\n<rules>\n1. Start with the brand's official India site, then Amazon.in, Flipkart, Myntra and AJIO. Open product pages, not just search results.\n2. Many retail sites refuse automated visits. Amazon.in and brands' own Shopify shops usually open; Myntra, AJIO, H&M and Zara often refuse or time out. Try a site at most twice, then move on.\n3. When a product page will not open, you may still suggest the product from what search results show (its name, brand, price and link). Start its why with \"Unverified:\" and leave imageUrls empty unless you have real product image URLs.\n4. Only suggest products sold in India now, at their listed price in ₹ (not a coupon price).\n5. Links: the product page only, without tracking, ref, tag or utm parameters (Amazon: https://www.amazon.in/dp/<ASIN>).\n6. Photos: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots. Never another product's photo.\n7. Check the colour in the photos, not just the colour name. Read the composition; prefer natural fibres.\n8. Skip unbranded marketplace items and anything rated under 3.8 stars.\n9. Vary the options across brands or retailers where you can, and return your best options even when some are unverified; an empty list is only right when nothing at all matches.\n</rules>\n\n<output>\nAnswer with the structured result only.\n- summary: one or two sentences on what you found and any trade-offs.\n- suggestions, each with: name (short: colour + garment, e.g. \"Navy linen camp-collar shirt\"), productName (as the retailer names it), brand, retailer, link, articleNo (if the page shows one), price (₹ number, or null), category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"cotton\"]), fit, sleeve, pattern, tier, seasons, why and imageUrls.\n- why: one or two sentences on why it suits the request and what it does for his physique and goal.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-13T13:10:05.849Z",
+      "finishedAt": "2026-12-13T13:16:17.271Z",
+      "summary": "Your previous picks covered white Oxford button-downs, so this round is long-sleeve white linen in regular fits. Only the M&S pure linen shirt is fully verified (₹4,499). Myntra, Zara, Massimo Dutti, Uniqlo India and Amazon blocked or timed out, so the Andamen and H&M picks come from search results only: check that size L and the colour are in stock before ordering.",
+      "costUsd": 1.7150052000000002,
       "suggestions": [
         {
           "id": "0002d0e1-87c0-45e0-8012-b1b40915b00c",
@@ -14088,11 +14537,7 @@
           "verdict": "added",
           "itemId": "eac71f4d-446e-42b3-a7cb-e2b9857c2462"
         }
-      ],
-      "startedAt": "2026-12-13T13:10:05.849Z",
-      "finishedAt": "2026-12-13T13:16:17.271Z",
-      "summary": "Your previous picks covered white Oxford button-downs, so this round is long-sleeve white linen in regular fits. Only the M&S pure linen shirt is fully verified (₹4,499). Myntra, Zara, Massimo Dutti, Uniqlo India and Amazon blocked or timed out, so the Andamen and H&M picks come from search results only: check that size L and the colour are in stock before ordering.",
-      "costUsd": 1.7150052000000002
+      ]
     },
     {
       "text": "\"White Shirt with some minor embroidery to be paired with zara straight fit ice blue, light blue and blue jeans for a day to day or romantic date\"",
@@ -14113,6 +14558,10 @@
       "createdAt": "2026-12-13T13:11:04.505Z",
       "prompt": "You are a personal stylist and shopper for one man in India. Research real products on sale in India now and come back with the best 4 options for the request below, best first. Judge every option against his physique and goal as a stylist would: what the cut, cloth and colour do for his build matters as much as the request itself.\n\n<request>\n\"\"White Shirt with some minor embroidery to be paired with zara straight fit ice blue, light blue and blue jeans for a day to day or romantic date\"\"\n</request>\n\n<wearer>\n- Sizes: tops L, bottoms EU 42 (UK 32), shoes UK 10. Only suggest pieces that come in this size when the page lists sizes.\n- Fits he buys: regular, straight or boxy; no skinny or slim cuts, oversized only if asked.\n- Style: core essentials in natural fibres (Zara, Uniqlo and the like), relaxed and resort-leaning rather than office-formal, mostly neutral colours.\n- Climate: India, hot and humid for most of the year, so breathable cloth matters.\n- Styling aims every look is scored on:\n  - Shoulders: build the shoulder line. Wear: Collars that stand: Oxford button-downs, camp and open collars, Structured cloth: twill, denim, leather, Boxy cuts and open overshirts. Skip: Dropped shoulder seams and oversized tees, Limp, thin cloth on its own.\n  - Chest: keep the chest clean. Wear: Cloth with body: Oxford, piqué, waffle, open knit, A heavier tee, or an open shirt over it, Vertical stripes up top. Skip: Thin, clingy jersey on its own, Rib knit, and dry-fit outside the gym.\n  - Waist: skim the waist. Wear: Regular cuts with a little ease, Hems that stop at the hip, worn untucked, Top and trousers close in tone. Skip: Banded or ribbed hems that gather at the waist, A hard colour break there, like a dark top over light trousers.\n  - Legs: lengthen the leg. Wear: Straight or regular legs, mid or high rise, Ankle-length hems that show the shoe, Tops that sit short rather than long. Skip: Slim legs, cuffed joggers and bulky cargo pockets, Shine or leather below the waist.\n  - Footwear: finish the leg line. Wear: Shoes close in tone to the trousers, so the leg reads long, Loafers with linen, drawstrings and shorts: the resort classic, Chelsea boots or chunky soles under straight jeans. Skip: Brown shoes under black trousers, Sporty sneakers with tailored trousers, loafers with ripped denim.\n  - Mood: relaxed, not formal. Wear: Resort over office: linen, seersucker and open knit in the heat, Cloth that suits the season, so you stay comfortable, One pattern and one accent colour per look at most. Skip: Suiting outside events, Gym fabrics on the street.\n</wearer>\n\n<brands>\nHis own tier list, S best and E worst (price band; what each brand is known for):\n- S, rebuy without thinking: Adidas (premium; Samba and Gazelle sneakers, Ultraboost and Adizero shoes, Track pants and jackets); Massimo Dutti (premium; Tailored shirts and chinos, 100% linen shirts, Wool and cashmere knits, Suits); Nike (premium; Air Force 1 and Dunks, Pegasus running shoes, Dri-FIT training wear); Uniqlo (mid; Supima cotton tees, AIRism innerwear, Oxford and linen shirts, Extra fine merino knits); Zara (mid; Trousers and knit polos, Straight-leg jeans, Linen shirts, Night-out shirts and knits)\n- A, trusted specialists: Andamen (premium; Premium casual shirts, European linen shirts, Formal shirts); Aristobrat (premium; Contrast-collar piqué polos, Knit polos, Henleys and shackets); Craft and Glory (premium; Goodyear-welted leather boots, Full-grain leather bags and belts, Selvedge denim); Decathlon (value; Quechua hiking gear, Kiprun running kit, Budget dri-fit tees, Packable jackets and bags, Adventure); Deployed (value; Armed-forces graphic tees, Military camo polos); Fuaark (mid; Compression tees, Running tees and tanks, Oversized gym tees, Sportswear); Gymshark (premium; Fitted training tees, Lifting shorts and joggers, Rest-day hoodies); Jockey (value; Cotton trunks and vests, Combed-cotton crew tees, Lounge shorts and joggers); Levi's (mid; 501 and 511 jeans, Trucker jackets, Logo tees); Linen Club (mid; Pure linen shirts, Linen trousers, Linen formal shirts); Mango (premium; Suit shirts and trousers, Linen shirts, Knit polos); Manyavar (mid; Kurta sets, Sherwanis and wedding wear, Nehru jacket sets); Marks & Spencer (mid; Easy-iron cotton shirts, Pure cotton tees and polos, Cotton trunks); New Balance (premium; 550 and 9060 sneakers, Fresh Foam running shoes); PUMA (mid; Suede and retro sneakers, Logo tees and trackpants, Nitro running shoes, Informal); Rare Rabbit (premium; Casual cotton shirts, Linen shirts, Satin and velvet shirts, Polos and tees); SBD Apparel (premium; Powerlifting knee sleeves and belts, Competition singlets and shirts); Selected Homme (premium; Minimal shirts and trousers, Cotton and merino knits, Suits and blazers); Snitch (mid; Trend-led casual shirts, Oversized tees, Linen-blend shirts, Jeans and cargos, Footwear, Formal, Informal, Night, Travel); Tasva (mid; Kurta sets, Bandhgalas and bundi sets, Wedding sherwanis); Under Armour (premium; Compression and Tech tees, Charged running shoes, Training shorts)\n- B, good for a specific need: Aesthetic Nation (mid; Compression and oversized tees, Stringers and tank tops, Gym joggers and shorts); AllSaints (luxury; Leather biker jackets, Washed crew tees, Merino knits); Arrow (mid; Formal shirts, Auto Flex trousers, Suits and blazers); Athflex (mid; Compression tees, Stringers and tank tops, Training henleys and shorts); Banana Club (mid; Jacquard and modal shirts, Linen shirts, Embroidered designer shirts, Gurkha trousers); Beyours (mid; Overshirts and corduroy jackets, Minimal everyday shirts, Cargos and linen-blend pants); Blackberrys (mid; Formal shirts, Suits and blazers, Non-iron shirts); Calvin Klein (premium; Logo-waistband trunks, CK Jeans denim, Minimal logo tees); Comet (mid; Chunky everyday sneakers, Statement low-top sneakers); Cult (value; Dry-fit training tees, Joggers and shorts, Budget running shoes, Sportswear); French Crown (mid; Formal shirts, Casual and printed shirts, Festive and party shirts); H&M (mid; Multipack basic tees, Linen-blend shirts, Overshirts, Travel); Harfun (mid; Stretch work shirts, Work polos, Machine-washable blazers, Wrinkle-free travel wear); HRX (value; Budget training tees, Track pants and shorts, Active innerwear); Jack & Jones (mid; Glenn slim-fit jeans, Graphic and basic tees, Bomber and denim jackets); Kalki Fashion (premium; Kurta jacket sets, Embroidered sherwanis, Festive kurta sets); Louis Philippe (mid; Formal shirts, Suits and blazers); Neeman's (mid; Knit comfort sneakers, Merino wool shoes, Lightweight walking shoes); Nobero (value; Joggers and track pants, Oversized tees); Outerworld (premium; Textured knit polos, Occasion polos and shirts, Band-collar polos); Raymond (mid; Suiting fabric and tailoring, Suits and blazers, Formal shirts); SAADAA (mid; Pure linen shirts, Airy cotton-linen shirts, Everyday cotton pants); Senses (premium; Logo-free fitted polos, Crew-neck tees, Quiet-luxury shirts); Terractive (premium; Ultra-soft activewear tees, Cuddle tees, Shorts for walks and runs); The Hamptons (mid; Embroidered shirts, Quirky printed shirts, Linen shirts and trousers, Old-money polos); The Minimal Closet (mid; Heavyweight cotton tees, Terry sweatpants and shorts, 400 GSM oversized hoodies); The North Face (premium; Waterproof shell jackets, Down puffer jackets, Backpacks and duffels); The Unbranded Brand (premium; Raw selvedge jeans, Logo-free denim jackets); Tommy Hilfiger (premium; Piqué polos, Oxford and poplin shirts, Tommy Jeans denim); Turms (mid; Stain-proof, anti-odour shirts, No-wash travel jeans, Anti-odour tees and polos); Van Heusen (mid; Formal shirts, Formal trousers, Innerwear and athleisure); Vincent Chase (value; Polarised sunglasses, Prescription frames); Wellbi (mid; Bamboo crew-neck tees, Bamboo performance tees, Bamboo trunks and briefs); Woodland (mid; Rugged leather boots, Nubuck casual shoes, Outdoor jackets)\n- C, budget and occasional: Asian (value; Budget sports shoes); Highlander (value; Casual shirts, Budget jeans, Graphic tees); MyDesignation (mid; Embroidered relaxed shirts, Oversized graphic tees); NIVIA (value; Football studs, Budget sports gear); Peter England (value; Affordable formal shirts, Formal trousers); Sojanya (value; Silk-blend kurta pyjama sets, Kurta sets with Nehru jacket); Sparx (value; Budget sneakers); Teamspirit (value; Budget polos and tees); The Indian Garage Co (value; Casual shirts, Cargo pants, Relaxed and boxy tees); U.S. Polo Assn. (mid; Piqué polos, Casual shirts, Trunks and vests); Vastramay (mid; Kurta pyjama sets, Festive embroidered kurtas, Sherwanis and Nehru jackets); Westside (value; Affordable casual shirts, Ascot linen-blend shirts, Everyday tees and polos)\n- D, only if nothing else: AhankarWear (mid; Spiritual oversized graphic tees, Heavyweight French terry tees); Coitonic (value; Compression tees, Baggy gym joggers, Dry-fit training tees); Cover It Up (value; Plain 300 GSM hoodies, Custom printed hoodies and tees); DressJet (mid; Premium solid shirts, Safari-style jackets, Knit polos); GymX (mid; Stringers and gym tees, Gym jackets and hoodies, Track pants and shorts); Nexstep Apparel (value; Budget muscle and oversized tees, Joggers and track pants); RedTape (value; Leather formal shoes, Budget everyday sneakers); Samaajik (mid; Embroidered Indian-state tees, Relaxed heavyweight tees); The Souled Store (mid; Licensed Marvel and anime tees, Oversized tees, Joggers and shorts)\n- E, avoid: ASTR (mid; Spiritual oversized graphic tees, Heavyweight oversized tees); Redwolf (mid; Licensed pop-culture tees); THRD (value; Discounted branded tees and polos); Warsan Styles (value; Ties and pocket squares, Cotton-lycra basic tees, Waffle-knit sweaters)\nPrefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.\n</brands>\n\n<physique>\n- Now (measured 2026-07): height 179.5 cm (5′10½″), weight 81.45 kg, body fat 25.4%, shoulder width (across the back) 17 in, chest 38.7 in, waist at the navel 37.5 in, waist at the pelvis 34.5 in, hips 38.5 in, neck 15 in, upper arm flexed 14.5 in, upper arm relaxed 13 in, forearm flexed 11.4 in, thigh 22.5 in, calf 14.5 in.\n- Body composition (smart scale): age 27, lean mass 60.7 kg, muscle mass 57.67 kg, skeletal muscle 48.1%, subcutaneous fat 22.5%, visceral fat 9.\n- Composition he is aiming for: lean mass 69.7 kg, muscle mass 66.2 kg, skeletal muscle 54.8%, subcutaneous fat 13.3%, visceral fat 5.5.\n- Clothes that fit him well measure: chest 42 in, shoulder 17 in, length 29 in, sleeve 25 in, waist 32–34 in, hip 42 in. Compare against size charts where the page has one.\n- At his target body those clothes will measure: chest 45.75 in, shoulder 18.25 in, length 29 in, sleeve 25 in, waist 30–32 in, hip 42 in.\n- Body shape: rectangle now, trapezoid (v) at the target.\n- Proportions now: shoulder to waist (by width) 1.36 (balanced: about 1.60), chest to waist 1.03 (balanced: 1.30–1.40), waist to height 0.531 (balanced: 0.43–0.45), thigh to waist 0.6 (balanced: 0.70–0.75), arm = calf = neck 1.03 (balanced: 1.00 (even)), bmi 25.3 (balanced: 18.5–25).\n- Wears now: tops L, trousers EU 42 (UK 32), shoes UK 10.\n- Sizes he is working towards: tops XXL, trousers EU 40 (UK 30), shoes UK 10. Suggest what fits now unless the request says otherwise, and say when a cut will still work at the target size.\n- Goal physique: weight 82 kg, body fat 15%, shoulder width (across the back) 18.25 in, shoulders around 51 in, chest 42.5 in, waist at the navel 31.75 in, waist at the pelvis 32.5 in, hips 38.5 in, neck 15.75 in, upper arm flexed 15.75 in, upper arm relaxed 14.25 in, forearm flexed 12.25 in, thigh 23.25 in, calf 15.75 in.\n- His goal, in his words: 82 kg at 15% body fat: an athletic, V-shaped torso. Shoulders 51 in around, chest 42.5 in, navel waist 31.75 in, so shoulder to waist 1.61 : 1 and chest to waist 1.34. Arms, calves and neck even at 15.75 in. About 8.5 kg of fat off and 8.5 kg of muscle on. Choose cuts, cloths and colours that create that look now.\n</physique>\n\n<already_owned>\nIn the closet or on the wishlist already; do not suggest the same piece again:\n- White tee (Uniqlo, White, cotton)\n- Navy tee (Uniqlo, Navy, cotton)\n- Grey tee (Uniqlo, Heather grey, cotton)\n- Olive tee (Uniqlo, Olive, cotton)\n- Stripe half-sleeve shirt (H&M, Beige/white stripe, linen)\n- Navy linen half-sleeve shirt (H&M, Navy, linen)\n- White linen camp-collar shirt (Zara, White, linen)\n- Brown/taupe linen shirt (Zara, Brown/Taupe, linen)\n- Deep blue linen-cotton shirt (Zara, Deep blue, linen/cotton)\n- Navy zip polo (Zara, Dark navy, knit/cotton)\n- Grey zip polo (Zara, Grey, knit)\n- Khaki zip polo (Mango, Khaki, polyester)\n- White knit zip polo (Snitch, White, knit)\n- Ecru half-sleeve zip polo (Zara, Ecru/Beige, knit/cotton)\n- Camel half-sleeve zip polo (Zara, Camel, cotton/knit)\n- Brown contrast-collar zip polo (Snitch, Brown, knit/cotton)\n- Ecru linen polo (Zara, Ecru, linen)\n- Anthracite chinos (Zara, Anthracite grey, cotton)\n- Beige chinos (Zara, Beige, cotton)\n- Brown chinos (Zara, Brown, cotton)\n- Dark navy linen trousers (Zara, Navy blue, linen)\n- Linen Bermuda shorts (Zara, Light beige, linen)\n- Camel suede jacket (Zara, Camel, faux suede)\n- Olive bomber (H&M, Dark khaki green)\n- Navy varsity (Zara, Navy, faux suede)\n- Taupe boxy overshirt (Zara, Brown/Taupe)\n- Dark grey boxy overshirt (H&M, Dark grey)\n- Charcoal beanie (Uniqlo, Charcoal, knit)\n- Navy cap (Uniqlo, Navy)\n- Penny loafers (Zara, Brown, leather)\n- White leather trainers (Zara, White, leather)\n- Black woven slip-ons (HRX, Black)\n- Delta-20 running shoes (Asian, White)\n- Cult gym shoes (Cult, Black)\n- RXN powerlifting shoes (RXN, White)\n- Cult running shoes (Cult, Black)\n- NIVIA Carbonite football studs (NIVIA, Red)\n- White Sparx sneakers (Sparx, White, synthetic)\n- PUMA C-Block sneakers (PUMA, White, synthetic/mesh)\n- Black RS Surge (PUMA, Black)\n- White RS Surge (PUMA, White)\n- Beige chunky sneakers (Beige)\n- BMW M Motorsport Caven 2.0 (PUMA, White)\n- BMW M Motorsport CA Match (PUMA, Black)\n- Adidas Grand Court Base 2.0 (Adidas, Cloud white, synthetic)\n- Porsche Court Classic (PUMA, Beige)\n- Nike Air Force 1 ’07 (Nike, White, leather)\n- PUMA Suede Charles F. Stead II (PUMA, PUMA White (cream suede), suede)\n- Ferrari Suede OG (PUMA, Black, suede)\n- Tan Oxfords (RedTape, Tan)\n- Brown Oxfords (RedTape, Brown)\n- Black loafers (Zara, Black)\n- Beige high-top suede boots (Zara, Beige suede, suede)\n- Beige suede Chelsea boots (Snitch, Beige suede, suede)\n- Brown leather Chelsea boots (Zara, Brown, leather/suede)\n- Black leather Chelsea boots (Zara, Black, leather)\n- Beige suede chukka boots (Zara, Beige suede, suede)\n- Brown sandals (Snitch, Brown)\n- Brown juttis (Zara, Brown)\n- Black derbies (Zara, Black)\n</already_owned>\n\n<rules>\n1. Start with the brand's official India site, then Amazon.in, Flipkart, Myntra and AJIO. Open product pages, not just search results.\n2. Many retail sites refuse automated visits. Amazon.in and brands' own Shopify shops usually open; Myntra, AJIO, H&M and Zara often refuse or time out. Try a site at most twice, then move on.\n3. When a product page will not open, you may still suggest the product from what search results show (its name, brand, price and link). Start its why with \"Unverified:\" and leave imageUrls empty unless you have real product image URLs.\n4. Only suggest products sold in India now, at their listed price in ₹ (not a coupon price).\n5. Links: the product page only, without tracking, ref, tag or utm parameters (Amazon: https://www.amazon.in/dp/<ASIN>).\n6. Photos: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots. Never another product's photo.\n7. Check the colour in the photos, not just the colour name. Read the composition; prefer natural fibres.\n8. Skip unbranded marketplace items and anything rated under 3.8 stars.\n9. Vary the options across brands or retailers where you can, and return your best options even when some are unverified; an empty list is only right when nothing at all matches.\n</rules>\n\n<output>\nAnswer with the structured result only.\n- summary: one or two sentences on what you found and any trade-offs.\n- suggestions, each with: name (short: colour + garment, e.g. \"Navy linen camp-collar shirt\"), productName (as the retailer names it), brand, retailer, link, articleNo (if the page shows one), price (₹ number, or null), category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"cotton\"]), fit, sleeve, pattern, tier, seasons, why and imageUrls.\n- why: one or two sentences on why it suits the request and what it does for his physique and goal.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-13T13:16:17.291Z",
+      "finishedAt": "2026-12-13T13:18:02.814Z",
+      "summary": "I couldn't open any of the four product pages: the sites blocked automated visits or limited requests. So all four picks are unverified. They're based on search listings, and I couldn't check photos, stock in size L, or ratings. The Zara listings may be old, so check they're still live before buying. The best fit for the brief is Zara's regular-fit cotton-linen shirt with a lapel collar and light embroidery. Andamen's pure-linen shirt with small chest embroidery is the better choice for heat, and the Rare Rabbit shirt is the cheapest at ₹1,749. I couldn't find an India listing for a white Tommy Hilfiger flag-logo Oxford, so it isn't included.",
+      "costUsd": 0.6172133,
       "suggestions": [
         {
           "id": "3f8059c4-d92a-4047-af6d-034c8239b307",
@@ -14245,11 +14694,7 @@
           "why": "Unverified: the page blocked automated visits, and the listing may be old. It's a 53/47 linen-cotton short-sleeve shirt with a bowling (camp) collar that sets the shoulder line well and looks relaxed with light denim on hot days. The embroidery runs across the front, so it's bolder than 'minor', and it's close to the plain white linen camp-collar shirt you already own. That's why it's last.",
           "imageIds": []
         }
-      ],
-      "startedAt": "2026-12-13T13:16:17.291Z",
-      "finishedAt": "2026-12-13T13:18:02.814Z",
-      "summary": "I couldn't open any of the four product pages: the sites blocked automated visits or limited requests. So all four picks are unverified. They're based on search listings, and I couldn't check photos, stock in size L, or ratings. The Zara listings may be old, so check they're still live before buying. The best fit for the brief is Zara's regular-fit cotton-linen shirt with a lapel collar and light embroidery. Andamen's pure-linen shirt with small chest embroidery is the better choice for heat, and the Rare Rabbit shirt is the cheapest at ₹1,749. I couldn't find an India listing for a white Tommy Hilfiger flag-logo Oxford, so it isn't included.",
-      "costUsd": 0.6172133
+      ]
     }
   ],
   "profile": {
