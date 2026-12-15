@@ -530,3 +530,12 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     reduced-motion guard kept). First use: the accordion expand behind the new `Reveal` wrapper,
     which opens the label guide's "All n lines" and "All n details". Reviewing the rest of the app
     for it (`transitions review`) waits for the owner. No new dependency.
+80. **Tiers A+ and B+** (2026-12-15). With 20 more brands added, A held 23 brands and B 40: A
+    put brands close to S (Selected Homme, Mango, Levi's) beside narrow specialists, and B mixed
+    near-A brands with ones barely above C. The owner chose two in-between tiers over re-lettering
+    or a finer scale: **A+** (rebuy after a fit check: close to S in what it makes, held back by
+    one thing) and **B+** (reliable for its speciality, a notch below A). Plus tiers take their
+    letter's colour, so colour still names the family and no new hue was needed, and no tier was
+    added below B, where the tiers already sort clearly. Schema v21 widens `rank` with no data
+    change; every existing rank kept its meaning. Claude drafted the first moves (six brands up to
+    A+, seven up to B+); research prompts prefer S, A+ and A, then B+.

@@ -1,6 +1,6 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **20**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **21**.
 
 ## db.json
 
@@ -20,7 +20,7 @@ requests, profile }`.
 - **Category**: garment type (T-shirts, Chinos…) with a `group` (tops, bottoms, outerwear,
   footwear, innerwear, accessories); body part comes from the group.
 - **Occasion**: managed list, optional `parentId` (one level: Fitness › Running).
-- **Brand**: `name`, `rank?` (the owner's tier list: S | A | B | C | D | E), `priceBand?` (value |
+- **Brand**: `name`, `rank?` (the owner's tier list: S | A+ | A | B+ | B | C | D | E), `priceBand?` (value |
   mid | premium | luxury; see catalog-curation.md), `core?` (formal | ethnic | footwear | casual |
   street | active | smart | basics | accessories: what the brand is at heart), `knownFor[{ segment,
 specialty? }]`, website, notes, `logoId?` (a square logo stored with the photos in
@@ -107,3 +107,4 @@ which is committed for history; the app never reads the archive.
 | 18      | Trip looks' `ideal` (optional)                         |
 | 19      | Brand tiers D and E; brand `core` (optional)           |
 | 20      | Brand `logoId` (optional)                              |
+| 21      | Brand tiers A+ and B+ (no data change)                 |

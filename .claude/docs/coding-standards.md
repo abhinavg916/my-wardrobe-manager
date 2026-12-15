@@ -52,7 +52,7 @@
     number and the breakdown bars.
   - Item status (`statusTones`): wishlist violet, laundry blue, stored grey, retired outline;
     Active shows no badge.
-  - Brand tiers (`rankTones`): S green, A blue, B grey, C amber, D orange, E muted. The brand
+  - Brand tiers (`rankTones`): S green, A+ and A blue, B+ and B grey, C amber, D orange, E muted. The brand
     cores keep their own colours (`--color-core-*`, decision 50) as swatches beside their word.
   - Seasons (`SeasonDot`, `--color-season-*`): spring aqua, summer yellow, monsoon blue, autumn
     orange, winter violet, as a dot before the season's name.

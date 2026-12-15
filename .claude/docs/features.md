@@ -342,11 +342,11 @@ focus (queries go stale after 30 s).
   row actions appear on hover or focus.
   Delete is disabled with a tooltip when something still uses the entry.
 - `/brands` (the second tab, after Stylist) has two views (`?view=`, remembered with the filters):
-  - **Tier list** (the default): every brand in rows by the owner's ranking (S, A, B, C, D, E, then
-    Not ranked), alphabetical within a row. Each row's heading shows the letter, a short line on
+  - **Tier list** (the default): every brand in rows by the owner's ranking (S, A+, A, B+, B, C, D,
+    E, then Not ranked), alphabetical within a row. Each row's heading shows the letter, a short line on
     what the tier means and the brand count; hovering it lists the points behind it
-    (`BRAND_RANK_NOTES` in `shared/brands/tiers.ts`: S rebuy without thinking, A trusted
-    specialists, B good for a specific need, C budget and occasional, D only if nothing else, E
+    (`BRAND_RANK_NOTES` in `shared/brands/tiers.ts`: S rebuy without thinking, A+ rebuy after a
+    fit check, A trusted specialists, B+ reliable for its speciality, B good for a specific need, C budget and occasional, D only if nothing else, E
     avoid). In the grid each row is a wall of square logos and nothing else (`BrandLogoTile` in
     `features/brands/brand-tile.tsx`); a brand without a logo shows its name in the square. A
     small count in the corner gives the owned pieces, or the wishlist ones in violet when none are
@@ -573,8 +573,8 @@ part.
   researching or waiting for review). The form takes a sentence plus tags: piece, budget per
   piece, occasions, fabric, season, colour, and under More details brands to try, pieces it must
   go with, fit, pattern, sleeve, quality tier, where to shop and how many options (3–8). It
-  previews the exact prompt, which also carries the owner's profile and brand tier list (S and A
-  brands preferred, C only when nothing better fits).
+  previews the exact prompt, which also carries the owner's profile and brand tier list (S, A+ and A
+  brands preferred, then B+; C only when nothing better fits).
 - On submit the server builds the prompt (`shared/requests/prompt.ts`: tagged sections for the
   request, the wearer and styling aims, the physique and goals from My profile, what's already
   owned, sourcing rules and the answer's shape) and queues it; Claude Code researches it headless

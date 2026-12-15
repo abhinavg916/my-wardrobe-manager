@@ -63,8 +63,10 @@ Pick by fabric first, then garment type; several seasons are normal.
 ## Brands
 
 - **Tier** (`rank`) is the owner's own ranking, S best and E worst: S rebuy without thinking
-  (natural fibres, fits that stay true, built to last, core essentials), A trusted specialists
-  (excellent at one thing, worth the price, consistent sizing), B good for a specific need, C budget
+  (natural fibres, fits that stay true, built to last, core essentials), A+ rebuy after a fit check
+  (close to S in what it makes, held back by one thing: price, a narrower range or fits that change
+  by season), A trusted specialists (excellent at one thing, worth the price, consistent sizing), B+
+  reliable for its speciality (a notch below A; check each piece), B good for a specific need, C budget
   and occasional, D only if nothing else (synthetic-heavy, inconsistent sizing, inflated MRPs,
   merch) and E avoid (closed or unverifiable stores, authenticity concerns). The points live in
   `shared/brands/tiers.ts` and show on hover. The first ranks were drafted by Claude from each
