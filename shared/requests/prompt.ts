@@ -190,7 +190,7 @@ function brandLines(brands: readonly Brand[]): string[] {
   return [
     'His own tier list, S best and E worst (price band; what each brand is known for):',
     ...tiers,
-    'Prefer S and A brands that make what is asked, at the right price band; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.',
+    'Prefer S, A+ and A brands that make what is asked, at the right price band, then B+; use C brands only when nothing better fits, D almost never, and never E. Brands not listed are fine too.',
   ]
 }
 

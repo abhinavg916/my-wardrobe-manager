@@ -19,12 +19,28 @@ export const BRAND_RANK_NOTES: Record<BrandRank, TierNote> = {
       'Core essentials that suit your style',
     ],
   },
+  'A+': {
+    short: 'Rebuy after a fit check',
+    points: [
+      'Close to the top tier in what it makes',
+      'Held back by one thing: price, a narrower range or fits that change by season',
+      'Rebuy, checking only the fit',
+    ],
+  },
   A: {
     short: 'Trusted specialists',
     points: [
       'Excellent at one thing you wear: linen, knits, ethnic, gym or denim',
       'Quality worth the price',
       'Consistent sizing across pieces',
+    ],
+  },
+  'B+': {
+    short: 'Reliable for its speciality',
+    points: [
+      'Good at its speciality, a notch below the trusted specialists',
+      'Check each piece’s fabric and fit',
+      'Often best bought on sale',
     ],
   },
   B: {

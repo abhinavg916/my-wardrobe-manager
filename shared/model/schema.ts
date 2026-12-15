@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 20
+export const SCHEMA_VERSION = 21
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -160,8 +160,11 @@ export const BrandStrengthSchema = z.strictObject({
 })
 export type BrandStrength = z.output<typeof BrandStrengthSchema>
 
-/** The owner's own ranking of a brand, best first (a tier list). */
-export const BRAND_RANKS = ['S', 'A', 'B', 'C', 'D', 'E'] as const
+/**
+ * The owner's own ranking of a brand, best first (a tier list). A+ and B+ sit between S and A
+ * and between A and B, the two tiers that had grown crowded.
+ */
+export const BRAND_RANKS = ['S', 'A+', 'A', 'B+', 'B', 'C', 'D', 'E'] as const
 export type BrandRank = (typeof BRAND_RANKS)[number]
 
 /**

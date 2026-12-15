@@ -10,7 +10,9 @@ export function scoreTone(value: number): Tone {
 
 export const rankTones: Record<BrandRank, Tone> = {
   S: 'success',
+  'A+': 'info',
   A: 'info',
+  'B+': 'neutral',
   B: 'neutral',
   C: 'warning',
   D: 'serious',
