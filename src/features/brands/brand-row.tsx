@@ -9,14 +9,14 @@ import { hostOf } from './brand-labels'
 import { BrandMenu } from './brand-menu'
 import { piecesLine, revealOnHover } from './brand-parts'
 import type { EntryMatch } from './known-for'
-import { KnownForLine } from './known-for'
+import { KnownForList } from './known-for'
 
 export const actionsWidth = readOnly ? 'w-12' : 'w-20'
 
 export function KnownForCell({ brand, match }: { brand: Brand; match?: EntryMatch }) {
   return (
-    <div className="flex flex-col gap-1">
-      {brand.knownFor.length > 0 && <KnownForLine brand={brand} match={match} />}
+    <div className="flex flex-col gap-1.5">
+      {brand.knownFor.length > 0 && <KnownForList brand={brand} match={match} />}
       {brand.notes && <p className="text-xs text-muted-foreground">{brand.notes}</p>}
     </div>
   )

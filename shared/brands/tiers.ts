@@ -94,6 +94,46 @@ export const BRAND_CORE_LABELS: Record<BrandCore, string> = {
   accessories: 'Accessories',
 }
 
+/** What each core means, and words for what falls under it (shown on hover beside its name). */
+export const BRAND_CORE_NOTES: Record<BrandCore, { short: string; keywords: string[] }> = {
+  formal: {
+    short: 'Office and occasion tailoring',
+    keywords: ['Suits', 'blazers', 'formal shirts', 'trousers', 'ties', 'officewear'],
+  },
+  smart: {
+    short: 'Dressed up without a suit',
+    keywords: ['Linen', 'knitwear', 'polos', 'Oxford shirts', 'chinos', 'overshirts', 'partywear'],
+  },
+  casual: {
+    short: 'Everyday wear',
+    keywords: ['Tees', 'casual shirts', 'jeans and denim', 'shorts', 'cargos', 'jackets'],
+  },
+  street: {
+    short: 'Youth and statement wear',
+    keywords: ['Graphic tees', 'oversized fits', 'hoodies', 'cargos', 'drops', 'collaborations'],
+  },
+  active: {
+    short: 'Sport, the gym and the outdoors',
+    keywords: ['Gym and running wear', 'dri-fit', 'track pants', 'trekking', 'outdoor', 'travel'],
+  },
+  basics: {
+    short: 'Plain essentials and what goes under',
+    keywords: ['Plain tees', 'innerwear', 'socks', 'loungewear', 'layering pieces'],
+  },
+  ethnic: {
+    short: 'Indian wear',
+    keywords: ['Kurtas', 'Nehru jackets', 'bandhgalas', 'sherwanis', 'festive and wedding wear'],
+  },
+  footwear: {
+    short: 'Shoes first',
+    keywords: ['Sneakers', 'formal shoes', 'boots', 'loafers', 'sandals and slides'],
+  },
+  accessories: {
+    short: 'What goes with the clothes',
+    keywords: ['Eyewear', 'bags', 'belts', 'watches', 'caps'],
+  },
+}
+
 /** The standard "known for" segments, grouped into the cores. */
 const SEGMENT_CORES: Record<string, BrandCore> = {
   Ethnicwear: 'ethnic',

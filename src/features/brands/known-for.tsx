@@ -1,10 +1,9 @@
-import { Fragment } from 'react'
 import type { Brand, BrandCore, BrandStrength } from '#shared/model/schema.ts'
 import { BRAND_CORE_LABELS, brandCore, coreNamedBy, segmentCore } from '#shared/brands/tiers.ts'
 import type { Option } from '@/components/ui/option'
 import { cn } from '@/lib/utils'
 import { segmentsIn } from './brand-labels'
-import { CoreSwatch } from './core-tag'
+import { CoreNote, CoreSwatch } from './core-tag'
 import type { BrandsSearch } from './search'
 
 const CORE_ORDER: readonly BrandCore[] = [
@@ -96,6 +95,7 @@ export function knownForOptions(
       value: `core:${core}` as const,
       label: BRAND_CORE_LABELS[core],
       icon: <CoreSwatch core={core} />,
+      hint: <CoreNote core={core} />,
       count: count({ ...nothing, cores: new Set([core]) }),
     },
     ...segments
@@ -115,17 +115,17 @@ export function orderedEntries(brand: Brand, match: EntryMatch | undefined) {
 
 export const entryText = (entry: BrandStrength) => entry.specialty ?? entry.segment
 
-export function KnownForLine({ brand, match }: { brand: Brand; match?: EntryMatch }) {
+export function KnownForList({ brand, match }: { brand: Brand; match?: EntryMatch }) {
   return (
-    <span>
+    <ul className="list-disc space-y-0.5 pl-4 marker:text-muted-foreground">
       {orderedEntries(brand, match).map((entry, index) => (
-        <Fragment key={`${entry.segment}-${entry.specialty ?? ''}-${index}`}>
-          {index > 0 && <span className="text-muted-foreground"> · </span>}
-          <span className={cn(match && !match(entry) && 'text-muted-foreground')}>
-            {entryText(entry)}
-          </span>
-        </Fragment>
+        <li
+          key={`${entry.segment}-${entry.specialty ?? ''}-${index}`}
+          className={cn(match && !match(entry) && 'text-muted-foreground')}
+        >
+          {entryText(entry)}
+        </li>
       ))}
-    </span>
+    </ul>
   )
 }

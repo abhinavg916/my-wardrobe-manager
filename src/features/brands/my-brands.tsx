@@ -1,9 +1,7 @@
-import { brandCore } from '#shared/brands/tiers.ts'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { PriceBandTag } from './brand-parts'
 import { Count, KnownForCell, RowActions, actionsWidth } from './brand-row'
 import { BrandLogoTile } from './brand-tile'
-import { CategoryLink } from './core-tag'
 import type { TierProps } from './tier-list'
 import { BrandName, TierBadge, headCell, tableClass } from './tier-list'
 
@@ -29,9 +27,8 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
     <table className={tableClass}>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
-          <TableHead className={`${headCell} w-52`}>Brand</TableHead>
+          <TableHead className={`${headCell} w-56`}>Brand</TableHead>
           <TableHead className={`${headCell} w-20`}>Tier</TableHead>
-          <TableHead className={`${headCell} w-28`}>Category</TableHead>
           <TableHead className={`${headCell} w-24`}>Price</TableHead>
           <TableHead className={headCell}>Known for</TableHead>
           <TableHead className={`${headCell} w-20 text-right`}>Owned</TableHead>
@@ -43,15 +40,12 @@ export function MyBrandsTable({ brands, totals, usedBy, onEdit }: TierProps) {
         {brands.map((brand) => {
           const total = totals.get(brand.id)
           return (
-            <TableRow key={brand.id} className="group align-top">
+            <TableRow key={brand.id} className="group [&>td]:align-top">
               <TableCell>
                 <BrandName brand={brand} />
               </TableCell>
               <TableCell>
                 <TierBadge rank={brand.rank} compact />
-              </TableCell>
-              <TableCell>
-                <CategoryLink core={brandCore(brand)} />
               </TableCell>
               <TableCell>
                 <PriceBandTag brand={brand} />

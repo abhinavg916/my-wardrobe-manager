@@ -190,8 +190,7 @@ export function TierTable({ brands, totals, usedBy, onEdit, match }: TierProps) 
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className={`${headCell} w-32`}>Tier</TableHead>
-          <TableHead className={`${headCell} w-52`}>Brand</TableHead>
-          <TableHead className={`${headCell} w-28`}>Category</TableHead>
+          <TableHead className={`${headCell} w-56`}>Brand</TableHead>
           <TableHead className={`${headCell} w-24`}>Price</TableHead>
           <TableHead className={headCell}>Known for</TableHead>
           <TableHead className={`${headCell} w-20 text-right`}>Pieces</TableHead>
@@ -201,7 +200,7 @@ export function TierTable({ brands, totals, usedBy, onEdit, match }: TierProps) 
       {tierRows(brands).map((row) => (
         <TableBody key={row.rank ?? 'unranked'} className="border-t first-of-type:border-t-0">
           {row.brands.map((brand, index) => (
-            <TableRow key={brand.id} className="group align-top">
+            <TableRow key={brand.id} className="group [&>td]:align-top">
               {index === 0 && (
                 <TableHead
                   scope="rowgroup"
@@ -215,9 +214,6 @@ export function TierTable({ brands, totals, usedBy, onEdit, match }: TierProps) 
               )}
               <TableCell>
                 <BrandName brand={brand} />
-              </TableCell>
-              <TableCell>
-                <CategoryLink core={brandCore(brand)} />
               </TableCell>
               <TableCell>
                 <PriceBandTag brand={brand} />
@@ -245,15 +241,26 @@ export function TierTable({ brands, totals, usedBy, onEdit, match }: TierProps) 
 
 export function BrandName({ brand }: { brand: Brand }) {
   return (
-    <Link
-      to="/brands/$brandId"
-      params={{ brandId: brand.id }}
-      className="group/name flex items-center gap-3"
-    >
-      <BrandLogo brand={brand} className="size-7 text-[9px]" />
-      <span className="truncate font-medium underline-offset-4 group-hover/name:underline">
-        {brand.name}
-      </span>
-    </Link>
+    <div className="flex items-center gap-3">
+      <Link
+        to="/brands/$brandId"
+        params={{ brandId: brand.id }}
+        tabIndex={-1}
+        aria-hidden
+        className="shrink-0"
+      >
+        <BrandLogo brand={brand} className="size-7 text-[9px]" />
+      </Link>
+      <div className="flex min-w-0 flex-col items-start gap-0.5">
+        <Link
+          to="/brands/$brandId"
+          params={{ brandId: brand.id }}
+          className="max-w-full truncate font-medium underline-offset-4 hover:underline"
+        >
+          {brand.name}
+        </Link>
+        <CategoryLink core={brandCore(brand)} />
+      </div>
+    </div>
   )
 }
