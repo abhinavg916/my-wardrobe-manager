@@ -351,24 +351,39 @@ focus (queries go stale after 30 s).
     `features/brands/brand-tile.tsx`); a brand without a logo shows its name in the square. A
     small count in the corner gives the owned pieces, or the wishlist ones in violet when none are
     owned. Hovering a logo, or tabbing to it, opens a hover card: the name and core (swatch and
-    word), the tier with its short line, the price band with what it means in rupees for that kind
+    word; clicking it filters by that category), the tier with its short line, the price band with what it means in rupees for that kind
     of brand (`priceBandRange`: tees, shoes or ethnic sets), the first four specialities (the rest
     on one "Also" line), the lines worth paying for from the label guide ("Worth paying for: Zara
     Origins · Supima": quality steps and fabric programmes rated worth it and sold in India), the
     notes, up to six of the owner's pieces with the owned / wishlist counts
     and spend, and the website. Clicking a logo opens the brand; its ⋯ menu (in the corner on
     hover) edits it, moves it to another tier or deletes it, and a logo can be dragged onto another
-    tier's row (moves show an Undo toast). Known for and Price
-    dropdowns (`FacetFilter`, live counts) filter it (`segment[]`, `band[]`). Add brand
-    sits in the top bar. A Grid / Table switch (`layout=table`, remembered with the filters) shows
-    the same rows as a table instead: tier (the same heading and hover, staying in view while its
-    rows scroll), brand (logo and name), category (the core), price band, every speciality (the widest column, taking all the room the others leave), pieces, website and the
-    ⋯ menu on hover.
+    tier's row (moves show an Undo toast). Known for and Price dropdowns (`FacetFilter`, live
+    counts) filter it. **Known for** is one list in two levels (`features/brands/known-for.tsx`):
+    the categories (the cores, each with its swatch, in dress order: formal, smart casual, casual,
+    street, active, basics, ethnic, footwear, accessories) with their distinctive segments indented
+    under them (Linen, Knitwear and Partywear under smart casual; Denim under casual; Gymwear,
+    Running, Outdoor… under active). A category (`core[]`) matches every brand good at it, its
+    own core or any segment that belongs to it, so Uniqlo (basics) shows under smart casual for its
+    linen; a segment (`segment[]`) narrows to that speciality. Segments that are a category by
+    another name (Casualwear, Officewear, Streetwear, Ethnicwear, Smart casual, Basics, Footwear,
+    Accessories; `coreNamedBy` in `shared/brands/tiers.ts`) fold into it, so each word appears
+    once, and old links with them still work. While it's on, the specialities that match come
+    first in the text colour and the rest turn grey, in the hover card and the table. Clicking a
+    category anywhere on the tab (the table, the hover card, also on My brands) shows the tier list
+    filtered to it; clicking it again clears that. Add brand sits in the top bar. A Grid / Table
+    switch (`layout=table`, remembered with the filters) shows the same rows as a table instead:
+    tier (the same heading and hover, staying in view while its rows scroll), brand (logo and
+    name), category, price band, **known for** (every speciality, the widest column, with the
+    brand's notes as a smaller grey line under them: its buying tips) and **pieces** (one number,
+    like the grid's corner count: owned, or the wishlist in violet; the full count on hover). The
+    website and the ⋯ menu appear at the row's end on hover (`RowActions`: an open-site icon whose
+    tooltip gives the address).
   - **My brands**: brands with pieces, most owned first (then most on the wishlist), as the same
     wall of logos with the same counts, hover card and ⋯ menu. The same Grid / Table switch shows
-    them as a table: brand (logo and name), tier (letter, short line, hover), category (the core),
-    price band, every speciality (the widest column), pieces, website and the ⋯ menu on hover
-    (spend stays in the hover card).
+    them as a table: brand, tier (the coloured letter; its short line and points on hover),
+    category, price band, known for (with the notes line), **owned** and **wishlist** as two
+    number columns, and the website icon and ⋯ menu on hover (spend stays in the hover card).
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics
     (with innerwear) or accessories. It's stored when curated and otherwise read off the first

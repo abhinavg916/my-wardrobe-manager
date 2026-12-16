@@ -539,3 +539,20 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     added below B, where the tiers already sort clearly. Schema v21 widens `rank` with no data
     change; every existing rank kept its meaning. Claude drafted the first moves (six brands up to
     A+, seven up to B+); research prompts prefer S, A+ and A, then B+.
+81. **Brand table and Known for, rethought** (2026-12-16). The owner asked to improve how Known
+    for and the category read on the Brands tab, then to rethink the table. Category (nine cores)
+    and Known for (22 segments) were two overlapping word lists that never connected: "Smart
+    casual" was the category of 24 brands and a segment of 32, Casual sat beside Casualwear, the
+    category couldn't be filtered, and the Known for filter was a flat list of 22 in no useful
+    order. They're now one list in two levels: the categories, each with its swatch, and the
+    distinctive segments indented under them; segments that only rename a category fold into it,
+    and a category matches every brand good at it (71 of the 119 brands are known for something
+    outside their own category). While a filter is on, the matching specialities lead and the rest
+    turn grey, and clicking a category anywhere on the tab filters by it. In the table, the pieces
+    column was empty on 95 of 119 rows and the website column was 176px of addresses that repeat
+    the brand name, while the notes (buying tips on 67 brands) only showed in the hover card. Pieces
+    became one narrow number like the grid's corner count, the website an icon beside the ⋯ menu
+    on hover, and the notes a grey line under the specialities, which now fit on one line in most
+    rows; My brands shows the tier as its coloured letter and owned and wishlist as two number
+    columns. Nothing left the tab: the addresses and tier lines are a hover away. No data or schema
+    change (the URL gained `core[]`; `segment[]` keeps working).

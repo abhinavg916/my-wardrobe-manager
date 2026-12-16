@@ -144,7 +144,8 @@ and how much of it. Copy is direct and crisp; prefer removing or reorganising to
   (`ui/empty`; `EmptyState` in `components/layout` is built on it), `Skeleton`, `Spinner`, `RatingInput`/`Stars` (1–5, clearable), `Slider` (one value, with a label and formatted value), `Reveal`/`RevealToggle` (`ui/reveal`: the rest of a list on demand, behind an "All …" toggle, growing open with Transitions.dev's accordion), `CommandPalette` (`ui/command`: a
   search dialog of grouped `Command`s, each with a label, icon, hint, keywords and `run`). Options (`Option`) can carry a
   `count`, shown after the label in `SegmentedControl` and the chip groups, and a `hint`, which
-  the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover. See them all at `/kit`, and keep
+  the chip groups (`ChipGroup`, `ChoiceChips`) show in a tooltip on hover, and be `nested`, which
+  `FacetFilter` indents under the option before it (a category's segments). See them all at `/kit`, and keep
   that page up to date when adding wrappers.
 - Icons: import static icons by their bare names from `lucide-react` (`Plus`, `Trash2`), and
   animated ones by their `…Icon` names from `@/components/icons/animated-icons` (`PlusIcon`). To
