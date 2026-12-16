@@ -371,18 +371,21 @@ focus (queries go stale after 30 s).
     once, and old links with them still work. While it's on, the specialities that match come
     first in the text colour and the rest turn grey, in the hover card and the table. Clicking a
     category anywhere on the tab (the table, the hover card, also on My brands) shows the tier list
-    filtered to it; clicking it again clears that. Add brand sits in the top bar. A Grid / Table
+    filtered to it; clicking it again clears that. Hovering a category's name (there or in the
+    filter) says what it means and lists words for what falls under it (`BRAND_CORE_NOTES` in
+    `shared/brands/tiers.ts`: smart casual is "Dressed up without a suit: linen, knitwear, polos,
+    Oxford shirts, chinos, overshirts, partywear"). Add brand sits in the top bar. A Grid / Table
     switch (`layout=table`, remembered with the filters) shows the same rows as a table instead:
     tier (the same heading and hover, staying in view while its rows scroll), brand (logo and
-    name), category, price band, **known for** (every speciality, the widest column, with the
-    brand's notes as a smaller grey line under them: its buying tips) and **pieces** (one number,
+    name, with its category under the name), price band, **known for** (every speciality as a bullet point, the widest
+    column, with the brand's notes as a smaller grey line under them: its buying tips) and **pieces** (one number,
     like the grid's corner count: owned, or the wishlist in violet; the full count on hover). The
     website and the ⋯ menu appear at the row's end on hover (`RowActions`: an open-site icon whose
     tooltip gives the address).
   - **My brands**: brands with pieces, most owned first (then most on the wishlist), as the same
     wall of logos with the same counts, hover card and ⋯ menu. The same Grid / Table switch shows
-    them as a table: brand, tier (the coloured letter; its short line and points on hover),
-    category, price band, known for (with the notes line), **owned** and **wishlist** as two
+    them as a table: brand (with its category under the name), tier (the coloured letter; its
+    short line and points on hover), price band, known for (with the notes line), **owned** and **wishlist** as two
     number columns, and the website icon and ⋯ menu on hover (spend stays in the hover card).
   - A brand's **core** is what it is at heart, in a word or two (`brandCore`): formal, ethnic,
     footwear, casual (with denim), street, active (with outdoor), smart casual (with linen), basics

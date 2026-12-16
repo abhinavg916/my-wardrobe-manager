@@ -88,7 +88,11 @@ Pick by fabric first, then garment type; several seasons are normal.
   standard list (Basics, Casualwear, Smart casual, Officewear, Denim, Linen, Knitwear, Graphic
   tees, Streetwear, Partywear, Ethnicwear, Sportswear, Gymwear, Running, Outdoor, Footwear,
   Innerwear, Loungewear, Travel); the specialty is a short phrase ("Supima cotton tees",
-  "Running shoes"). Most important first.
+  "Running shoes"). Most important first. Every entry has a specialty that names the pieces: a
+  fabric, cut, model or line ("Samba and Gazelle sneakers", "Italian-made jeans"). Leave out
+  price words (budget, affordable, premium, discounted: the price band says it) and words that
+  fit any brand (minimal, trend-led, designer, quiet luxury). Skip a bare segment ("Travel",
+  "Footwear", "Formal") that adds nothing to the category under the brand's name.
 - **Website**: the brand's India homepage, without tracking parameters.
 
 ## When something on the wishlist is bought

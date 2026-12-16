@@ -556,3 +556,13 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     rows; My brands shows the tier as its coloured letter and owned and wishlist as two number
     columns. Nothing left the tab: the addresses and tier lines are a hover away. No data or schema
     change (the URL gained `core[]`; `segment[]` keeps working).
+82. **Known for as bullet points, category words on hover** (2026-12-16). The owner asked for
+    bullet points in the table's Known for column and for the category names to explain
+    themselves on hover. Each speciality is now its own bullet, so a brand's strengths read as a
+    list rather than one run-on line (rows grow to the number of specialities), and the row's
+    first lines sit level now that cells align to the top. Hovering a category, in the table, the
+    hover card or the Known for filter, gives its meaning and words for what falls under it
+    (`BRAND_CORE_NOTES`). The category then left its own column for a second line under the
+    brand's name: three words (smart casual, casual, active) filled 65 of the 119 rows, the
+    bullets no longer needed the width, and the space under the name had been empty since the
+    rows grew, while the swatch, the click to filter and the hover stay. No data or schema change.
