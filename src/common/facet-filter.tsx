@@ -4,6 +4,7 @@ import { Checkbox } from '@/components/ui/choice'
 import type { Option } from '@/components/ui/option'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 
 type FacetFilterProps<V extends string> = {
   label: string
@@ -40,7 +41,10 @@ export function FacetFilter<V extends string>({
         ) : (
           <ul className="flex flex-col gap-2.5">
             {options.map((option) => (
-              <li key={option.value} className="flex items-center justify-between gap-3">
+              <li
+                key={option.value}
+                className={cn('flex items-center justify-between gap-3', option.nested && 'pl-6')}
+              >
                 <Checkbox
                   checked={selected.has(option.value)}
                   onCheckedChange={(checked) => toggle(option.value, checked)}

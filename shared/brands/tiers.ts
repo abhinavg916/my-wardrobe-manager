@@ -120,6 +120,28 @@ const SEGMENT_CORES: Record<string, BrandCore> = {
   Accessories: 'accessories',
 }
 
+/** The core a "known for" segment belongs to, if it's one of the standard segments. */
+export const segmentCore = (segment: string): BrandCore | undefined => SEGMENT_CORES[segment]
+
+/**
+ * Segments that are a core under another name ("Officewear" is formal, "Basics" is basics). The
+ * brand filter folds them into their core, so each word appears once.
+ */
+const CORE_NAMED_SEGMENTS = new Set([
+  'Ethnicwear',
+  'Officewear',
+  'Smart casual',
+  'Casualwear',
+  'Basics',
+  'Streetwear',
+  'Footwear',
+  'Accessories',
+])
+
+/** The core a segment is another name for, e.g. "Casualwear" → casual. */
+export const coreNamedBy = (segment: string): BrandCore | undefined =>
+  CORE_NAMED_SEGMENTS.has(segment) ? SEGMENT_CORES[segment] : undefined
+
 /** The brand's core: stored, or read off its first "known for" segment that maps to one. */
 export function brandCore(brand: Pick<Brand, 'core' | 'knownFor'>): BrandCore | undefined {
   if (brand.core) return brand.core

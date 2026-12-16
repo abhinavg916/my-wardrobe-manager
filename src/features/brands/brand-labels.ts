@@ -54,9 +54,6 @@ export function segmentsIn(brands: readonly Brand[]): string[] {
   return [...known, ...others.sort((a, b) => a.localeCompare(b))]
 }
 
-export const specialtiesOf = (brand: Brand) =>
-  brand.knownFor.map((entry) => entry.specialty ?? entry.segment)
-
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\d?\./, '')
 
 const BAND_RANGES: Record<'footwear' | 'ethnic' | 'clothing', Record<PriceBand, string>> = {

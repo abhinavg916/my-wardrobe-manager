@@ -4,20 +4,21 @@ import { useState } from 'react'
 import type { Brand, BrandRank, Item } from '#shared/model/schema.ts'
 import { BRAND_RANKS } from '#shared/model/schema.ts'
 import { brandCore } from '#shared/brands/tiers.ts'
+import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { Badge, toneText } from '@/components/ui/display'
-import { rankTones } from '@/common/tones'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
-import { CoreTag } from './core-tag'
-import type { BrandTotal } from '#shared/stats/wear-stats.ts'
 import { plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
-import { specialtiesOf } from './brand-labels'
+import { cn } from '@/lib/utils'
+import { rankTones } from '@/common/tones'
 import { BrandLogo } from './brand-logo'
-import { BrandMenu, useMoveBrand } from './brand-menu'
-import { PriceBandTag, WebsiteLink, piecesLine, revealOnHover, tierNote } from './brand-parts'
+import { useMoveBrand } from './brand-menu'
+import { PriceBandTag, tierNote } from './brand-parts'
+import { KnownForCell, PiecesCount, RowActions, actionsWidth } from './brand-row'
 import { BRAND_DRAG, BrandLogoTile } from './brand-tile'
+import { CategoryLink } from './core-tag'
+import type { EntryMatch } from './known-for'
 
 export type TierProps = {
   brands: readonly Brand[]
@@ -25,6 +26,7 @@ export type TierProps = {
   usedBy: ReadonlyMap<string, number>
   items: readonly Item[]
   onEdit: (brand: Brand) => void
+  match?: EntryMatch
 }
 
 function tierRows(brands: readonly Brand[]) {
@@ -127,7 +129,7 @@ function TierHeading({
 
 const draggedBrand = (event: DragEvent) => event.dataTransfer.types.includes(BRAND_DRAG)
 
-export function TierList({ brands, totals, usedBy, items, onEdit }: TierProps) {
+export function TierList({ brands, totals, usedBy, items, onEdit, match }: TierProps) {
   const moveBrand = useMoveBrand()
   const [over, setOver] = useState<string | null>(null)
 
@@ -166,6 +168,7 @@ export function TierList({ brands, totals, usedBy, items, onEdit }: TierProps) {
                 total={totals.get(brand.id)}
                 used={usedBy.get(brand.id) ?? 0}
                 items={items}
+                match={match}
                 onEdit={() => onEdit(brand)}
               />
             ))}
@@ -181,7 +184,7 @@ export const headCell =
 
 export const tableClass = 'w-full table-fixed caption-bottom text-sm'
 
-export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
+export function TierTable({ brands, totals, usedBy, onEdit, match }: TierProps) {
   return (
     <table className={tableClass}>
       <TableHeader>
@@ -191,9 +194,8 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
           <TableHead className={`${headCell} w-28`}>Category</TableHead>
           <TableHead className={`${headCell} w-24`}>Price</TableHead>
           <TableHead className={headCell}>Known for</TableHead>
-          <TableHead className={`${headCell} w-36`}>Pieces</TableHead>
-          <TableHead className={`${headCell} w-44`}>Website</TableHead>
-          {!readOnly && <TableHead className={`${headCell} w-12`} aria-label="Actions" />}
+          <TableHead className={`${headCell} w-20 text-right`}>Pieces</TableHead>
+          <TableHead className={`${headCell} ${actionsWidth}`} aria-label="Actions" />
         </TableRow>
       </TableHeader>
       {tierRows(brands).map((row) => (
@@ -212,45 +214,46 @@ export function TierTable({ brands, totals, usedBy, onEdit }: TierProps) {
                 </TableHead>
               )}
               <TableCell>
-                <Link
-                  to="/brands/$brandId"
-                  params={{ brandId: brand.id }}
-                  className="group/name flex items-center gap-3"
-                >
-                  <BrandLogo brand={brand} className="size-7 text-[9px]" />
-                  <span className="truncate font-medium underline-offset-4 group-hover/name:underline">
-                    {brand.name}
-                  </span>
-                </Link>
+                <BrandName brand={brand} />
               </TableCell>
               <TableCell>
-                <CoreTag core={brandCore(brand)} />
+                <CategoryLink core={brandCore(brand)} />
               </TableCell>
               <TableCell>
                 <PriceBandTag brand={brand} />
               </TableCell>
-              <TableCell className="whitespace-normal text-muted-foreground">
-                {specialtiesOf(brand).join(' · ')}
-              </TableCell>
               <TableCell className="whitespace-normal">
-                {piecesLine(totals.get(brand.id))}
+                <KnownForCell brand={brand} match={match} />
               </TableCell>
-              <TableCell>{brand.website && <WebsiteLink url={brand.website} />}</TableCell>
-              {!readOnly && (
-                <TableCell className="text-right">
-                  <div className={revealOnHover}>
-                    <BrandMenu
-                      brand={brand}
-                      used={usedBy.get(brand.id) ?? 0}
-                      onEdit={() => onEdit(brand)}
-                    />
-                  </div>
-                </TableCell>
-              )}
+              <TableCell className="text-right">
+                <PiecesCount total={totals.get(brand.id)} />
+              </TableCell>
+              <TableCell className="py-1">
+                <RowActions
+                  brand={brand}
+                  used={usedBy.get(brand.id) ?? 0}
+                  onEdit={() => onEdit(brand)}
+                />
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
       ))}
     </table>
+  )
+}
+
+export function BrandName({ brand }: { brand: Brand }) {
+  return (
+    <Link
+      to="/brands/$brandId"
+      params={{ brandId: brand.id }}
+      className="group/name flex items-center gap-3"
+    >
+      <BrandLogo brand={brand} className="size-7 text-[9px]" />
+      <span className="truncate font-medium underline-offset-4 group-hover/name:underline">
+        {brand.name}
+      </span>
+    </Link>
   )
 }

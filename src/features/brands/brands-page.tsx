@@ -13,7 +13,17 @@ import { readOnly } from '@/lib/read-only'
 import { useClosetData } from '@/common/closet-data'
 import { FacetFilter } from '@/common/facet-filter'
 import { BrandDialog } from './brand-dialog'
-import { priceBandLabels, segmentsIn } from './brand-labels'
+import { priceBandLabels } from './brand-labels'
+import {
+  brandMatches,
+  entryMatches,
+  isEmptySelection,
+  knownForOptions,
+  knownForSelection,
+  searchFromValues,
+  selectionValues,
+} from './known-for'
+import type { EntryMatch } from './known-for'
 import { MyBrandsGrid, MyBrandsTable } from './my-brands'
 import type { BrandsSearch } from './search'
 import { TierList, TierTable } from './tier-list'
@@ -54,29 +64,25 @@ export function BrandsPage() {
 
   const view = search.view ?? 'tiers'
   const layout = search.layout ?? 'grid'
-  const segments = search.segment ?? []
+  const selection = knownForSelection(search)
   const bands = search.band ?? []
-  const matchesSegment = (brand: Brand) =>
-    segments.length === 0 || brand.knownFor.some((entry) => segments.includes(entry.segment))
+  const matchesKnownFor = (brand: Brand) => brandMatches(brand, selection)
   const matchesBand = (brand: Brand) =>
     bands.length === 0 || (brand.priceBand !== undefined && bands.includes(brand.priceBand))
-  const shown = data.brands.filter((brand) => matchesSegment(brand) && matchesBand(brand))
+  const shown = data.brands.filter((brand) => matchesKnownFor(brand) && matchesBand(brand))
+  const match: EntryMatch | undefined = isEmptySelection(selection)
+    ? undefined
+    : (entry) => entryMatches(entry, selection)
 
-  const segmentOptions = segmentsIn(data.brands).map((segment) => ({
-    value: segment,
-    label: segment,
-    count: data.brands.filter(
-      (brand) => matchesBand(brand) && brand.knownFor.some((entry) => entry.segment === segment),
-    ).length,
-  }))
+  const knownFor = knownForOptions(data.brands, matchesBand)
   const bandOptions = PRICE_BANDS.filter((band) =>
     data.brands.some((brand) => brand.priceBand === band),
   ).map((band) => ({
     value: band,
     label: priceBandLabels[band],
-    count: data.brands.filter((brand) => matchesSegment(brand) && brand.priceBand === band).length,
+    count: data.brands.filter((brand) => matchesKnownFor(brand) && brand.priceBand === band).length,
   }))
-  const filtered = segments.length > 0 || bands.length > 0
+  const filtered = !isEmptySelection(selection) || bands.length > 0
 
   return (
     <Page
@@ -98,12 +104,12 @@ export function BrandsPage() {
             <div className="flex items-center gap-4">
               {view === 'tiers' && (
                 <div className="flex items-center gap-1">
-                  {segmentOptions.length > 0 && (
+                  {knownFor.length > 0 && (
                     <FacetFilter
                       label="Known for"
-                      options={segmentOptions}
-                      value={segments}
-                      onValueChange={(segment) => update({ segment })}
+                      options={knownFor}
+                      value={selectionValues(selection)}
+                      onValueChange={(values) => update(searchFromValues(values))}
                     />
                   )}
                   {bandOptions.length > 0 && (
@@ -151,6 +157,7 @@ export function BrandsPage() {
               totals={totals}
               usedBy={usedBy}
               items={data.items}
+              match={match}
               onEdit={(brand) => setEditing(brand)}
             />
           ) : (
@@ -159,6 +166,7 @@ export function BrandsPage() {
               totals={totals}
               usedBy={usedBy}
               items={data.items}
+              match={match}
               onEdit={(brand) => setEditing(brand)}
             />
           )
@@ -166,7 +174,11 @@ export function BrandsPage() {
           <div className="flex flex-col items-start gap-4">
             <p className="text-sm text-muted-foreground">No brands match these filters.</p>
             {filtered && (
-              <Button size="sm" variant="ghost" onClick={() => update({ segment: [], band: [] })}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => update({ core: undefined, segment: undefined, band: undefined })}
+              >
                 Clear filters
               </Button>
             )}

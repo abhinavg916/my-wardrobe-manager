@@ -12,11 +12,13 @@ import { readOnly } from '@/lib/read-only'
 import { cn } from '@/lib/utils'
 import { ItemVisual } from '@/common/item-visual'
 import { rankTones } from '@/common/tones'
-import { priceBandRange, specialtiesOf } from './brand-labels'
+import { priceBandRange } from './brand-labels'
 import { BrandLogo } from './brand-logo'
 import { BrandMenu } from './brand-menu'
 import { PriceBandTag, WebsiteLink, piecesLine, revealOnHover, tierNote } from './brand-parts'
-import { CoreTag } from './core-tag'
+import { CategoryLink } from './core-tag'
+import type { EntryMatch } from './known-for'
+import { entryText, orderedEntries } from './known-for'
 
 export const BRAND_DRAG = 'application/x-closetmate-brand'
 
@@ -46,13 +48,15 @@ function BrandPreview({
   brand,
   total,
   items,
+  match,
 }: {
   brand: Brand
   total: BrandTotal | undefined
   items: readonly Item[]
+  match: EntryMatch | undefined
 }) {
   const core = brandCore(brand)
-  const specialties = specialtiesOf(brand)
+  const entries = orderedEntries(brand, match)
   const pieces = brandPieces(brand, items)
   const better = worthPayingFor(guideFor(brand))
 
@@ -62,7 +66,7 @@ function BrandPreview({
         <BrandLogo brand={brand} className="size-10 text-xs" />
         <div className="flex min-w-0 flex-col gap-1">
           <p className="truncate font-heading font-medium">{brand.name}</p>
-          <CoreTag core={core} />
+          <CategoryLink core={core} />
         </div>
       </div>
 
@@ -79,16 +83,21 @@ function BrandPreview({
         )}
       </div>
 
-      {specialties.length > 0 && (
+      {entries.length > 0 && (
         <div className="flex flex-col gap-1">
           <ul className="flex flex-col gap-1">
-            {specialties.slice(0, MAX_SPECIALTIES).map((specialty, index) => (
-              <li key={`${specialty}-${index}`}>{specialty}</li>
+            {entries.slice(0, MAX_SPECIALTIES).map((entry, index) => (
+              <li
+                key={`${entryText(entry)}-${index}`}
+                className={cn(match && !match(entry) && 'text-muted-foreground')}
+              >
+                {entryText(entry)}
+              </li>
             ))}
           </ul>
-          {specialties.length > MAX_SPECIALTIES && (
+          {entries.length > MAX_SPECIALTIES && (
             <p className="text-xs text-muted-foreground">
-              Also {specialties.slice(MAX_SPECIALTIES).join(' · ')}
+              Also {entries.slice(MAX_SPECIALTIES).map(entryText).join(' · ')}
             </p>
           )}
         </div>
@@ -135,12 +144,14 @@ export function BrandLogoTile({
   total,
   used,
   items,
+  match,
   onEdit,
 }: {
   brand: Brand
   total: BrandTotal | undefined
   used: number
   items: readonly Item[]
+  match?: EntryMatch
   onEdit: () => void
 }) {
   const [open, setOpen] = useState(false)
@@ -184,7 +195,7 @@ export function BrandLogoTile({
           </Link>
         }
       >
-        <BrandPreview brand={brand} total={total} items={items} />
+        <BrandPreview brand={brand} total={total} items={items} match={match} />
       </HoverCard>
       {(owned > 0 || wishlist > 0) && (
         <Badge
