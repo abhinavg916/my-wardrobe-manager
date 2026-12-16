@@ -347,6 +347,7 @@
       "id": "07a2ab23-022c-4373-bd2a-ab2696e903bb"
     },
     {
+      "id": "70397341-7dbc-4796-b046-546717f2ef06",
       "name": "H&M",
       "rank": "B",
       "priceBand": "mid",
@@ -363,14 +364,10 @@
         {
           "segment": "Casualwear",
           "specialty": "Overshirts"
-        },
-        {
-          "segment": "Travel"
         }
       ],
       "website": "https://www2.hm.com/en_in/",
-      "logoId": "1324dec0-fba8-4f4e-8bcc-f4a95d39f29d",
-      "id": "70397341-7dbc-4796-b046-546717f2ef06"
+      "logoId": "1324dec0-fba8-4f4e-8bcc-f4a95d39f29d"
     },
     {
       "name": "Zara",
@@ -436,7 +433,7 @@
       "knownFor": [
         {
           "segment": "Smart casual",
-          "specialty": "Suit shirts and trousers"
+          "specialty": "Tailored shirts and trousers"
         },
         {
           "segment": "Linen",
@@ -451,6 +448,7 @@
       "logoId": "110ca342-a2ed-4634-9340-81d9c344dd65"
     },
     {
+      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039",
       "name": "Snitch",
       "rank": "A",
       "priceBand": "mid",
@@ -458,7 +456,7 @@
       "knownFor": [
         {
           "segment": "Casualwear",
-          "specialty": "Trend-led casual shirts"
+          "specialty": "Printed casual shirts"
         },
         {
           "segment": "Streetwear",
@@ -471,32 +469,14 @@
         {
           "segment": "Denim",
           "specialty": "Jeans and cargos"
-        },
-        {
-          "segment": "Footwear"
-        },
-        {
-          "segment": "Officewear",
-          "specialty": "Formal"
-        },
-        {
-          "segment": "Outdoor",
-          "specialty": "Informal"
-        },
-        {
-          "segment": "Partywear",
-          "specialty": "Night"
-        },
-        {
-          "segment": "Travel"
         }
       ],
       "website": "https://www.snitch.com/",
       "notes": "Fast fashion: fabrics and fits vary by drop.",
-      "logoId": "5d0d8008-4c34-49c6-a5c1-fbab246e8796",
-      "id": "fe23d293-d81a-49ee-bb58-6453a54c4039"
+      "logoId": "5d0d8008-4c34-49c6-a5c1-fbab246e8796"
     },
     {
+      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2",
       "name": "HRX",
       "rank": "B",
       "priceBand": "value",
@@ -504,7 +484,7 @@
       "knownFor": [
         {
           "segment": "Gymwear",
-          "specialty": "Budget training tees"
+          "specialty": "Training tees"
         },
         {
           "segment": "Sportswear",
@@ -515,10 +495,10 @@
           "specialty": "Active innerwear"
         }
       ],
-      "notes": "Sold on Myntra and Flipkart.",
-      "id": "b3c71a79-20d0-40f5-aefd-55ffcdb8b9d2"
+      "notes": "Sold on Myntra and Flipkart."
     },
     {
+      "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d",
       "name": "Asian",
       "rank": "C",
       "priceBand": "value",
@@ -526,13 +506,13 @@
       "knownFor": [
         {
           "segment": "Footwear",
-          "specialty": "Budget sports shoes"
+          "specialty": "Everyday sports shoes"
         }
       ],
-      "logoId": "77be9278-1cfe-478a-9a73-9ae0ca4d1352",
-      "id": "20e7cdad-0d4f-48d5-a47c-915fd796f22d"
+      "logoId": "77be9278-1cfe-478a-9a73-9ae0ca4d1352"
     },
     {
+      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae",
       "name": "Cult",
       "rank": "B",
       "priceBand": "value",
@@ -548,15 +528,11 @@
         },
         {
           "segment": "Running",
-          "specialty": "Budget running shoes"
-        },
-        {
-          "segment": "Sportswear"
+          "specialty": "Running shoes"
         }
       ],
       "website": "https://cultstore.com/",
-      "logoId": "61ce16a2-41a9-43a2-9658-697f9cd002fe",
-      "id": "33754662-2d9c-49b4-b909-693b23ecd6ae"
+      "logoId": "61ce16a2-41a9-43a2-9658-697f9cd002fe"
     },
     {
       "name": "RXN",
@@ -564,6 +540,7 @@
       "id": "9023dc1d-8d63-48f4-8963-9f38b1eddab3"
     },
     {
+      "id": "df44e717-5149-4fee-a209-c4da0811b905",
       "name": "NIVIA",
       "rank": "C",
       "priceBand": "value",
@@ -575,13 +552,13 @@
         },
         {
           "segment": "Sportswear",
-          "specialty": "Budget sports gear"
+          "specialty": "Balls and sports equipment"
         }
       ],
-      "logoId": "d49dffdb-e1e8-4d76-994b-d46ed9f29409",
-      "id": "df44e717-5149-4fee-a209-c4da0811b905"
+      "logoId": "d49dffdb-e1e8-4d76-994b-d46ed9f29409"
     },
     {
+      "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb",
       "name": "Sparx",
       "rank": "C",
       "priceBand": "value",
@@ -589,12 +566,12 @@
       "knownFor": [
         {
           "segment": "Footwear",
-          "specialty": "Budget sneakers"
+          "specialty": "Sports shoes and sandals"
         }
-      ],
-      "id": "10fb1f9a-b95e-44b5-a43d-06eb50b653bb"
+      ]
     },
     {
+      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "name": "PUMA",
       "rank": "A",
       "priceBand": "mid",
@@ -611,16 +588,11 @@
         {
           "segment": "Running",
           "specialty": "Nitro running shoes"
-        },
-        {
-          "segment": "Outdoor",
-          "specialty": "Informal"
         }
       ],
       "website": "https://in.puma.com/",
       "notes": "Deep, frequent discounts; rarely worth paying full price.",
-      "logoId": "0d5bfc2c-3e1b-4bc6-bf85-0204ed5fb1ef",
-      "id": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9"
+      "logoId": "0d5bfc2c-3e1b-4bc6-bf85-0204ed5fb1ef"
     },
     {
       "name": "Adidas",
@@ -671,6 +643,7 @@
       "id": "f10f0a13-031a-4c0b-b101-56bd1c069b59"
     },
     {
+      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2",
       "name": "RedTape",
       "rank": "D",
       "priceBand": "value",
@@ -682,14 +655,14 @@
         },
         {
           "segment": "Footwear",
-          "specialty": "Budget everyday sneakers"
+          "specialty": "Everyday sneakers"
         }
       ],
       "website": "https://www.redtape.com/",
-      "notes": "Printed MRPs are nominal (always 70–85% off).",
-      "id": "ee927be6-d9aa-4657-99a1-30e28d45afc2"
+      "notes": "Printed MRPs are nominal (always 70–85% off)."
     },
     {
+      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852",
       "name": "Decathlon",
       "rank": "A",
       "priceBand": "value",
@@ -705,19 +678,15 @@
         },
         {
           "segment": "Sportswear",
-          "specialty": "Budget dri-fit tees"
+          "specialty": "Dri-fit training tees"
         },
         {
           "segment": "Travel",
           "specialty": "Packable jackets and bags"
-        },
-        {
-          "segment": "Adventure"
         }
       ],
       "website": "https://www.decathlon.in/",
-      "logoId": "5fdc8e90-5028-4a22-88bb-1737bc61f1b4",
-      "id": "2b3a438e-1460-45ed-9edd-ebeba5454852"
+      "logoId": "5fdc8e90-5028-4a22-88bb-1737bc61f1b4"
     },
     {
       "name": "Deployed",
@@ -740,6 +709,7 @@
       "id": "42aae519-d3c0-4237-b654-55e667a28a77"
     },
     {
+      "id": "a689e920-06c3-4007-a265-190d6309032f",
       "name": "Fuaark",
       "rank": "A",
       "priceBand": "mid",
@@ -756,16 +726,13 @@
         {
           "segment": "Gymwear",
           "specialty": "Oversized gym tees"
-        },
-        {
-          "segment": "Sportswear"
         }
       ],
       "website": "https://fuaark.com/",
-      "logoId": "35eb6715-6ee4-4525-81df-602bc9dc9aa2",
-      "id": "a689e920-06c3-4007-a265-190d6309032f"
+      "logoId": "35eb6715-6ee4-4525-81df-602bc9dc9aa2"
     },
     {
+      "id": "fd3d7117-7f52-4840-9778-8c57652280e8",
       "name": "Highlander",
       "rank": "C",
       "priceBand": "value",
@@ -777,15 +744,14 @@
         },
         {
           "segment": "Denim",
-          "specialty": "Budget jeans"
+          "specialty": "Everyday jeans"
         },
         {
           "segment": "Casualwear",
           "specialty": "Graphic tees"
         }
       ],
-      "notes": "Sold mainly on Myntra.",
-      "id": "fd3d7117-7f52-4840-9778-8c57652280e8"
+      "notes": "Sold mainly on Myntra."
     },
     {
       "name": "Jockey",
@@ -829,6 +795,7 @@
       "id": "10493e5a-5a6a-4575-9a41-c81631b2c1d8"
     },
     {
+      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402",
       "name": "Peter England",
       "rank": "C",
       "priceBand": "value",
@@ -836,7 +803,7 @@
       "knownFor": [
         {
           "segment": "Officewear",
-          "specialty": "Affordable formal shirts"
+          "specialty": "Formal shirts"
         },
         {
           "segment": "Officewear",
@@ -844,10 +811,10 @@
         }
       ],
       "website": "https://www.peterengland.com/",
-      "logoId": "f5b9de40-3f7d-4e79-9db9-2b873a48b201",
-      "id": "d720494a-f370-4e0d-867e-2e3c9d6d4402"
+      "logoId": "f5b9de40-3f7d-4e79-9db9-2b873a48b201"
     },
     {
+      "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e",
       "name": "Teamspirit",
       "rank": "C",
       "priceBand": "value",
@@ -855,10 +822,9 @@
       "knownFor": [
         {
           "segment": "Basics",
-          "specialty": "Budget polos and tees"
+          "specialty": "Polos and tees"
         }
-      ],
-      "id": "686fbf8a-1222-4809-9a0a-963dd0d7796e"
+      ]
     },
     {
       "name": "Oddr",
@@ -866,7 +832,6 @@
       "id": "ed1aae8d-3db3-4b36-9e4f-ece80bb06fd7"
     },
     {
-      "id": "a0ae7766-3f0b-49f1-88f1-e5f3a8c9381f",
       "name": "New Balance",
       "rank": "A",
       "priceBand": "premium",
@@ -883,7 +848,8 @@
       ],
       "website": "https://www.newbalance.com/",
       "notes": "No India web store of its own: buy on AJIO or Myntra, or from NB stores, Superkicks and VegNonVeg.",
-      "logoId": "7bf74e7f-5898-4d35-ad08-294f76deb3a9"
+      "logoId": "7bf74e7f-5898-4d35-ad08-294f76deb3a9",
+      "id": "a0ae7766-3f0b-49f1-88f1-e5f3a8c9381f"
     },
     {
       "name": "Neeman's",
@@ -951,6 +917,7 @@
       "id": "3898ece4-f0cf-4d74-ac20-434e1c9f5e66"
     },
     {
+      "id": "85732c13-b7cb-4ff7-98dc-869e62986509",
       "name": "Calvin Klein",
       "rank": "B",
       "priceBand": "premium",
@@ -966,13 +933,12 @@
         },
         {
           "segment": "Basics",
-          "specialty": "Minimal logo tees"
+          "specialty": "Small-logo tees"
         }
       ],
       "website": "https://calvinklein.nnnow.com/",
       "notes": "The official India store runs on NNNOW.",
-      "logoId": "73e2ebc8-fbee-4839-beee-f9ec236a02f7",
-      "id": "85732c13-b7cb-4ff7-98dc-869e62986509"
+      "logoId": "73e2ebc8-fbee-4839-beee-f9ec236a02f7"
     },
     {
       "name": "Louis Philippe",
@@ -994,7 +960,6 @@
       "id": "6b10efd6-3faa-4953-b317-c65b6651f502"
     },
     {
-      "id": "c16a36d8-958f-4858-a931-084916d6269d",
       "name": "Raymond",
       "rank": "B+",
       "priceBand": "mid",
@@ -1015,7 +980,8 @@
       ],
       "website": "https://myraymond.com/",
       "notes": "Best for suiting cloth to have tailored.",
-      "logoId": "44f2aa48-75c5-4f1d-bf75-770ee2fa2e83"
+      "logoId": "44f2aa48-75c5-4f1d-bf75-770ee2fa2e83",
+      "id": "c16a36d8-958f-4858-a931-084916d6269d"
     },
     {
       "name": "Van Heusen",
@@ -1065,7 +1031,6 @@
       "id": "d0c1c388-b20d-4a49-a111-821484d3669a"
     },
     {
-      "id": "fe707bf5-2200-4f68-8094-f4370fb39a5c",
       "name": "Levi's",
       "rank": "A+",
       "priceBand": "mid",
@@ -1086,7 +1051,8 @@
       ],
       "website": "https://levi.in/",
       "notes": "501 is the straight fit (511 slim, 512 tapered); check the stretch content.",
-      "logoId": "88b7bdd9-0607-49ad-a62d-9a5d0d96ad06"
+      "logoId": "88b7bdd9-0607-49ad-a62d-9a5d0d96ad06",
+      "id": "fe707bf5-2200-4f68-8094-f4370fb39a5c"
     },
     {
       "name": "U.S. Polo Assn.",
@@ -1112,7 +1078,6 @@
       "id": "13899e92-03d8-48e8-965b-426d343042c2"
     },
     {
-      "id": "a1b9cefb-1140-44ec-88a6-a1e783f2a90d",
       "name": "Tommy Hilfiger",
       "rank": "B+",
       "priceBand": "premium",
@@ -1132,7 +1097,8 @@
         }
       ],
       "website": "https://in.tommy.com/",
-      "logoId": "dc302991-aed8-4fa2-9a9c-ba0d85f6147d"
+      "logoId": "dc302991-aed8-4fa2-9a9c-ba0d85f6147d",
+      "id": "a1b9cefb-1140-44ec-88a6-a1e783f2a90d"
     },
     {
       "name": "Jack & Jones",
@@ -1159,6 +1125,7 @@
       "id": "7c347240-2514-4857-8ed1-dff30f22cb9b"
     },
     {
+      "id": "a5d18d36-1ff9-4c85-9505-cb394d7ef8f8",
       "name": "Westside",
       "rank": "C",
       "priceBand": "value",
@@ -1166,7 +1133,7 @@
       "knownFor": [
         {
           "segment": "Casualwear",
-          "specialty": "Affordable casual shirts"
+          "specialty": "WES Casuals cotton shirts"
         },
         {
           "segment": "Smart casual",
@@ -1178,11 +1145,9 @@
         }
       ],
       "website": "https://www.westside.com/",
-      "logoId": "f0abe510-ff50-411c-ad47-6fde87963d66",
-      "id": "a5d18d36-1ff9-4c85-9505-cb394d7ef8f8"
+      "logoId": "f0abe510-ff50-411c-ad47-6fde87963d66"
     },
     {
-      "id": "508c7aa5-3bd2-47f9-90e6-b8e285ef7660",
       "name": "Marks & Spencer",
       "rank": "A+",
       "priceBand": "mid",
@@ -1203,10 +1168,10 @@
       ],
       "website": "https://www.marksandspencer.in/",
       "notes": "Classic fits, roomier than the high street.",
-      "logoId": "f719a0be-6b04-46b1-89a7-40a13493773c"
+      "logoId": "f719a0be-6b04-46b1-89a7-40a13493773c",
+      "id": "508c7aa5-3bd2-47f9-90e6-b8e285ef7660"
     },
     {
-      "id": "11aa4ed9-2cfc-4953-a9ec-835a79bbab13",
       "name": "AllSaints",
       "rank": "B",
       "priceBand": "luxury",
@@ -1227,7 +1192,8 @@
       ],
       "website": "https://www.allsaints.com/",
       "notes": "Sold in India on AJIO Luxe (Reliance Brands); no India site of its own.",
-      "logoId": "53c07f88-c97b-471d-894a-ee4bf86c1b06"
+      "logoId": "53c07f88-c97b-471d-894a-ee4bf86c1b06",
+      "id": "11aa4ed9-2cfc-4953-a9ec-835a79bbab13"
     },
     {
       "name": "Rare Rabbit",
@@ -1257,6 +1223,7 @@
       "id": "e826f22b-e87d-4fa1-bba5-f2edc44ca115"
     },
     {
+      "id": "502f6d54-f031-403f-a971-7b14dc6cf66d",
       "name": "Banana Club",
       "rank": "B",
       "priceBand": "mid",
@@ -1272,7 +1239,7 @@
         },
         {
           "segment": "Partywear",
-          "specialty": "Embroidered designer shirts"
+          "specialty": "Embroidered party shirts"
         },
         {
           "segment": "Smart casual",
@@ -1280,8 +1247,7 @@
         }
       ],
       "website": "https://bananaclub.co.in/",
-      "logoId": "bf093327-a6f8-4226-819a-6c9fd07e24f7",
-      "id": "502f6d54-f031-403f-a971-7b14dc6cf66d"
+      "logoId": "bf093327-a6f8-4226-819a-6c9fd07e24f7"
     },
     {
       "name": "The Indian Garage Co",
@@ -1330,7 +1296,6 @@
       "id": "110af1b6-c0d8-4a8d-8bc1-0b27e92c2764"
     },
     {
-      "id": "22ebac9c-cdfc-4e76-8bb6-5cb12ea45d80",
       "name": "The North Face",
       "rank": "B+",
       "priceBand": "premium",
@@ -1351,10 +1316,10 @@
       ],
       "website": "https://www.thenorthface.com/",
       "notes": "Sold in India on Myntra, its partner since 2016; thenorthface.in is a parked domain.",
-      "logoId": "85e36aa9-bdc8-40b8-9c90-737c9175888b"
+      "logoId": "85e36aa9-bdc8-40b8-9c90-737c9175888b",
+      "id": "22ebac9c-cdfc-4e76-8bb6-5cb12ea45d80"
     },
     {
-      "id": "99f9d35c-7a6e-4714-b001-e8f7e0d7c100",
       "name": "Gymshark",
       "rank": "A",
       "priceBand": "premium",
@@ -1375,7 +1340,8 @@
       ],
       "website": "https://www.gymshark.com/",
       "notes": "Sold in India on Myntra; gymshark.com has no India store.",
-      "logoId": "75c3897c-9aca-4741-92f7-f1d395e778f6"
+      "logoId": "75c3897c-9aca-4741-92f7-f1d395e778f6",
+      "id": "99f9d35c-7a6e-4714-b001-e8f7e0d7c100"
     },
     {
       "name": "Manyavar",
@@ -1448,7 +1414,6 @@
       "id": "94a76f29-5a70-4d74-995e-dd5bcb9f1e61"
     },
     {
-      "id": "6ece2488-9b3e-444b-8cdd-d6789e7c9455",
       "name": "Linen Club",
       "rank": "A+",
       "priceBand": "mid",
@@ -1468,10 +1433,10 @@
         }
       ],
       "website": "https://www.linenclub.com/",
-      "logoId": "9556af70-4796-4e20-a895-3a80c7558201"
+      "logoId": "9556af70-4796-4e20-a895-3a80c7558201",
+      "id": "6ece2488-9b3e-444b-8cdd-d6789e7c9455"
     },
     {
-      "id": "962b2152-295e-4be8-bd28-729eb7e69ae4",
       "name": "Redwolf",
       "rank": "E",
       "priceBand": "mid",
@@ -1484,7 +1449,8 @@
       ],
       "website": "https://www.redwolf.in/",
       "notes": "Owned by The Souled Store since 2025; selling again since Nov 2026, but only a few men’s polos (₹2,299).",
-      "logoId": "a76a2898-24e5-4279-b11c-7c2a206ec1cb"
+      "logoId": "a76a2898-24e5-4279-b11c-7c2a206ec1cb",
+      "id": "962b2152-295e-4be8-bd28-729eb7e69ae4"
     },
     {
       "name": "The Souled Store",
@@ -1510,6 +1476,7 @@
       "id": "fd8b42ba-3347-45ba-ae76-aeb2e3da1de2"
     },
     {
+      "id": "11deafa1-fb73-49e3-8fa9-1d9301857baf",
       "name": "THRD",
       "rank": "E",
       "priceBand": "value",
@@ -1517,12 +1484,11 @@
       "knownFor": [
         {
           "segment": "Casualwear",
-          "specialty": "Discounted branded tees and polos"
+          "specialty": "Surplus branded tees and polos"
         }
       ],
       "website": "https://thrd.store/",
-      "notes": "Members-only off-price store selling surplus of other brands (CK, Ralph Lauren, Guess), not its own label; reviews mixed on authenticity.",
-      "id": "11deafa1-fb73-49e3-8fa9-1d9301857baf"
+      "notes": "Members-only off-price store selling surplus of other brands (CK, Ralph Lauren, Guess), not its own label; reviews mixed on authenticity."
     },
     {
       "name": "Athflex",
@@ -1613,6 +1579,7 @@
       "id": "f55c1730-dee5-4e6c-9a82-bb9f2362a695"
     },
     {
+      "id": "9432a8ac-b70c-4e47-80ef-915554e23ad1",
       "name": "Terractive",
       "rank": "B",
       "priceBand": "premium",
@@ -1624,7 +1591,7 @@
         },
         {
           "segment": "Loungewear",
-          "specialty": "Cuddle tees"
+          "specialty": "Cuddle lounge tees"
         },
         {
           "segment": "Running",
@@ -1632,10 +1599,10 @@
         }
       ],
       "website": "https://www.terractive.in/",
-      "notes": "Women-first, with a small men's range.",
-      "id": "9432a8ac-b70c-4e47-80ef-915554e23ad1"
+      "notes": "Women-first, with a small men's range."
     },
     {
+      "id": "8110245f-3a6a-4427-a6b7-b43b8f1353af",
       "name": "Nexstep Apparel",
       "rank": "D",
       "priceBand": "value",
@@ -1643,7 +1610,7 @@
       "knownFor": [
         {
           "segment": "Gymwear",
-          "specialty": "Budget muscle and oversized tees"
+          "specialty": "Muscle-fit and oversized tees"
         },
         {
           "segment": "Gymwear",
@@ -1651,8 +1618,7 @@
         }
       ],
       "website": "https://nexstepapparel.com/",
-      "logoId": "2a4b30c0-1b63-4868-b792-95f8ae7d61e7",
-      "id": "8110245f-3a6a-4427-a6b7-b43b8f1353af"
+      "logoId": "2a4b30c0-1b63-4868-b792-95f8ae7d61e7"
     },
     {
       "id": "819c2099-2265-49a0-a915-6cc6d0c06018",
@@ -1663,7 +1629,7 @@
       "knownFor": [
         {
           "segment": "Graphic tees",
-          "specialty": "Spiritual oversized graphic tees"
+          "specialty": "Oversized tees with spiritual prints"
         },
         {
           "segment": "Streetwear",
@@ -1674,6 +1640,7 @@
       "notes": "Its own store has closed (Dec 2026); a Myntra store under its name, very likely the same label, sells mythology-themed hoodies at ₹1,499."
     },
     {
+      "id": "99b09104-6406-4e58-8c18-d8c6b35dcca0",
       "name": "AhankarWear",
       "rank": "D",
       "priceBand": "mid",
@@ -1681,15 +1648,14 @@
       "knownFor": [
         {
           "segment": "Graphic tees",
-          "specialty": "Spiritual oversized graphic tees"
+          "specialty": "Oversized tees with spiritual prints"
         },
         {
           "segment": "Streetwear",
           "specialty": "Heavyweight French terry tees"
         }
       ],
-      "website": "https://ahankarwear.com/",
-      "id": "99b09104-6406-4e58-8c18-d8c6b35dcca0"
+      "website": "https://ahankarwear.com/"
     },
     {
       "name": "Vastramay",
@@ -1774,6 +1740,7 @@
       "id": "800b2c2c-19d3-4f2f-88f8-308547b954fb"
     },
     {
+      "id": "52b3a11d-a6eb-4a7d-8d0f-dad0a7ea0aa7",
       "name": "DressJet",
       "rank": "D",
       "priceBand": "mid",
@@ -1781,7 +1748,7 @@
       "knownFor": [
         {
           "segment": "Smart casual",
-          "specialty": "Premium solid shirts"
+          "specialty": "Solid-colour shirts"
         },
         {
           "segment": "Casualwear",
@@ -1794,8 +1761,7 @@
       ],
       "website": "https://dressjet.com/",
       "notes": "Always shown about 50% off its MRP.",
-      "logoId": "c588fb45-c78a-4210-a2ef-37d921f4950f",
-      "id": "52b3a11d-a6eb-4a7d-8d0f-dad0a7ea0aa7"
+      "logoId": "c588fb45-c78a-4210-a2ef-37d921f4950f"
     },
     {
       "name": "Turms",
@@ -1866,7 +1832,6 @@
       "id": "f1828708-8b9f-4f9c-a511-93545117a07b"
     },
     {
-      "id": "a9076571-0fd7-42d0-a8f5-40d7d8d4ec9d",
       "name": "SAADAA",
       "rank": "B+",
       "priceBand": "mid",
@@ -1887,7 +1852,8 @@
       ],
       "website": "https://saadaa.in/",
       "notes": "Its 'airy linen' is mostly cotton (80–85%); pick the pure linen shirts.",
-      "logoId": "2f7b0e7d-cbd8-49e3-97fc-18a5b888932c"
+      "logoId": "2f7b0e7d-cbd8-49e3-97fc-18a5b888932c",
+      "id": "a9076571-0fd7-42d0-a8f5-40d7d8d4ec9d"
     },
     {
       "name": "Cover It Up",
@@ -1931,6 +1897,7 @@
       "id": "539427f4-3c22-4dca-85a6-be63e1393a47"
     },
     {
+      "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53",
       "name": "Beyours",
       "rank": "B",
       "priceBand": "mid",
@@ -1942,7 +1909,7 @@
         },
         {
           "segment": "Smart casual",
-          "specialty": "Minimal everyday shirts"
+          "specialty": "Plain everyday shirts"
         },
         {
           "segment": "Casualwear",
@@ -1950,8 +1917,7 @@
         }
       ],
       "website": "https://beyours.in/",
-      "logoId": "fee15df5-bb53-4213-abfa-5192d696f952",
-      "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53"
+      "logoId": "fee15df5-bb53-4213-abfa-5192d696f952"
     },
     {
       "id": "924daa31-d076-4de6-8f29-3de9ebe77fde",
@@ -1962,7 +1928,7 @@
       "knownFor": [
         {
           "segment": "Smart casual",
-          "specialty": "Premium casual shirts"
+          "specialty": "Fine cotton casual shirts"
         },
         {
           "segment": "Linen",
@@ -1993,7 +1959,7 @@
         },
         {
           "segment": "Smart casual",
-          "specialty": "Quiet-luxury shirts"
+          "specialty": "Understated smart shirts"
         }
       ],
       "website": "https://sensesindia.in/",
@@ -2071,7 +2037,6 @@
       "id": "8caa0d91-7ad8-4fb7-a0d9-6b311d6e5c94"
     },
     {
-      "id": "818f9375-c0ba-4423-a9ca-ca5d0b9226d4",
       "name": "The Hamptons",
       "rank": "B+",
       "priceBand": "mid",
@@ -2095,7 +2060,8 @@
         }
       ],
       "website": "https://thehamptons.in/",
-      "logoId": "bd13b701-662d-43d1-b51c-76201e2d9315"
+      "logoId": "bd13b701-662d-43d1-b51c-76201e2d9315",
+      "id": "818f9375-c0ba-4423-a9ca-ca5d0b9226d4"
     },
     {
       "name": "MyDesignation",
@@ -2164,12 +2130,13 @@
       "id": "6d8a4d6f-90aa-4ac6-bc65-59211809e40a"
     },
     {
+      "id": "9a5d21a3-f739-44b5-b75c-d254c83b8b7b",
       "name": "Botnia",
       "core": "basics",
       "knownFor": [
         {
           "segment": "Basics",
-          "specialty": "Minimal natural-fabric essentials"
+          "specialty": "Plain tees and shirts in natural fabrics"
         },
         {
           "segment": "Casualwear",
@@ -2178,8 +2145,7 @@
       ],
       "website": "https://www.botnia.in/",
       "notes": "Added for “Botina”, the closest brand found: a Delhi label of minimal clothing in natural fabrics. Many cuts are oversized, which the brief avoids. Confirm it’s the one meant, then rank it.",
-      "logoId": "597fba87-52fb-486c-8625-2105df135d17",
-      "id": "9a5d21a3-f739-44b5-b75c-d254c83b8b7b"
+      "logoId": "597fba87-52fb-486c-8625-2105df135d17"
     },
     {
       "name": "Vincent Chase",
@@ -2209,7 +2175,7 @@
       "knownFor": [
         {
           "segment": "Smart casual",
-          "specialty": "Minimal shirts and trousers"
+          "specialty": "Clean-cut shirts and trousers"
         },
         {
           "segment": "Knitwear",
@@ -2316,7 +2282,6 @@
       "id": "c9c4ac47-2e83-4857-a24d-839abd6ec5e2"
     },
     {
-      "id": "def00320-4929-4d62-b08d-7d9a423763eb",
       "name": "Vahro",
       "rank": "B+",
       "priceBand": "premium",
@@ -2337,7 +2302,8 @@
       ],
       "website": "https://vahro.in/",
       "notes": "New Mumbai label on its own site and app; check each label, as one 'pure cotton' chino is poly-viscose.",
-      "logoId": "00a710f2-d472-4eb5-ae5a-30f18cc9e039"
+      "logoId": "00a710f2-d472-4eb5-ae5a-30f18cc9e039",
+      "id": "def00320-4929-4d62-b08d-7d9a423763eb"
     },
     {
       "name": "March Tee",
@@ -2363,6 +2329,7 @@
       "id": "5b115459-be46-4be1-82a1-21649454d012"
     },
     {
+      "id": "368d3053-9042-4553-bdfa-b2fb97482d0c",
       "name": "The Bear House",
       "rank": "B",
       "priceBand": "mid",
@@ -2378,13 +2345,12 @@
         },
         {
           "segment": "Smart casual",
-          "specialty": "Smart casual trousers"
+          "specialty": "Smart trousers"
         }
       ],
       "website": "https://thebearhouse.com/",
       "notes": "Mostly slim fits, and many shirts are poly or viscose blends: pick the cotton and linen ones. Usually 20–30% off.",
-      "logoId": "1821d6ea-1fcb-4048-b327-c4bd459c3bcd",
-      "id": "368d3053-9042-4553-bdfa-b2fb97482d0c"
+      "logoId": "1821d6ea-1fcb-4048-b327-c4bd459c3bcd"
     },
     {
       "name": "Superdry",
@@ -2473,6 +2439,7 @@
       "id": "0aa9b4c7-0835-4a2f-a385-9c028ba027e6"
     },
     {
+      "id": "ecd97450-df61-4a67-b4b8-939b9d2fa816",
       "name": "Mufti",
       "rank": "C",
       "priceBand": "mid",
@@ -2480,7 +2447,7 @@
       "knownFor": [
         {
           "segment": "Denim",
-          "specialty": "Stretch denim jeans"
+          "specialty": "Stretch jeans"
         },
         {
           "segment": "Casualwear",
@@ -2493,8 +2460,7 @@
       ],
       "website": "https://www.muftijeans.in/",
       "notes": "Almost always about 50% off MRP, so banded by the real price; mostly stretch blends and slim cuts.",
-      "logoId": "ff29cf79-c11b-434e-8cdf-a4084e697d02",
-      "id": "ecd97450-df61-4a67-b4b8-939b9d2fa816"
+      "logoId": "ff29cf79-c11b-434e-8cdf-a4084e697d02"
     },
     {
       "name": "Timeluxe",
@@ -2521,6 +2487,7 @@
       "id": "3c67a846-b8d8-4a71-8ca2-71ff125bfdf7"
     },
     {
+      "id": "f6982e70-04df-41a6-948e-65e7d1af0df3",
       "name": "FineLegends",
       "rank": "D",
       "priceBand": "value",
@@ -2528,7 +2495,7 @@
       "knownFor": [
         {
           "segment": "Smart casual",
-          "specialty": "Matching shirt and trouser sets"
+          "specialty": "Shirt and trouser co-ords"
         },
         {
           "segment": "Smart casual",
@@ -2541,8 +2508,7 @@
       ],
       "website": "https://www.finelegends.com/",
       "notes": "Fabric claims contradict each other (a 'linen' shirt listed as 100% cotton); always 35–50% off MRP.",
-      "logoId": "89278aaa-1f1f-40b7-81ff-ff43ef0419f6",
-      "id": "f6982e70-04df-41a6-948e-65e7d1af0df3"
+      "logoId": "89278aaa-1f1f-40b7-81ff-ff43ef0419f6"
     },
     {
       "name": "Under Attack",
@@ -2673,7 +2639,6 @@
       "id": "2217afb1-c695-4ef4-a39c-27fc10dc4636"
     },
     {
-      "id": "d3684c07-f749-422e-8e26-ce7cd2256d85",
       "name": "Allen Solly",
       "rank": "B",
       "priceBand": "mid",
@@ -2698,10 +2663,10 @@
       ],
       "website": "https://allensolly.abfrl.in/",
       "notes": "Usually 40–50% off on Myntra (shirts ~₹1,000 against ₹1,700–2,300 MRP); most shirts are slim, so pick Classic or Regular fit.",
-      "logoId": "ef4ce6f3-b857-4ef4-a408-831a59ecc2e8"
+      "logoId": "ef4ce6f3-b857-4ef4-a408-831a59ecc2e8",
+      "id": "d3684c07-f749-422e-8e26-ce7cd2256d85"
     },
     {
-      "id": "20268c82-e7dc-4338-a667-917b886fadfb",
       "name": "Flying Machine",
       "rank": "C",
       "priceBand": "value",
@@ -2726,10 +2691,10 @@
       ],
       "website": "https://flyingmachine.nnnow.com/",
       "notes": "Almost always 55–60% off on Myntra (jeans ~₹1,000 against ₹2,400–2,800 MRP); most jeans have 1–2% spandex. Sells online via NNNOW.",
-      "logoId": "a2226a80-6659-4a51-8965-71841ff46a58"
+      "logoId": "a2226a80-6659-4a51-8965-71841ff46a58",
+      "id": "20268c82-e7dc-4338-a667-917b886fadfb"
     },
     {
-      "id": "3fa78010-b582-46ae-9957-18e15472a57f",
       "name": "Monte Carlo",
       "rank": "B+",
       "priceBand": "mid",
@@ -2750,7 +2715,8 @@
       ],
       "website": "https://www.montecarlo.in/",
       "notes": "Check the label: pure wool sits beside wool blends and polyester knits. New-season winterwear is ~20% off, older stock 50–60%.",
-      "logoId": "5ff9d08d-5f0c-4667-959e-95c4727d2131"
+      "logoId": "5ff9d08d-5f0c-4667-959e-95c4727d2131",
+      "id": "3fa78010-b582-46ae-9957-18e15472a57f"
     },
     {
       "id": "8a3a3652-3d9b-4e55-83c1-da32b509a80e",
@@ -2761,7 +2727,7 @@
       "knownFor": [
         {
           "segment": "Denim",
-          "specialty": "Premium Italian-made jeans"
+          "specialty": "Italian-made jeans"
         },
         {
           "segment": "Casualwear",
@@ -2785,7 +2751,7 @@
       "knownFor": [
         {
           "segment": "Casualwear",
-          "specialty": "Trend-led printed casual shirts"
+          "specialty": "Printed casual shirts"
         },
         {
           "segment": "Streetwear",
@@ -2801,7 +2767,6 @@
       "logoId": "0f4718ad-f0e7-47c4-9251-3bd1a5be457e"
     },
     {
-      "id": "353df0d8-fc3f-40db-b1dc-998694205bcc",
       "name": "Paul & Shark",
       "rank": "A",
       "priceBand": "luxury",
@@ -2822,7 +2787,8 @@
       ],
       "website": "https://www.paulandshark.com/",
       "notes": "Reliance JV runs it in India: buy at AJIO Luxe or its stores; the global site won't ship here and Myntra's listings are a reseller's.",
-      "logoId": "624e59bd-e670-466c-914a-55588f82b65f"
+      "logoId": "624e59bd-e670-466c-914a-55588f82b65f",
+      "id": "353df0d8-fc3f-40db-b1dc-998694205bcc"
     },
     {
       "id": "93193e2c-4cc7-4c92-b291-decf6b270c89",
@@ -2837,7 +2803,7 @@
         },
         {
           "segment": "Graphic tees",
-          "specialty": "Boxy print tees"
+          "specialty": "Boxy printed tees"
         },
         {
           "segment": "Streetwear",
@@ -2849,7 +2815,6 @@
       "logoId": "165553f4-d2f3-42f3-887f-da3a5e756431"
     },
     {
-      "id": "486f2c2a-8643-45a6-b96b-c637c174339f",
       "name": "BOSS",
       "rank": "B+",
       "priceBand": "luxury",
@@ -2874,10 +2839,10 @@
       ],
       "website": "https://www.hugoboss.com/in/en/",
       "notes": "hugoboss.com/in ships from Germany (DHL, 7–8 days, tax added at checkout); stores run by Reliance Brands; Myntra's BOSS is a reseller.",
-      "logoId": "9af0d9ee-f476-4ab1-9342-76c2d663076f"
+      "logoId": "9af0d9ee-f476-4ab1-9342-76c2d663076f",
+      "id": "486f2c2a-8643-45a6-b96b-c637c174339f"
     },
     {
-      "id": "51364338-fc8a-4cf6-b151-656e2019ea96",
       "name": "Pepe Jeans",
       "rank": "C",
       "priceBand": "mid",
@@ -2898,10 +2863,10 @@
       ],
       "website": "https://www.pepejeans.in/",
       "notes": "India's own range (Pepe Jeans India Ltd), not the London line; always 40–70% off; many jeans are cotton-polyester, so read the label.",
-      "logoId": "4ccb923c-57c2-4dab-abc7-35e9b0b59ea7"
+      "logoId": "4ccb923c-57c2-4dab-abc7-35e9b0b59ea7",
+      "id": "51364338-fc8a-4cf6-b151-656e2019ea96"
     },
     {
-      "id": "c082c041-d788-42ac-b290-6d20c9d09639",
       "name": "Versace",
       "rank": "B",
       "priceBand": "luxury",
@@ -2917,10 +2882,10 @@
         }
       ],
       "website": "https://www.versace.com/in/en/",
-      "notes": "Main line sold at versace.com in ₹ (duties included) and Reliance Brands boutiques; Versace Jeans Couture only on Myntra Luxe."
+      "notes": "Main line sold at versace.com in ₹ (duties included) and Reliance Brands boutiques; Versace Jeans Couture only on Myntra Luxe.",
+      "id": "c082c041-d788-42ac-b290-6d20c9d09639"
     },
     {
-      "id": "7cb1e1d8-3534-42bf-b47d-85d0e902524a",
       "name": "Lacoste",
       "rank": "A",
       "priceBand": "luxury",
@@ -2941,10 +2906,10 @@
       ],
       "website": "https://www.lacoste.in/",
       "notes": "Made in India under licence by Sport and Leisure Apparel; Classic Fit runs big (size down); often ~50% off on Amazon.",
-      "logoId": "1781f6d1-6cea-4071-9609-3f54d3eb4a67"
+      "logoId": "1781f6d1-6cea-4071-9609-3f54d3eb4a67",
+      "id": "7cb1e1d8-3534-42bf-b47d-85d0e902524a"
     },
     {
-      "id": "0e070276-1da8-4763-ac48-edd86a36e303",
       "name": "Ralph Lauren",
       "rank": "A+",
       "priceBand": "luxury",
@@ -2965,10 +2930,10 @@
       ],
       "website": "https://www.ralphlauren.global/in/en/",
       "notes": "Menswear in India is Polo Ralph Lauren; stores run by Aditya Birla; buy online at ralphlauren.global/in (₹) or Myntra Luxe.",
-      "logoId": "5aff13d5-ce17-4558-99e4-d631a6727ac3"
+      "logoId": "5aff13d5-ce17-4558-99e4-d631a6727ac3",
+      "id": "0e070276-1da8-4763-ac48-edd86a36e303"
     },
     {
-      "id": "0d7d8ced-56fa-4fa5-b974-63e31388d0e3",
       "name": "Gap",
       "rank": "B",
       "priceBand": "mid",
@@ -2988,7 +2953,8 @@
         }
       ],
       "notes": "Run in India by Reliance Retail with a locally made range (not US Gap); no own site; almost always 40–50% off online.",
-      "logoId": "3f442868-4f58-4e06-8636-bdbdbe7c3483"
+      "logoId": "3f442868-4f58-4e06-8636-bdbdbe7c3483",
+      "id": "0d7d8ced-56fa-4fa5-b974-63e31388d0e3"
     }
   ],
   "items": [
