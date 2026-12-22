@@ -13273,6 +13273,346 @@
       "id": "42ad7645-01f3-4775-b6d7-127b26a58663",
       "createdAt": "2026-12-22T20:42:05.986Z",
       "updatedAt": "2026-12-22T20:42:05.986Z"
+    },
+    {
+      "name": "Beige bird-embroidered shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "818f9375-c0ba-4423-a9ca-ca5d0b9226d4",
+      "productName": "Embroidered Casual Shirt",
+      "link": "https://www.myntra.com/shirts/hamptons/hamptons-mens-embroidered-casual-shirt/42355554/buy",
+      "colors": [
+        {
+          "family": "beige",
+          "name": "Beige",
+          "hex": "#e2d8c6"
+        },
+        {
+          "family": "blue",
+          "name": "Blue embroidery",
+          "hex": "#2f5d9a"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "cotton",
+        "linen"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "embroidered"
+      ],
+      "price": 3299,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "Cotton-linen. Spread collar, half sleeves, curved hem; blue birds embroidered across the chest.",
+      "attributes": {},
+      "imageIds": [
+        "e0bf1f31-b202-4d20-a7d2-52ce209e9e59",
+        "d1149c96-703d-40fa-aaab-38f5f29a93d8",
+        "106a164b-e139-4146-9156-ba328dd43473",
+        "1f051b1c-e7fe-4485-bc71-0baed018e20f"
+      ],
+      "id": "ca32274a-8f93-4f20-b6f4-2230d138b02e",
+      "createdAt": "2026-12-22T21:00:18.893Z",
+      "updatedAt": "2026-12-22T21:00:18.893Z"
+    },
+    {
+      "name": "Off-white paisley-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Floral Viscose Rayon Short Sleeves Oversized Fit Shirt",
+      "link": "https://www.myntra.com/shirts/snitch/snitch-floral-viscose-rayon-short-sleeves-oversized-fit-shirt/41413155/buy",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Off white",
+          "hex": "#ece8e1"
+        },
+        {
+          "family": "blue",
+          "name": "Blue paisley",
+          "hex": "#5677a8"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "viscose"
+      ],
+      "fit": "oversized",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "camp collar"
+      ],
+      "price": 1199,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "100% viscose. Oversized fit, camp collar, half sleeves, curved hem; a blue paisley and bandana print on off-white (Myntra calls it floral).",
+      "attributes": {},
+      "imageIds": [
+        "0082aa71-2c5c-4e94-b195-92a2b5085da4",
+        "9fabad41-d811-44e1-be4e-f1d265ffe084",
+        "345b1b7c-9675-41bd-800b-6f86ad40d082",
+        "f1025838-35da-45e2-a6dd-b47f087b89ae"
+      ],
+      "id": "34fc5bc0-c730-483d-9052-9d5b6aab4218",
+      "createdAt": "2026-12-22T21:00:19.255Z",
+      "updatedAt": "2026-12-22T21:00:19.255Z"
+    },
+    {
+      "name": "White fluid camp-collar shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "6e165103-cb86-4fdc-85c1-321932ac42ba",
+      "productName": "Fluid Regular Fit Shirt",
+      "articleNo": "7545/465/250",
+      "link": "https://www.zara.com/in/en/fluid-regular-fit-shirt-p07545465.html",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f1efeb"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "viscose",
+        "polyamide"
+      ],
+      "fit": "regular",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "camp collar"
+      ],
+      "price": 2950,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "86% viscose, 14% polyamide. Fluid, lightly crinkled fabric; camp collar, half sleeves, button-up front.",
+      "attributes": {},
+      "imageIds": [
+        "075b25d1-de51-4a62-9272-ca17b4095e92",
+        "b470d9cd-f690-4353-8dc7-52f0bd0ec19b",
+        "a4da993c-d390-4227-a178-75e782262e79",
+        "ed10f6b7-239a-4a82-baa1-1275c357b146"
+      ],
+      "id": "866f4c30-df94-476e-9dce-702bc027410e",
+      "createdAt": "2026-12-22T21:00:19.597Z",
+      "updatedAt": "2026-12-22T21:00:19.597Z"
+    },
+    {
+      "name": "White textured oversized shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "White Textured Oversized Fit Shirt",
+      "articleNo": "4MSS3666-01",
+      "link": "https://www.snitch.com/men-shirts/white-textured-oversized-fit-shirt-4mss3666-01/8580607672482/buy",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f2f1ed"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "polyester",
+        "viscose",
+        "nylon"
+      ],
+      "fit": "oversized",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1219,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "48.6% polyester, 39.3% viscose, 12.1% nylon. Self-textured weave, oversized fit, spread collar, half sleeves.",
+      "attributes": {
+        "Fabric": "Textured weave"
+      },
+      "imageIds": [
+        "63d6c35d-b310-4f0b-8f05-1b0223340a5d",
+        "5d80fbae-eb18-4aa5-984c-e1fe00a1ae33",
+        "4a29509c-64ac-467c-8c3c-035f550b289a",
+        "db9ac570-40db-4091-8ca8-ed93c803f6a7"
+      ],
+      "id": "411f9ee5-c38c-4ded-a12b-c08a9e0cc123",
+      "createdAt": "2026-12-22T21:00:19.904Z",
+      "updatedAt": "2026-12-22T21:00:43.606Z"
+    },
+    {
+      "name": "Maroon cable-knit polo sweater",
+      "categoryId": "15d7717d-7abe-457d-879a-b394eb356442",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Cable Knit Regular Fit Polo Sweater",
+      "articleNo": "4SW0038-02",
+      "link": "https://www.snitch.com/men-sweaters/polo-regular-fit-cable-knit-sweater-4sw0038-02/9336761188514/buy",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Maroon",
+          "hex": "#5e1b2a"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "acrylic",
+        "nylon"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a"
+      ],
+      "weather": [
+        "cold",
+        "mild"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "cable knit",
+        "polo collar"
+      ],
+      "price": 1899,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "80% acrylic, 20% nylon. Cable knit, polo collar with a three-button placket, long sleeves, ribbed cuffs and hem.",
+      "attributes": {},
+      "imageIds": [
+        "2e4d0e83-7622-4413-8b1f-4a735fe94d93",
+        "bd02bc63-8e93-43d5-9503-1151a6a9d64b",
+        "49420770-8c76-43cb-8981-ee34bf834762",
+        "2c7ce1a0-45b4-42b6-8d2b-46d564102a9c"
+      ],
+      "id": "1fe3dfe2-a444-4ee3-bb93-fad0363acc23",
+      "createdAt": "2026-12-22T21:00:20.250Z",
+      "updatedAt": "2026-12-22T21:00:20.250Z"
+    },
+    {
+      "name": "White ribbed knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Sleek Striped White Polo T-Shirt",
+      "articleNo": "4MST2242-04",
+      "link": "https://www.snitch.com/men-t-shirts/sleek-striped-white-polo-t-shirt/8190909317282/buy",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f3f2ee"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [],
+      "fit": "slim",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "tags": [
+        "knit polo"
+      ],
+      "price": 1199,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "Knit with vertical ribs (the \"stripes\"), open collar without buttons, slim fit. Snitch lists no composition and says dry clean only.",
+      "attributes": {},
+      "imageIds": [
+        "ca51a344-0525-43f5-8333-7711586aaa78",
+        "f2ccd425-a1d9-46c6-8583-879185c736da",
+        "1fb16c73-c17e-4120-9e38-011c8778fa7f",
+        "1becd46c-8e81-48f5-955a-053310309851"
+      ],
+      "id": "9945945f-333d-4d9c-a8a7-96735ce91cf4",
+      "createdAt": "2026-12-22T21:00:20.524Z",
+      "updatedAt": "2026-12-22T21:00:20.524Z"
     }
   ],
   "outfits": [
