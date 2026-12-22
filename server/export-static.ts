@@ -31,8 +31,8 @@ if (issues.length > 0) {
   process.exit(1)
 }
 
-// Same paths as the API's GET routes: /api/items → api/items.json. Item requests stay out: the
-// copy is browse-only, and requesting needs the local server.
+// Same paths as the API's GET routes: /api/items → api/items.json. Item requests and bills stay
+// out: the copy is browse-only, and requesting or reading a bill needs the local server.
 const collections = {
   categories: db.categories,
   occasions: db.occasions,

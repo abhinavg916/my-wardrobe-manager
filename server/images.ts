@@ -88,7 +88,10 @@ export async function deleteImageFiles(imagesDir: string, ids: Iterable<string>)
   await Promise.all(files.map((file) => rm(file, { force: true })))
 }
 
-/** Every image a stored record points at: item photos, brand logos and suggestions' photos. */
+/**
+ * Every image a stored record points at: item photos, brand logos, suggestions' photos and the
+ * photos found for a bill's pieces.
+ */
 export function referencedImageIds(db: Db): Set<string> {
   return new Set([
     ...db.items.flatMap((item) => item.imageIds),
@@ -96,6 +99,7 @@ export function referencedImageIds(db: Db): Set<string> {
     ...db.requests.flatMap((request) =>
       request.suggestions.flatMap((suggestion) => suggestion.imageIds),
     ),
+    ...db.bills.flatMap((bill) => bill.lines.flatMap((line) => line.imageIds)),
   ])
 }
 

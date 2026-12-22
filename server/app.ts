@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import type { ApiErrorBody } from '#shared/model/api.ts'
 import type { Store } from './db/store.ts'
 import { errorHandler } from './http.ts'
+import { billRoutes } from './routes/bills.ts'
 import { brandRoutes } from './routes/brands.ts'
 import { categoryRoutes } from './routes/categories.ts'
 import { feedbackRoutes } from './routes/feedback.ts'
@@ -29,6 +30,7 @@ export function createApp(store: Store, runner: ResearchRunner) {
     .route('/api/trips', tripRoutes(store))
     .route('/api/feedback', feedbackRoutes(store))
     .route('/api/requests', requestRoutes(store, runner))
+    .route('/api/bills', billRoutes(store, runner))
     .route('/api/profile', profileRoutes(store))
     .route('/api/imports', importRoutes(store))
     .route('/api/images', imageUploadRoutes(store))

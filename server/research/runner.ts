@@ -1,11 +1,16 @@
 /**
- * Researches item requests with Claude Code, headless, one at a time.
+ * Researches item requests and reads bills with Claude Code, headless, one at a time (oldest
+ * first across both).
  *
  * Each queued request runs `claude -p <prompt>` in an empty working directory with only the web
  * tools (WebSearch, WebFetch): `--restricted` removes the tools that run commands and ignores
  * user and project settings, `--permission-prompts none` denies anything that would ask, and
  * `--json-schema` makes the answer come back in the shape of shared/requests/research.ts. It
  * uses the Claude Code login on this machine, so it only works where Claude Code is installed.
+ *
+ * A bill runs the same way in its own pages folder (server/bills/pages.ts) with Read added, which
+ * `--restricted` confines to that folder, so Claude sees the page images and nothing else. Its
+ * answer has the shape of shared/bills/reading.ts; once read, the bill's files are removed.
  *
  * The photos Claude names are downloaded here (not by Claude) and go through the same pipeline
  * as uploads (saveImage: webp, 1200px + thumbnail); when it names none (retail sites often refuse
@@ -21,10 +26,21 @@ import { randomUUID } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { Category, ItemRequest, RequestSuggestion } from '#shared/model/schema.ts'
-import { RequestSuggestionSchema } from '#shared/model/schema.ts'
+import { minBy } from 'es-toolkit'
+import { buildBillPrompt } from '#shared/bills/prompt.ts'
+import type { BillAnswerLine } from '#shared/bills/reading.ts'
+import { BILL_JSON_SCHEMA, readBillAnswer } from '#shared/bills/reading.ts'
+import type {
+  Bill,
+  BillLine,
+  Category,
+  ItemRequest,
+  RequestSuggestion,
+} from '#shared/model/schema.ts'
+import { BillLineSchema, RequestSuggestionSchema } from '#shared/model/schema.ts'
 import type { ResearchSuggestion } from '#shared/requests/research.ts'
 import { cleanProductLink, readResearch, RESEARCH_JSON_SCHEMA } from '#shared/requests/research.ts'
+import { billPagesDir, cleanupBillFiles, removeBillFiles, renderBillPages } from '../bills/pages.ts'
 import type { Store } from '../db/store.ts'
 import { downloadImage, productPageImage } from '../product-page.ts'
 
@@ -47,9 +63,16 @@ type ClaudeResult = {
   total_cost_usd?: number
 }
 
+type ClaudeJob = {
+  prompt: string
+  cwd: string
+  schema: object
+  /** Built-in tools, comma-separated; all of them are allowed without asking. */
+  tools: string
+}
+
 function runClaude(
-  prompt: string,
-  cwd: string,
+  { prompt, cwd, schema, tools }: ClaudeJob,
   onChild: (child: ChildProcess | undefined) => void,
 ): Promise<ClaudeResult> {
   const bin = process.env.CLAUDE_BIN ?? 'claude'
@@ -60,11 +83,11 @@ function runClaude(
     '--output-format',
     'json',
     '--json-schema',
-    JSON.stringify(RESEARCH_JSON_SCHEMA),
+    JSON.stringify(schema),
     '--tools',
-    'WebSearch,WebFetch',
+    tools,
     '--allowedTools',
-    'WebSearch,WebFetch',
+    tools,
     '--restricted',
     '--strict-mcp-config',
     '--no-session-persistence',
@@ -108,21 +131,22 @@ function runClaude(
   })
 }
 
+/** The category Claude named, ignoring case and a plural "s" ("T-shirt" finds "T-shirts"). */
 function categoryIdOf(name: string | undefined, categories: readonly Category[]) {
   if (!name) return undefined
-  const wanted = name.trim().toLowerCase()
-  return categories.find((category) => category.name.toLowerCase() === wanted)?.id
+  const key = (value: string) => value.trim().toLowerCase().replace(/s$/, '')
+  const wanted = key(name)
+  return categories.find((category) => key(category.name) === wanted)?.id
 }
 
-async function toSuggestion(
-  found: ResearchSuggestion,
-  request: ItemRequest,
-  categories: readonly Category[],
+/** Downloads the photos Claude named, or else the product page's own preview photo. */
+async function photosFor(
+  imageUrls: readonly string[],
+  link: string | undefined,
   imagesDir: string,
-): Promise<RequestSuggestion | undefined> {
-  const link = cleanProductLink(found.link)
+): Promise<string[]> {
   const imageIds: string[] = []
-  for (const url of found.imageUrls) {
+  for (const url of imageUrls) {
     if (imageIds.length >= MAX_IMAGES) break
     const id = await downloadImage(url, imagesDir)
     if (id) imageIds.push(id)
@@ -132,6 +156,17 @@ async function toSuggestion(
     const id = url ? await downloadImage(url, imagesDir) : undefined
     if (id) imageIds.push(id)
   }
+  return imageIds
+}
+
+async function toSuggestion(
+  found: ResearchSuggestion,
+  request: ItemRequest,
+  categories: readonly Category[],
+  imagesDir: string,
+): Promise<RequestSuggestion | undefined> {
+  const link = cleanProductLink(found.link)
+  const imageIds = await photosFor(found.imageUrls, link, imagesDir)
   const parsed = RequestSuggestionSchema.safeParse({
     id: randomUUID(),
     name: found.name,
@@ -157,6 +192,53 @@ async function toSuggestion(
   return parsed.success ? parsed.data : undefined
 }
 
+/** A bill's line as stored; a line the schema rejects keeps what it can (name, code, size). */
+async function toBillLine(
+  found: BillAnswerLine,
+  categories: readonly Category[],
+  imagesDir: string,
+): Promise<BillLine | undefined> {
+  const link = cleanProductLink(found.link)
+  const imageIds = await photosFor(found.imageUrls, link, imagesDir)
+  const line = {
+    id: randomUUID(),
+    name: found.name,
+    productName: found.productName,
+    brand: found.brand,
+    articleNo: found.articleNo,
+    size: found.size,
+    quantity: found.quantity,
+    price: found.price,
+    link,
+    categoryId: categoryIdOf(found.category, categories),
+    colors: found.colorFamily
+      ? [{ family: found.colorFamily, name: found.colorName, hex: found.colorHex?.toLowerCase() }]
+      : [],
+    materials: found.materials.slice(0, 10),
+    fit: found.fit,
+    sleeve: found.sleeve,
+    pattern: found.pattern,
+    tier: found.tier,
+    seasons: found.seasons,
+    note: found.note,
+    imageIds,
+  }
+  const parsed = BillLineSchema.safeParse(line)
+  if (parsed.success) return parsed.data
+  const bare = BillLineSchema.safeParse({
+    id: line.id,
+    name: line.name,
+    articleNo: line.articleNo,
+    size: line.size,
+    quantity: line.quantity,
+    imageIds,
+  })
+  return bare.success ? bare.data : undefined
+}
+
+const working = (entry: { status: string }) =>
+  entry.status === 'queued' || entry.status === 'researching'
+
 export function createResearchRunner(store: Store): ResearchRunner {
   const enabled = process.env.RESEARCH !== 'off'
   const workDir = join(tmpdir(), 'closetmate-research')
@@ -167,6 +249,12 @@ export function createResearchRunner(store: Store): ResearchRunner {
     store.update((db) => {
       const request = db.requests.find((entry) => entry.id === id)
       if (request) change(request)
+    })
+
+  const setBill = (id: string, change: (bill: Bill) => void) =>
+    store.update((db) => {
+      const bill = db.bills.find((entry) => entry.id === id)
+      if (bill) change(bill)
     })
 
   async function research(id: string) {
@@ -181,7 +269,15 @@ export function createResearchRunner(store: Store): ResearchRunner {
     let cost = 0
     try {
       await mkdir(workDir, { recursive: true })
-      const output = await runClaude(request.prompt, workDir, (process) => (child = process))
+      const output = await runClaude(
+        {
+          prompt: request.prompt,
+          cwd: workDir,
+          schema: RESEARCH_JSON_SCHEMA,
+          tools: 'WebSearch,WebFetch',
+        },
+        (process) => (child = process),
+      )
       cost = output.total_cost_usd ?? 0
       if (output.is_error || output.structured_output === undefined) {
         throw new Error(
@@ -220,27 +316,112 @@ export function createResearchRunner(store: Store): ResearchRunner {
     }
   }
 
+  async function readBill(id: string) {
+    if (!store.data.bills.some((entry) => entry.id === id)) return
+    await setBill(id, (entry) => {
+      entry.status = 'researching'
+      entry.startedAt = new Date().toISOString()
+      entry.finishedAt = undefined
+      entry.error = undefined
+    })
+    let cost = 0
+    try {
+      const pages = await renderBillPages(id)
+      const prompt = buildBillPrompt({
+        categories: store.data.categories,
+        brands: store.data.brands,
+        pages,
+      })
+      await setBill(id, (entry) => (entry.prompt = prompt))
+      const output = await runClaude(
+        {
+          prompt,
+          cwd: billPagesDir(id),
+          schema: BILL_JSON_SCHEMA,
+          tools: 'Read,WebSearch,WebFetch',
+        },
+        (process) => (child = process),
+      )
+      cost = output.total_cost_usd ?? 0
+      if (output.is_error || output.structured_output === undefined) {
+        throw new Error(
+          output.result?.trim() ||
+            `Claude Code didn't return a result (${output.subtype ?? 'unknown'}).`,
+        )
+      }
+      const answer = readBillAnswer(output.structured_output)
+      const lines: BillLine[] = []
+      for (const found of answer.lines) {
+        const line = await toBillLine(found, store.data.categories, store.imagesDir)
+        if (line) lines.push(line)
+      }
+      if (lines.length === 0) throw new Error('No clothes were found on the bill.')
+      await setBill(id, (entry) => {
+        entry.lines = lines
+        entry.store = answer.store
+        entry.purchasedAt = answer.purchasedAt
+        entry.summary = answer.summary || undefined
+        entry.costUsd = (entry.costUsd ?? 0) + cost
+        entry.status = 'ready'
+        entry.finishedAt = new Date().toISOString()
+      })
+      await removeBillFiles(id)
+    } catch (error) {
+      await setBill(id, (entry) => {
+        entry.status = 'failed'
+        if (cost > 0) entry.costUsd = (entry.costUsd ?? 0) + cost
+        entry.error = (error instanceof Error ? error.message : String(error)).slice(0, 2000)
+        entry.finishedAt = new Date().toISOString()
+      })
+    }
+  }
+
   async function next() {
     if (!enabled || running) return
-    const queued = store.data.requests.find((entry) => entry.status === 'queued')
+    const queued = minBy(
+      [
+        ...store.data.requests
+          .filter((entry) => entry.status === 'queued')
+          .map((entry) => ({ kind: 'request' as const, id: entry.id, at: entry.createdAt })),
+        ...store.data.bills
+          .filter((entry) => entry.status === 'queued')
+          .map((entry) => ({ kind: 'bill' as const, id: entry.id, at: entry.createdAt })),
+      ],
+      (entry) => Date.parse(entry.at),
+    )
     if (!queued) return
     running = true
     try {
-      await research(queued.id)
+      await (queued.kind === 'bill' ? readBill(queued.id) : research(queued.id))
     } finally {
       running = false
       void next()
     }
   }
 
-  // A request that was researching when the server stopped starts again.
-  const interrupted = store.data.requests.filter((entry) => entry.status === 'researching')
-  if (interrupted.length > 0) {
+  // Bills that are read or deleted don't need their files any more.
+  void cleanupBillFiles(
+    new Set(
+      store.data.bills
+        .filter((entry) => working(entry) || entry.status === 'failed')
+        .map((entry) => entry.id),
+    ),
+  )
+
+  // A request or bill that was being worked on when the server stopped starts again.
+  const interrupted = [...store.data.requests, ...store.data.bills].some(
+    (entry) => entry.status === 'researching',
+  )
+  if (interrupted) {
     void store
       .update((db) => {
-        for (const entry of db.requests) if (entry.status === 'researching') entry.status = 'queued'
+        for (const entry of [...db.requests, ...db.bills]) {
+          if (entry.status === 'researching') entry.status = 'queued'
+        }
       })
       .then(() => void next())
+  } else {
+    void next()
   }
 
   return {
