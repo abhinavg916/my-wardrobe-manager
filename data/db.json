@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 21,
+  "schemaVersion": 22,
   "categories": [
     {
       "name": "T-shirts",
@@ -2957,7 +2957,6 @@
       "id": "0d7d8ced-56fa-4fa5-b974-63e31388d0e3"
     },
     {
-      "id": "00bd13e5-40a4-4436-b513-fd884680ee44",
       "name": "Louis Vuitton",
       "rank": "B",
       "priceBand": "luxury",
@@ -2982,10 +2981,10 @@
       ],
       "website": "https://in.louisvuitton.com/",
       "notes": "Sold in India at its stores (New Delhi, Mumbai, Bengaluru) and on in.louisvuitton.com in ₹, taxes included. No sales or outlets, so a discounted new piece is fake; Monogram and Damier are coated canvas, not leather.",
-      "logoId": "4b815809-1694-4cba-8104-8530c022eed8"
+      "logoId": "4b815809-1694-4cba-8104-8530c022eed8",
+      "id": "00bd13e5-40a4-4436-b513-fd884680ee44"
     },
     {
-      "id": "12f3986a-b23f-49c6-bffa-08e85e3836e9",
       "name": "AMIRI",
       "rank": "B",
       "priceBand": "luxury",
@@ -3006,10 +3005,10 @@
       ],
       "website": "https://amiri.com/",
       "notes": "Sold in India on Tata CLiQ Luxury and AJIO Luxe; no India site of its own. Prices differ between listings and some are third-party sellers, so check who's selling.",
-      "logoId": "02660899-9427-4987-8daa-13db43d8fe5c"
+      "logoId": "02660899-9427-4987-8daa-13db43d8fe5c",
+      "id": "12f3986a-b23f-49c6-bffa-08e85e3836e9"
     },
     {
-      "id": "4ce7c45b-123f-41fb-a111-886744a9914c",
       "name": "Balenciaga",
       "rank": "B",
       "priceBand": "luxury",
@@ -3026,7 +3025,8 @@
       ],
       "website": "https://www.balenciaga.com/",
       "notes": "Sold in India on Tata CLiQ Luxury and Myntra; balenciaga-india.com isn't the brand's own site. Most tops are cut oversized.",
-      "logoId": "f78d3395-cc61-4990-b1b0-c936448c476e"
+      "logoId": "f78d3395-cc61-4990-b1b0-c936448c476e",
+      "id": "4ce7c45b-123f-41fb-a111-886744a9914c"
     }
   ],
   "items": [
@@ -15011,6 +15011,16 @@
           "imageIds": []
         }
       ]
+    }
+  ],
+  "bills": [
+    {
+      "id": "b43b2496-c9e7-4ba9-85f6-5d6520708d56",
+      "createdAt": "2026-12-22T20:36:00.674Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "researching",
+      "lines": [],
+      "startedAt": "2026-12-22T20:36:00.685Z"
     }
   ],
   "profile": {
