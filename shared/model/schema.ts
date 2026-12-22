@@ -11,7 +11,7 @@
  */
 import * as z from 'zod'
 
-export const SCHEMA_VERSION = 21
+export const SCHEMA_VERSION = 22
 
 // ---------------------------------------------------------------------------------------------
 // Fixed option lists. Arrays are exported for UI iteration; order is display order.
@@ -471,6 +471,66 @@ export const ItemRequestSchema = ItemRequestInputSchema.extend({
 export type ItemRequest = z.output<typeof ItemRequestSchema>
 
 // ---------------------------------------------------------------------------------------------
+// Bills: a shop's bill (a PDF or photos) uploaded to add what was bought in store. Claude Code
+// reads the pages and finds each piece online by its code (server/research/), and each line
+// waits for review: added to the closet as owned, or marking a wishlist piece as bought.
+// The bill itself is never stored: its pages live in a temporary folder outside DATA_DIR until
+// they've been read, and only the pieces come back (no customer, payment or invoice details),
+// because db.json is public. Ids inside a bill are history, like a request's.
+
+export const BillLineSchema = z.strictObject({
+  id: IdSchema,
+  /** Short: colour + garment ("White linen box-fit shirt"). */
+  name: name(120),
+  /** As the bill or the brand's site names it. */
+  productName: optionalText(200),
+  /** The line's brand; matched to (or added as) a Brand on approval. */
+  brand: optionalText(80),
+  /** The style and colour code, without the size ("4SHS047-03"). */
+  articleNo: optionalText(100),
+  size: optionalText(40),
+  quantity: z.int().min(1).max(99).default(1),
+  /** Listed price in ₹ (the rate before discounts). */
+  price: z.number().nonnegative().max(100_000_000).optional(),
+  link: optionalUrl,
+  categoryId: optionalId,
+  colors: z.array(ColorSchema).max(10).default([]),
+  materials: tagList.default([]),
+  fit: FitSchema.optional(),
+  sleeve: SleeveSchema.optional(),
+  pattern: PatternSchema.optional(),
+  tier: TierSchema.optional(),
+  seasons: z.array(SeasonSchema).transform(uniq).default([]),
+  /** What Claude couldn't confirm ("Not found online"), in a sentence. */
+  note: optionalText(500),
+  imageIds: z.array(ImageIdSchema).max(10).transform(uniq).default([]),
+  verdict: SuggestionVerdictSchema.optional(),
+  /** The closet item it became (or the wishlist piece it marked as bought). */
+  itemId: optionalId,
+})
+export type BillLine = z.output<typeof BillLineSchema>
+
+export const BillSchema = z.strictObject({
+  id: IdSchema,
+  createdAt: IsoDateTimeSchema,
+  /** Exactly what was sent to Claude with the pages. */
+  prompt: z.string().max(40_000),
+  status: RequestStatusSchema,
+  startedAt: IsoDateTimeSchema.optional(),
+  finishedAt: IsoDateTimeSchema.optional(),
+  error: optionalText(2000),
+  /** The shop as the bill names it ("Snitch"). */
+  store: optionalText(80),
+  /** The month on the bill, which becomes each piece's purchasedAt. */
+  purchasedAt: IsoMonthSchema.optional(),
+  /** Claude's own summary of what it read and found. */
+  summary: optionalText(2000),
+  costUsd: z.number().nonnegative().optional(),
+  lines: z.array(BillLineSchema).max(60).default([]),
+})
+export type Bill = z.output<typeof BillSchema>
+
+// ---------------------------------------------------------------------------------------------
 // Profile: the owner's body stats, body shape, clothing sizes now and to aim for, goals and the
 // physique they're working towards (the My profile tab). One per file. The owner chose to keep
 // it in the repository with the rest of the data (decision 36), so it is public too.
@@ -609,6 +669,7 @@ export const DbSchema = z.strictObject({
   trips: z.array(TripSchema).default([]),
   feedback: z.array(FeedbackSchema).default([]),
   requests: z.array(ItemRequestSchema).default([]),
+  bills: z.array(BillSchema).default([]),
   profile: ProfileSchema.prefault({}),
 })
 export type Db = z.output<typeof DbSchema>

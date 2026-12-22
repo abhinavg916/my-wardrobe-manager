@@ -122,6 +122,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   19: (db) => db,
   // v21: brand tiers A+ (between S and A) and B+ (between A and B). No data change.
   20: (db) => db,
+  // v22: bills (a shop's bill read by Claude Code, reviewed into the closet) join the file.
+  21: (db) => ({ ...db, bills: Array.isArray(db.bills) ? db.bills : [] }),
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

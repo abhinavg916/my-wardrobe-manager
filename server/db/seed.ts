@@ -69,6 +69,7 @@ export function createSeedDb(): Db {
     trips: [],
     feedback: [],
     requests: [],
+    bills: [],
     profile: {
       body: {},
       composition: {},
