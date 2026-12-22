@@ -7,6 +7,7 @@ import {
   Heart,
   ImageOff,
   List,
+  Receipt,
   Search,
   SearchX,
   Send,
@@ -20,7 +21,7 @@ import type { CategoryGroup, Item, Season } from '#shared/model/schema.ts'
 import { CATEGORY_GROUPS, SEASONS } from '#shared/model/schema.ts'
 import { toLocalIsoDate } from '#shared/calendar/dates.ts'
 import { EmptyState, Page } from '@/components/layout/page'
-import { Button, buttonClasses } from '@/components/ui/button'
+import { Button, buttonClasses, IconButton } from '@/components/ui/button'
 import { Chip, ChipGroup, SegmentedControl } from '@/components/ui/choice'
 import { Input } from '@/components/ui/field'
 import type { Option } from '@/components/ui/option'
@@ -29,7 +30,8 @@ import { cn } from '@/lib/utils'
 import { formatPrice, plural } from '@/lib/format'
 import { readOnly } from '@/lib/read-only'
 import { useShortcut } from '@/lib/shortcuts'
-import { requestsQuery } from '@/lib/api/queries'
+import { billsQuery, requestsQuery } from '@/lib/api/queries'
+import { BillUploadDialog } from '@/common/bill-upload-dialog'
 import { RequestItemDialog } from '@/common/request-item-dialog'
 import { useWearToday } from '@/common/use-wear-today'
 import { useClosetSearch } from './closet-search'
@@ -81,6 +83,7 @@ export function ClosetPage() {
   const searchRef = useRef<HTMLInputElement>(null)
   const [dialog, setDialog] = useState<{ open: boolean; item?: Item }>({ open: false })
   const [requesting, setRequesting] = useState(false)
+  const [billing, setBilling] = useState(false)
   const [selecting, setSelecting] = useState(false)
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set())
   const [anchorId, setAnchorId] = useState<string>()
@@ -93,6 +96,13 @@ export function ClosetPage() {
   ).length
   const researching = (requests.data ?? []).some(
     (request) => request.status === 'queued' || request.status === 'researching',
+  )
+  const bills = useQuery({ ...billsQuery, enabled: !isWishlist && !readOnly })
+  const billsToReview = (bills.data ?? []).filter(
+    (bill) => bill.status === 'ready' && bill.lines.some((line) => !line.verdict),
+  ).length
+  const readingBill = (bills.data ?? []).some(
+    (bill) => bill.status === 'queued' || bill.status === 'researching',
   )
   const density: Density = search.density ?? 'default'
   const scoped = useMemo(
@@ -238,6 +248,7 @@ export function ClosetPage() {
 
   const dialogOpen = dialog.open || (search.open === 'add' && !readOnly)
   const requestOpen = requesting || (search.open === 'request' && isWishlist && !readOnly)
+  const billOpen = billing || (search.open === 'bill' && !isWishlist && !readOnly)
   const closeFromUrl = () => {
     if (search.open) update({ open: undefined })
   }
@@ -431,6 +442,14 @@ export function ClosetPage() {
                 Request item
               </Button>
             )}
+            {!isWishlist && (billsToReview > 0 || readingBill) && (
+              <Link to="/bills" className={buttonClasses('ghost', 'sm')}>
+                Bills
+                <span className="text-muted-foreground tabular-nums">
+                  {readingBill ? '· reading' : `· ${billsToReview} to review`}
+                </span>
+              </Link>
+            )}
             {!emptyScope && (
               <Button
                 size="sm"
@@ -441,6 +460,16 @@ export function ClosetPage() {
               >
                 {selecting ? 'Done' : 'Select'}
               </Button>
+            )}
+            {!isWishlist && (
+              <IconButton
+                size="sm"
+                variant="secondary"
+                icon={Receipt}
+                label="Add from a bill"
+                title="Add from a bill"
+                onClick={() => setBilling(true)}
+              />
             )}
             <Button
               size="sm"
@@ -574,6 +603,15 @@ export function ClosetPage() {
             if (!open) closeFromUrl()
           }}
           data={data}
+        />
+      )}
+      {!isWishlist && (
+        <BillUploadDialog
+          open={billOpen}
+          onOpenChange={(open) => {
+            setBilling(open)
+            if (!open) closeFromUrl()
+          }}
         />
       )}
       <ItemDialog

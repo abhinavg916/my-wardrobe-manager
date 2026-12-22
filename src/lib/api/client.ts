@@ -1,4 +1,5 @@
 import type { ApiErrorBody, UploadImageResponse } from '#shared/model/api.ts'
+import type { Bill } from '#shared/model/schema.ts'
 import { readOnly } from '@/lib/read-only'
 
 export class ApiRequestError extends Error {
@@ -79,6 +80,21 @@ export async function uploadImage(file: File, kind?: 'logo'): Promise<string> {
   const data = await readBody(response)
   if (!response.ok) throw new ApiRequestError(response.status, data as ApiErrorBody | undefined)
   return (data as UploadImageResponse).id
+}
+
+export async function uploadBill(files: readonly File[]): Promise<Bill> {
+  if (readOnly) throw new ApiRequestError(403, readOnlyError)
+  const form = new FormData()
+  for (const file of files) form.append('file', file)
+  let response: Response
+  try {
+    response = await fetch('/api/bills', { method: 'POST', body: form })
+  } catch {
+    throw new ApiRequestError(0, { error: 'Could not reach the Closetmate server. Is it running?' })
+  }
+  const data = await readBody(response)
+  if (!response.ok) throw new ApiRequestError(response.status, data as ApiErrorBody | undefined)
+  return data as Bill
 }
 
 export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}images/${id}.webp`

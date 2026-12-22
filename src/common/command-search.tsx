@@ -8,6 +8,7 @@ import {
   MapPin,
   Palette,
   Plus,
+  Receipt,
   Send,
   Settings,
   Shirt,
@@ -132,6 +133,13 @@ function useCommands(open: boolean): Command[] {
       ? []
       : [
           {
+            id: 'go-bills',
+            label: 'Bills',
+            icon: <Receipt />,
+            keywords: 'invoice receipt bought store',
+            run: () => void navigate({ to: '/bills' }),
+          },
+          {
             id: 'go-settings',
             label: 'Settings',
             icon: <Settings />,
@@ -156,6 +164,13 @@ function useCommands(open: boolean): Command[] {
           icon: <Plus />,
           keywords: 'new piece closet',
           run: () => void navigate({ to: '/closet', search: { open: 'add' } }),
+        },
+        {
+          id: 'add-bill',
+          label: 'Add from a bill',
+          icon: <Receipt />,
+          keywords: 'invoice receipt pdf bought store shop scan',
+          run: () => void navigate({ to: '/closet', search: { open: 'bill' } }),
         },
         {
           id: 'add-wish',

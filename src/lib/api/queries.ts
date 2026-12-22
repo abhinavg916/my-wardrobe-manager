@@ -1,6 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
 import type { QueryKey } from '@tanstack/react-query'
 import type {
+  Bill,
   Brand,
   BrandInput,
   Category,
@@ -22,7 +23,7 @@ import type {
   WearLog,
   WearLogInput,
 } from '#shared/model/schema.ts'
-import { api } from './client'
+import { api, uploadBill } from './client'
 
 export const queryKeys = {
   items: ['items'] as const,
@@ -34,6 +35,7 @@ export const queryKeys = {
   trips: ['trips'] as const,
   feedback: ['feedback'] as const,
   requests: ['requests'] as const,
+  bills: ['bills'] as const,
   profile: ['profile'] as const,
 }
 
@@ -223,6 +225,61 @@ export function useAddSuggestion() {
       ),
     onSuccess: ({ request, item, brand }) => {
       queryClient.setQueryData<ItemRequest[]>(queryKeys.requests, (list) => upsert(list, request))
+      queryClient.setQueryData<Item[]>(queryKeys.items, (items) => upsert(items, item))
+      if (brand)
+        queryClient.setQueryData<Brand[]>(queryKeys.brands, (brands) => upsert(brands, brand))
+    },
+  })
+}
+
+const reading = (bills: readonly Bill[] | undefined) =>
+  bills?.some((bill) => bill.status === 'queued' || bill.status === 'researching')
+
+export const billsQuery = queryOptions({
+  queryKey: queryKeys.bills,
+  queryFn: () => api.get<Bill[]>('/bills'),
+  refetchInterval: (query) => (reading(query.state.data) ? 5000 : false),
+})
+
+function useBillMutation<Variables>(call: (variables: Variables) => Promise<Bill>) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: call,
+    onSuccess: (bill) => {
+      queryClient.setQueryData<Bill[]>(queryKeys.bills, (list) =>
+        list ? (upsert(list, bill) ?? list) : [bill],
+      )
+    },
+  })
+}
+
+export const useUploadBill = () => useBillMutation((files: readonly File[]) => uploadBill(files))
+
+export const useRetryBill = () =>
+  useBillMutation((id: string) => api.post<Bill>(`/bills/${id}/retry`, {}))
+
+export const useSkipBillLine = () =>
+  useBillMutation(({ billId, lineId, skip }: { billId: string; lineId: string; skip: boolean }) =>
+    api.patch<Bill>(`/bills/${billId}/lines/${lineId}`, { verdict: skip ? 'skipped' : null }),
+  )
+
+export type AddBillLine = {
+  billId: string
+  lineId: string
+  categoryId?: string
+  wishlistItemId?: string
+}
+
+export function useAddBillLine() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ billId, lineId, ...body }: AddBillLine) =>
+      api.post<{ bill: Bill; item: Item; brand?: Brand }>(
+        `/bills/${billId}/lines/${lineId}/add`,
+        body,
+      ),
+    onSuccess: ({ bill, item, brand }) => {
+      queryClient.setQueryData<Bill[]>(queryKeys.bills, (list) => upsert(list, bill))
       queryClient.setQueryData<Item[]>(queryKeys.items, (items) => upsert(items, item))
       if (brand)
         queryClient.setQueryData<Brand[]>(queryKeys.brands, (brands) => upsert(brands, brand))

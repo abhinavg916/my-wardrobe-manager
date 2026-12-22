@@ -17,6 +17,8 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as StylistRouteImport } from './routes/stylist'
+import { Route as BillsIndexRouteImport } from './routes/bills/index'
+import { Route as BillsBillIdRouteImport } from './routes/bills/$billId'
 import { Route as BrandsIndexRouteImport } from './routes/brands/index'
 import { Route as BrandsBrandIdRouteImport } from './routes/brands/$brandId'
 import { Route as ItemsItemIdRouteImport } from './routes/items/$itemId'
@@ -68,6 +70,16 @@ const StatsRoute = StatsRouteImport.update({
 const StylistRoute = StylistRouteImport.update({
   id: '/stylist',
   path: '/stylist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillsIndexRoute = BillsIndexRouteImport.update({
+  id: '/bills/',
+  path: '/bills/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BillsBillIdRoute = BillsBillIdRouteImport.update({
+  id: '/bills/$billId',
+  path: '/bills/$billId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandsIndexRoute = BrandsIndexRouteImport.update({
@@ -140,10 +152,12 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
   '/stylist': typeof StylistRoute
+  '/bills/$billId': typeof BillsBillIdRoute
   '/brands/$brandId': typeof BrandsBrandIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/bills/': typeof BillsIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/outfits/': typeof OutfitsIndexRoute
   '/requests/': typeof RequestsIndexRoute
@@ -162,10 +176,12 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
   '/stylist': typeof StylistRoute
+  '/bills/$billId': typeof BillsBillIdRoute
   '/brands/$brandId': typeof BrandsBrandIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/bills': typeof BillsIndexRoute
   '/brands': typeof BrandsIndexRoute
   '/outfits': typeof OutfitsIndexRoute
   '/requests': typeof RequestsIndexRoute
@@ -185,10 +201,12 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/stats': typeof StatsRoute
   '/stylist': typeof StylistRoute
+  '/bills/$billId': typeof BillsBillIdRoute
   '/brands/$brandId': typeof BrandsBrandIdRoute
   '/items/$itemId': typeof ItemsItemIdRoute
   '/outfits/new': typeof OutfitsNewRoute
   '/requests/$requestId': typeof RequestsRequestIdRoute
+  '/bills/': typeof BillsIndexRoute
   '/brands/': typeof BrandsIndexRoute
   '/outfits/': typeof OutfitsIndexRoute
   '/requests/': typeof RequestsIndexRoute
@@ -209,10 +227,12 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stats'
     | '/stylist'
+    | '/bills/$billId'
     | '/brands/$brandId'
     | '/items/$itemId'
     | '/outfits/new'
     | '/requests/$requestId'
+    | '/bills/'
     | '/brands/'
     | '/outfits/'
     | '/requests/'
@@ -231,10 +251,12 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stats'
     | '/stylist'
+    | '/bills/$billId'
     | '/brands/$brandId'
     | '/items/$itemId'
     | '/outfits/new'
     | '/requests/$requestId'
+    | '/bills'
     | '/brands'
     | '/outfits'
     | '/requests'
@@ -253,10 +275,12 @@ export interface FileRouteTypes {
     | '/settings'
     | '/stats'
     | '/stylist'
+    | '/bills/$billId'
     | '/brands/$brandId'
     | '/items/$itemId'
     | '/outfits/new'
     | '/requests/$requestId'
+    | '/bills/'
     | '/brands/'
     | '/outfits/'
     | '/requests/'
@@ -276,10 +300,12 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   StatsRoute: typeof StatsRoute
   StylistRoute: typeof StylistRoute
+  BillsBillIdRoute: typeof BillsBillIdRoute
   BrandsBrandIdRoute: typeof BrandsBrandIdRoute
   ItemsItemIdRoute: typeof ItemsItemIdRoute
   OutfitsNewRoute: typeof OutfitsNewRoute
   RequestsRequestIdRoute: typeof RequestsRequestIdRoute
+  BillsIndexRoute: typeof BillsIndexRoute
   BrandsIndexRoute: typeof BrandsIndexRoute
   OutfitsIndexRoute: typeof OutfitsIndexRoute
   RequestsIndexRoute: typeof RequestsIndexRoute
@@ -346,6 +372,20 @@ declare module '@tanstack/react-router' {
       path: '/stylist'
       fullPath: '/stylist'
       preLoaderRoute: typeof StylistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bills/': {
+      id: '/bills/'
+      path: '/bills'
+      fullPath: '/bills/'
+      preLoaderRoute: typeof BillsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bills/$billId': {
+      id: '/bills/$billId'
+      path: '/bills/$billId'
+      fullPath: '/bills/$billId'
+      preLoaderRoute: typeof BillsBillIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brands/': {
@@ -444,10 +484,12 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   StatsRoute: StatsRoute,
   StylistRoute: StylistRoute,
+  BillsBillIdRoute: BillsBillIdRoute,
   BrandsBrandIdRoute: BrandsBrandIdRoute,
   ItemsItemIdRoute: ItemsItemIdRoute,
   OutfitsNewRoute: OutfitsNewRoute,
   RequestsRequestIdRoute: RequestsRequestIdRoute,
+  BillsIndexRoute: BillsIndexRoute,
   BrandsIndexRoute: BrandsIndexRoute,
   OutfitsIndexRoute: OutfitsIndexRoute,
   RequestsIndexRoute: RequestsIndexRoute,
