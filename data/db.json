@@ -13462,6 +13462,160 @@
       ],
       "id": "8daa0c38-31b8-432f-aad2-423d753b1106",
       "createdAt": "2026-12-01T15:13:48.792Z"
+    },
+    {
+      "name": "Goa 2 · Parra Road to Curlies",
+      "itemIds": [
+        "3e1cd8a2-c394-4c5e-868a-7466e682cd15",
+        "5d8d1b66-ef96-4943-a099-1d2cb32ec2d8",
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "eb870eec-656a-4840-82a2-fb044795c833",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "56a62aba-7a2f-4e2a-a7a2-b110df10c8d4",
+      "createdAt": "2026-12-22T20:48:46.886Z"
+    },
+    {
+      "name": "Goa 2 · Querim and Arambol",
+      "itemIds": [
+        "5abe5eb8-8020-45a5-baaf-5655dfc05324",
+        "d9cac6c5-9484-4757-b5b9-581b92a6ba7c",
+        "4ae3c982-fbea-4681-8647-acb7ca802c19"
+      ],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89",
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "6ae3f59c-1ba9-459b-a8b7-ff7862c57730",
+      "createdAt": "2026-12-22T20:48:46.897Z"
+    },
+    {
+      "name": "Goa 2 · Baga night",
+      "itemIds": [
+        "fa46e9b4-41bc-4c5c-9862-361dfaef2dff",
+        "a0a80a08-d489-4b10-9ced-36c35f5a8267",
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
+      ],
+      "occasionIds": [
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "9280433d-28dd-48a3-8a8c-314eec29bd38",
+      "createdAt": "2026-12-22T20:48:46.904Z"
+    },
+    {
+      "name": "Goa 2 · Fontainhas",
+      "itemIds": [
+        "42ad7645-01f3-4775-b6d7-127b26a58663",
+        "e12e6bbe-38f7-40a3-b352-793d1bdb4b49",
+        "4ae3c982-fbea-4681-8647-acb7ca802c19"
+      ],
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "87b3c709-68bd-435e-9634-74c04dd24a89"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "9f5cea81-a675-482c-b1aa-24b499fc534f",
+      "createdAt": "2026-12-22T20:48:46.911Z"
+    },
+    {
+      "name": "Goa 2 · Thalassa",
+      "itemIds": [
+        "3fab9eb0-0af9-4261-9f21-52a003148eaf",
+        "a0a80a08-d489-4b10-9ced-36c35f5a8267",
+        "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
+      ],
+      "occasionIds": [
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "c2d2f6d0-91ce-4d2a-a248-2b7d86074902",
+      "createdAt": "2026-12-22T20:48:46.920Z"
+    },
+    {
+      "name": "Goa 2 · Forts and cliffs",
+      "itemIds": [
+        "a1c981fe-1035-4d4b-a315-7ebd7c24d607",
+        "5d8d1b66-ef96-4943-a099-1d2cb32ec2d8",
+        "4ae3c982-fbea-4681-8647-acb7ca802c19"
+      ],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89",
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "7b18f8f5-b8c6-4d84-a85a-282d79d62184",
+      "createdAt": "2026-12-22T20:48:46.927Z"
+    },
+    {
+      "name": "Goa 2 · Travel south",
+      "itemIds": [
+        "0f1eedf1-b794-4f4d-8b3d-cb3e33eb435a",
+        "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
+        "4ae3c982-fbea-4681-8647-acb7ca802c19"
+      ],
+      "occasionIds": [
+        "87b3c709-68bd-435e-9634-74c04dd24a89",
+        "208cabc5-ae2a-448d-b99e-37ea3f926695"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "4a5cef05-123b-48b7-ad43-f8146602cfc0",
+      "createdAt": "2026-12-22T20:48:46.939Z"
+    },
+    {
+      "name": "Goa 2 · Cabo de Rama and Agonda",
+      "itemIds": [
+        "095d2f6c-d95b-4230-9c2c-b8a5125e3237",
+        "d9cac6c5-9484-4757-b5b9-581b92a6ba7c",
+        "4ae3c982-fbea-4681-8647-acb7ca802c19"
+      ],
+      "occasionIds": [
+        "b401650f-5fa0-4237-8f28-f6b48b24e9f6",
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "3d8e4b8b-78c3-464e-a651-0654f3166cca",
+      "createdAt": "2026-12-22T20:48:46.951Z"
+    },
+    {
+      "name": "Goa 2 · Dolphins and water sports",
+      "itemIds": [
+        "14f6debf-f2eb-4e85-b9d5-6ed045211ed1",
+        "2b71807f-6141-45ab-a5aa-071ad34c198e",
+        "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
+      ],
+      "occasionIds": [
+        "eb870eec-656a-4840-82a2-fb044795c833"
+      ],
+      "tags": [
+        "goa"
+      ],
+      "id": "89660830-6f6e-4b71-8aab-9d579ff41157",
+      "createdAt": "2026-12-22T20:48:46.957Z"
     }
   ],
   "wearLogs": [
@@ -14432,6 +14586,129 @@
       ],
       "id": "2a9a966d-7117-4f5d-8502-7b46f65a2da5",
       "createdAt": "2026-11-29T09:47:13.097Z"
+    },
+    {
+      "name": "Goa 2",
+      "destination": "Goa",
+      "notes": "Late December in Goa runs about 31–33 °C and humid by day and 21–23 °C at night. North Goa from the 26th to the 28th, South Goa from the 29th. The 28th is either fast (Panjim, a yacht, Thalassa) or slow (forts and cliffs); if it’s slow, Panjim moves to the 29th on the way south. Dolphin watching fits on the 30th or the 31st: settle the rest after the first two days. Waterfalls and dams run low in December.",
+      "climate": "hot",
+      "days": [
+        {
+          "date": "2026-12-26",
+          "places": "Check-in, Parra Road drive and photos, sunset at Ashwem, Mandrem or Morjim beach, dinner and nightlife at Curlies or Antonio's in Anjuna",
+          "dressCode": "Coastal smart casual",
+          "vibe": "Easy arrival-day resortwear, photo-ready on Parra Road, smart enough for a beach-shack night",
+          "looks": [
+            {
+              "label": "Day to night",
+              "outfitId": "56a62aba-7a2f-4e2a-a7a2-b110df10c8d4",
+              "notes": "Sleeves rolled and the collar open for Parra Road and the sunset; loafers without socks, slipped off on the sand. The navy chinos keep it dark enough for Curlies or Antonio's."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "label": "Day",
+          "places": "Querim Beach walk, ferry to Tiracol Fort, Querim Cave, Sweet Water Lake, Arambol Mountain, sunset at Querim, Arambol or Keri",
+          "dressCode": "Beach explorer",
+          "vibe": "A packed day on foot: grip for the fort, the cave and the hill paths, quick to dry after the ferry and the lake",
+          "looks": [
+            {
+              "label": "Day",
+              "outfitId": "6ae3f59c-1ba9-459b-a8b7-ff7862c57730",
+              "notes": "The boxy half-sleeve shirt stays cool on a long day on foot. The cargos' pockets hold the ferry tickets and your phone, and the mesh sneakers grip on Tiracol's steps, in Querim Cave and up Arambol Mountain. Roll the cargos up at Sweet Water Lake."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "label": "Night",
+          "places": "Baga or Chapora Lane",
+          "dressCode": "Bar and club casual",
+          "vibe": "Bars on Chapora Lane or the clubs at Baga: closed shoes and long trousers get you in anywhere",
+          "looks": [
+            {
+              "label": "Night",
+              "outfitId": "9280433d-28dd-48a3-8a8c-314eec29bd38",
+              "notes": "All black gets you into any club at Baga and still suits the bars on Chapora Lane. Loafers without socks."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Fast: Panjim",
+          "places": "Fontainhas (the Latin Quarter), Panjim's cafés, an evening yacht, dinner at Thalassa",
+          "dressCode": "Elevated smart casual",
+          "vibe": "Mediterranean city-resort: polished for the painted lanes and the cafés, cruise-ready at sunset, dressed up for Thalassa",
+          "looks": [
+            {
+              "label": "Day",
+              "outfitId": "9f5cea81-a675-482c-b1aa-24b499fc534f",
+              "notes": "The patchwork print stands out against Fontainhas' painted walls, and the linen-blend trousers stay cool through the cafés. Keep it on for the yacht at sunset, then change at the stay for Thalassa."
+            },
+            {
+              "label": "Dinner at Thalassa",
+              "outfitId": "c2d2f6d0-91ce-4d2a-a248-2b7d86074902",
+              "notes": "The red print is the one accent over black chinos and loafers: deep enough for the evening, relaxed enough for Thalassa's cliff-top terrace."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "label": "Slow: forts and cliffs",
+          "places": "Chapora, Aguada and Sinquerim forts, Anjuna and Ozran cliffs, Vagator sunset point",
+          "dressCode": "Coastal explorer",
+          "vibe": "An unhurried fort and cliff-top day: grip for the laterite steps, breathable for the midday sun, sunset-photo ready",
+          "looks": [
+            {
+              "label": "All day",
+              "outfitId": "7b18f8f5-b8c6-4d84-a85a-282d79d62184",
+              "notes": "Navy chinos hide the forts' red laterite dust, and the mesh sneakers grip on the ramparts and the cliff paths. The earthy print suits the sunset at Vagator."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "places": "North to South Goa: Fontainhas, Panjim's cafés and a yacht if Panjim wasn't on the 28th; otherwise straight south and Majorda Beach if there's time",
+          "dressCode": "Travel smart casual",
+          "vibe": "Comfortable for the drive, put-together for Panjim's streets and cafés, light enough for the beach at sunset",
+          "looks": [
+            {
+              "label": "Travel day",
+              "outfitId": "4a5cef05-123b-48b7-ad43-f8146602cfc0",
+              "notes": "A polo keeps its shape on the long drive, and the linen trousers stay cool if you stop for Panjim's lanes and cafés. Easy for a walk on Majorda Beach too."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "places": "Cabo de Rama Fort and cliffs, nearby viewpoints such as Kakolem, Agonda Beach, dolphin watching if there's time",
+          "dressCode": "Beach and cliff explorer",
+          "vibe": "A relaxed, scenic day: grip for the fort walls and cliff paths, then easy on the sand at Agonda",
+          "looks": [
+            {
+              "label": "All day",
+              "outfitId": "3d8e4b8b-78c3-464e-a651-0654f3166cca",
+              "notes": "A light, breezy print with the sleeves rolled. The mesh sneakers grip on Cabo de Rama's walls and the cliff paths; go barefoot on the sand at Agonda."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "places": "Dolphin-watching boat trip (maybe Butterfly Beach), Betul Lighthouse, remaining viewpoints, water sports and parasailing at Benaulim",
+          "dressCode": "Beachwear / sporty resortwear",
+          "vibe": "Swim-ready and quick-dry for the boat and the water sports, sun cover for the lighthouse",
+          "looks": [
+            {
+              "label": "All day",
+              "outfitId": "89660830-6f6e-4b71-8aab-9d579ff41157",
+              "notes": "Quick-dry shorts and sandals you can get wet for the boat, Butterfly Beach and the parasailing. The red polo stands out against the sea in photos."
+            }
+          ]
+        }
+      ],
+      "id": "2e60df89-2f86-4b55-bebe-31073de0eaaf",
+      "createdAt": "2026-12-22T20:48:46.965Z"
     }
   ],
   "feedback": [],
