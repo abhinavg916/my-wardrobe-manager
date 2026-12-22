@@ -13009,6 +13009,270 @@
       "id": "eac71f4d-446e-42b3-a7cb-e2b9857c2462",
       "createdAt": "2026-12-13T13:18:27.660Z",
       "updatedAt": "2026-12-13T13:18:27.660Z"
+    },
+    {
+      "name": "White graphic box-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Turtly Awesome Box Fit Shirt",
+      "articleNo": "4SHS047-03",
+      "link": "https://www.snitch.co.in/products/graphic-box-fit-shirt-4shs047-03",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f4f3ee"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "boxy",
+      "sleeve": "half",
+      "size": "M",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1499,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "91e98bdc-d3ab-4d07-9f44-b78fc518a7e0"
+      ],
+      "id": "5abe5eb8-8020-45a5-baaf-5655dfc05324",
+      "createdAt": "2026-12-22T20:42:05.907Z",
+      "updatedAt": "2026-12-22T20:42:05.907Z"
+    },
+    {
+      "name": "Light-blue straight-fit washed jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Straight Fit Washed Jeans",
+      "articleNo": "4JE097-01",
+      "link": "https://www.snitch.co.in/products/straight-fit-washed-jeans-4je097-01",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Light blue wash",
+          "hex": "#9fb8d3"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "34",
+      "tier": "plain",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1999,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "f0a1250e-e8e0-4c33-8add-49ef10d14f4c"
+      ],
+      "id": "3fceefb3-d7af-41da-999c-4d8360d6ae22",
+      "createdAt": "2026-12-22T20:42:05.924Z",
+      "updatedAt": "2026-12-22T20:42:05.924Z"
+    },
+    {
+      "name": "Off-white linen-blend trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Off White Linen Blend Trousers",
+      "articleNo": "4TR044-01",
+      "link": "https://www.snitch.co.in/products/off-white-textured-trousers-4tr044-01",
+      "colors": [
+        {
+          "family": "cream",
+          "name": "Off White",
+          "hex": "#efebe0"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton",
+        "linen"
+      ],
+      "fit": "regular",
+      "size": "34",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1899,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "ab2fa47d-8998-42e3-a3f8-0630ac514b87"
+      ],
+      "id": "e12e6bbe-38f7-40a3-b352-793d1bdb4b49",
+      "createdAt": "2026-12-22T20:42:05.936Z",
+      "updatedAt": "2026-12-22T20:42:05.936Z"
+    },
+    {
+      "name": "Hand-embroidered card-motif Luxe T-shirt",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Card Motif Hand Embroidered Luxe T-Shirt",
+      "articleNo": "4LRN0004-01",
+      "colors": [],
+      "pattern": "textured",
+      "materials": [],
+      "size": "L",
+      "tier": "premium",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1599,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "e3edd73a-1f2d-4371-9ab4-fbb8d83febdb",
+      "createdAt": "2026-12-22T20:42:05.948Z",
+      "updatedAt": "2026-12-22T20:42:05.948Z"
+    },
+    {
+      "name": "Cotton double-cloth box-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "100% Cotton Double Cloth Box Fit Shirt",
+      "articleNo": "4SHS104-03",
+      "colors": [],
+      "materials": [
+        "cotton"
+      ],
+      "fit": "boxy",
+      "size": "L",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1399,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "efb18e0f-c129-4655-a314-d298762608ae",
+      "createdAt": "2026-12-22T20:42:05.960Z",
+      "updatedAt": "2026-12-22T20:42:05.960Z"
+    },
+    {
+      "name": "Hand-embroidered dragonfly Luxe T-shirt",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Dragonfly Hand Embroidered Luxe T-Shirt",
+      "articleNo": "4LRN0003-01",
+      "colors": [],
+      "pattern": "textured",
+      "materials": [],
+      "size": "L",
+      "tier": "premium",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1599,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "8bcc2899-bb97-4674-b669-cdc460992ca8",
+      "createdAt": "2026-12-22T20:42:05.973Z",
+      "updatedAt": "2026-12-22T20:42:05.973Z"
+    },
+    {
+      "name": "White patchwork-print box-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Bismil 2.0 x Snitch Patchwork Print Box Fit Shirt",
+      "articleNo": "4SHS184-01",
+      "link": "https://www.snitch.co.in/products/box-fit-printed-shirt-4shs184-01",
+      "colors": [
+        {
+          "family": "multi",
+          "name": "White patchwork print"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "viscose"
+      ],
+      "fit": "boxy",
+      "sleeve": "half",
+      "size": "L",
+      "tier": "premium",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1999,
+      "quantity": 1,
+      "purchasedAt": "2026-11",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "a1b34af8-b490-428c-958b-81c3493321cd"
+      ],
+      "id": "42ad7645-01f3-4775-b6d7-127b26a58663",
+      "createdAt": "2026-12-22T20:42:05.986Z",
+      "updatedAt": "2026-12-22T20:42:05.986Z"
     }
   ],
   "outfits": [
@@ -15018,9 +15282,240 @@
       "id": "b43b2496-c9e7-4ba9-85f6-5d6520708d56",
       "createdAt": "2026-12-22T20:36:00.674Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
-      "status": "researching",
-      "lines": [],
-      "startedAt": "2026-12-22T20:36:00.685Z"
+      "status": "ready",
+      "lines": [
+        {
+          "id": "f2c672a8-c76a-4413-9e8d-0ec720efed24",
+          "name": "White graphic box-fit shirt",
+          "productName": "Turtly Awesome Box Fit Shirt",
+          "brand": "Snitch",
+          "articleNo": "4SHS047-03",
+          "size": "M",
+          "quantity": 1,
+          "price": 1499,
+          "link": "https://www.snitch.co.in/products/graphic-box-fit-shirt-4shs047-03",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "white",
+              "name": "White",
+              "hex": "#f4f3ee"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "boxy",
+          "sleeve": "half",
+          "pattern": "graphic",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "imageIds": [
+            "91e98bdc-d3ab-4d07-9f44-b78fc518a7e0"
+          ],
+          "verdict": "added",
+          "itemId": "5abe5eb8-8020-45a5-baaf-5655dfc05324"
+        },
+        {
+          "id": "a418db78-c13d-4243-a534-14bf5aea6dbf",
+          "name": "Light-blue straight-fit washed jeans",
+          "productName": "Straight Fit Washed Jeans",
+          "brand": "Snitch",
+          "articleNo": "4JE097-01",
+          "size": "34",
+          "quantity": 1,
+          "price": 1999,
+          "link": "https://www.snitch.co.in/products/straight-fit-washed-jeans-4je097-01",
+          "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+          "colors": [
+            {
+              "family": "blue",
+              "name": "Light blue wash",
+              "hex": "#9fb8d3"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "plain",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [
+            "f0a1250e-e8e0-4c33-8add-49ef10d14f4c"
+          ],
+          "verdict": "added",
+          "itemId": "3fceefb3-d7af-41da-999c-4d8360d6ae22"
+        },
+        {
+          "id": "9c28b7cd-36ed-4398-b18c-bd777966e126",
+          "name": "Off-white linen-blend trousers",
+          "productName": "Off White Linen Blend Trousers",
+          "brand": "Snitch",
+          "articleNo": "4TR044-01",
+          "size": "34",
+          "quantity": 1,
+          "price": 1899,
+          "link": "https://www.snitch.co.in/products/off-white-textured-trousers-4tr044-01",
+          "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+          "colors": [
+            {
+              "family": "cream",
+              "name": "Off White",
+              "hex": "#efebe0"
+            }
+          ],
+          "materials": [
+            "cotton",
+            "linen"
+          ],
+          "fit": "regular",
+          "pattern": "textured",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "imageIds": [
+            "ab2fa47d-8998-42e3-a3f8-0630ac514b87"
+          ],
+          "verdict": "added",
+          "itemId": "e12e6bbe-38f7-40a3-b352-793d1bdb4b49"
+        },
+        {
+          "id": "8f713300-2a5c-4d7a-bd26-f1b957b2365d",
+          "name": "Hand-embroidered card-motif Luxe T-shirt",
+          "productName": "Card Motif Hand Embroidered Luxe T-Shirt",
+          "brand": "Snitch",
+          "articleNo": "4LRN0004-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 1599,
+          "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+          "colors": [],
+          "materials": [],
+          "pattern": "textured",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "note": "Snitch's search lists no product page for code 4LRN0004-01 and its other pages blocked automated visits, so the colour, fabric and fit are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "e3edd73a-1f2d-4371-9ab4-fbb8d83febdb"
+        },
+        {
+          "id": "ce6fd0ef-ee4c-4c69-be5d-dbd8c8f58308",
+          "name": "Cotton double-cloth box-fit shirt",
+          "productName": "100% Cotton Double Cloth Box Fit Shirt",
+          "brand": "Snitch",
+          "articleNo": "4SHS104-03",
+          "size": "L",
+          "quantity": 1,
+          "price": 1399,
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "boxy",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "No product page for code 4SHS104-03 turned up on Snitch or other retailers, so the colour and sleeve length are unconfirmed (the fabric and fit come from the bill's description).",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "efb18e0f-c129-4655-a314-d298762608ae"
+        },
+        {
+          "id": "f76546df-4bca-4591-aa4e-ec20e90bb0b1",
+          "name": "Hand-embroidered dragonfly Luxe T-shirt",
+          "productName": "Dragonfly Hand Embroidered Luxe T-Shirt",
+          "brand": "Snitch",
+          "articleNo": "4LRN0003-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 1599,
+          "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+          "colors": [],
+          "materials": [],
+          "pattern": "textured",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "note": "The tee shows up in Snitch's LUXE listing, but I couldn't open a product page for code 4LRN0003-01, so the colour, fabric and fit are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "8bcc2899-bb97-4674-b669-cdc460992ca8"
+        },
+        {
+          "id": "cb8590d9-6a16-4255-b0cf-d6a3d96d38a7",
+          "name": "White patchwork-print box-fit shirt",
+          "productName": "Bismil 2.0 x Snitch Patchwork Print Box Fit Shirt",
+          "brand": "Snitch",
+          "articleNo": "4SHS184-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 1999,
+          "link": "https://www.snitch.co.in/products/box-fit-printed-shirt-4shs184-01",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "multi",
+              "name": "White patchwork print"
+            }
+          ],
+          "materials": [
+            "viscose"
+          ],
+          "fit": "boxy",
+          "sleeve": "half",
+          "pattern": "printed",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "imageIds": [
+            "a1b34af8-b490-428c-958b-81c3493321cd"
+          ],
+          "verdict": "added",
+          "itemId": "42ad7645-01f3-4775-b6d7-127b26a58663"
+        }
+      ],
+      "startedAt": "2026-12-22T20:36:00.685Z",
+      "finishedAt": "2026-12-22T20:40:16.528Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-11",
+      "summary": "The bill has 7 clothing pieces. 4 were matched by code on Snitch's official site; the other 3 (two hand-embroidered Luxe tees and a double-cloth box-fit shirt) could not be found online.",
+      "costUsd": 1.2268927
     }
   ],
   "profile": {
