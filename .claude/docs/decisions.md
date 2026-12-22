@@ -566,3 +566,19 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     brand's name: three words (smart casual, casual, active) filled 65 of the 119 rows, the
     bullets no longer needed the width, and the space under the name had been empty since the
     rows grew, while the swatch, the click to filter and the hover stay. No data or schema change.
+83. **Add from a bill, read by headless Claude Code** (2026-12-23). The owner asked to add pieces
+    bought in store by uploading the shop's bill: find each article's name and number, look the
+    piece up online and add it to the closet. The sample, a Snitch bill, is a PDF of page images
+    with no text layer, so a PDF text library couldn't read it; the bill goes to the same headless
+    Claude Code runner as item requests (decision 36), which reads the pages and researches each
+    code, so no new dependency or API key. PDF pages are rendered with macOS's own PDFKit through a
+    small Swift tool compiled on first use, since Claude Code's own PDF reading needs poppler and
+    the sample (19 MB) was too large to send whole; photos of a paper bill work without it. The
+    bill carries the owner's name, phone and payment and `data/` is public, so the upload and its
+    pages live in the system's temporary folder until read and the stored bill keeps only the
+    pieces (schema v22, `bills`), with no field for anything personal. As with requests, nothing
+    joins the closet without review: each piece is added, skipped or, when its code matches a
+    wishlist piece, marked as bought. Pieces found online come with the product page and its
+    photo; pieces that can't be found keep their line from the bill with no photos, never a
+    stand-in (decision 32). The price stored is the listed rate before discounts, as
+    catalog-curation.md asks.

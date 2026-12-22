@@ -42,10 +42,11 @@ shared/                 Pure TS for client AND server (shared/README.md maps it)
                         garment, day types, candidates, scoring, look search, week plan,
                         shoes, pairs-well-with, gaps), outfit-ideas/ (tags, taste, explore), brands/ (tiers, cores, label guides),
                         wardrobe/ (essential gaps, balance, style brief), requests/ (prompt,
-                        research result), profile/ (sizes, proportions), scores/ (look, trip day, trip and
+                        research result), bills/ (prompt, answer, code matching), profile/ (sizes, proportions), scores/ (look, trip day, trip and
                         wardrobe scores out of 10)
 server/                 Hono app. db/ (store, migrate, integrity, seed), routes/, images.ts,
-                        research/ (runner: item requests via headless Claude Code),
+                        research/ (runner: item requests and bills via headless Claude Code),
+                        bills/ (a bill's files in the temp folder, PDF pages via PDFKit),
                         product-page.ts (reads a product page: JSON-LD, then Open Graph),
                         export-static.ts (read-only snapshot)
 src/components/shadcn/  shadcn's components (CLI output). With ui/, the only code that imports Base UI.
@@ -90,11 +91,15 @@ product/                Future feature stories in Markdown (README.md lists them
 ## API
 
 REST under `/api`: `categories`, `occasions`, `brands`, `items`, `outfits`, `wear-logs`, `trips`,
-`feedback`, `requests`
+`feedback`, `requests`, `bills`
 (GET list, POST, PUT `/:id` = full replace, DELETE `/:id`; items, outfits and trips also have
 GET `/:id`; items have PATCH `/:id` = partial merge, re-validated in full, and PATCH `/` with `{ changes: [{ id, patch }] }` for bulk actions in one write). Requests also have `POST /:id/retry`, `PATCH
 /:id/suggestions/:sid` (`{ verdict: 'skipped' | null }`) and `POST /:id/suggestions/:sid/add` (creates
-the wishlist item, and its brand when new, in one write). `POST /api/imports/product` (`{ url }`)
+the wishlist item, and its brand when new, in one write). Bills are created by `POST /api/bills`
+(multipart, one or more `file` fields: a PDF or photos, 80 MB in all) and have `POST /:id/retry`,
+`PATCH /:id/lines/:lid` (`{ verdict }`) and `POST /:id/lines/:lid/add` (`{ categoryId?,
+wishlistItemId? }`: creates the owned item, or marks that wishlist piece as bought, in one
+write). `POST /api/imports/product` (`{ url }`)
 reads a product page and returns a draft for the item form (photos already saved), or 422
 `unreadable_page`. `GET` / `PUT /api/profile` read and
 replace the single profile. Every body is validated
@@ -171,3 +176,13 @@ for review. A request interrupted by a restart is queued again; a run is stopped
 minutes. The prompt is built from the closet, wishlist, profile and brand tiers when the request is made
 (`shared/requests/prompt.ts`) and stored with it. Item requests aren't exported to the read-only
 copy; the profile is.
+
+Bills share the queue (oldest first across both). A bill's upload and page images live in
+`<tmpdir>/closetmate-bills/<id>/`, outside `DATA_DIR`, because they carry personal details and
+`data/` is public; the runner renders the pages (`server/bills/pages.ts`: PDFs through
+`render-pdf.swift`, compiled with `xcrun swiftc` on first use and cached beside them, so PDFs
+need the Xcode Command Line Tools; photos through sharp), then runs Claude with Read, WebSearch
+and WebFetch in the `pages/` folder, which `--restricted` confines Read to. The prompt is built
+then (`shared/bills/prompt.ts`) and stored; the lines' photos are downloaded like suggestions'.
+The files are deleted once the bill is read, when it's deleted, and at startup for bills that
+no longer need them.

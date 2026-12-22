@@ -20,8 +20,9 @@ newer data. Restart `serve` after every change.
 
 Env: `DATA_DIR` (default `./data`), `PORT` (API port, default 3001; Vite's proxy reads it too),
 `CLAUDE_BIN` (default `claude`), `RESEARCH_MODEL` (optional model alias for item research) and
-`RESEARCH=off` (never start research; use it for throwaway copies of the data). Item research
-needs Claude Code installed and logged in on this laptop.
+`RESEARCH=off` (never start research or bills; use it for throwaway copies of the data). Item
+research and bills need Claude Code installed and logged in on this laptop; reading a PDF bill
+also needs the Xcode Command Line Tools (`xcode-select --install`), photos of a bill don't.
 
 Agent skill: **Transitions.dev** (`.claude/skills/transitions-dev/`) gives Claude Code its CSS
 transitions and motion tokens. It's git-ignored: its licence allows using it in any project but

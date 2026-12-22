@@ -1,11 +1,11 @@
 # Data model
 
-`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **21**.
+`shared/model/schema.ts` is the source of truth for every shape. Current `SCHEMA_VERSION`: **22**.
 
 ## db.json
 
 - Root: `{ schemaVersion, categories, occasions, brands, items, outfits, wearLogs, trips, feedback,
-requests, profile }`.
+requests, bills, profile }`.
 - The owner hand-edits it. The schemas are strict (unknown keys are errors, to catch typos), and
   lists and defaults fill in when left out. **Stop the server before hand-editing.**
 - Ids come from `crypto.randomUUID()` (image ids too, because they become file names).
@@ -52,6 +52,12 @@ specialty? }]`, website, notes, `logoId?` (a square logo stored with the photos 
   suggestions (name, productName?, brand?, retailer?, link?, articleNo?, price?, categoryId?,
   colors, materials, fit?, sleeve?, pattern?, tier?, seasons, why?, imageIds, verdict?
   (added|skipped), itemId?). Ids inside a request are history, never blocking deletes.
+- **Bill**: a shop's bill read by Claude: prompt (as sent), status (queued|researching|ready|
+  failed), startedAt?, finishedAt?, error?, store?, purchasedAt? (YYYY-MM, from the bill's date),
+  summary?, costUsd?, lines (name, productName?, brand?, articleNo? (without the size), size?,
+  quantity, price? (listed, before discounts), link?, categoryId?, colors, materials, fit?,
+  sleeve?, pattern?, tier?, seasons, note?, imageIds, verdict? (added|skipped), itemId?). The
+  bill itself is never stored, nor anything personal on it. Ids inside a bill are history.
 - **Profile** (one): body as the owner measures it, height in cm and the rest in inches (heightCm, weightKg, bodyFatPct,
   shoulderIn (width), shouldersAroundIn (girth), chestIn, waistIn (navel), lowWaistIn (pelvis),
   hipsIn, neckIn, armIn (flexed), armRelaxedIn, forearmIn (flexed), forearmRelaxedIn, thighIn,
@@ -108,3 +114,4 @@ which is committed for history; the app never reads the archive.
 | 19      | Brand tiers D and E; brand `core` (optional)           |
 | 20      | Brand `logoId` (optional)                              |
 | 21      | Brand tiers A+ and B+ (no data change)                 |
+| 22      | `bills` collection (pieces bought in store)            |

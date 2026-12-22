@@ -604,6 +604,36 @@ part.
   **Find more** researches again past the earlier suggestions; added ones stay. Products whose
   pages wouldn't open are marked "Unverified:" in their why.
 
+## Add from a bill (pieces bought in store, read by Claude)
+
+- The closet's top bar has a receipt icon, **Add from a bill** (also in ⌘K, and
+  `/closet?open=bill`): drop or browse a shop's bill, as a PDF or photos of a paper bill (up to
+  ten files), and **Read the bill**. The dialog says the bill itself isn't kept.
+- The server keeps the upload in the system's temporary folder, never in `data/` (the bill has
+  the owner's name, phone and payment, and the repository is public), turns it into page images
+  (PDFs through macOS's PDFKit, `server/bills/render-pdf.swift`, compiled once; photos through
+  sharp) and queues it for the same runner as item requests. Claude Code reads the pages and
+  finds each piece online by its code, the brand's India site first, then Myntra, Amazon.in,
+  Flipkart and AJIO (`shared/bills/prompt.ts`), never a similar product or another colour: a
+  piece it can't find keeps its line from the bill (name, code, size, price) with a note and no
+  photos. The answer has no field for anything personal (`shared/bills/reading.ts`). Once read,
+  the bill's files are deleted; a failed bill keeps them for **Try again**. It usually takes 3–10
+  minutes (the Snitch bill of seven pieces: 4.5 minutes, $1.18).
+- `/bills/$billId` shows the store and month, Claude's summary and a card per piece (photo, name,
+  brand, size, listed price, the product name when it says more than the name, the product link
+  or Claude's note) with **Add to closet** (an owned item with the bill's month as `purchasedAt`,
+  the size on the bill, the listed price before discounts, quantity, code, category, colours,
+  materials, fit, seasons and photos; the brand is added when new) and **Skip**. **Add all n**
+  adds every open piece at once. A piece whose code matches a wishlist piece (case and a size
+  at the end ignored, `shared/bills/matching.ts`) says "On your wishlist" and offers **Mark as
+  bought**, which moves that piece to the closet with the bill's month and size and fills its
+  missing code, link and photos; one that matches an owned piece says "Already in your closet"
+  and offers **Add anyway**. A piece without a category asks for one first.
+- `/bills` lists them (store, month, progress, status); the closet's top bar links to it while
+  a bill is being read or has pieces to review ("Bills · 2 to review"), and ⌘K always does.
+  Deleting a bill (with Undo) keeps the pieces it added. Bills aren't exported to the read-only
+  copy.
+
 ## My profile
 
 - `/profile` (the last tab) has three tabs in its toolbar (`?view=`): **Measurements** (`body`,
