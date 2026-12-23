@@ -1920,7 +1920,6 @@
       "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53"
     },
     {
-      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde",
       "name": "Andamen",
       "rank": "A+",
       "priceBand": "premium",
@@ -1944,7 +1943,8 @@
         }
       ],
       "website": "https://www.andamen.com/",
-      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7"
+      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7",
+      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde"
     },
     {
       "name": "Senses",
@@ -3033,7 +3033,6 @@
       "id": "4ce7c45b-123f-41fb-a111-886744a9914c"
     },
     {
-      "id": "91bb14b0-047e-4be2-8e29-21fb39594852",
       "name": "Toffle",
       "rank": "B",
       "priceBand": "premium",
@@ -3054,10 +3053,10 @@
       ],
       "website": "https://toffle.in/",
       "notes": "Made to order, one piece at a time, so details vary; dispatch takes 3–5 days. Returns only for damage, never for size: tees are 220 GSM cotton, regular fit and true to size. Always 30% off MRP, so banded by the real price; about half the jeans carry a lifetime wear-and-tear warranty.",
-      "logoId": "0642ade3-e10d-4c2c-91ae-9046c3c06f43"
+      "logoId": "0642ade3-e10d-4c2c-91ae-9046c3c06f43",
+      "id": "91bb14b0-047e-4be2-8e29-21fb39594852"
     },
     {
-      "id": "570b8688-be44-48dd-82e3-6a2b51a55a34",
       "name": "Sagacity",
       "rank": "C",
       "priceBand": "premium",
@@ -3078,10 +3077,10 @@
       ],
       "website": "https://thesagacity.in/",
       "notes": "Japanese streetwear with anime references, cut oversized and boxy; tees are 240 GSM cotton, screen or puff printed. Returns only for a defect or a wrong item, within 7 days; size exchanges need approval over email.",
-      "logoId": "baa1b99d-130d-46a9-a6cd-c7b3f96c7451"
+      "logoId": "baa1b99d-130d-46a9-a6cd-c7b3f96c7451",
+      "id": "570b8688-be44-48dd-82e3-6a2b51a55a34"
     },
     {
-      "id": "6bf689fc-31ce-4829-945f-151235fe216d",
       "name": "BLUORNG",
       "rank": "B",
       "priceBand": "premium",
@@ -3102,7 +3101,32 @@
       ],
       "website": "https://bluorng.com/",
       "notes": "Pronounced \"Blue Orange\". Sold in timed drops that sell out; between them the site shows only a countdown. Cut oversized, relaxed or baggy; tees ₹3,000–5,000 at 180–330 GSM. Exchanges for another size of the same piece, or for defects.",
-      "logoId": "5be9eb64-3406-4ebd-979f-fa5536eb9094"
+      "logoId": "5be9eb64-3406-4ebd-979f-fa5536eb9094",
+      "id": "6bf689fc-31ce-4829-945f-151235fe216d"
+    },
+    {
+      "id": "aa428dc8-92ba-4d13-aef7-d0e9b51583a2",
+      "name": "HYPD Sports",
+      "rank": "B",
+      "priceBand": "mid",
+      "core": "active",
+      "knownFor": [
+        {
+          "segment": "Gymwear",
+          "specialty": "Stealth and Legacy compression tees"
+        },
+        {
+          "segment": "Gymwear",
+          "specialty": "Oversized and puff-print gym tees"
+        },
+        {
+          "segment": "Sportswear",
+          "specialty": "Nylon parachute pants and track pants"
+        }
+      ],
+      "website": "https://hypdsports.com/",
+      "notes": "Compression tees are 82% polyester, 18% Lycra at 180 GSM. Returns within 48 hours: size exchanges cost ₹99, refunds are store credit and only for defects; socks and caps can't be returned. Sold on its own site.",
+      "logoId": "0da332f9-b1ff-4963-a985-d316989ebb9d"
     }
   ],
   "items": [
