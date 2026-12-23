@@ -5,10 +5,12 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
 ## Finding products
 
 1. Start with the brand's official India site.
-2. If it isn't there (discontinued, not listed, page unreadable), look on **Myntra, Amazon.in and
-   Flipkart**. Use the product id only, never order or tracking parameters from the owner's
-   links.
-3. If the product still can't be found in the owner's colourway and version, leave it without
+2. If it isn't there, or has no usable photo (discontinued, not listed, page unreadable), look on
+   **Myntra, Amazon.in, Nykaa (Nykaa Fashion, Nykaa Man), AJIO and Flipkart**. Use the product id
+   only, never order or tracking parameters from the owner's links.
+3. Then a **Google search**: results, or image results, that lead to a page showing the exact
+   product, which is then read like any other.
+4. If the product still can't be found in the owner's colourway and version, leave it without
    photos: the app shows its "No photo" placeholder. Never use a stand-in, whether another
    product (no Uniqlo basics in place of a graphic tee) or the same product in another colour.
 
@@ -28,6 +30,9 @@ How wardrobe data gets into Closetmate, so every item looks and reads the same.
   view; Myntra's first image), so items can be compared at a glance in the grid.
 - After it, up to three model/detail shots for the detail page.
 - Photos are downloaded and uploaded through `POST /api/images` (webp, 1200px + 300px thumb).
+  **Always keep them in the repository** (`data/images`, committed with the data), never as a
+  link to the retailer's image: products get discontinued and their pages and photos go away,
+  and the closet should still show every piece.
 
 ## Item fields
 
