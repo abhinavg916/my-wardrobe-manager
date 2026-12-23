@@ -1920,6 +1920,7 @@
       "id": "7c99140a-0d96-4dbb-b063-1c95cde15f53"
     },
     {
+      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde",
       "name": "Andamen",
       "rank": "A+",
       "priceBand": "premium",
@@ -1928,6 +1929,10 @@
         {
           "segment": "Smart casual",
           "specialty": "Fine cotton casual shirts"
+        },
+        {
+          "segment": "Knitwear",
+          "specialty": "Old-money cable and moss-knit polos"
         },
         {
           "segment": "Linen",
@@ -1939,8 +1944,7 @@
         }
       ],
       "website": "https://www.andamen.com/",
-      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7",
-      "id": "924daa31-d076-4de6-8f29-3de9ebe77fde"
+      "logoId": "e2402012-da56-40dd-8631-87bfc9fe39e7"
     },
     {
       "name": "Senses",
@@ -3027,6 +3031,78 @@
       "notes": "Sold in India on Tata CLiQ Luxury and Myntra; balenciaga-india.com isn't the brand's own site. Most tops are cut oversized.",
       "logoId": "f78d3395-cc61-4990-b1b0-c936448c476e",
       "id": "4ce7c45b-123f-41fb-a111-886744a9914c"
+    },
+    {
+      "id": "91bb14b0-047e-4be2-8e29-21fb39594852",
+      "name": "Toffle",
+      "rank": "B",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Denim",
+          "specialty": "Patchwork and hand-painted jeans"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Embroidered French terry hoodies"
+        },
+        {
+          "segment": "Graphic tees",
+          "specialty": "Patchwork and hand-bleached tees"
+        }
+      ],
+      "website": "https://toffle.in/",
+      "notes": "Made to order, one piece at a time, so details vary; dispatch takes 3–5 days. Returns only for damage, never for size: tees are 220 GSM cotton, regular fit and true to size. Always 30% off MRP, so banded by the real price; about half the jeans carry a lifetime wear-and-tear warranty.",
+      "logoId": "0642ade3-e10d-4c2c-91ae-9046c3c06f43"
+    },
+    {
+      "id": "570b8688-be44-48dd-82e3-6a2b51a55a34",
+      "name": "Sagacity",
+      "rank": "C",
+      "priceBand": "premium",
+      "core": "street",
+      "knownFor": [
+        {
+          "segment": "Graphic tees",
+          "specialty": "Japanese anime-inspired heavyweight tees"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Patchwork and technical cargo pants"
+        },
+        {
+          "segment": "Streetwear",
+          "specialty": "Knitted hoodies and sweatshirts"
+        }
+      ],
+      "website": "https://thesagacity.in/",
+      "notes": "Japanese streetwear with anime references, cut oversized and boxy; tees are 240 GSM cotton, screen or puff printed. Returns only for a defect or a wrong item, within 7 days; size exchanges need approval over email.",
+      "logoId": "baa1b99d-130d-46a9-a6cd-c7b3f96c7451"
+    },
+    {
+      "id": "6bf689fc-31ce-4829-945f-151235fe216d",
+      "name": "BLUORNG",
+      "rank": "B",
+      "priceBand": "premium",
+      "core": "casual",
+      "knownFor": [
+        {
+          "segment": "Casualwear",
+          "specialty": "Relaxed heavyweight cotton tees"
+        },
+        {
+          "segment": "Graphic tees",
+          "specialty": "Puff-print and embroidered tees"
+        },
+        {
+          "segment": "Denim",
+          "specialty": "Baggy jeans and cargos"
+        }
+      ],
+      "website": "https://bluorng.com/",
+      "notes": "Pronounced \"Blue Orange\". Sold in timed drops that sell out; between them the site shows only a countdown. Cut oversized, relaxed or baggy; tees ₹3,000–5,000 at 180–330 GSM. Exchanges for another size of the same piece, or for defects.",
+      "logoId": "5be9eb64-3406-4ebd-979f-fa5536eb9094"
     }
   ],
   "items": [
@@ -15900,6 +15976,12 @@
       "createdAt": "2026-12-22T20:36:00.674Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-22T20:36:00.685Z",
+      "finishedAt": "2026-12-22T20:40:16.528Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-11",
+      "summary": "The bill has 7 clothing pieces. 4 were matched by code on Snitch's official site; the other 3 (two hand-embroidered Luxe tees and a double-cloth box-fit shirt) could not be found online.",
+      "costUsd": 1.2268927,
       "lines": [
         {
           "id": "f2c672a8-c76a-4413-9e8d-0ec720efed24",
@@ -16126,13 +16208,7 @@
           "verdict": "added",
           "itemId": "42ad7645-01f3-4775-b6d7-127b26a58663"
         }
-      ],
-      "startedAt": "2026-12-22T20:36:00.685Z",
-      "finishedAt": "2026-12-22T20:40:16.528Z",
-      "store": "Snitch",
-      "purchasedAt": "2026-11",
-      "summary": "The bill has 7 clothing pieces. 4 were matched by code on Snitch's official site; the other 3 (two hand-embroidered Luxe tees and a double-cloth box-fit shirt) could not be found online.",
-      "costUsd": 1.2268927
+      ]
     }
   ],
   "profile": {
