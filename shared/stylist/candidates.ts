@@ -19,6 +19,8 @@ export type EnvOptions = {
   /** Owned pieces; true unless the caller asks for the wishlist alone. */
   includeCloset?: boolean
   weather?: Weather
+  /** Kurtas and juttis may join (a festival); they're left out of every other look. */
+  ethnic?: boolean
 }
 
 export type Day = {
@@ -41,6 +43,7 @@ export type Env = {
   weather?: Weather
   includeWishlist: boolean
   includeCloset: boolean
+  ethnic: boolean
   profileOf: (item: Item) => GarmentProfile
   affinity: (a: string, b: string) => number
   lastWorn: Map<string, string>
@@ -112,6 +115,7 @@ export function buildEnv(ctx: StylistContext, options: EnvOptions): Env {
     weather: options.weather,
     includeWishlist: options.includeWishlist ?? false,
     includeCloset: options.includeCloset ?? true,
+    ethnic: options.ethnic ?? false,
     profileOf: profileLookup(ctx.categories),
     affinity: buildAffinity(ctx.outfits, ctx.wearLogs),
     lastWorn,
@@ -143,7 +147,8 @@ export function eligible(p: GarmentProfile, day: Day, env: Env): boolean {
   const available =
     (env.includeCloset && item.status === 'active') ||
     (env.includeWishlist && item.status === 'wishlist')
-  if (!available || p.specialist) return false
+  if (!available) return false
+  if (p.specialist && !(p.specialist === 'ethnic' && env.ethnic)) return false
   if (!['top', 'layer', 'bottom', 'shoes', 'accessory'].includes(p.slot)) return false
   if (env.houseOnly.has(item.id)) return false
   // Gym pieces stay in the gym, except graphic or plain tees on a street day.

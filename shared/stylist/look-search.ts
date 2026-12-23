@@ -145,6 +145,8 @@ export type LookSearch = {
   weather?: Weather
   includeWishlist?: boolean
   includeCloset?: boolean
+  /** Lets kurtas and juttis in (festivals). */
+  ethnic?: boolean
   seed: number
   boost?: SearchHooks['boost']
   judge?: SearchHooks['judge']
@@ -170,6 +172,7 @@ export function searchLooks(ctx: StylistContext, search: LookSearch, limit = 60)
     includeWishlist: search.includeWishlist,
     includeCloset: search.includeCloset,
     weather: search.weather,
+    ethnic: search.ethnic,
   })
   const base = DAY_STYLES[search.type]
   if (search.occasions) env.dayOccasions[search.type] = occasionIdsFor(ctx, search.occasions)
