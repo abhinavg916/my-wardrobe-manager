@@ -410,7 +410,10 @@ focus (queries go stale after 30 s).
 - **Brand label guide** (`shared/brands/labels.ts`, the researched data in `label-guides.ts`): what
   each brand's labels, tabs, sub-lines and fabric programmes mean and which mark a better-made
   piece, for Levi's, Zara, H&M, Uniqlo and Snitch so far (researched 13 Dec 2026; the readable
-  field guides with every source are in `product/brand-labels/`). On the brand page, the card has
+  field guides with every source are in `product/brand-labels/`). H&M's lines carry the owner's own
+  grades (Studio premium, Premium Selection high, Divided good, Trend and L.O.G.G. standard,
+  Conscious sustainable fast fashion, Basics low; 24 Dec 2026): each line's meaning opens with its
+  grade and its worth it follows it. On the brand page, the card has
   the brand's summary, a table of its lines (the strongest four, then "All n lines": line, how to
   spot it, what it is as a word (Quality step, Fabric, Category, Heritage, Collaboration,
   Marketing), worth it (Yes green, Sometimes amber, No muted) and, when any are, how many of the

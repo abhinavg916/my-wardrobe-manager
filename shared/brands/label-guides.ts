@@ -2,6 +2,8 @@
  * The researched label guides (see labels.ts for the shapes). Researched on 13 Dec 2026 by one
  * Claude research agent per brand, from the brands' own pages first; the readable field guides,
  * with every source, are in product/brand-labels/. Add a brand by researching it the same way.
+ * H&M's lines carry the owner's own quality grades (24 Dec 2026): each `means` opens with the
+ * grade and `worthIt` follows it, even where the research reads a line differently.
  */
 import type { BrandGuide } from './labels.ts'
 
@@ -1091,14 +1093,47 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
     brand: 'H&M',
     system: 'partial',
     summary:
-      "No tiered men's sub-brand in India: the better pieces carry 'H&M Premium Selection' under Nice to know (pure linen, Pima cotton, silk blends). Atelier is the elevated men's line abroad; fit names are cuts, not quality.",
+      "Your grades for H&M's lines: Studio premium, Premium Selection high, Divided good, Trend and L.O.G.G. standard, Conscious sustainable fast fashion, Basics low. In India the better men's pieces carry 'H&M Premium Selection' under Nice to know; Atelier is the elevated men's line abroad.",
     lines: [
+      {
+        name: 'H&M Studio',
+        kind: 'quality',
+        spot: "'H&M Studio' above the product name ('Studio Collection' on older store tags); limited runway drops",
+        means:
+          "Premium quality: H&M's highest line, shown on the runway each season since 2013, in better materials (wool, suede, leather, mulberry silk) at H&M's top prices (to Rs 9,999 in India). The India pages seen are womenswear.",
+        worthIt: 'yes',
+        inIndia: true,
+        confidence: 'interpretation',
+        sources: [
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'Refinery29: H&M Studio A/W24 (wool, chrome-free leather, mulberry silk)',
+            url: 'https://www.refinery29.com/en-us/hm-studio-collection-autumn-winter-2024',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'H&M Group: H&M Studio A/W24 at Paris Fashion Week',
+            url: 'https://hmgroup.com/news/hm-studio-returns-to-paris-to-unveil-aw24-collection/',
+            checked: '2026-12-13',
+          },
+          {
+            label: 'H&M India: H&M Studio product page',
+            url: 'https://www2.hm.com/en_in/productpage.1274394001.html',
+            checked: '2026-12-13',
+          },
+        ],
+        match: /\bH&M Studio\b/i,
+      },
       {
         name: 'H&M Premium Selection',
         kind: 'quality',
-        spot: "'Nice to know: H&M Premium Selection' in the product details on hm.com",
+        spot: "'Nice to know: H&M Premium Selection' in the product details on hm.com; 'Premium Quality' on older store tags",
         means:
-          "Pieces in better fibres within the main line: 100% linen shirts, Pima cotton tees and shirts, silk-blend polos, wool and cashmere. Costs more (linen shirt Rs 2,999). Construction isn't documented.",
+          "High quality: pieces in better fibres within the main line, such as 100% linen shirts, Pima cotton tees and shirts, silk-blend polos, wool and cashmere. Costs more (linen shirt Rs 2,999); construction isn't documented.",
         worthIt: 'yes',
         inIndia: true,
         confidence: 'verified',
@@ -1118,8 +1153,13 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
             url: 'https://whowhatwear.com/hm-premium-quality',
             checked: '2026-12-13',
           },
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
         ],
-        match: /\bpremium selection\b/i,
+        match: /\bpremium (?:selection|quality)\b/i,
       },
       {
         name: 'Pima cotton',
@@ -1148,6 +1188,34 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
           },
         ],
         match: /\bpima\b/i,
+      },
+      {
+        name: 'Divided',
+        kind: 'quality',
+        spot: "'Divided' on the neck label or the store tag",
+        means:
+          "Good quality: H&M's young, trend-led line, priced below the main line, with a men's range (parkas, joggers, graphic tees). Elite Daily found mostly polyester, acrylic and polyurethane. Not found on H&M India.",
+        worthIt: 'sometimes',
+        inIndia: false,
+        confidence: 'interpretation',
+        sources: [
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'H&M Group: Star Style with H&M Divided',
+            url: 'https://hmgroup.com/news/star-style-with-hm-divided-for-autumn',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'The Fashionisto: urban style essentials from Divided men (2015)',
+            url: 'https://thefashionisto.com/hm-spotlights-urban-style-essentials-from-divided-men',
+            checked: '2026-12-24',
+          },
+        ],
+        match: /\bdivided\b/i,
       },
       {
         name: 'Fit names',
@@ -1247,27 +1315,49 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
         match: /\beasy-(?:care|iron)\b/i,
       },
       {
-        name: 'H&M Studio',
-        kind: 'category',
-        spot: "'H&M Studio' label above the product name; limited runway-led drops",
+        name: 'Trend',
+        kind: 'quality',
+        spot: "'Trend' on the store tag",
         means:
-          "H&M's most fashion-forward in-house line (since 2013), released in limited collections. Directional rather than better-made; the India pages seen are womenswear up to Rs 9,999.",
+          "Standard quality: H&M's take on the season's runway looks at the main line's prices. An older store tag; not found on H&M India.",
         worthIt: 'no',
-        inIndia: true,
-        confidence: 'verified',
+        inIndia: false,
+        confidence: 'community',
         sources: [
           {
-            label: 'H&M Group: H&M Studio A/W24 at Paris Fashion Week',
-            url: 'https://hmgroup.com/news/hm-studio-returns-to-paris-to-unveil-aw24-collection/',
-            checked: '2026-12-13',
-          },
-          {
-            label: 'H&M India: H&M Studio product page',
-            url: 'https://www2.hm.com/en_in/productpage.1274394001.html',
-            checked: '2026-12-13',
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
           },
         ],
-        match: /\bH&M Studio\b/i,
+      },
+      {
+        name: 'L.O.G.G.',
+        kind: 'heritage',
+        spot: "'L.O.G.G.' (Label of Graded Goods) on the neck label",
+        means:
+          'Standard quality, old-fashioned: casual staples with an Americana look (knit cardigans, button-downs, nautical prints, rain jackets) in cotton, rayon and modal. Not found on H&M India.',
+        worthIt: 'no',
+        inIndia: false,
+        confidence: 'interpretation',
+        sources: [
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'The Fashionisto: H&M L.O.G.G. men',
+            url: 'https://thefashionisto.com/hm-l-o-g-g-men-laid-back-favorites',
+            checked: '2026-12-24',
+          },
+          {
+            label: 'Justia: H&M trademarks (L.O.G.G., Label of Graded Goods)',
+            url: 'https://trademark.justia.com/owners/h-m-hennes-mauritz-ab-2484950',
+            checked: '2026-12-24',
+          },
+        ],
+        match: /\bL\.?O\.?G\.?G\b/i,
       },
       {
         name: 'Designer collaborations',
@@ -1297,7 +1387,7 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
         kind: 'marketing',
         spot: "'Conscious' or 'Conscious Choice' on older tags and listings",
         means:
-          "A sustainability label, not a quality mark. H&M removed the Conscious Choice indicator from its online shop worldwide by the end of October 2022 after a Dutch regulator's review.",
+          "Fast fashion made more sustainable (cotton, lyocell, ethical-factory claims): a sustainability label, not a quality mark. H&M removed the Conscious Choice indicator from its online shop worldwide by the end of October 2022 after a Dutch regulator's review.",
         worthIt: 'no',
         inIndia: false,
         confidence: 'interpretation',
@@ -1307,11 +1397,34 @@ export const LABEL_GUIDES: readonly BrandGuide[] = [
             url: 'https://fashionunited.in/news/business/h-m-and-decathlon-to-adapt-sustainability-claims-following-report-by-dutch-watchdog/2022091336263',
             checked: '2026-12-13',
           },
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
         ],
         match: /(?<![\w-])conscious(?: choice| exclusive)?\b/i,
       },
+      {
+        name: 'Basics',
+        kind: 'quality',
+        spot: "'Basics' on the store tag; plain knits in classic shapes",
+        means:
+          'Low quality: soft everyday knits that replace what wears out, not pieces built to last. Elite Daily found rayon, polyester and spandex. An older store tag; not found on H&M India.',
+        worthIt: 'no',
+        inIndia: false,
+        confidence: 'community',
+        sources: [
+          {
+            label: "Elite Daily: what each of H&M's labels means (Jul 2015)",
+            url: 'https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985',
+            checked: '2026-12-24',
+          },
+        ],
+      },
     ],
     checks: [
+      'Check the line on the tag or above the product name: Studio and Premium Selection are the steps up, Basics the step down.',
       "Look for 'H&M Premium Selection' under Nice to know on the product page.",
       "Read the composition: 'Linen' alone was 100% linen; 'linen-blend' was about half cotton.",
       'Prefer Regular Fit or boxy cuts; Slim and Muscle Fit hug the body.',

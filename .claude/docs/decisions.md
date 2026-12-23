@@ -582,3 +582,14 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     photo; pieces that can't be found keep their line from the bill with no photos, never a
     stand-in (decision 32). The price stored is the listed rate before discounts, as
     catalog-curation.md asks.
+84. **H&M's lines graded by the owner** (2026-12-24). The owner gave a grade for each of H&M's
+    store-tag lines: Studio premium, Premium high, Divided good, Trend standard, Conscious fast
+    fashion made more sustainable, L.O.G.G. standard and old-fashioned, Basics low. They're the
+    labels Elite Daily decoded from H&M's tags in 2015, so the four the guide lacked (Divided,
+    Trend, L.O.G.G., Basics) were added with that article and what else could be found, and
+    "Premium" is the guide's Premium Selection (older tags read Premium Quality). The grades
+    lead each line's meaning and set its worth it, including where the research read a line
+    differently: decision 78 had Studio as directional rather than better-made, and it's now a
+    quality step worth paying for, beside Premium Selection in the brand's hover card. The facts
+    stay with their sources (Studio's India pages are womenswear; Divided, Trend, L.O.G.G. and
+    Basics weren't found on H&M India). No schema change.

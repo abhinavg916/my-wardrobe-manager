@@ -1,14 +1,20 @@
 # H&M: labels and lines
 
-**Researched:** 13 Dec 2026 · **System:** partial
+**Researched:** 13 Dec 2026 · **Graded by the owner:** 24 Dec 2026 · **System:** partial
 
 ## Summary
+
+**The owner's grades** for H&M's store-tag lines: **Studio** premium, **Premium Selection** high,
+**Divided** good, **Trend** standard, **L.O.G.G.** standard and old-fashioned, **Conscious** fast
+fashion made more sustainable, **Basics** low. They're the labels Elite Daily decoded from H&M's
+store tags in 2015; the Worth it column follows the grades, even where the research below reads a
+line differently (it had Studio as directional rather than better-made).
 
 H&M has no tiered sub-brand for men in India. The better pieces sit inside the main line and carry
 an **H&M Premium Selection** tag in the product details (pure linen shirts, Pima cotton, silk-blend
 polos, wool and cashmere). **H&M Atelier**, the elevated men's line since October 2024, wasn't
-found on the India site. Fit names, Studio, the collaborations and the old Conscious labels say
-little about how well a piece is made.
+found on the India site, and neither were Divided, Trend, L.O.G.G. or Basics as labels. Fit names,
+the collaborations and the old Conscious labels say little about how well a piece is made.
 
 Note on sources: hm.com refuses automated visits (HTTP 403), so H&M's product pages were read
 through search-engine extracts of those pages rather than opened directly. H&M Group's own news
@@ -16,34 +22,50 @@ pages and the trade press were opened.
 
 ## Labels and lines
 
-| Line                                                               | Kind          | How to spot it                                                               | What it means                                                                                                                                                                   | Worth it  | In India                            | Confidence     |
-| ------------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------- | -------------- |
-| H&M Premium Selection                                              | quality       | "Nice to know: H&M Premium Selection" in the product details                 | Better fibres within the main line: 100% linen shirts, Pima cotton, silk-blend polos, wool and cashmere. Costs more (linen shirt Rs 2,999). Construction isn't documented.      | Yes       | Yes                                 | Verified       |
-| Pima cotton                                                        | fabric        | "Pima cotton" in the name ("Slim Fit Pima cotton shirt")                     | H&M calls it an extra-long staple cotton that makes a stronger yarn; pages list 100% cotton, some tagged Premium Selection. The men's pieces seen are slim cuts.                | Sometimes | Yes                                 | Verified       |
-| Fit names (Regular, Relaxed, Loose, Slim, Muscle, Oversized, Boxy) | category      | The fit leads the name ("Regular Fit Linen shirt"); a fit icon on the page   | A cut, not a quality. H&M's wording: Regular "a classic silhouette", Relaxed "casual but not oversized", Loose "generous but not oversized", Slim "hugs the contours".          | Sometimes | Yes                                 | Verified       |
-| H&M Atelier                                                        | quality       | "H&M ATELIER" on the product page; seasonal men's drops                      | Elevated menswear: outerwear, relaxed tailoring and core pieces in premium, textured fabrics. Launched October 2024, still running in September 2026.                           | Sometimes | Not found on the India site         | Verified       |
-| H&M Move (DryMove, SoftMove, ShapeMove, StormMove)                 | fabric        | "with DryMove" (or SoftMove, ShapeMove, StormMove) in the name               | H&M's sportswear line (August 2022) and its performance fabrics: DryMove pulls sweat off the skin, StormMove keeps out wind and rain. For the gym and runs only.                | Sometimes | Yes                                 | Verified       |
-| Easy-care and Easy-iron                                            | category      | "Easy-care" or "Easy-iron" in the name; an EASY CARE icon                    | A finish for fewer creases. The easy-iron shirt seen is 65% polyester; the easy-care linen-blend pieces also carry a stretch icon. Less pure fibre than a plain shirt.          | No        | Yes                                 | Verified       |
-| H&M Studio                                                         | category      | "H&M Studio" on the product page; limited runway-led drops                   | H&M's most fashion-forward in-house line (since 2013), in limited collections. Directional rather than better-made.                                                             | No        | Yes (the pages seen are womenswear) | Verified       |
-| Designer collaborations                                            | collaboration | The designer's name with H&M: Glenn Martens (Oct 2025), Elie Saab (Oct 2026) | Limited one-off collections with menswear, in selected stores and online; H&M India announced both. Statement pieces; they say little about make.                               | No        | Yes (announced by H&M India)        | Interpretation |
-| Conscious and Conscious Choice (retired)                           | marketing     | "Conscious" or "Conscious Choice" on older tags and listings                 | A sustainability label, not a quality mark. H&M took the Conscious Choice indicator off its online shop worldwide by the end of October 2022, after a Dutch regulator's review. | No        | No (retired)                        | Interpretation |
+Strongest first, as the app lists them. Grades in bold are the owner's.
+
+| Line                                                               | Kind          | How to spot it                                                                                      | What it means                                                                                                                                                                                                                                                     | Worth it  | In India                            | Confidence     |
+| ------------------------------------------------------------------ | ------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------- | -------------- |
+| H&M Studio                                                         | quality       | "H&M Studio" above the product name ("Studio Collection" on older store tags); limited runway drops | **Premium quality.** H&M's highest line, shown on the runway each season since 2013, in wool, suede, leather and mulberry silk, at H&M's top prices (to Rs 9,999 in India).                                                                                       | Yes       | Yes (the pages seen are womenswear) | Interpretation |
+| H&M Premium Selection                                              | quality       | "Nice to know: H&M Premium Selection" in the product details; "Premium Quality" on older store tags | **High quality.** Better fibres within the main line: 100% linen shirts, Pima cotton, silk-blend polos, wool and cashmere. Costs more (linen shirt Rs 2,999). Construction isn't documented.                                                                      | Yes       | Yes                                 | Verified       |
+| Pima cotton                                                        | fabric        | "Pima cotton" in the name ("Slim Fit Pima cotton shirt")                                            | H&M calls it an extra-long staple cotton that makes a stronger yarn; pages list 100% cotton, some tagged Premium Selection. The men's pieces seen are slim cuts.                                                                                                  | Sometimes | Yes                                 | Verified       |
+| Divided                                                            | quality       | "Divided" on the neck label or the store tag                                                        | **Good quality.** H&M's young, trend-led line, priced below the main line, with a men's range (parkas, joggers, graphic tees). Elite Daily found mostly polyester, acrylic and polyurethane.                                                                      | Sometimes | Not found on H&M India              | Interpretation |
+| Fit names (Regular, Relaxed, Loose, Slim, Muscle, Oversized, Boxy) | category      | The fit leads the name ("Regular Fit Linen shirt"); a fit icon on the page                          | A cut, not a quality. H&M's wording: Regular "a classic silhouette", Relaxed "casual but not oversized", Loose "generous but not oversized", Slim "hugs the contours".                                                                                            | Sometimes | Yes                                 | Verified       |
+| H&M Atelier                                                        | quality       | "H&M ATELIER" on the product page; seasonal men's drops                                             | Elevated menswear: outerwear, relaxed tailoring and core pieces in premium, textured fabrics. Launched October 2024, still running in September 2026.                                                                                                             | Sometimes | Not found on the India site         | Verified       |
+| H&M Move (DryMove, SoftMove, ShapeMove, StormMove)                 | fabric        | "with DryMove" (or SoftMove, ShapeMove, StormMove) in the name                                      | H&M's sportswear line (August 2022) and its performance fabrics: DryMove pulls sweat off the skin, StormMove keeps out wind and rain. For the gym and runs only.                                                                                                  | Sometimes | Yes                                 | Verified       |
+| Easy-care and Easy-iron                                            | category      | "Easy-care" or "Easy-iron" in the name; an EASY CARE icon                                           | A finish for fewer creases. The easy-iron shirt seen is 65% polyester; the easy-care linen-blend pieces also carry a stretch icon. Less pure fibre than a plain shirt.                                                                                            | No        | Yes                                 | Verified       |
+| Trend                                                              | quality       | "Trend" on the store tag                                                                            | **Standard quality.** H&M's take on the season's runway looks at the main line's prices. An older store tag.                                                                                                                                                      | No        | Not found on H&M India              | Community      |
+| L.O.G.G. (Label of Graded Goods)                                   | heritage      | "L.O.G.G." on the neck label                                                                        | **Standard quality, old-fashioned.** Casual staples with an Americana look (knit cardigans, button-downs, nautical prints, rain jackets) in cotton, rayon and modal.                                                                                              | No        | Not found on H&M India              | Interpretation |
+| Designer collaborations                                            | collaboration | The designer's name with H&M: Glenn Martens (Oct 2025), Elie Saab (Oct 2026)                        | Limited one-off collections with menswear, in selected stores and online; H&M India announced both. Statement pieces; they say little about make.                                                                                                                 | No        | Yes (announced by H&M India)        | Interpretation |
+| Conscious and Conscious Choice (retired)                           | marketing     | "Conscious" or "Conscious Choice" on older tags and listings                                        | **Fast fashion made more sustainable** (cotton, lyocell, ethical-factory claims): a sustainability label, not a quality mark. H&M took the Conscious Choice indicator off its online shop worldwide by the end of October 2022, after a Dutch regulator's review. | No        | No (retired)                        | Interpretation |
+| Basics                                                             | quality       | "Basics" on the store tag; plain knits in classic shapes                                            | **Low quality.** Soft everyday knits that replace what wears out, not pieces built to last. Elite Daily found rayon, polyester and spandex. An older store tag.                                                                                                   | No        | Not found on H&M India              | Community      |
 
 ## Quality hierarchy
 
-From entry to top, for menswear:
+The owner's grades, from the top:
 
-1. **Main line**: the fit-named basics and shirts. Blends are common: "linen-blend" shirts were
-   linen 52%, cotton 48%.
-2. **Easy-care and Easy-iron**: the same line with a crease-resistant finish, often with polyester
-   or stretch. Not a step up for natural fibres.
-3. **H&M Premium Selection**: the step that matters in India. The fibre changes (100% linen, Pima
-   cotton, silk blends, wool and cashmere) and so does the price (Rs 2,999 for the pure-linen
-   shirt against Rs 1,999 recorded for the owner's linen-blend one; Rs 3,999 for the silk-blend
-   polos). H&M documents no change in construction or origin: the pages seen were made in
-   Bangladesh, Cambodia and China, as main-line pages were (Bangladesh, Cambodia, India).
-4. **H&M Atelier**: elevated menswear in premium, textured fabrics; not seen on the India site.
-5. **H&M Studio and designer collaborations**: limited, fashion-led and priced higher (Studio
-   pieces on the India site run to Rs 9,999). Higher price, not a documented better make.
+1. **H&M Studio** (premium): H&M's highest line, shown on the runway each season since 2013, in
+   better materials (Responsible Wool Standard wool, chrome-free leather, mulberry silk) at H&M's
+   top prices. The India pages seen are womenswear, to Rs 9,999.
+2. **H&M Premium Selection** (high): the step that matters for men in India. The fibre changes
+   (100% linen, Pima cotton, silk blends, wool and cashmere) and so does the price (Rs 2,999 for
+   the pure-linen shirt against Rs 1,999 recorded for the owner's linen-blend one; Rs 3,999 for the
+   silk-blend polos). H&M documents no change in construction or origin: the pages seen were made
+   in Bangladesh, Cambodia and China, as main-line pages were (Bangladesh, Cambodia, India).
+   Older store tags read "Premium Quality".
+3. **Divided** (good): the young, trend-led line, priced below the main line. Not found on H&M
+   India.
+4. **Trend** and **L.O.G.G.** (standard; L.O.G.G. old-fashioned): runway looks at main-line
+   prices, and Americana staples. Neither found on H&M India.
+5. **Conscious** (fast fashion made more sustainable): a sustainability label rather than a
+   quality step, retired online in 2022.
+6. **Basics** (low): soft everyday knits that replace what wears out.
+
+Not graded: the **main line** (the fit-named basics and shirts; blends are common, "linen-blend"
+shirts were linen 52%, cotton 48%) and its **Easy-care and Easy-iron** finishes (crease-resistant,
+often with polyester or stretch, not a step up for natural fibres); **H&M Atelier**, elevated
+menswear in premium, textured fabrics, not seen on the India site; and the **designer
+collaborations**, limited and fashion-led, priced higher without a documented better make.
 
 ## Hidden details
 
@@ -67,12 +89,14 @@ From entry to top, for menswear:
 
 ## How to find the best pieces
 
-1. Open the product details and look for "H&M Premium Selection" under Nice to know.
-2. Read the composition: "Linen" alone was 100% linen; "linen-blend" was about half cotton.
-3. Prefer Regular Fit or boxy cuts; Slim and Muscle Fit hug the body, and the Pima pieces seen
+1. Check the line on the tag or above the product name: Studio and Premium Selection are the steps
+   up, Basics the step down (the owner's grades).
+2. Open the product details and look for "H&M Premium Selection" under Nice to know.
+3. Read the composition: "Linen" alone was 100% linen; "linen-blend" was about half cotton.
+4. Prefer Regular Fit or boxy cuts; Slim and Muscle Fit hug the body, and the Pima pieces seen
    are slim.
-4. Skip Easy-care and Easy-iron if you want pure fibre; check for polyester and elastane.
-5. Use the first seven digits of the article number to find every colour of the same piece.
+5. Skip Easy-care and Easy-iron if you want pure fibre; check for polyester and elastane.
+6. Use the first seven digits of the article number to find every colour of the same piece.
 
 ## The owner's pieces
 
@@ -159,3 +183,22 @@ None identifiable as Premium Selection, Atelier, Studio or a collaboration.
 22. H&M pages for the bomber's other colours: https://www2.hm.com/en_us/productpage.1257561005.html
     (shell polyester 100%) and https://www2.hm.com/en_gb/productpage.1257561001.html (58% recycled
     polyester). Verified (search extract).
+23. Elite Daily: We decoded what each of H&M's crazy-specific labels really means (Emily Arata,
+    27 July 2015), https://www.elitedaily.com/women/hm-labels-really-mean-decoded/1130985. The
+    store-tag labels: Studio Collection as the highest-quality line, Premium Quality, Divided,
+    Trend, Basics, L.O.G.G. and Conscious, with the fabrics the writer found on each. Read 24 Dec 2026. Community (one writer's store visit).
+24. Refinery29: H&M Studio autumn/winter 2024,
+    https://www.refinery29.com/en-us/hm-studio-collection-autumn-winter-2024. Studio's materials
+    (Responsible Wool Standard wool, chrome-free leather, mulberry silk). Interpretation (search
+    extract).
+25. H&M Group: Star Style with H&M Divided, https://hmgroup.com/news/star-style-with-hm-divided-for-autumn.
+    Divided as a concept for grown-up and teenage customers. Verified (search extract).
+26. The Fashionisto: H&M spotlights urban style essentials from Divided men,
+    https://thefashionisto.com/hm-spotlights-urban-style-essentials-from-divided-men. A Divided
+    men's range (spring 2015: parkas, joggers, graphic tees). Interpretation (search extract).
+27. The Fashionisto: H&M L.O.G.G. men laid-back favorites,
+    https://thefashionisto.com/hm-l-o-g-g-men-laid-back-favorites. L.O.G.G. as a men's line of
+    knit cardigans and cotton button-downs. Interpretation (search extract).
+28. Justia: H&M Hennes & Mauritz AB trademarks,
+    https://trademark.justia.com/owners/h-m-hennes-mauritz-ab-2484950. L.O.G.G. registered as
+    "Label of Graded Goods" for clothing. Verified (search extract).
