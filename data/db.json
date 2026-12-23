@@ -5129,6 +5129,8 @@
       "categoryId": "b93a0639-63fc-437c-9b96-387efb08261a",
       "brandId": "7f3af472-bb53-42ba-9f71-5ea1031c6cf9",
       "productName": "BMW M Motorsport CA Match",
+      "articleNo": "309115-01",
+      "link": "https://in.puma.com/in/en/pd/bmw-m-motorsport-ca-match-leather-sneakers/309115?swatch=01",
       "colors": [
         {
           "family": "black",
@@ -5154,10 +5156,15 @@
       "quantity": 1,
       "status": "active",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "dbc6d4cb-b063-43cf-afc2-c6deb4a25713",
+        "90a4a5a3-2c0b-4ca1-967a-8bb0bbb4dbb0",
+        "2a0b77fc-8771-4dcf-a6f7-f53d111f31e4",
+        "dfa5c322-678b-4953-9f0f-5b424fbbce12"
+      ],
       "id": "4e941ef2-9eca-40ab-a721-2ef9e1c979f1",
       "createdAt": "2026-11-28T09:27:58.680Z",
-      "updatedAt": "2026-11-30T14:32:14.844Z"
+      "updatedAt": "2026-12-23T20:21:35.780Z"
     },
     {
       "name": "Adidas Grand Court Base 2.0",
@@ -5246,10 +5253,15 @@
       "quantity": 1,
       "status": "active",
       "attributes": {},
-      "imageIds": [],
+      "imageIds": [
+        "801fb2ea-a43b-49ba-8465-251863dd7269",
+        "f0959f8c-0403-439a-a6a2-8280c93a36b6",
+        "77fd2a76-2a87-4f35-b323-b9882f1cd303",
+        "e05772bb-fa36-4da1-b32e-525cc6c79c38"
+      ],
       "id": "c6857394-fe3e-4c36-9c48-b886b65fc631",
       "createdAt": "2026-11-28T09:27:58.688Z",
-      "updatedAt": "2026-12-01T17:25:06.884Z"
+      "updatedAt": "2026-12-23T20:16:09.856Z"
     },
     {
       "name": "Nike Air Force 1 ’07",
