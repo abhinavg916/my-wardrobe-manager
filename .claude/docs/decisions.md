@@ -593,3 +593,18 @@ Newest last. Each entry: what was decided, why, and what it means for the code.
     quality step worth paying for, beside Premium Selection in the brand's hover card. The facts
     stay with their sources (Studio's India pages are womenswear; Divided, Trend, L.O.G.G. and
     Basics weren't found on H&M India). No schema change.
+85. **Festivals in the outfit generator** (2026-12-24). The owner asked to dress for the most
+    common Hindu, Sikh and Christian festivals through the year from the Stylist's tags. The 23
+    come from DoPT's 2027 gazetted and restricted holidays (plus Lohri, which isn't on them but is
+    kept across the north); regional new years, Karwa Chauth, the smaller days of the Diwali week,
+    Rath Yatra and Guru Teg Bahadur's martyrdom day were left out. A festival is its own tag kind
+    that stands in for the occasion rather than another occasion, because it also brings a season,
+    colours and rules: covered and modest at a place of worship, slip-ons where shoes come off,
+    no black top at a puja, natural fibres near open flames, white for Holi, quiet colours for Good
+    Friday. Those run through the generator's existing boost and judge hooks, so every other look,
+    the weekly planner and the scores are byte-identical. Kurtas and juttis, left out of every
+    look as specialist pieces, join festival looks; the closet holds one pair of juttis and no
+    kurtas yet, so most festival looks are Indo-western. Festivals keep the dates DoPT lists
+    rather than a lunar calendar: next year's are added each July, and until then a festival still
+    works but isn't suggested as coming up. The next two within a fortnight lead the starter tags.
+    No schema change.

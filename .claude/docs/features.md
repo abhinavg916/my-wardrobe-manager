@@ -131,13 +131,31 @@ focus (queries go stale after 30 s).
   **Colours**, **Gaps** and **Your build**, each with its own controls beside the switch.
 - **Looks** is the outfit generator (`shared/outfit-ideas/`; UI in `features/stylist/`; the old
   `/outfits` address redirects here). The owner picks tags: an occasion (Everyday, Street, Date
-  night, Party, Office, Smart casual, Weekend, Travel, Beach, Event), a season or weather, moods
-  (Resort, Minimal, Layered, Tonal, Light and airy, Dark palette, Smart, Relaxed, Textured, One
-  print), pieces (categories), colours and fabrics. With no picks it starts with the occasions;
-  after each pick it suggests the five tags most worth adding next, judged on the best looks the
+  night, Party, Office, Smart casual, Weekend, Travel, Beach, Event) or a festival, a season or
+  weather, moods (Resort, Minimal, Layered, Tonal, Light and airy, Dark palette, Smart, Relaxed,
+  Textured, One print), pieces (categories), colours and fabrics. With no picks it starts with the
+  next two festivals within a fortnight, then the occasions; after each pick it suggests the five tags most worth adding next, judged on the best looks the
   chosen pieces can make for the current picks (a tag about half of them answer narrows the choice
-  without emptying it). Picks and suggestions share one row. "All tags" lists every tag by kind; a second occasion replaces the first,
+  without emptying it). Picks and suggestions share one row. "All tags" lists every tag by kind; a second occasion or festival replaces the first,
   a season replaces a weather, and conflicting moods drop out.
+- **Festivals** (`shared/outfit-ideas/festivals.ts`): 23 Hindu, Sikh and Christian festivals, in
+  calendar order, from the Government of India's 2027 gazetted and restricted holidays plus Lohri:
+  Lohri, Makar Sankranti, Guru Gobind Singh Gurpurab, Vasant Panchami, Maha Shivratri, Holi, Good
+  Friday, Easter, Vaisakhi, Ram Navami, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Onam,
+  Navratri, Durga Puja, Dussehra, Diwali, Bandi Chhor Divas, Chhath Puja, Guru Nanak Gurpurab,
+  Christmas Eve and Christmas. Hovering one gives its next date (DoPT's for Delhi in 2027; fixed
+  ones every year) and what to wear. A festival stands in for the occasion (its mood, dress level,
+  closet occasions, image-prompt setting and the occasion a saved look is filed under) and brings
+  its season unless a season or weather is picked (Christmas with Hot day for Goa). It adds what
+  the day asks of the clothes: its own colours lead ("The red polo brings Diwali's jewel tones"),
+  quieter ones suit it; kurtas and juttis join the looks for Hindu and Sikh festivals (they're
+  left out of every other look); slip-ons where shoes come off (gurdwara, temple, pandal, ghat);
+  no shorts, joggers, graphic tees or ripped denim except at Holi and Makar Sankranti; no black
+  top where many avoid black (pujas, Navratri, Diwali); no synthetic top or layer near diyas, a
+  bonfire or lamps; no layer for Navratri's garba; a white top and no layer for Holi, with
+  leather and suede shoes marked down; only solid, quiet colours for Good Friday; and no cap or
+  sunglasses except at Holi and Makar Sankranti. Next year's dates go in each July, when DoPT
+  publishes them.
 - **Where the pieces come from**: two toggles beside Generate outfits, **Closet** and
   **Wishlist** (`?wishlist=true`, `?closet=false`; at least one stays on, so clicking the only
   one left does nothing). Closet alone (the default) uses active owned pieces. Wishlist alone uses
