@@ -4,7 +4,7 @@ import { Layers, SearchX, Shuffle, Sparkles, WandSparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { IdeaExploration, OutfitIdea } from '#shared/outfit-ideas/explore.ts'
 import { exploreIdeas } from '#shared/outfit-ideas/explore.ts'
-import { addIdeaTag, ideaTags } from '#shared/outfit-ideas/tags.ts'
+import { addIdeaTag, ideaStarters, ideaTags } from '#shared/outfit-ideas/tags.ts'
 import { listNouns } from '#shared/stylist/gaps.ts'
 import { wardrobeGaps } from '#shared/wardrobe/gaps.ts'
 import { EmptyState, Page } from '@/components/layout/page'
@@ -123,6 +123,7 @@ export function StylistPage() {
     void navigate({ search: (previous) => clean({ ...previous, ...patch }), replace: true })
 
   const allTags = useMemo(() => ideaTags(ctx, sources), [ctx, sources])
+  const starters = useMemo(() => ideaStarters(allTags, ctx.today), [allTags, ctx.today])
   const selectedTags = useMemo(() => {
     const byId = new Map(allTags.map((tag) => [tag.id, tag]))
     return selected.flatMap((id) => byId.get(id) ?? [])
@@ -268,6 +269,7 @@ export function StylistPage() {
           {view === 'looks' && (
             <TagPicker
               tags={allTags}
+              starters={starters}
               selected={selectedTags}
               next={exploration.next}
               onAdd={(id) => changeTags(addIdeaTag(selected, id))}

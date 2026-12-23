@@ -1,8 +1,8 @@
 /**
- * The outfit generator's tags: an occasion, a season or weather, moods, pieces (categories),
- * colours and fabrics. A tag id is "<kind>:<key>"; readIdeaTags turns a selection into a request,
- * and addIdeaTag keeps a selection consistent (one occasion, a season or a weather, no
- * conflicting moods).
+ * The outfit generator's tags: an occasion or a festival, a season or weather, moods, pieces
+ * (categories), colours and fabrics. A tag id is "<kind>:<key>"; readIdeaTags turns a selection
+ * into a request, and addIdeaTag keeps a selection consistent (one occasion or festival, a season
+ * or a weather, no conflicting moods).
  */
 import { mean } from 'es-toolkit'
 import type { Textile } from '../fabrics/taxonomy.ts'
@@ -14,9 +14,12 @@ import { capitalise, isAccent, profileLookup } from '../stylist/context.ts'
 import type { DayType } from '../stylist/day-types.ts'
 import type { GarmentProfile } from '../stylist/garment.ts'
 import type { LookPieces } from '../stylist/look-search.ts'
+import type { IdeaFestival } from './festivals.ts'
+import { IDEA_FESTIVALS, festivalHint, upcomingFestivals } from './festivals.ts'
 
 export const IDEA_TAG_KINDS = [
   'occasion',
+  'festival',
   'season',
   'weather',
   'mood',
@@ -28,6 +31,7 @@ export type IdeaTagKind = (typeof IDEA_TAG_KINDS)[number]
 
 export const IDEA_TAG_KIND_LABELS: Record<IdeaTagKind, string> = {
   occasion: 'Occasion',
+  festival: 'Festival',
   season: 'Season',
   weather: 'Weather',
   mood: 'Mood',
@@ -37,7 +41,13 @@ export const IDEA_TAG_KIND_LABELS: Record<IdeaTagKind, string> = {
 }
 
 /** A tag id is "<kind>:<key>", e.g. "occasion:date", "fabric:linen", "piece:<category id>". */
-export type IdeaTag = { id: string; kind: IdeaTagKind; label: string }
+export type IdeaTag = {
+  id: string
+  kind: IdeaTagKind
+  label: string
+  /** Shown on hover: a festival's date and what to wear. */
+  hint?: string
+}
 
 export type IdeaOccasion = {
   label: string
@@ -260,6 +270,13 @@ export function ideaTags(ctx: StylistContext, sources: PieceSources = {}): IdeaT
   const tags: IdeaTag[] = []
   for (const [key, occasion] of Object.entries(IDEA_OCCASIONS))
     tags.push({ id: tagId('occasion', key), kind: 'occasion', label: occasion.label })
+  for (const [key, festival] of Object.entries(IDEA_FESTIVALS))
+    tags.push({
+      id: tagId('festival', key),
+      kind: 'festival',
+      label: festival.label,
+      hint: festivalHint(festival, ctx.today),
+    })
   for (const season of SEASONS)
     tags.push({ id: tagId('season', season), kind: 'season', label: capitalise(season) })
   for (const [weather, label] of Object.entries(WEATHER_TAGS))
@@ -305,11 +322,25 @@ export function ideaTags(ctx: StylistContext, sources: PieceSources = {}): IdeaT
   return tags
 }
 
+/**
+ * The tags to start from when nothing is picked: the next two festivals within a fortnight, then
+ * the occasions.
+ */
+export function ideaStarters(tags: readonly IdeaTag[], today: string): IdeaTag[] {
+  const byId = new Map(tags.map((tag) => [tag.id, tag]))
+  return [
+    ...upcomingFestivals(today).flatMap((key) => byId.get(tagId('festival', key)) ?? []),
+    ...tags.filter((tag) => tag.kind === 'occasion'),
+  ]
+}
+
 /** What a set of tag ids asks for. Unknown ids are ignored; later picks win for single kinds. */
 export type IdeaRequest = {
   occasionKey: string
+  /** The festival's own when one is picked (a festival stands in for the occasion). */
   occasion: IdeaOccasion
   occasionChosen: boolean
+  festival?: IdeaFestival
   season?: Season
   weather?: Weather
   moods: string[]
@@ -339,6 +370,16 @@ export function readIdeaTags(ids: readonly string[]): IdeaRequest {
         request.occasionKey = key
         request.occasion = occasion
         request.occasionChosen = true
+        request.festival = undefined
+        break
+      }
+      case 'festival': {
+        const festival = IDEA_FESTIVALS[key]
+        if (!festival) break
+        request.occasionKey = key
+        request.occasion = festival
+        request.occasionChosen = true
+        request.festival = festival
         break
       }
       case 'season': {
@@ -373,6 +414,9 @@ export function readIdeaTags(ids: readonly string[]): IdeaRequest {
       }
     }
   }
+  // A festival brings its season, unless a season or the weather is picked.
+  if (request.festival && !request.season && !request.weather)
+    request.season = request.festival.season
   return request
 }
 
@@ -387,8 +431,8 @@ function everydayFallback(): IdeaOccasion {
 }
 
 /**
- * Adds a tag to a selection: a second occasion replaces the first, a season replaces a weather
- * and the other way round, and a mood drops the moods it conflicts with.
+ * Adds a tag to a selection: a second occasion or festival replaces the first, a season replaces
+ * a weather and the other way round, and a mood drops the moods it conflicts with.
  */
 export function addIdeaTag(selected: readonly string[], id: string): string[] {
   const parts = splitTag(id)
@@ -398,7 +442,8 @@ export function addIdeaTag(selected: readonly string[], id: string): string[] {
   return [
     ...selected.filter((other) => {
       const [otherKind, otherKey] = splitTag(other) ?? []
-      if (kind === 'occasion') return otherKind !== 'occasion'
+      if (kind === 'occasion' || kind === 'festival')
+        return otherKind !== 'occasion' && otherKind !== 'festival'
       if (kind === 'season' || kind === 'weather')
         return otherKind !== 'season' && otherKind !== 'weather'
       return !(otherKind === 'mood' && otherKey !== undefined && conflicts.includes(otherKey))

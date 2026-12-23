@@ -1,12 +1,15 @@
 import { Plus, X } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { useState } from 'react'
 import type { IdeaTag, IdeaTagKind } from '#shared/outfit-ideas/tags.ts'
 import { IDEA_TAG_KINDS, IDEA_TAG_KIND_LABELS } from '#shared/outfit-ideas/tags.ts'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/choice'
+import { Tooltip } from '@/components/ui/tooltip'
 
 type TagPickerProps = {
   tags: readonly IdeaTag[]
+  starters: readonly IdeaTag[]
   selected: readonly IdeaTag[]
   next: readonly IdeaTag[]
   onAdd: (id: string) => void
@@ -14,10 +17,26 @@ type TagPickerProps = {
   onClear: () => void
 }
 
-export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: TagPickerProps) {
+function TagChip({ tag, ...props }: ComponentProps<typeof Chip> & { tag: IdeaTag }) {
+  const chip = <Chip {...props}>{tag.label}</Chip>
+  return tag.hint ? (
+    <Tooltip content={<p className="max-w-72">{tag.hint}</p>}>{chip}</Tooltip>
+  ) : (
+    chip
+  )
+}
+
+export function TagPicker({
+  tags,
+  starters,
+  selected,
+  next,
+  onAdd,
+  onRemove,
+  onClear,
+}: TagPickerProps) {
   const [browsing, setBrowsing] = useState(false)
   const chosen = new Set(selected.map((tag) => tag.id))
-  const starters = tags.filter((tag) => tag.kind === 'occasion')
   const suggestions = selected.length > 0 ? next : starters
   const groups = IDEA_TAG_KINDS.map((kind: IdeaTagKind) => ({
     kind,
@@ -28,23 +47,20 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         {selected.map((tag) => (
-          <Chip
+          <TagChip
             key={tag.id}
+            tag={tag}
             pressed
             icon={<X size={12} />}
             aria-label={`Remove ${tag.label}`}
             onClick={() => onRemove(tag.id)}
-          >
-            {tag.label}
-          </Chip>
+          />
         ))}
         {selected.length > 0 && suggestions.length > 0 && (
           <span aria-hidden className="mx-1 h-5 w-px bg-border" />
         )}
         {suggestions.map((tag) => (
-          <Chip key={tag.id} icon={<Plus size={12} />} onClick={() => onAdd(tag.id)}>
-            {tag.label}
-          </Chip>
+          <TagChip key={tag.id} tag={tag} icon={<Plus size={12} />} onClick={() => onAdd(tag.id)} />
         ))}
         <Button size="sm" variant="ghost" onClick={() => setBrowsing((open) => !open)}>
           {browsing ? 'Fewer tags' : 'All tags'}
@@ -64,13 +80,12 @@ export function TagPicker({ tags, selected, next, onAdd, onRemove, onClear }: Ta
               </span>
               <div className="flex flex-wrap gap-2">
                 {group.tags.map((tag) => (
-                  <Chip
+                  <TagChip
                     key={tag.id}
+                    tag={tag}
                     pressed={chosen.has(tag.id)}
                     onClick={() => (chosen.has(tag.id) ? onRemove(tag.id) : onAdd(tag.id))}
-                  >
-                    {tag.label}
-                  </Chip>
+                  />
                 ))}
               </div>
             </div>

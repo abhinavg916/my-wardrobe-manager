@@ -1,5 +1,6 @@
 /**
- * The outfit generator. The owner picks tags (tags.ts); after every pick the five tags most worth
+ * The outfit generator. The owner picks tags (tags.ts), or a festival (festivals.ts) that stands
+ * in for the occasion and adds what the day asks of the clothes; after every pick the five tags most worth
  * adding next are predicted from what the closet can actually make; on submit, a handful of
  * different looks are built with the stylist's scoring (stylist/look-search.ts), each with its
  * reasons, steered by the owner's feedback (taste.ts).
@@ -24,6 +25,7 @@ import type { GarmentProfile } from '../stylist/garment.ts'
 import type { LookPieces, LookSearchResult } from '../stylist/look-search.ts'
 import { dayFit, searchLooks } from '../stylist/look-search.ts'
 import type { LookReason } from '../stylist/scoring.ts'
+import { festivalBoost, festivalJudge } from './festivals.ts'
 import type { IdeaRequest, IdeaTag, IdeaTagKind, PieceSources } from './tags.ts'
 import {
   IDEA_MOODS,
@@ -107,7 +109,7 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
   const request = readIdeaTags(options.tags)
   const taste = tasteOf(options.feedback ?? [])
   const wanted = requestTags(request)
-  const { occasion } = request
+  const { occasion, festival } = request
   const mixed = (options.includeCloset ?? true) && (options.includeWishlist ?? false)
 
   const result = searchLooks(
@@ -123,9 +125,11 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
       weather: request.weather,
       includeWishlist: options.includeWishlist,
       includeCloset: options.includeCloset,
+      ethnic: festival?.ethnic,
       seed: options.seed ?? 1,
       boost: (p) => {
         let boost = 0.2 * clamp(taste.items.get(p.item.id) ?? 0, -3, 3)
+        if (festival) boost += festivalBoost(festival, p)
         for (const [kind, key] of wanted) {
           if (kind === 'piece' && p.item.categoryId === key) boost += 2.5
           if (p.slot === 'shoes') continue
@@ -141,6 +145,11 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
           if (wished === 0 || wished === pieces.length) return undefined
         }
         const notes: LookReason[] = []
+        if (festival) {
+          const festive = festivalJudge(festival, look)
+          if (!festive) return undefined
+          notes.push(...festive)
+        }
         for (const [kind, key] of wanted) {
           if (!answers(look, kind, key)) return undefined
           const mood = kind === 'mood' ? IDEA_MOODS[key] : undefined
@@ -180,7 +189,9 @@ export function exploreIdeas(ctx: StylistContext, options: IdeaOptions): IdeaExp
     }
   }
   const byId = new Map(ctx.items.map((item) => [item.id, item]))
-  const accessory = result.evening ? undefined : result.accessories[0]
+  // Festivals leave the cap and sunglasses off, except the casual ones (Holi, kite flying).
+  const accessory =
+    result.evening || (festival && !festival.casual) ? undefined : result.accessories[0]
   const looks = picked.map((look): OutfitIdea => {
     const itemIds = accessory ? [...look.itemIds, accessory] : look.itemIds
     return {
@@ -255,7 +266,7 @@ function predictTags(
             return seasons.length === 0 || seasons.some((season) => season === key)
           }),
         )
-    } else if (kind === 'weather') {
+    } else if (kind === 'weather' || kind === 'festival') {
       continue
     } else {
       if (kind === 'mood' && (chosenMoods.has(key) || blocked.has(key))) continue

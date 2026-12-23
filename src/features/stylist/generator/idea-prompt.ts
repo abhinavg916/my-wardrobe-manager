@@ -20,7 +20,13 @@ const stylingParameters = new Set(['silhouette', 'proportion', 'fit', 'fabric', 
 
 export function ideaTitle(tags: readonly IdeaTag[], request: IdeaRequest) {
   const extras = tags
-    .filter((tag) => tag.kind !== 'occasion' && tag.kind !== 'season' && tag.kind !== 'weather')
+    .filter(
+      (tag) =>
+        tag.kind !== 'occasion' &&
+        tag.kind !== 'festival' &&
+        tag.kind !== 'season' &&
+        tag.kind !== 'weather',
+    )
     .map((tag) => tag.label)
   return [request.occasion.label, ...extras].slice(0, 4).join(' · ')
 }
