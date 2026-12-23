@@ -3105,7 +3105,6 @@
       "id": "6bf689fc-31ce-4829-945f-151235fe216d"
     },
     {
-      "id": "aa428dc8-92ba-4d13-aef7-d0e9b51583a2",
       "name": "HYPD Sports",
       "rank": "B",
       "priceBand": "mid",
@@ -3126,7 +3125,8 @@
       ],
       "website": "https://hypdsports.com/",
       "notes": "Compression tees are 82% polyester, 18% Lycra at 180 GSM. Returns within 48 hours: size exchanges cost ₹99, refunds are store credit and only for defects; socks and caps can't be returned. Sold on its own site.",
-      "logoId": "0da332f9-b1ff-4963-a985-d316989ebb9d"
+      "logoId": "0da332f9-b1ff-4963-a985-d316989ebb9d",
+      "id": "aa428dc8-92ba-4d13-aef7-d0e9b51583a2"
     }
   ],
   "items": [
@@ -13713,6 +13713,960 @@
       "id": "9945945f-333d-4d9c-a8a7-96735ce91cf4",
       "createdAt": "2026-12-22T21:00:20.524Z",
       "updatedAt": "2026-12-22T21:00:20.524Z"
+    },
+    {
+      "name": "Red stained shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Stained Red Shirt",
+      "articleNo": "4MSS2527-01",
+      "link": "https://www.snitch.com/men-shirts/stained-red-shirt/8124835135650/buy",
+      "colors": [
+        {
+          "family": "red",
+          "name": "Red"
+        }
+      ],
+      "materials": [],
+      "size": "L",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 999,
+      "quantity": 1,
+      "purchasedAt": "2025-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "47fdba54-3485-4ddf-b83e-cd2cd68b8fa1",
+      "createdAt": "2026-12-23T20:00:02.639Z",
+      "updatedAt": "2026-12-23T20:00:02.639Z"
+    },
+    {
+      "name": "Teal abstract slim-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Teal Abstract Shirt",
+      "articleNo": "4MSS3456-02",
+      "link": "https://www.amazon.in/dp/B0DHY2HD5S",
+      "colors": [
+        {
+          "family": "green",
+          "name": "Teal"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "viscose"
+      ],
+      "fit": "slim",
+      "sleeve": "full",
+      "size": "L",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1199,
+      "quantity": 1,
+      "purchasedAt": "2025-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "48774ed2-bc9d-4a42-a383-17a4ec2254ad",
+      "createdAt": "2026-12-23T20:00:02.659Z",
+      "updatedAt": "2026-12-23T20:00:02.659Z"
+    },
+    {
+      "name": "Printed slim-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "articleNo": "4MSS1534-07",
+      "colors": [],
+      "materials": [],
+      "size": "XL",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1299,
+      "quantity": 1,
+      "purchasedAt": "2025-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "781d3b91-4d3b-4009-bc02-f983961a0e96",
+      "createdAt": "2026-12-23T20:00:02.675Z",
+      "updatedAt": "2026-12-23T20:00:02.675Z"
+    },
+    {
+      "name": "Black suede-finish bomber",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Ribbed Bomber Jacket",
+      "articleNo": "4MSK8717-04",
+      "link": "https://www.snitch.com/men-jackets/zipper-mock-collar-regular-fit-textured-jacket-4msk8717-04/9222065782946/buy",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#161618"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "polyester"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "bomber"
+      ],
+      "price": 3499,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "100% polyester with a suede finish (machine wash). Mock collar, zip front, side zip pockets, ribbed cuffs and hem; regular fit.",
+      "attributes": {},
+      "imageIds": [
+        "e04798f6-a26d-4111-8c12-3ec0431d4c89",
+        "5c87a64a-d756-4ed0-bafa-e2a75a66295e",
+        "2b2617b8-498c-4959-b496-544c78395c93",
+        "0dbc62f2-7025-4875-9d4c-768325b55492"
+      ],
+      "id": "75e61fb1-9a42-4b22-827d-3818416a65e0",
+      "createdAt": "2026-12-23T20:03:52.752Z",
+      "updatedAt": "2026-12-23T20:03:52.752Z"
+    },
+    {
+      "name": "Black and white chess-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "King Of Hearts Chess Print Luxe Shirt",
+      "articleNo": "4MLX1103-01",
+      "link": "https://www.snitch.com/men-shirts/100-viscose-luxe-relaxed-fit-graphic-shirt-4mlx1103-01/8802183544994/buy",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1b1a1e"
+        },
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#efeee9"
+        },
+        {
+          "family": "red",
+          "name": "Muted red",
+          "hex": "#c87667"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "viscose"
+      ],
+      "fit": "boxy",
+      "sleeve": "half",
+      "size": "M",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [
+        "cuban collar",
+        "king of hearts"
+      ],
+      "price": 1499,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "100% viscose. Black-and-white chessboard print with king, queen and knight figures (Snitch Luxe, King of Hearts collection); Cuban collar, half sleeves, box fit.",
+      "attributes": {},
+      "imageIds": [
+        "18695e78-1054-4dc2-bea8-4619b170554b",
+        "15de1422-714b-43d4-a62b-4d879f4966f5",
+        "bf20386c-9de7-4078-9957-04e3da70da74",
+        "0d16e53f-a728-477f-881b-acc9900c56f2"
+      ],
+      "id": "8fd74d8b-b3f1-49d0-b276-1e9a6a4d9b19",
+      "createdAt": "2026-12-23T20:03:53.044Z",
+      "updatedAt": "2026-12-23T20:03:53.044Z"
+    },
+    {
+      "name": "Black poker-print shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "King Of Hearts Poker Print Luxe Shirt",
+      "articleNo": "4MLX1099-01",
+      "link": "https://www.snitch.com/men-shirts/stretch-relaxed-fit-self-design-luxe-shirt-4mlx1099-01/8802183184546/buy",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#161616"
+        },
+        {
+          "family": "red",
+          "name": "Red",
+          "hex": "#9d2022"
+        }
+      ],
+      "pattern": "printed",
+      "materials": [
+        "cotton",
+        "elastane"
+      ],
+      "fit": "regular",
+      "sleeve": "full",
+      "size": "M",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "7a4b1d97-e647-4e44-82c3-387497283ef9",
+        "3423bc08-0e92-4122-a814-3b658fccf64f",
+        "3a2465c6-5169-47a2-942b-fcfc5e093fe8"
+      ],
+      "weather": [
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "king of hearts"
+      ],
+      "price": 1599,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "96% cotton, 4% elastane stretch poplin. Small red poker-card motifs scattered on black (Snitch Luxe, King of Hearts collection); classic collar, full sleeves, regular fit.",
+      "attributes": {},
+      "imageIds": [
+        "18e2953c-59b4-4ea7-a1bf-9706b6387ca2",
+        "daba19d9-9475-40ed-956b-31c407f57ca9",
+        "f0759579-2d9b-419d-a198-b8d875560386",
+        "f43b63bb-d9e2-4101-b763-52b37735e949"
+      ],
+      "id": "b8b0714f-06ee-4a74-9574-48deb1aab5b9",
+      "createdAt": "2026-12-23T20:03:53.281Z",
+      "updatedAt": "2026-12-23T20:03:53.281Z"
+    },
+    {
+      "name": "Black knit zip polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Black Zipper Knitted Polo T-Shirt",
+      "articleNo": "4MST2440-03",
+      "link": "https://www.snitch.com/men-t-shirts/black-zipper-knitted-polo-t-shirt-mp-st1032-01/10419630047394/buy",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#141319"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "slim",
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [
+        "208cabc5-ae2a-448d-b99e-37ea3f926695",
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "3423bc08-0e92-4122-a814-3b658fccf64f"
+      ],
+      "weather": [
+        "mild",
+        "cold"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "zip polo",
+        "cable knit"
+      ],
+      "price": 1319,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "100% cotton cable knit. Zip polo collar, full sleeves, ribbed cuffs and hem; slim fit. The black of the white knit zip polo on the wishlist (4MST2440-02); now listed as MP-ST1032-01.",
+      "attributes": {},
+      "imageIds": [
+        "212bea70-5ce6-44a3-9b5b-fca308087bb7",
+        "58c8dd17-b93e-4a2a-8fdc-85c670b8b362",
+        "80953c6e-d5d6-4001-b68f-51769935b743",
+        "b6387d02-f826-4241-b724-8c1594fc27a9"
+      ],
+      "id": "2abe7d20-43c8-49d0-8aa3-d4f4aa55fc79",
+      "createdAt": "2026-12-23T20:03:53.548Z",
+      "updatedAt": "2026-12-23T20:03:53.548Z"
+    },
+    {
+      "name": "White King of Hearts graphic tee",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "King Of Hearts Graphic T-Shirt",
+      "articleNo": "4MST2960-01",
+      "link": "https://www.snitch.com/men-t-shirts/relaxed-fit-graphic-100-cotton-t-shirt-4mst2960-01/8802183708834/buy",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f1f2f0"
+        },
+        {
+          "family": "red",
+          "name": "Muted red",
+          "hex": "#cd8171"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "oversized",
+      "sleeve": "half",
+      "size": "M",
+      "occasionIds": [
+        "a6605cc4-7219-44cd-aa7e-f0747b40516a",
+        "07d9d9a6-aa74-4122-b47d-f4b6374ffd0f"
+      ],
+      "weather": [
+        "hot",
+        "mild"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [
+        "graphic tee",
+        "king of hearts"
+      ],
+      "price": 1399,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "notes": "100% cotton. 'King of Hearts' embroidered in red on the chest, a chess-and-playing-card graphic on the back; crew neck, half sleeves, oversized fit (Snitch also tags it relaxed).",
+      "attributes": {},
+      "imageIds": [
+        "e4980d64-e2f1-4786-b536-04f15e455e31",
+        "3b6f83e7-7145-4dac-b402-f629e5e538c9",
+        "a3414c96-6f7d-4be4-a102-ca299112334e",
+        "c1f196d4-bccc-4c80-a219-91653350c248"
+      ],
+      "id": "f4011bd0-2df7-4c96-935b-4f0d02464f50",
+      "createdAt": "2026-12-23T20:03:53.809Z",
+      "updatedAt": "2026-12-23T20:03:53.809Z"
+    },
+    {
+      "name": "Brown oversized graphic T-shirt",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Oversized Fit Cotton Art Elevates Culture Brown T-Shirt",
+      "articleNo": "4MST2745-01",
+      "link": "https://www.snitch.com/men-t-shirts/oversized-fit-cotton-art-elevates-culture-brown-t-shirt-4mst2745-01/8607441617058/buy",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6b4a36"
+        }
+      ],
+      "pattern": "graphic",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "oversized",
+      "sleeve": "half",
+      "size": "S",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1299,
+      "quantity": 1,
+      "purchasedAt": "2025-05",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "6e9ee09a-c22a-451f-b31c-8422cf76d733",
+        "a0594478-22c8-40ce-bd11-21aabe1585b8",
+        "95c5142e-aaf7-4bcd-b3c1-9d6e5996782c",
+        "da9f0e13-05c2-4355-8038-14052c4159f7"
+      ],
+      "id": "f6c9746c-0931-4827-b75a-4c339613b5a5",
+      "createdAt": "2026-12-23T20:07:45.388Z",
+      "updatedAt": "2026-12-23T20:07:45.388Z"
+    },
+    {
+      "name": "Black relaxed-fit cargo pants",
+      "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Thibaut Black Relaxed Fit Cargo Pant",
+      "articleNo": "4MSO4535-02",
+      "link": "https://www.amazon.in/dp/B0D83RZLFQ",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "relaxed",
+      "size": "32",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1899,
+      "quantity": 1,
+      "purchasedAt": "2025-05",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "a1c5bea6-7b9b-4e0d-8de6-f05d3f7d16df"
+      ],
+      "id": "7b1d8e6c-f7d6-4d5a-949a-cee2c1fbe433",
+      "createdAt": "2026-12-23T20:07:45.405Z",
+      "updatedAt": "2026-12-23T20:07:45.405Z"
+    },
+    {
+      "name": "White double-buckle sling bag",
+      "categoryId": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Double Buckle White Sling Bag",
+      "articleNo": "BP0005-01",
+      "link": "https://www.snitch.com/men-bags/double-buckle-white-sling-bag-bp0005-01/8525752271010/buy",
+      "colors": [
+        {
+          "family": "white",
+          "name": "White",
+          "hex": "#f2f2f0"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1899,
+      "quantity": 1,
+      "purchasedAt": "2025-05",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "0dc8f066-19c8-4487-9542-20301bb123be",
+        "2ec58dcd-af4f-4bbf-b37f-bbcd633e8318",
+        "0d42fccd-0acd-47a8-8dc7-a206a80c5531",
+        "405852e5-b746-403c-bf4d-93bdae39fcdb"
+      ],
+      "id": "d007a738-0878-4fe4-99bc-1ab2d8ef29fe",
+      "createdAt": "2026-12-23T20:07:45.420Z",
+      "updatedAt": "2026-12-23T20:07:45.420Z"
+    },
+    {
+      "name": "Navy slim-fit shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Estonia Navy Shirt",
+      "articleNo": "4MSS2335-08",
+      "link": "https://www.snitch.com/men-shirts/estonia-navy-shirt/8082631950498/buy",
+      "colors": [
+        {
+          "family": "navy",
+          "name": "Navy"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "slim",
+      "size": "L",
+      "tier": "plain",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1399,
+      "quantity": 1,
+      "purchasedAt": "2026-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "fd3e2eb5-e5d7-4a49-add4-917fb7d5fd5d",
+      "createdAt": "2026-12-23T20:11:07.363Z",
+      "updatedAt": "2026-12-23T20:11:07.363Z"
+    },
+    {
+      "name": "Olive stretch slim-fit chinos",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Stretch Slim Fit Chinos",
+      "articleNo": "4MSC4028-01",
+      "link": "https://www.snitch.com/men-trousers/stretch-chino-slim-fit-chinos-4msc4028-01/8693014462626/buy",
+      "colors": [
+        {
+          "family": "olive",
+          "name": "Olive"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [],
+      "fit": "slim",
+      "size": "34",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1789,
+      "quantity": 1,
+      "purchasedAt": "2026-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "760ef388-3b05-4fb7-8036-333be74bc8ef",
+      "createdAt": "2026-12-23T20:11:07.381Z",
+      "updatedAt": "2026-12-23T20:11:07.381Z"
+    },
+    {
+      "name": "Slim-fit floral shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Slim Fit Floral Shirt",
+      "articleNo": "4MSS4614-01",
+      "colors": [],
+      "pattern": "printed",
+      "materials": [],
+      "fit": "slim",
+      "size": "L",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1299,
+      "quantity": 1,
+      "purchasedAt": "2026-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "8fd7ae30-0d07-4793-9d2d-75a2c9a19831",
+      "createdAt": "2026-12-23T20:11:07.398Z",
+      "updatedAt": "2026-12-23T20:11:07.398Z"
+    },
+    {
+      "name": "Slim-fit stretch trousers",
+      "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Slim Fit Stretch Trousers",
+      "articleNo": "4MSR5472-05",
+      "colors": [],
+      "materials": [],
+      "fit": "slim",
+      "size": "32",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1699,
+      "quantity": 1,
+      "purchasedAt": "2026-02",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "b397fe5f-28a7-4259-8947-cb5a3ad43e34",
+      "createdAt": "2026-12-23T20:11:07.411Z",
+      "updatedAt": "2026-12-23T20:11:07.411Z"
+    },
+    {
+      "name": "Black rectangle polarized sunglasses",
+      "categoryId": "c48d5e38-9f59-4285-84af-19451a1e8fb3",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Black Rectangle Polarized Sunglasses",
+      "articleNo": "SN0129-02",
+      "link": "https://www.snitch.co.in/products/sleek-rectangle-black-sunglasses-sn0129-02",
+      "colors": [
+        {
+          "family": "black",
+          "name": "Matt Black",
+          "hex": "#1c1c1c"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "metal"
+      ],
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1299,
+      "quantity": 1,
+      "purchasedAt": "2026-08",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "8d1337f2-e56b-42a0-bead-ed0f04105967"
+      ],
+      "id": "37bba027-328b-4f21-b9d4-6e4253b35628",
+      "createdAt": "2026-12-23T20:11:12.986Z",
+      "updatedAt": "2026-12-23T20:11:12.986Z"
+    },
+    {
+      "name": "Purple jacquard oversized Cuban shirt",
+      "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "100% Cotton Jacquard Oversized Shirt",
+      "articleNo": "4SHS058-06",
+      "link": "https://www.snitch.co.in/products/100-cotton-oversized-jacquard-shirt-4shs058-06",
+      "colors": [
+        {
+          "family": "purple",
+          "name": "Purple",
+          "hex": "#6a4c7c"
+        }
+      ],
+      "pattern": "textured",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "oversized",
+      "sleeve": "half",
+      "size": "M",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1499,
+      "quantity": 1,
+      "purchasedAt": "2026-08",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "c4fc8988-56e6-44bd-865a-00d688b5d7fa"
+      ],
+      "id": "d18dfe0e-3aef-4a05-8654-15928e4bd39f",
+      "createdAt": "2026-12-23T20:11:13.005Z",
+      "updatedAt": "2026-12-23T20:11:13.005Z"
+    },
+    {
+      "name": "Brown slip-on sandals",
+      "categoryId": "96831908-9d13-4ba2-9b82-43f08bd41763",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Vegan Brown Sandals",
+      "articleNo": "SH0191-02",
+      "link": "https://www.snitch.co.in/products/brown-solid-sandals-sh0191-02",
+      "colors": [
+        {
+          "family": "brown",
+          "name": "Brown",
+          "hex": "#6b4429"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "pu",
+        "tpr"
+      ],
+      "size": "44",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1599,
+      "quantity": 1,
+      "purchasedAt": "2026-08",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "649fe878-6868-4f61-986e-226c1f558c7f"
+      ],
+      "id": "55c8d14c-88ac-443a-9763-093b04fb6d80",
+      "createdAt": "2026-12-23T20:11:13.064Z",
+      "updatedAt": "2026-12-23T20:11:13.064Z"
+    },
+    {
+      "name": "Dark grey laptop cabin trolley",
+      "categoryId": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Rubik Laptop Dark Grey Suitcase",
+      "articleNo": "4MTL0003-01",
+      "colors": [
+        {
+          "family": "grey",
+          "name": "Dark Grey"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "polycarbonate"
+      ],
+      "size": "S",
+      "tier": "premium",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 4999,
+      "quantity": 1,
+      "purchasedAt": "2026-08",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "d25795ff-4b2c-48e7-b0b8-96c22504e94c",
+      "createdAt": "2026-12-23T20:11:13.075Z",
+      "updatedAt": "2026-12-23T20:11:13.075Z"
+    },
+    {
+      "name": "Giraffe graphic slim-fit T-shirt",
+      "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Receipts Cool Giraffe Slim Fit T-Shirt",
+      "articleNo": "4RN011-01",
+      "colors": [],
+      "pattern": "graphic",
+      "materials": [],
+      "fit": "slim",
+      "sleeve": "half",
+      "size": "L",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1099,
+      "quantity": 1,
+      "purchasedAt": "2026-09",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "7c837f21-7054-426e-89d7-ea08ccf8ada8",
+      "createdAt": "2026-12-23T20:12:20.404Z",
+      "updatedAt": "2026-12-23T20:12:20.404Z"
+    },
+    {
+      "name": "Textured stretch zipper jacket",
+      "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Textured Stretch Zipper Jacket",
+      "articleNo": "4MSK8658-01",
+      "colors": [],
+      "pattern": "textured",
+      "materials": [],
+      "sleeve": "full",
+      "size": "L",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 2899,
+      "quantity": 1,
+      "purchasedAt": "2026-09",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "124101f3-ed9e-4d7d-af6f-ff2103be67b5",
+      "createdAt": "2026-12-23T20:12:20.418Z",
+      "updatedAt": "2026-12-23T20:12:20.418Z"
+    },
+    {
+      "name": "Jacquard stripe knit polo",
+      "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Jacquard Stripe Knit Contrast Polo T-Shirt",
+      "articleNo": "4MST3219-01",
+      "colors": [],
+      "pattern": "striped",
+      "materials": [],
+      "size": "M",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "summer",
+        "monsoon",
+        "autumn"
+      ],
+      "tags": [],
+      "price": 1299,
+      "quantity": 1,
+      "purchasedAt": "2026-09",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [],
+      "id": "8677c6f9-d99a-4cc3-ad9c-ef76f71a8ac7",
+      "createdAt": "2026-12-23T20:12:20.443Z",
+      "updatedAt": "2026-12-23T20:12:20.443Z"
+    },
+    {
+      "name": "Blue knee-rip straight-fit jeans",
+      "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+      "brandId": "fe23d293-d81a-49ee-bb58-6453a54c4039",
+      "productName": "Knee Rips Straight Fit Jeans",
+      "articleNo": "4JE096-02",
+      "link": "https://www.snitch.co.in/products/knee-rips-straight-fit-jeans-4je096-02",
+      "colors": [
+        {
+          "family": "blue",
+          "name": "Blue"
+        }
+      ],
+      "pattern": "solid",
+      "materials": [
+        "cotton"
+      ],
+      "fit": "straight",
+      "size": "34",
+      "tier": "comfort",
+      "occasionIds": [],
+      "weather": [],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "tags": [],
+      "price": 1999,
+      "quantity": 1,
+      "purchasedAt": "2026-12",
+      "status": "active",
+      "attributes": {},
+      "imageIds": [
+        "f9378853-238f-4167-b184-30f0d60d7fd7"
+      ],
+      "id": "252a8673-3785-47cd-94c1-38b9a18502da",
+      "createdAt": "2026-12-23T20:22:04.811Z",
+      "updatedAt": "2026-12-23T20:22:04.811Z"
     }
   ],
   "outfits": [
@@ -16233,6 +17187,747 @@
           "itemId": "42ad7645-01f3-4775-b6d7-127b26a58663"
         }
       ]
+    },
+    {
+      "id": "2efcb482-7fe3-4067-9dc7-cf0bc17f9afc",
+      "createdAt": "2026-12-23T19:55:59.271Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "84a84e31-44c8-422c-b3fe-e575220896ce",
+          "name": "Red stained shirt",
+          "productName": "Stained Red Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS2527-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 999,
+          "link": "https://www.snitch.com/men-shirts/stained-red-shirt/8124835135650/buy",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "red",
+              "name": "Red"
+            }
+          ],
+          "materials": [],
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "Snitch's sitemap ties code 4MSS2527-01 to the Stained Red Shirt, but the product page wouldn't load, so the fabric, fit and photos are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "47fdba54-3485-4ddf-b83e-cd2cd68b8fa1"
+        },
+        {
+          "id": "10cedb0d-e2e5-4432-b86b-004b8b758997",
+          "name": "Teal abstract slim-fit shirt",
+          "productName": "Teal Abstract Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS3456-02",
+          "size": "L",
+          "quantity": 1,
+          "price": 1199,
+          "link": "https://www.amazon.in/dp/B0DHY2HD5S",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "green",
+              "name": "Teal"
+            }
+          ],
+          "materials": [
+            "viscose"
+          ],
+          "fit": "slim",
+          "sleeve": "full",
+          "pattern": "printed",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "Matched by model number 4MSS3456-02 on Amazon.in, but the page wouldn't load, so the details come from search snippets and no photos were collected.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "48774ed2-bc9d-4a42-a383-17a4ec2254ad"
+        },
+        {
+          "id": "835b2861-5fbe-47f6-b51f-4dc29dc58f86",
+          "name": "Printed slim-fit shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS1534-07",
+          "size": "XL",
+          "quantity": 1,
+          "price": 1299,
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [],
+          "materials": [],
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "Only other colours of style 4MSS1534 (printed slim-fit cotton shirts) were found online, so the colour and details of this -07 shirt are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "781d3b91-4d3b-4009-bc02-f983961a0e96"
+        }
+      ],
+      "startedAt": "2026-12-23T19:55:59.279Z",
+      "finishedAt": "2026-12-23T19:59:01.718Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-02",
+      "summary": "The bill has 3 shirts plus a carry bag, which is left out. Two shirts were matched online by their style codes, but with limited detail; the third could not be found.",
+      "costUsd": 0.8539458000000002
+    },
+    {
+      "id": "928c5396-2432-4e3c-9f4a-3216c28923ae",
+      "createdAt": "2026-12-23T20:00:17.611Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "01b1923d-68dc-407a-9150-81e1ddc30d15",
+          "name": "Shirt (4MSS2527-01)",
+          "brand": "Snitch",
+          "articleNo": "4MSS2527-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 999,
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [],
+          "materials": [],
+          "seasons": [],
+          "note": "No product page for style code 4MSS2527-01 turned up on Snitch's site, Amazon.in, Myntra or other searches, so its name, colour and fabric are unconfirmed.",
+          "imageIds": []
+        },
+        {
+          "id": "2260689b-81f0-4c97-a455-111ef09e413f",
+          "name": "Teal abstract-print slim-fit shirt",
+          "productName": "Teal Abstract Shirts",
+          "brand": "Snitch",
+          "articleNo": "4MSS3456-02",
+          "size": "L",
+          "quantity": 1,
+          "price": 1199,
+          "link": "https://www.amazon.in/dp/B0DHY2HD5S",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "green",
+              "name": "Teal"
+            }
+          ],
+          "materials": [
+            "viscose"
+          ],
+          "fit": "slim",
+          "pattern": "printed",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "note": "The Amazon.in listing matches model number 4MSS3456-02 in search, but the page wouldn't load (HTTP 503), so the photos, sleeve length and exact shade couldn't be checked.",
+          "imageIds": []
+        },
+        {
+          "id": "788ecfb9-3a4d-426f-a646-88b17699a4a0",
+          "name": "Beige printed slim-fit shirt",
+          "productName": "Beige Printed Slim Fit Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS1534-07",
+          "size": "XL",
+          "quantity": 1,
+          "price": 1299,
+          "link": "https://www.snitch.co.in/products/beige-printed-slim-fit-shirt-4mss1534-07",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "beige",
+              "name": "Beige",
+              "hex": "#d6c6a8"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "slim",
+          "sleeve": "full",
+          "pattern": "printed",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "The product page was rate-limited, so cotton and full sleeves come from the same style in maroon (4MSS1534-12), and only one image could be retrieved.",
+          "imageIds": [
+            "44ff2bff-ee42-4ab4-af65-334a97ca3780"
+          ]
+        }
+      ],
+      "startedAt": "2026-12-23T20:00:17.620Z",
+      "finishedAt": "2026-12-23T20:05:10.133Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-02",
+      "summary": "The bill has 3 Snitch shirts, plus a carry bag that was left out. Two were matched online by their codes: the beige printed shirt on Snitch's site and the teal abstract shirt on Amazon.in. The third (4MSS2527-01) could not be found.",
+      "costUsd": 1.1064017000000002
+    },
+    {
+      "id": "c7c75f3a-c9c0-41bc-b8a4-67cdffb9d7bc",
+      "createdAt": "2026-12-23T20:00:34.530Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "e4253a25-5751-4c81-a337-831327892562",
+          "name": "Brown oversized graphic T-shirt",
+          "productName": "Oversized Fit Cotton Art Elevates Culture Brown T-Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MST2745-01",
+          "size": "S",
+          "quantity": 1,
+          "price": 1299,
+          "link": "https://www.snitch.com/men-t-shirts/oversized-fit-cotton-art-elevates-culture-brown-t-shirt-4mst2745-01/8607441617058/buy",
+          "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+          "colors": [
+            {
+              "family": "brown",
+              "name": "Brown",
+              "hex": "#6b4a36"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "oversized",
+          "sleeve": "half",
+          "pattern": "graphic",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [
+            "6e9ee09a-c22a-451f-b31c-8422cf76d733",
+            "a0594478-22c8-40ce-bd11-21aabe1585b8",
+            "95c5142e-aaf7-4bcd-b3c1-9d6e5996782c",
+            "da9f0e13-05c2-4355-8038-14052c4159f7"
+          ],
+          "verdict": "added",
+          "itemId": "f6c9746c-0931-4827-b75a-4c339613b5a5"
+        },
+        {
+          "id": "0a037bfb-fcf8-4fae-bbcf-d3e117762730",
+          "name": "Black relaxed-fit cargo pants",
+          "productName": "Thibaut Black Relaxed Fit Cargo Pant",
+          "brand": "Snitch",
+          "articleNo": "4MSO4535-02",
+          "size": "32",
+          "quantity": 1,
+          "price": 1899,
+          "link": "https://www.amazon.in/dp/B0D83RZLFQ",
+          "categoryId": "d60d668a-8ca0-4161-b42f-f2c1bda1ea41",
+          "colors": [
+            {
+              "family": "black",
+              "name": "Black",
+              "hex": "#1c1c1c"
+            }
+          ],
+          "materials": [],
+          "fit": "relaxed",
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "Matched by name and colour to Amazon.in's Snitch Thibaut Black listing at the same ₹1,899, but the page wouldn't open, so the code and fabric are unconfirmed.",
+          "imageIds": [
+            "a1c5bea6-7b9b-4e0d-8de6-f05d3f7d16df"
+          ],
+          "verdict": "added",
+          "itemId": "7b1d8e6c-f7d6-4d5a-949a-cee2c1fbe433"
+        },
+        {
+          "id": "b3bcfb2d-e901-43cd-a679-997343cda2a4",
+          "name": "White double-buckle sling bag",
+          "productName": "Double Buckle White Sling Bag",
+          "brand": "Snitch",
+          "articleNo": "BP0005-01",
+          "quantity": 1,
+          "price": 1899,
+          "link": "https://www.snitch.com/men-bags/double-buckle-white-sling-bag-bp0005-01/8525752271010/buy",
+          "categoryId": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+          "colors": [
+            {
+              "family": "white",
+              "name": "White",
+              "hex": "#f2f2f0"
+            }
+          ],
+          "materials": [],
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [
+            "0dc8f066-19c8-4487-9542-20301bb123be",
+            "2ec58dcd-af4f-4bbf-b37f-bbcd633e8318",
+            "0d42fccd-0acd-47a8-8dc7-a206a80c5531",
+            "405852e5-b746-403c-bf4d-93bdae39fcdb"
+          ],
+          "verdict": "added",
+          "itemId": "d007a738-0878-4fe4-99bc-1ab2d8ef29fe"
+        }
+      ],
+      "startedAt": "2026-12-23T20:05:10.144Z",
+      "finishedAt": "2026-12-23T20:06:57.747Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-05",
+      "summary": "The bill has 3 pieces: a T-shirt, a pair of cargo pants and a sling bag. I found the T-shirt and the sling bag on Snitch's own site. I matched the cargo pants by name and colour on Amazon.in, but couldn't open that page.",
+      "costUsd": 0.5143736
+    },
+    {
+      "id": "d93d3d8d-030f-40d7-ae0b-983c2a6dc527",
+      "createdAt": "2026-12-23T20:04:54.946Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "cb2c6e07-c59f-4448-8a88-0bb7af8c9e65",
+          "name": "Navy slim-fit shirt",
+          "productName": "Estonia Navy Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS2335-08",
+          "size": "L",
+          "quantity": 1,
+          "price": 1399,
+          "link": "https://www.snitch.com/men-shirts/estonia-navy-shirt/8082631950498/buy",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "navy",
+              "name": "Navy"
+            }
+          ],
+          "materials": [],
+          "fit": "slim",
+          "pattern": "solid",
+          "tier": "plain",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "fd3e2eb5-e5d7-4a49-add4-917fb7d5fd5d"
+        },
+        {
+          "id": "f2b190dc-a8c7-4fee-91c3-fac46fbf3459",
+          "name": "Olive stretch slim-fit chinos",
+          "productName": "Stretch Slim Fit Chinos",
+          "brand": "Snitch",
+          "articleNo": "4MSC4028-01",
+          "size": "34",
+          "quantity": 1,
+          "price": 1789,
+          "link": "https://www.snitch.com/men-trousers/stretch-chino-slim-fit-chinos-4msc4028-01/8693014462626/buy",
+          "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+          "colors": [
+            {
+              "family": "olive",
+              "name": "Olive"
+            }
+          ],
+          "materials": [],
+          "fit": "slim",
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "760ef388-3b05-4fb7-8036-333be74bc8ef"
+        },
+        {
+          "id": "d5434a15-ef27-479e-8e55-5c18ab499d82",
+          "name": "Slim-fit floral shirt",
+          "productName": "Slim Fit Floral Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MSS4614-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 1299,
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [],
+          "materials": [],
+          "fit": "slim",
+          "pattern": "printed",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "note": "No product page with code 4MSS4614-01 was found on Snitch's site or the big marketplaces, so its colour, fabric and photos are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "8fd7ae30-0d07-4793-9d2d-75a2c9a19831"
+        },
+        {
+          "id": "09add5e5-2a56-48d4-808c-ebeeb65a2d3f",
+          "name": "Slim-fit stretch trousers",
+          "productName": "Slim Fit Stretch Trousers",
+          "brand": "Snitch",
+          "articleNo": "4MSR5472-05",
+          "size": "32",
+          "quantity": 1,
+          "price": 1699,
+          "categoryId": "fc488bc0-ad41-428a-b073-3898ebd8cf27",
+          "colors": [],
+          "materials": [],
+          "fit": "slim",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "note": "No product page with code 4MSR5472-05 was found on Snitch's site or the big marketplaces, so its colour, fabric and photos are unconfirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "b397fe5f-28a7-4259-8947-cb5a3ad43e34"
+        }
+      ],
+      "startedAt": "2026-12-23T20:06:57.757Z",
+      "finishedAt": "2026-12-23T20:08:31.856Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-02",
+      "summary": "The bill has 4 Snitch pieces. 2 were found on Snitch's site by their codes (the Estonia navy shirt and the olive stretch chinos), but the pages load with scripts, so no photos, fabric or colour codes could be read; the floral shirt and the stretch trousers were not found online.",
+      "costUsd": 0.5430594000000001
+    },
+    {
+      "id": "ab2374ae-8890-473c-a8b3-6bc80ab63ecc",
+      "createdAt": "2026-12-23T20:05:08.601Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "e8e1c679-faa0-4de0-b61f-4c4f069c8c65",
+          "name": "Black rectangle polarized sunglasses",
+          "productName": "Black Rectangle Polarized Sunglasses",
+          "brand": "Snitch",
+          "articleNo": "SN0129-02",
+          "quantity": 1,
+          "price": 1299,
+          "link": "https://www.snitch.co.in/products/sleek-rectangle-black-sunglasses-sn0129-02",
+          "categoryId": "c48d5e38-9f59-4285-84af-19451a1e8fb3",
+          "colors": [
+            {
+              "family": "black",
+              "name": "Matt Black",
+              "hex": "#1c1c1c"
+            }
+          ],
+          "materials": [
+            "metal"
+          ],
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "imageIds": [
+            "8d1337f2-e56b-42a0-bead-ed0f04105967"
+          ],
+          "verdict": "added",
+          "itemId": "37bba027-328b-4f21-b9d4-6e4253b35628"
+        },
+        {
+          "id": "c113a38a-41f8-4547-82ad-d0fdf9db0d1a",
+          "name": "Purple jacquard oversized Cuban shirt",
+          "productName": "100% Cotton Jacquard Oversized Shirt",
+          "brand": "Snitch",
+          "articleNo": "4SHS058-06",
+          "size": "M",
+          "quantity": 1,
+          "price": 1499,
+          "link": "https://www.snitch.co.in/products/100-cotton-oversized-jacquard-shirt-4shs058-06",
+          "categoryId": "f3b96a80-4d2d-4db9-9b18-e9bd116f5049",
+          "colors": [
+            {
+              "family": "purple",
+              "name": "Purple",
+              "hex": "#6a4c7c"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "oversized",
+          "sleeve": "half",
+          "pattern": "textured",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "imageIds": [
+            "c4fc8988-56e6-44bd-865a-00d688b5d7fa"
+          ],
+          "verdict": "added",
+          "itemId": "d18dfe0e-3aef-4a05-8654-15928e4bd39f"
+        },
+        {
+          "id": "b8a04f15-583f-4d91-aff6-4d5307cd80e3",
+          "name": "Brown slip-on sandals",
+          "productName": "Vegan Brown Sandals",
+          "brand": "Snitch",
+          "articleNo": "SH0191-02",
+          "size": "44",
+          "quantity": 1,
+          "price": 1599,
+          "link": "https://www.snitch.co.in/products/brown-solid-sandals-sh0191-02",
+          "categoryId": "96831908-9d13-4ba2-9b82-43f08bd41763",
+          "colors": [
+            {
+              "family": "brown",
+              "name": "Brown",
+              "hex": "#6b4429"
+            }
+          ],
+          "materials": [
+            "pu",
+            "tpr"
+          ],
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "imageIds": [
+            "649fe878-6868-4f61-986e-226c1f558c7f"
+          ],
+          "verdict": "added",
+          "itemId": "55c8d14c-88ac-443a-9763-093b04fb6d80"
+        },
+        {
+          "id": "3102ea18-8f5a-4972-b76d-0c503e105ff2",
+          "name": "Dark grey laptop cabin trolley",
+          "productName": "Rubik Laptop Dark Grey Suitcase",
+          "brand": "Snitch",
+          "articleNo": "4MTL0003-01",
+          "size": "S",
+          "quantity": 1,
+          "price": 4999,
+          "categoryId": "8a908ee3-55c8-403a-85c8-1b9ef5e93b90",
+          "colors": [
+            {
+              "family": "grey",
+              "name": "Dark Grey"
+            }
+          ],
+          "materials": [
+            "polycarbonate"
+          ],
+          "pattern": "solid",
+          "tier": "premium",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "note": "No page with code 4MTL0003-01 could be opened (Snitch's search doesn't list it and Amazon.in returned errors), so the exact dark grey listing couldn't be confirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "d25795ff-4b2c-48e7-b0b8-96c22504e94c"
+        }
+      ],
+      "startedAt": "2026-12-23T20:08:31.867Z",
+      "finishedAt": "2026-12-23T20:10:41.988Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-08",
+      "summary": "The bill has 4 pieces: sunglasses, a shirt, sandals and a laptop cabin trolley. Snitch's site lists the sunglasses, shirt and sandals under their codes. No page with the trolley's code could be found.",
+      "costUsd": 0.6891632
+    },
+    {
+      "id": "ef9f17fa-8c05-49ed-8e83-9ccf5dc51997",
+      "createdAt": "2026-12-23T20:05:19.114Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "48bfdff3-cf4e-4a28-9591-455617e004ff",
+          "name": "Giraffe graphic slim-fit T-shirt",
+          "productName": "Receipts Cool Giraffe Slim Fit T-Shirt",
+          "brand": "Snitch",
+          "articleNo": "4RN011-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 1099,
+          "categoryId": "fa416d45-d725-491c-b0a7-b7d13dc83143",
+          "colors": [],
+          "materials": [],
+          "fit": "slim",
+          "sleeve": "half",
+          "pattern": "graphic",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn",
+            "winter"
+          ],
+          "note": "No product page for code 4RN011-01 turned up on Snitch or other retailers, so the colour, fabric and photos are not confirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "7c837f21-7054-426e-89d7-ea08ccf8ada8"
+        },
+        {
+          "id": "d0dbb23d-c179-4f24-b79b-b1c026298efb",
+          "name": "Textured stretch zipper jacket",
+          "productName": "Textured Stretch Zipper Jacket",
+          "brand": "Snitch",
+          "articleNo": "4MSK8658-01",
+          "size": "L",
+          "quantity": 1,
+          "price": 2899,
+          "categoryId": "4abcd582-b3b4-4888-9181-19b145e3b58f",
+          "colors": [],
+          "materials": [],
+          "sleeve": "full",
+          "pattern": "textured",
+          "seasons": [
+            "autumn",
+            "winter"
+          ],
+          "note": "Searches found neighbouring Snitch jacket codes but no product page for 4MSK8658-01, so the colour, fabric, fit and photos are not confirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "124101f3-ed9e-4d7d-af6f-ff2103be67b5"
+        },
+        {
+          "id": "9f4dde5d-0eb1-4f5d-a05a-e21119d24fef",
+          "name": "Jacquard stripe knit polo",
+          "productName": "Jacquard Stripe Knit Contrast Polo T-Shirt",
+          "brand": "Snitch",
+          "articleNo": "4MST3219-01",
+          "size": "M",
+          "quantity": 1,
+          "price": 1299,
+          "categoryId": "816ed63a-9162-46e6-b2c3-3e91a3b1f0e2",
+          "colors": [],
+          "materials": [],
+          "pattern": "striped",
+          "seasons": [
+            "spring",
+            "summer",
+            "monsoon",
+            "autumn"
+          ],
+          "note": "No product page for code 4MST3219-01 turned up on Snitch, Myntra or Amazon.in, so the colour, fabric, fit and photos are not confirmed.",
+          "imageIds": [],
+          "verdict": "added",
+          "itemId": "8677c6f9-d99a-4cc3-ad9c-ef76f71a8ac7"
+        }
+      ],
+      "startedAt": "2026-12-23T20:10:41.997Z",
+      "finishedAt": "2026-12-23T20:11:59.077Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-09",
+      "summary": "The bill has 3 Snitch clothing pieces (a graphic T-shirt, a zipper jacket and a knit polo). None of them could be matched to a product page online, so they are listed from the bill alone.",
+      "costUsd": 0.5257976999999999
+    },
+    {
+      "id": "9427278b-f46c-4934-9b82-49060cbd1442",
+      "createdAt": "2026-12-23T20:18:02.320Z",
+      "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
+      "status": "ready",
+      "lines": [
+        {
+          "id": "346d9c79-fc9c-4d14-a631-bc8c9333c6e8",
+          "name": "Blue knee-rip straight-fit jeans",
+          "productName": "Knee Rips Straight Fit Jeans",
+          "brand": "Snitch",
+          "articleNo": "4JE096-02",
+          "size": "34",
+          "quantity": 1,
+          "price": 1999,
+          "link": "https://www.snitch.co.in/products/knee-rips-straight-fit-jeans-4je096-02",
+          "categoryId": "f9099a9f-0139-4bc5-8e8b-a795aa348f00",
+          "colors": [
+            {
+              "family": "blue",
+              "name": "Blue"
+            }
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "fit": "straight",
+          "pattern": "solid",
+          "tier": "comfort",
+          "seasons": [
+            "spring",
+            "autumn",
+            "winter"
+          ],
+          "note": "The product page (code 4JE096-02 in its address, listed as Blue Mid Rise Straight Fit Jeans) refused automated visits, so there are no images or colour hex, and the 100% cotton comes from the same style's grey colourway, not this page.",
+          "imageIds": [
+            "f9378853-238f-4167-b184-30f0d60d7fd7"
+          ],
+          "verdict": "added",
+          "itemId": "252a8673-3785-47cd-94c1-38b9a18502da"
+        }
+      ],
+      "startedAt": "2026-12-23T20:18:02.330Z",
+      "finishedAt": "2026-12-23T20:18:48.121Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-12",
+      "summary": "The bill has one piece, a pair of Snitch knee-rip straight-fit jeans. I matched it by its code to Snitch's own product page, but the site blocked the page itself, so there are no photos and no confirmed fabric details.",
+      "costUsd": 0.2015107
     }
   ],
   "profile": {
