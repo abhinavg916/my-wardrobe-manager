@@ -13470,7 +13470,7 @@
       ],
       "fit": "oversized",
       "sleeve": "half",
-      "size": "L",
+      "size": "40",
       "occasionIds": [
         "a6605cc4-7219-44cd-aa7e-f0747b40516a",
         "eb870eec-656a-4840-82a2-fb044795c833",
@@ -13503,7 +13503,7 @@
       ],
       "id": "34fc5bc0-c730-483d-9052-9d5b6aab4218",
       "createdAt": "2026-12-22T21:00:19.255Z",
-      "updatedAt": "2026-12-22T21:00:19.255Z"
+      "updatedAt": "2026-12-25T08:37:33.245Z"
     },
     {
       "name": "White fluid camp-collar shirt",
@@ -14908,7 +14908,7 @@
     {
       "name": "Goa 2 · Baga night",
       "itemIds": [
-        "fa46e9b4-41bc-4c5c-9862-361dfaef2dff",
+        "b8b0714f-06ee-4a74-9574-48deb1aab5b9",
         "a0a80a08-d489-4b10-9ced-36c35f5a8267",
         "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
       ],
@@ -14942,7 +14942,7 @@
     {
       "name": "Goa 2 · Thalassa",
       "itemIds": [
-        "3fab9eb0-0af9-4261-9f21-52a003148eaf",
+        "8fd74d8b-b3f1-49d0-b276-1e9a6a4d9b19",
         "a0a80a08-d489-4b10-9ced-36c35f5a8267",
         "6bb2187f-55ad-4ee0-915b-88fbbe0fb942"
       ],
@@ -14960,7 +14960,7 @@
       "name": "Goa 2 · Forts and cliffs",
       "itemIds": [
         "5abe5eb8-8020-45a5-baaf-5655dfc05324",
-        "d9cac6c5-9484-4757-b5b9-581b92a6ba7c",
+        "5a17b535-5e33-4304-97f1-28517292fcf4",
         "3aec6360-b0e5-4b8f-8260-0addb224bf24"
       ],
       "occasionIds": [
@@ -14993,7 +14993,7 @@
     {
       "name": "Goa 2 · Cabo de Rama and Agonda",
       "itemIds": [
-        "869f928f-eba7-4450-b054-8c9ade966122",
+        "3fab9eb0-0af9-4261-9f21-52a003148eaf",
         "642fa404-7292-4ac6-b28f-1d49f1c2c6bd",
         "3aec6360-b0e5-4b8f-8260-0addb224bf24"
       ],
@@ -15011,7 +15011,7 @@
       "name": "Goa 2 · Dolphins and water sports",
       "itemIds": [
         "866f4c30-df94-476e-9dce-702bc027410e",
-        "80d82cce-e7f5-4c98-9412-e00dfa695473",
+        "b7c89867-80be-4444-9aef-91150d5a7d87",
         "eee0bc82-52f0-4fc6-af90-a25fb0f2e2b2"
       ],
       "occasionIds": [
@@ -16036,7 +16036,7 @@
             {
               "label": "Night",
               "outfitId": "9280433d-28dd-48a3-8a8c-314eec29bd38",
-              "notes": "All black gets you into any club at Baga and still suits the bars on Chapora Lane. Loafers without socks."
+              "notes": "Black on black with the poker print's small red cards as the one detail: made for the clubs at Baga, and it still suits the bars on Chapora Lane. The stretch poplin moves with you on the dance floor. Loafers without socks."
             }
           ]
         },
@@ -16055,7 +16055,7 @@
             {
               "label": "Dinner at Thalassa",
               "outfitId": "c2d2f6d0-91ce-4d2a-a248-2b7d86074902",
-              "notes": "The red print is the one accent over black chinos and loafers: deep enough for the evening, relaxed enough for Thalassa's cliff-top terrace."
+              "notes": "The chess print's Cuban collar and box fit read relaxed for Thalassa's cliff-top terrace, while the black chinos and loafers keep it dressed for dinner. The half-sleeve viscose stays cool on a warm evening."
             }
           ]
         },
@@ -16069,7 +16069,7 @@
             {
               "label": "All day",
               "outfitId": "7b18f8f5-b8c6-4d84-a85a-282d79d62184",
-              "notes": "Grey cargos hide the forts' red laterite dust and their pockets hold your phone and water. The boxy half-sleeve shirt stays cool in the open sun, and the smooth white sneakers wipe clean after the ramparts and the cliff paths."
+              "notes": "The boxy half-sleeve shirt stays cool in the open sun, and white jeans into the white sneakers make one long, light line for the sunset photos at Vagator. The smooth sneakers wipe clean after the laterite steps and the cliff paths."
             }
           ]
         },
@@ -16095,7 +16095,7 @@
             {
               "label": "All day",
               "outfitId": "3d8e4b8b-78c3-464e-a651-0654f3166cca",
-              "notes": "Blue checks over white linen, sleeves rolled, stay cool through the midday heat. White sneakers under white trousers keep the leg line long and wipe clean after Cabo de Rama's walls; go barefoot on the sand at Agonda."
+              "notes": "The red print stands out against the sea and Cabo de Rama's walls in photos, and the white linen trousers stay cool through the midday heat. The white sneakers wipe clean after the fort and the cliff paths; go barefoot on the sand at Agonda."
             }
           ]
         },
@@ -17205,6 +17205,12 @@
       "createdAt": "2026-12-23T19:55:59.271Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T19:55:59.279Z",
+      "finishedAt": "2026-12-23T19:59:01.718Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-02",
+      "summary": "The bill has 3 shirts plus a carry bag, which is left out. Two shirts were matched online by their style codes, but with limited detail; the third could not be found.",
+      "costUsd": 0.8539458000000002,
       "lines": [
         {
           "id": "84a84e31-44c8-422c-b3fe-e575220896ce",
@@ -17292,19 +17298,19 @@
           "verdict": "added",
           "itemId": "781d3b91-4d3b-4009-bc02-f983961a0e96"
         }
-      ],
-      "startedAt": "2026-12-23T19:55:59.279Z",
-      "finishedAt": "2026-12-23T19:59:01.718Z",
-      "store": "Snitch",
-      "purchasedAt": "2025-02",
-      "summary": "The bill has 3 shirts plus a carry bag, which is left out. Two shirts were matched online by their style codes, but with limited detail; the third could not be found.",
-      "costUsd": 0.8539458000000002
+      ]
     },
     {
       "id": "928c5396-2432-4e3c-9f4a-3216c28923ae",
       "createdAt": "2026-12-23T20:00:17.611Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:00:17.620Z",
+      "finishedAt": "2026-12-23T20:05:10.133Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-02",
+      "summary": "The bill has 3 Snitch shirts, plus a carry bag that was left out. Two were matched online by their codes: the beige printed shirt on Snitch's site and the teal abstract shirt on Amazon.in. The third (4MSS2527-01) could not be found.",
+      "costUsd": 1.1064017000000002,
       "lines": [
         {
           "id": "01b1923d-68dc-407a-9150-81e1ddc30d15",
@@ -17389,19 +17395,19 @@
             "44ff2bff-ee42-4ab4-af65-334a97ca3780"
           ]
         }
-      ],
-      "startedAt": "2026-12-23T20:00:17.620Z",
-      "finishedAt": "2026-12-23T20:05:10.133Z",
-      "store": "Snitch",
-      "purchasedAt": "2025-02",
-      "summary": "The bill has 3 Snitch shirts, plus a carry bag that was left out. Two were matched online by their codes: the beige printed shirt on Snitch's site and the teal abstract shirt on Amazon.in. The third (4MSS2527-01) could not be found.",
-      "costUsd": 1.1064017000000002
+      ]
     },
     {
       "id": "c7c75f3a-c9c0-41bc-b8a4-67cdffb9d7bc",
       "createdAt": "2026-12-23T20:00:34.530Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:05:10.144Z",
+      "finishedAt": "2026-12-23T20:06:57.747Z",
+      "store": "Snitch",
+      "purchasedAt": "2025-05",
+      "summary": "The bill has 3 pieces: a T-shirt, a pair of cargo pants and a sling bag. I found the T-shirt and the sling bag on Snitch's own site. I matched the cargo pants by name and colour on Amazon.in, but couldn't open that page.",
+      "costUsd": 0.5143736,
       "lines": [
         {
           "id": "e4253a25-5751-4c81-a337-831327892562",
@@ -17515,19 +17521,19 @@
           "verdict": "added",
           "itemId": "d007a738-0878-4fe4-99bc-1ab2d8ef29fe"
         }
-      ],
-      "startedAt": "2026-12-23T20:05:10.144Z",
-      "finishedAt": "2026-12-23T20:06:57.747Z",
-      "store": "Snitch",
-      "purchasedAt": "2025-05",
-      "summary": "The bill has 3 pieces: a T-shirt, a pair of cargo pants and a sling bag. I found the T-shirt and the sling bag on Snitch's own site. I matched the cargo pants by name and colour on Amazon.in, but couldn't open that page.",
-      "costUsd": 0.5143736
+      ]
     },
     {
       "id": "d93d3d8d-030f-40d7-ae0b-983c2a6dc527",
       "createdAt": "2026-12-23T20:04:54.946Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:06:57.757Z",
+      "finishedAt": "2026-12-23T20:08:31.856Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-02",
+      "summary": "The bill has 4 Snitch pieces. 2 were found on Snitch's site by their codes (the Estonia navy shirt and the olive stretch chinos), but the pages load with scripts, so no photos, fabric or colour codes could be read; the floral shirt and the stretch trousers were not found online.",
+      "costUsd": 0.5430594000000001,
       "lines": [
         {
           "id": "cb2c6e07-c59f-4448-8a88-0bb7af8c9e65",
@@ -17641,19 +17647,19 @@
           "verdict": "added",
           "itemId": "b397fe5f-28a7-4259-8947-cb5a3ad43e34"
         }
-      ],
-      "startedAt": "2026-12-23T20:06:57.757Z",
-      "finishedAt": "2026-12-23T20:08:31.856Z",
-      "store": "Snitch",
-      "purchasedAt": "2026-02",
-      "summary": "The bill has 4 Snitch pieces. 2 were found on Snitch's site by their codes (the Estonia navy shirt and the olive stretch chinos), but the pages load with scripts, so no photos, fabric or colour codes could be read; the floral shirt and the stretch trousers were not found online.",
-      "costUsd": 0.5430594000000001
+      ]
     },
     {
       "id": "ab2374ae-8890-473c-a8b3-6bc80ab63ecc",
       "createdAt": "2026-12-23T20:05:08.601Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:08:31.867Z",
+      "finishedAt": "2026-12-23T20:10:41.988Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-08",
+      "summary": "The bill has 4 pieces: sunglasses, a shirt, sandals and a laptop cabin trolley. Snitch's site lists the sunglasses, shirt and sandals under their codes. No page with the trolley's code could be found.",
+      "costUsd": 0.6891632,
       "lines": [
         {
           "id": "e8e1c679-faa0-4de0-b61f-4c4f069c8c65",
@@ -17796,19 +17802,19 @@
           "verdict": "added",
           "itemId": "d25795ff-4b2c-48e7-b0b8-96c22504e94c"
         }
-      ],
-      "startedAt": "2026-12-23T20:08:31.867Z",
-      "finishedAt": "2026-12-23T20:10:41.988Z",
-      "store": "Snitch",
-      "purchasedAt": "2026-08",
-      "summary": "The bill has 4 pieces: sunglasses, a shirt, sandals and a laptop cabin trolley. Snitch's site lists the sunglasses, shirt and sandals under their codes. No page with the trolley's code could be found.",
-      "costUsd": 0.6891632
+      ]
     },
     {
       "id": "ef9f17fa-8c05-49ed-8e83-9ccf5dc51997",
       "createdAt": "2026-12-23T20:05:19.114Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:10:41.997Z",
+      "finishedAt": "2026-12-23T20:11:59.077Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-09",
+      "summary": "The bill has 3 Snitch clothing pieces (a graphic T-shirt, a zipper jacket and a knit polo). None of them could be matched to a product page online, so they are listed from the bill alone.",
+      "costUsd": 0.5257976999999999,
       "lines": [
         {
           "id": "48bfdff3-cf4e-4a28-9591-455617e004ff",
@@ -17884,19 +17890,19 @@
           "verdict": "added",
           "itemId": "8677c6f9-d99a-4cc3-ad9c-ef76f71a8ac7"
         }
-      ],
-      "startedAt": "2026-12-23T20:10:41.997Z",
-      "finishedAt": "2026-12-23T20:11:59.077Z",
-      "store": "Snitch",
-      "purchasedAt": "2026-09",
-      "summary": "The bill has 3 Snitch clothing pieces (a graphic T-shirt, a zipper jacket and a knit polo). None of them could be matched to a product page online, so they are listed from the bill alone.",
-      "costUsd": 0.5257976999999999
+      ]
     },
     {
       "id": "9427278b-f46c-4934-9b82-49060cbd1442",
       "createdAt": "2026-12-23T20:18:02.320Z",
       "prompt": "You are cataloguing clothes a man in India bought in a shop, for his closet app. The shop's bill is in your working directory as 2 images: page-1.jpg, page-2.jpg. Read every page with the Read tool, then find each piece on it online and describe it.\n\n<privacy>\nThe bill has personal details: the customer's name and phone number, staff names, the invoice number, the payment, and the store's address and tax numbers. Never repeat any of them in your answer, the summary included.\n</privacy>\n\n<reading>\n1. A line is one piece bought: its description, its code (style and colour, often with the size at the end, e.g. \"4SHS047-03-M\"), the quantity and the rate.\n2. articleNo: the code without the size (\"4SHS047-03\"). size: the size from the code or the line (\"M\", \"L\", \"34\", \"UK 10\"), or null.\n3. price: the listed rate (MRP) of one piece in ₹, before discounts, coupons, points and taxes.\n4. Leave out lines that are not clothes, shoes or accessories to wear (carry bags, gift wrap, alterations, delivery).\n5. store: the shop's brand as the bill names it (\"Snitch\"). date: the bill's date as YYYY-MM-DD, or null.\n</reading>\n\n<research>\n1. Find each piece by its code first: search the brand's official India site for it (product addresses and pages often contain the code), then Myntra, Amazon.in, Flipkart and AJIO. Open product pages, not just search results. Many retail sites refuse automated visits: try a site at most twice, then move on.\n2. Only accept a product page for the same piece in the same colour: the code, or the name and colour, must match. Never use a similar product or another colourway. When the piece cannot be found, keep its line from the bill with link null and imageUrls empty, and say so in note.\n3. link: the product page only, without tracking, ref, tag or utm parameters.\n4. imageUrls: direct image URLs from the retailer's own image CDN, the plain product shot first (the garment on its own), then up to three model or detail shots of the same piece.\n5. Read the composition on the page for materials and the fit from the page. Pick the colour from the photos, not just the colour name.\n</research>\n\n<output>\nAnswer with the structured result only.\n- store, date, and summary: one or two sentences on how many pieces the bill has and how many you found online.\n- lines: one per piece, in the bill's order, each with name (short: colour + garment, plus the fit when it tells pieces apart, e.g. \"Off-white linen-blend trousers\"), productName (as the brand names it, in title case), brand, articleNo, size, quantity, price, link, category, colorFamily, colorName, colorHex (#rrggbb picked from the photo, or null), materials (lower-case fibres, e.g. [\"linen\", \"viscose\"]), fit, sleeve, pattern, tier, seasons, imageUrls and note.\n- brand: when it is one of these, write it exactly so: Uniqlo, H&M, Zara, Massimo Dutti, Mango, Snitch, HRX, Asian, Cult, RXN, NIVIA, Sparx, PUMA, Adidas, Nike, RedTape, Decathlon, Deployed, Fuaark, Highlander, Jockey, Nobero, Peter England, Teamspirit, Oddr, New Balance, Neeman's, Comet, Woodland, Calvin Klein, Louis Philippe, Raymond, Van Heusen, Blackberrys, Levi's, U.S. Polo Assn., Tommy Hilfiger, Jack & Jones, Westside, Marks & Spencer, AllSaints, Rare Rabbit, Banana Club, The Indian Garage Co, Under Armour, The North Face, Gymshark, Manyavar, Kalki Fashion, Tasva, Linen Club, Redwolf, The Souled Store, THRD, Athflex, SBD Apparel, Aesthetic Nation, Coitonic, Terractive, Nexstep Apparel, ASTR, AhankarWear, Vastramay, Sojanya, Samaajik, Outerworld, DressJet, Turms, Aristobrat, Warsan Styles, SAADAA, Cover It Up, GymX, Beyours, Andamen, Senses, Wellbi, Harfun, The Minimal Closet, The Hamptons, MyDesignation, Arrow, French Crown, Botnia, Vincent Chase, Selected Homme, Craft and Glory, ACRU, Subtle, The Pant Project, Vahro, March Tee, The Bear House, Superdry, Echolope, Merken Laurel, SuperSaint, Mufti, Timeluxe, FineLegends, Under Attack, Rawayi, Reid & Taylor, Bombay Shirt Company, Hashway, Upper Celestials, Allen Solly, Flying Machine, Monte Carlo, Diesel, Powerlook, Paul & Shark, Bershka, BOSS, Pepe Jeans, Versace, Lacoste, Ralph Lauren, Gap, Louis Vuitton, AMIRI, Balenciaga, Toffle, Sagacity, BLUORNG, HYPD Sports.\n- category: exactly one of T-shirts, Polos, Shirts, Sweaters & knits, Hoodies & sweatshirts, Kurtas, Jeans, Chinos & trousers, Cargos, Joggers & track pants, Shorts, Pyjamas, Jackets, Overshirts, Blazers, Sneakers, Sports shoes, Formal shoes, Loafers, Boots, Sandals & slides, Juttis, Underwear, Vests, Socks, Caps & hats, Bags, Belts, Watches, Sunglasses, Garment care, Laundry & cleaning.\n- colorFamily: one of black, grey, white, cream, beige, brown, navy, blue, green, olive, red, pink, orange, yellow, purple, multi.\n- seasons: every season the fabric suits, from spring, summer, monsoon, autumn, winter. Cotton tees and sneakers: all five. Linen, short-sleeve shirts and non-denim shorts: spring, summer, monsoon, autumn. Long-sleeve shirts and chinos: spring, summer, autumn, winter. Mid or dark denim, knits and overshirts: spring, autumn, winter. Wool and jackets: autumn, winter.\n- tier: plain (everyday basics), comfort or premium, or null.\n- note: null when the piece was found; otherwise one sentence on what couldn't be confirmed.\n</output>",
       "status": "ready",
+      "startedAt": "2026-12-23T20:18:02.330Z",
+      "finishedAt": "2026-12-23T20:18:48.121Z",
+      "store": "Snitch",
+      "purchasedAt": "2026-12",
+      "summary": "The bill has one piece, a pair of Snitch knee-rip straight-fit jeans. I matched it by its code to Snitch's own product page, but the site blocked the page itself, so there are no photos and no confirmed fabric details.",
+      "costUsd": 0.2015107,
       "lines": [
         {
           "id": "346d9c79-fc9c-4d14-a631-bc8c9333c6e8",
@@ -17933,13 +17939,7 @@
           "verdict": "added",
           "itemId": "252a8673-3785-47cd-94c1-38b9a18502da"
         }
-      ],
-      "startedAt": "2026-12-23T20:18:02.330Z",
-      "finishedAt": "2026-12-23T20:18:48.121Z",
-      "store": "Snitch",
-      "purchasedAt": "2026-12",
-      "summary": "The bill has one piece, a pair of Snitch knee-rip straight-fit jeans. I matched it by its code to Snitch's own product page, but the site blocked the page itself, so there are no photos and no confirmed fabric details.",
-      "costUsd": 0.2015107
+      ]
     }
   ],
   "profile": {
