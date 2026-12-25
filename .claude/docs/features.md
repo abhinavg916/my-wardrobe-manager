@@ -604,7 +604,11 @@ part.
   label, dress code, places, vibe and look names; add a part such as Night, or a look), and a
   look's Change outfit (a saved outfit, or Pick pieces, which edits the look's own outfit or makes
   one when it's shared). Wishlist pieces in a look carry a Wishlist badge. Pieces in prompts are listed as
-  category, brand, product name, article number, colour, fit and fabric (from the fabric map).
+  category, brand, product name, article number, colour, fit and fabric (from the fabric map),
+  then the piece's product page when it has one, with a line asking the model to open each page
+  and match that exact product (going by the description when a page won't open). The Stylist's
+  look and collage prompts share this (`pieceLine` in `common/image-prompt.ts`); the stylist's
+  picks have no pages, so only the closet's pieces carry links.
 
 ## Request item (wishlist research by Claude)
 
