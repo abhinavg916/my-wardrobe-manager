@@ -3,7 +3,7 @@ import { idealItems } from '#shared/scores/ideal-look.ts'
 import { formatDate, formatDateRange, formatWeekday } from '@/lib/format'
 import type { ClosetData } from '@/common/closet-data'
 import type { CollagePanel } from '@/common/image-prompt'
-import { collagePrompt, photoPrompt, pieceLine } from '@/common/image-prompt'
+import { collagePrompt, photoPrompt, pieceLine, productPagesNote } from '@/common/image-prompt'
 import { outfitItems } from '@/common/outfit-items'
 import type { TripDate } from './trip-utils'
 import { lookOutfit, tripDates } from './trip-utils'
@@ -102,6 +102,8 @@ function comparisonPrompt(subject: string, rows: readonly ComparisonRow[], data:
       ...sideLines('Right, stylist’s pick:', row.ideal, data),
     )
   })
+  const pagesNote = productPagesNote(rows.flatMap((row) => row.closet))
+  if (pagesNote) lines.push('', pagesNote)
   lines.push(
     '',
     'Style: consistent model, lighting and neutral backdrop across all panels, editorial menswear photography in natural light, every piece true to its colour, fit and fabric, brand pieces without visible logos, no watermarks or text beyond the captions.',

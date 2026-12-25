@@ -27,7 +27,14 @@ export function pieceLine(item: Item, data: ClosetData, index: number) {
   ]
     .filter(Boolean)
     .join('; ')
-  return `${index + 1}. ${category}: ${product}${article}${details ? ` — ${details}` : ''}`
+  const line = `${index + 1}. ${category}: ${product}${article}${details ? ` — ${details}` : ''}`
+  return item.link ? `${line}\n   Product page: ${item.link}` : line
+}
+
+export function productPagesNote(items: readonly Item[]) {
+  return items.some((item) => item.link)
+    ? 'Where a piece has a product page, open it and match that exact product: its colour, print, cut and details. If a page won’t open, go by the description.'
+    : undefined
 }
 
 type PhotoPromptInput = {
@@ -49,6 +56,7 @@ export function photoPrompt({
   mood,
   styling,
 }: PhotoPromptInput) {
+  const pagesNote = productPagesNote(items)
   const lines: (string | false | undefined)[] = [
     `Create a photorealistic, full-length fashion photo of a man wearing the outfit below${place ? ` in ${place}` : ''}.`,
     '',
@@ -58,6 +66,8 @@ export function photoPrompt({
     '',
     'Outfit (show every piece exactly as described, true to its colour, fit and fabric):',
     ...items.map((item, index) => pieceLine(item, data, index)),
+    pagesNote && '',
+    pagesNote,
     styling && '',
     styling && `Styling: ${styling}`,
     '',
@@ -85,6 +95,8 @@ export function collagePrompt(
       ...items.map((item, itemIndex) => pieceLine(item, data, itemIndex)),
     )
   })
+  const pagesNote = productPagesNote(panels.flatMap((panel) => panel.items))
+  if (pagesNote) lines.push('', pagesNote)
   lines.push(
     '',
     'Style: consistent model, lighting and neutral backdrop across all panels, editorial menswear photography in natural light, every piece true to its colour, fit and fabric, no watermarks or extra logos.',
