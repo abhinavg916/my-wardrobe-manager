@@ -13432,8 +13432,7 @@
       ],
       "price": 3299,
       "quantity": 1,
-      "purchasedAt": "2026-12",
-      "status": "active",
+      "status": "wishlist",
       "notes": "Cotton-linen. Spread collar, half sleeves, curved hem; blue birds embroidered across the chest.",
       "attributes": {},
       "imageIds": [
@@ -13444,7 +13443,7 @@
       ],
       "id": "ca32274a-8f93-4f20-b6f4-2230d138b02e",
       "createdAt": "2026-12-22T21:00:18.893Z",
-      "updatedAt": "2026-12-22T21:00:18.893Z"
+      "updatedAt": "2026-12-25T13:30:54.873Z"
     },
     {
       "name": "Off-white paisley-print shirt",
@@ -14890,7 +14889,7 @@
     {
       "name": "Goa 2 · Querim and Arambol",
       "itemIds": [
-        "ca32274a-8f93-4f20-b6f4-2230d138b02e",
+        "f4f24aa7-1c18-45c6-a47a-cd59c9d620cc",
         "e12e6bbe-38f7-40a3-b352-793d1bdb4b49",
         "3aec6360-b0e5-4b8f-8260-0addb224bf24"
       ],
@@ -16022,7 +16021,7 @@
             {
               "label": "Day",
               "outfitId": "6ae3f59c-1ba9-459b-a8b7-ff7862c57730",
-              "notes": "The cotton-linen shirt and linen-blend trousers stay cool on a long day on foot, with the blue birds on the chest as the one detail. Low white sneakers carry the light line down to the ground and handle Tiracol's steps, Querim Cave and the climb up Arambol Mountain; roll the trousers up at Sweet Water Lake."
+              "notes": "The beige shirt's black pattern is the one detail on a light, tonal base, and the linen-blend trousers stay cool on a long day on foot. Low white sneakers carry the light line down to the ground and handle Tiracol's steps, Querim Cave and the climb up Arambol Mountain; roll the trousers up at Sweet Water Lake."
             }
           ]
         },
